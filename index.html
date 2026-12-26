@@ -2,7 +2,21 @@
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <link rel="icon" href="./icon-192.png" type="image/png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مِنْهاج" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:title" content="مِنْهاج — المرجع الإسلامي الشامل" />
+  <meta property="og:description" content="مصحف المدينة النبوية الكامل، التفسير الميسّر، الرقية الشرعية، الأذكار، المسبحة، مواقيت الصلاة والقبلة — يعمل بدون إنترنت • إهداء وصدقة جارية: إسلام جودة." />
+  <meta property="og:url" content="https://eslamegouda-pixel.github.io/minhaj/" />
+  <meta property="og:image" content="https://eslamegouda-pixel.github.io/minhaj/icon-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="مِنْهاج — المرجع الإسلامي الشامل" />
+  <meta name="twitter:description" content="المصحف الكامل والأذكار والرقية ومواقيت الصلاة والقبلة — يعمل بدون إنترنت." />
+  <meta name="twitter:image" content="https://eslamegouda-pixel.github.io/minhaj/icon-512.png" />
   <meta name="theme-color" content="#040c0a" />
   <title>مِنْهاج — المرجع الإسلامي الشامل</title>
   <style id="localFonts">
@@ -779,6 +793,17 @@
       display: flex; flex-direction: column; gap: 12px; scrollbar-width: none;
     }
     .overlay-scroll > * { flex-shrink: 0; }
+    .quick-card, .deck-card, .menu-row, .stage4-chip {
+      transition: transform 90ms ease, opacity 180ms ease;
+    }
+    .quick-card:active, .deck-card:active, .menu-row:active, .stage4-chip:active {
+      transform: scale(0.97);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .quick-card:active, .deck-card:active, .menu-row:active, .stage4-chip:active {
+        transform: none;
+      }
+    }
     .smart-install-banner {
       display: none;
       align-items: center;
@@ -2843,7 +2868,7 @@
               <a href="https://github.com/QuranHub/quran-pages-images" target="_blank" rel="noopener noreferrer" dir="ltr" style="display:inline-block; unicode-bidi:isolate; color:var(--gold-light);">QuranHub/quran-pages-images</a>
               (ملكية عامة — Unlicense)، والتفسير الميسّر عبر
               <span dir="ltr" style="display:inline-block;">AlQuran.cloud</span>،
-              والخطوط العربية مضمّنة محلياً للعمل دون اتصال.
+              وصوت الأذان عبر <span dir="ltr" style="display:inline-block;">islamcan.com</span> (مضمّن محلياً للعمل بدون إنترنت)، والخطوط العربية مضمّنة محلياً.
             </div>
           </details>
         </div>
@@ -3194,7 +3219,7 @@
           <div class="tafsir-sheet-head">
             <div>
               <div style="font-size:0.86rem; font-weight:800; color:var(--gold);" id="tafsirSheetTitle">التفسير الميسر</div>
-              <div style="font-size:0.66rem; color:var(--text-secondary);">مجمع الملك فهد لطباعة المصحف الشريف • يُحفظ تلقائياً بدون نت</div>
+              <div style="font-size:0.66rem; color:var(--text-secondary);">المصدر: التفسير الميسّر — <span dir="ltr">alquran.cloud</span> • يُحفظ تلقائياً بدون نت</div>
             </div>
             <button type="button" class="icon-btn" id="closeTafsirBtn" aria-label="إغلاق التفسير">✕</button>
           </div>
@@ -3363,7 +3388,7 @@
           <div style="display:flex; flex-direction:column; gap:5px;">
             <label for="adhanVoiceSelect" style="font-size:0.78rem; color:var(--text-secondary); font-weight:700;">صوت الأذان:</label>
             <select id="adhanVoiceSelect" class="reciter-select" style="max-width:none; width:100%;">
-              <option value="makkah">أذان مكة المكرمة (صوت كامل)</option>
+              <option value="makkah">أذان مكة المكرمة (يعمل بدون إنترنت)</option>
               <option value="madinah">أذان المسجد النبوي (صوت كامل)</option>
               <option value="chime">نغمة تنبيه هادئة (تعمل بدون إنترنت)</option>
             </select>
@@ -3524,7 +3549,7 @@
         <div class="lux-card gold-border">
           <h3 class="section-title">ختمة رمضان (٣٠ جزءاً)</h3>
           <p class="section-hint" style="margin:3px 0 8px;">اضغط على كل جزء تُتمّه لحفظ تقدمك تلقائياً</p>
-          <div class="bar-track"><div class="bar-fill" id="khatmahBarFill"></div></div>
+          <div class="bar-track"><div class="bar-fill" id="ramadanKhatmahBarFill"></div></div>
           <div class="juz-grid" id="ramadanJuzGrid"></div>
         </div>
         <div class="lux-card" style="display:flex; flex-direction:column; gap:9px;">
@@ -4658,7 +4683,11 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           for (const candidateUrl of candidates) {
             if (offlineJob.abort) return { aborted: true };
             try {
-              const res = await fetch(candidateUrl, fetchOpts);
+              const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+              const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+              const opts = ctrl ? Object.assign({}, fetchOpts, { signal: ctrl.signal }) : fetchOpts;
+              let res;
+              try { res = await fetch(candidateUrl, opts); } finally { if (timer) clearTimeout(timer); }
               if (res && res.ok) return { ok: true, res };
               lastErr = new Error("HTTP " + (res ? res.status : 0));
             } catch (e) {
@@ -5302,7 +5331,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         }
         const pct = Math.round((state.ramadanJuz.length / 30) * 100);
         document.getElementById("khatmahPctPill").textContent = pct + "%";
-        document.getElementById("khatmahBarFill").style.width = pct + "%";
+        document.getElementById("ramadanKhatmahBarFill").style.width = pct + "%";
 
         const tar = document.getElementById("taraweehToggle");
         tar.className = "prayer-status-btn" + (state.ramadanNight.taraweeh ? " ontime" : "");
@@ -5733,7 +5762,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         showToast("تم تفعيل حسّاس البوصلة");
       });
       document.getElementById("shareAppBtn").addEventListener("click", async () => {
-        const shareUrl = location.href.startsWith("http") ? location.href.split("#")[0] : "https://eslamegouda-pixel.github.io/minhaj/";
+        const shareUrl = location.href.startsWith("http") ? location.href.split("#")[0].split("?")[0].replace(/index\.html$/i, "") : "https://eslamegouda-pixel.github.io/minhaj/";
         const shareData = {
           title: "تطبيق مِنْهاج — المصحف والأذكار ومواقيت الصلاة",
           text: "تطبيق مِنْهاج الإسلامي (المصحف الكامل، الأذكار، الرقية، مواقيت الصلاة والقبلة — يعمل بدون إنترنت) • إهداء وصدقة جارية: إسلام جودة",
@@ -5814,8 +5843,9 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
             if (choice && choice.outcome === "accepted") {
               deferredInstallPrompt = null;
               localStorage.setItem(INSTALL_DISMISS_KEY, "1");
-              showToast("جاري تثبيت تطبيق مِنْهاج على هاتفك ✓");
+              showToast("جاري تثبيت مِنْهاج وتجهيز المصحف بدون إنترنت تلقائياً ✓");
               renderSmartInstallUI();
+              startMushafAutoDownloadOnInstall();
             }
           } catch (_) {}
         } else if (isIOS) {
@@ -5831,11 +5861,26 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         renderSmartInstallUI();
       });
 
+      function startMushafAutoDownloadOnInstall() {
+        try {
+          const count = (typeof verifiedCachedPages !== "undefined" && verifiedCachedPages) ? verifiedCachedPages.size : 0;
+          const running = typeof offlineJob !== "undefined" && offlineJob && offlineJob.running;
+          if (count < 604 && !running) {
+            const fullBtn = document.getElementById("downloadFullMushafBtn");
+            if (fullBtn) setTimeout(() => {
+              const stillRunning = typeof offlineJob !== "undefined" && offlineJob && offlineJob.running;
+              if (!stillRunning && verifiedCachedPages.size < 604) fullBtn.click();
+            }, 600);
+          }
+        } catch (_) {}
+      }
+
       window.addEventListener("appinstalled", () => {
         deferredInstallPrompt = null;
         localStorage.setItem(INSTALL_DISMISS_KEY, "1");
         renderSmartInstallUI();
-        showToast("تم تثبيت تطبيق مِنْهاج بنجاح ✓");
+        showToast("تم تثبيت مِنْهاج بنجاح — جاري تجهيز المصحف بدون إنترنت ✓");
+        startMushafAutoDownloadOnInstall();
       });
 
       const smartInstallBtn = document.getElementById("smartInstallBtn");
@@ -6201,6 +6246,13 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
 <script>
 document.querySelectorAll('.qa-btn,.mood-btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*22+'deg');b.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*22+'deg')});['pointerleave','pointerup','pointercancel'].forEach(n=>b.addEventListener(n,()=>{b.style.removeProperty('--rx');b.style.removeProperty('--ry')}))});
 if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  let minhajSwReloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (minhajSwReloaded) return;
+    minhajSwReloaded = true;
+    try { if (typeof showToast === 'function') showToast('تم تحديث تطبيق مِنْهاج إلى أحدث نسخة ✓'); } catch(_) {}
+    setTimeout(() => { location.reload(); }, 900);
+  });
 </script>
 
 <script id="phase2Engine">
@@ -7223,8 +7275,8 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
 (function(){
   const NOTIF_PREF_KEY = "minhaj_notif_prefs_v1";
   const ADHAN_AUDIO_URLS = {
-    makkah: "https://www.islamcan.com/audio/adhan/azan1.mp3",
-    madinah: "https://www.islamcan.com/audio/adhan/azan2.mp3"
+    makkah: ["./adhan-makkah.mp3", "https://www.islamcan.com/audio/adhan/azan1.mp3"],
+    madinah: ["https://www.islamcan.com/audio/adhan/azan2.mp3", "./adhan-makkah.mp3"]
   };
   const PERIODIC_DHIKR_LIST = [
     "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
@@ -7331,17 +7383,23 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
   async function playAdhanSound() {
     stopAdhanAudio();
     if (prefs.voice === "chime") { playSoftChime(); return; }
-    const url = ADHAN_AUDIO_URLS[prefs.voice] || ADHAN_AUDIO_URLS.makkah;
-    try {
-      adhanAudio = new Audio(url);
-      adhanAudio.onended = () => stopAdhanAudio();
-      adhanAudio.onerror = () => { stopAdhanAudio(); playSoftChime(); };
-      if (stopAdhanBtn) stopAdhanBtn.style.display = "inline-flex";
-      await adhanAudio.play();
-    } catch (e) {
-      stopAdhanAudio();
-      playSoftChime();
+    const urls = ADHAN_AUDIO_URLS[prefs.voice] || ADHAN_AUDIO_URLS.makkah;
+    const list = Array.isArray(urls) ? urls : [urls];
+    for (let i = 0; i < list.length; i++) {
+      try {
+        adhanAudio = new Audio(list[i]);
+        adhanAudio.onended = () => stopAdhanAudio();
+        adhanAudio.onerror = () => {
+          if (i + 1 >= list.length) { stopAdhanAudio(); playSoftChime(); }
+        };
+        if (stopAdhanBtn) stopAdhanBtn.style.display = "inline-flex";
+        await adhanAudio.play();
+        return;
+      } catch (e) {
+        stopAdhanAudio();
+      }
     }
+    playSoftChime();
   }
 
   async function dispatchSystemNotification(title, body, tag) {
