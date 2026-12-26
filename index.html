@@ -793,6 +793,114 @@
       display: flex; flex-direction: column; gap: 12px; scrollbar-width: none;
     }
     .overlay-scroll > * { flex-shrink: 0; }
+    /* V19: High-contrast unmistakable Back Button across ALL overlays */
+    .overlay-top .icon-btn[aria-label="رجوع"] {
+      width: auto;
+      min-width: 68px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      font-size: 0.92rem;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+    .overlay-top .icon-btn[aria-label="رجوع"]::after {
+      content: "رجوع";
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    .overlay-top .icon-btn[aria-label="رجوع"]:active {
+      transform: scale(0.95);
+      background: rgba(212, 175, 55, 0.24);
+    }
+
+    /* V19: Full-Width Wide Mushaf Reader Layout (~88% screen height for Mushaf page) */
+    #quranOverlay .overlay-top {
+      padding: 5px 10px;
+      gap: 6px;
+    }
+    #quranOverlay .overlay-title {
+      font-size: 0.92rem;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #quranOverlay #quranReaderMeta {
+      font-size: 0.64rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    #quranOverlay .mushaf-img-stage {
+      padding: 2px 0;
+    }
+    #quranOverlay .mushaf-nav-bar {
+      padding: 5px 8px;
+      gap: 6px;
+    }
+    #quranOverlay .mushaf-nav-btn {
+      padding: 5px 10px;
+      font-size: 0.75rem;
+    }
+    #quranOverlay .mushaf-page-indicator {
+      padding: 4px 10px;
+      font-size: 0.74rem;
+    }
+    .mushaf-tools-toggle-btn {
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 90ms ease, background 180ms ease;
+    }
+    .mushaf-tools-toggle-btn.active {
+      background: linear-gradient(135deg, #d4af37, #b88b1e);
+      color: #071914;
+      border-color: transparent;
+    }
+    .mushaf-tools-toggle-btn:active { transform: scale(0.95); }
+
+    /* In default wide mode, tuck secondary chrome until user taps "⚙ الأدوات" */
+    #quranOverlay.mushaf-wide-mode #toggleMushafPaperBtn {
+      display: none;
+    }
+    #quranOverlay.mushaf-wide-mode #mushafToolsStrip {
+      display: none;
+    }
+    #quranOverlay.mushaf-wide-mode #mushafAyahPills {
+      display: none;
+    }
+    #quranOverlay.mushaf-wide-mode:not(.mushaf-audio-active) .audio-bar {
+      display: none;
+    }
+    /* Make Mushaf image fill available height/width cleanly without excessive side padding */
+    #quranOverlay .mushaf-page-frame {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      border-radius: 6px;
+    }
+
     .quick-card, .deck-card, .menu-row, .stage4-chip {
       transition: transform 90ms ease, opacity 180ms ease;
     }
@@ -3171,7 +3279,7 @@
     </div>
 
     <!-- OVERLAY 2: TRUE 604-PAGE MADINAH MUSHAF READER -->
-    <div class="overlay-screen" id="quranOverlay">
+    <div class="overlay-screen mushaf-wide-mode" id="quranOverlay">
       <button type="button" class="zen-exit-pill" id="exitZenBtn">إظهار الأدوات ✕</button>
       <div class="overlay-top">
         <button type="button" class="icon-btn" id="closeQuranBtn" aria-label="رجوع">→</button>
@@ -3247,6 +3355,7 @@
         <button type="button" class="mushaf-nav-btn" id="mushafPrevPageBtn"><span>›</span><span>السابقة</span></button>
         <span class="mushaf-page-indicator" id="mushafPageIndicator">صفحة ١ / ٦٠٤</span>
         <button type="button" class="mushaf-nav-btn" id="mushafNextPageBtn"><span>التالية</span><span>‹</span></button>
+        <button type="button" class="mushaf-tools-toggle-btn" id="mushafToggleToolsBtn" aria-expanded="false" aria-label="إظهار أو إخفاء الأدوات والقارئ">⚙ الأدوات</button>
       </div>
       <div class="audio-bar">
         <select class="reciter-select" id="reciterSelect" aria-label="اختيار القارئ">
@@ -6246,6 +6355,38 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
 <script>
 document.querySelectorAll('.qa-btn,.mood-btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*22+'deg');b.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*22+'deg')});['pointerleave','pointerup','pointercancel'].forEach(n=>b.addEventListener(n,()=>{b.style.removeProperty('--rx');b.style.removeProperty('--ry')}))});
 if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  
+      // === V19: WIDE MUSHAF READER TOOLS TOGGLE & AUDIO-BAR AUTO-SHOW ===
+      (function () {
+        const qOverlay = document.getElementById("quranOverlay");
+        const toolsBtn = document.getElementById("mushafToggleToolsBtn");
+        if (!qOverlay || !toolsBtn) return;
+
+        function syncToolsBtnUI() {
+          const expanded = !qOverlay.classList.contains("mushaf-wide-mode");
+          toolsBtn.classList.toggle("active", expanded);
+          toolsBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+          toolsBtn.textContent = expanded ? "✕ إخفاء" : "⚙ الأدوات";
+        }
+
+        toolsBtn.addEventListener("click", () => {
+          qOverlay.classList.toggle("mushaf-wide-mode");
+          syncToolsBtnUI();
+        });
+
+        // Auto-reveal audio bar whenever recitation plays so pause/reciter controls stay handy
+        if (typeof quranAudio !== "undefined" && quranAudio) {
+          quranAudio.addEventListener("play", () => qOverlay.classList.add("mushaf-audio-active"));
+          quranAudio.addEventListener("ended", () => qOverlay.classList.remove("mushaf-audio-active"));
+          quranAudio.addEventListener("pause", () => {
+            setTimeout(() => {
+              if (quranAudio.paused) qOverlay.classList.remove("mushaf-audio-active");
+            }, 4000);
+          });
+        }
+        syncToolsBtnUI();
+      })();
+
   let minhajSwReloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (minhajSwReloaded) return;
