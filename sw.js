@@ -1,0 +1,111 @@
+const CACHE_NAME = "islamic-pwa-v15";
+const MUSHAF_IMG_CACHE = "minhaj-mushaf-pages-v2";
+const TAFSIR_CACHE = "minhaj-tafsir-v1";
+const MUSHAF_REMOTE_PREFIX = "https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/kfgqpc/hafs-wasat/";
+
+const APP_SHELL = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./adhan.umd.min.js",
+  "./content.json",
+  "./icon.svg",
+  "./icon-maskable.svg",
+  "./icon-180.png",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-maskable-192.png",
+  "./icon-maskable-512.png",
+  "./cairo-arabic-400-normal.woff2",
+  "./cairo-latin-400-normal.woff2",
+  "./cairo-arabic-700-normal.woff2",
+  "./cairo-latin-700-normal.woff2",
+  "./cairo-arabic-800-normal.woff2",
+  "./cairo-latin-800-normal.woff2",
+  "./amiri-arabic-400-normal.woff2",
+  "./amiri-latin-400-normal.woff2",
+  "./amiri-arabic-700-normal.woff2",
+  "./amiri-latin-700-normal.woff2"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  const keep = new Set([CACHE_NAME, MUSHAF_IMG_CACHE, TAFSIR_CACHE]);
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = req.url;
+
+  if (url.startsWith(MUSHAF_REMOTE_PREFIX) && url.endsWith(".jpg")) {
+    if (req.cache === "reload") {
+      event.respondWith(
+        fetch(req).then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(MUSHAF_IMG_CACHE).then((c) => c.put(url, copy)).catch(() => {});
+          }
+          return res;
+        }).catch(() => caches.open(MUSHAF_IMG_CACHE).then((c) => c.match(url)))
+      );
+      return;
+    }
+    event.respondWith(
+      caches.open(MUSHAF_IMG_CACHE).then((cache) =>
+        cache.match(url).then((cached) =>
+          cached || fetch(req).then((res) => {
+            if (res && res.ok) cache.put(url, res.clone()).catch(() => {});
+            return res;
+          })
+        )
+      )
+    );
+    return;
+  }
+
+  if (url.includes("api.alquran.cloud/v1/page/") && url.includes("/ar.muyassar")) {
+    event.respondWith(
+      caches.open(TAFSIR_CACHE).then((cache) =>
+        cache.match(req).then((cached) =>
+          cached || fetch(req).then((res) => {
+            if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
+            return res;
+          })
+        )
+      )
+    );
+    return;
+  }
+
+  if (url.includes("api.alquran.cloud")) {
+    event.respondWith(fetch(req).catch(() => caches.match(req)));
+    return;
+  }
+
+  event.respondWith(caches.match(req).then((cached) => cached || fetch(req)));
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientsArr) => {
+      for (const client of clientsArr) {
+        if ("focus" in client) return client.focus();
+      }
+      if (self.clients.openWindow) return self.clients.openWindow("./");
+    })
+  );
+});
