@@ -779,6 +779,60 @@
       display: flex; flex-direction: column; gap: 12px; scrollbar-width: none;
     }
     .overlay-scroll > * { flex-shrink: 0; }
+    .smart-install-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(16, 62, 49, 0.96), rgba(9, 36, 28, 0.98));
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    }
+    .smart-install-banner.show { display: flex; }
+    .smart-install-info { flex: 1; min-width: 0; }
+    .smart-install-title { font-size: 0.84rem; font-weight: 800; color: var(--gold-light); line-height: 1.4; }
+    .smart-install-sub { font-size: 0.72rem; color: var(--text-secondary); margin-top: 2px; line-height: 1.5; }
+    .smart-install-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .smart-install-btn {
+      background: linear-gradient(135deg, #d4af37, #b88b1e);
+      color: #071914;
+      border: none;
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-family: var(--font-ui);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(212, 175, 55, 0.32);
+    }
+    .smart-install-close {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9px;
+      width: 28px;
+      height: 28px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .home-offline-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 14px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+    .home-offline-bar.show { display: flex; }
+
     .overlay-scroll::-webkit-scrollbar { display: none; }
 
     /* ===== DECK READER MANUSCRIPT ===== */
@@ -2636,6 +2690,23 @@
     <main class="main-scroll">
       <!-- TAB 1: HOME -->
       <section class="tab-view active" id="viewHome">
+        <div class="smart-install-banner" id="smartInstallBanner" role="region" aria-label="تثبيت التطبيق">
+          <div class="smart-install-info">
+            <div class="smart-install-title" id="smartInstallTitle">ثبّت «مِنْهاج» على هاتفك بضغطة واحدة</div>
+            <div class="smart-install-sub" id="smartInstallSub">يعمل كتطبيق مستقل وبدون إنترنت بعد التثبيت</div>
+          </div>
+          <div class="smart-install-actions">
+            <button type="button" class="smart-install-btn" id="smartInstallBtn">تثبيت الآن</button>
+            <button type="button" class="smart-install-close" id="smartInstallDismissBtn" aria-label="إغلاق">✕</button>
+          </div>
+        </div>
+        <div class="home-offline-bar" id="homeOfflineBar" role="region" aria-label="تحميل المصحف للعمل بدون إنترنت">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:0.8rem; font-weight:800; color:var(--gold-light);" id="homeOfflineTitle">تجهيز المصحف للعمل بدون إنترنت</div>
+            <div style="font-size:0.71rem; color:var(--text-secondary); margin-top:2px;" id="homeOfflineSub">يُحمّل مرة واحدة ويعمل دائماً بدون باقة</div>
+          </div>
+          <button type="button" class="pill-btn active" id="homeOfflineBtn" style="white-space:nowrap;">تحميل الآن</button>
+        </div>
         <div class="hero-prayer-card" id="heroPrayerCard">
           <svg class="hero-mandala" viewBox="0 0 120 120" fill="none" aria-hidden="true">
             <rect x="22" y="22" width="76" height="76" rx="8" stroke="#f6e2a1" stroke-width="1.4"/>
@@ -2994,6 +3065,10 @@
         <div class="menu-group">
           <button type="button" class="menu-row" id="replayGateBtn">
             <span class="menu-row-right"><span class="icon-3d sm ic-gold"><svg viewBox="0 0 24 24" fill="none"><path d="M5 20V7a7 7 0 0 1 14 0v13M12 7v13" stroke="#f6e2a1" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>عرض بوابة الافتتاح ثلاثية الأبعاد</span></span>
+            <span style="color:var(--text-muted);">‹</span>
+          </button>
+          <button type="button" class="menu-row" id="installFromMoreBtn" style="display:none;">
+            <span class="menu-row-right"><span class="icon-3d sm ic-emerald"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="#6ee7b7" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>تثبيت التطبيق على الهاتف</span></span>
             <span style="color:var(--text-muted);">‹</span>
           </button>
           <button type="button" class="menu-row" id="shareAppBtn">
@@ -4253,11 +4328,11 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       }
 
       function preloadAdjacentPages(pg) {
-        [pg - 1, pg + 1, pg + 2].forEach((p) => {
+        [pg - 1, pg + 1, pg + 2, pg + 3].forEach((p) => {
           if (p < 1 || p > 604 || preloadedImgs.has(p)) return;
           const img = new Image();
           img.decoding = "async";
-          img.src = pageImageUrl(p);
+          img.src = pageImageFetchUrls(p)[0];
           preloadedImgs.set(p, img);
         });
         if (preloadedImgs.size > 16) {
@@ -4533,6 +4608,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       }
 
       function updateOfflineSummaryUI() {
+        if (typeof updateHomeOfflineBar === 'function') updateHomeOfflineBar();
         const pill = document.getElementById("mushafOfflineStatusPill");
         const fullBtn = document.getElementById("downloadFullMushafBtn");
         const updBtn = document.getElementById("updateCachedPagesBtn");
@@ -5657,9 +5733,162 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         showToast("تم تفعيل حسّاس البوصلة");
       });
       document.getElementById("shareAppBtn").addEventListener("click", async () => {
-        const shareData = { title: "مِنْهاج — المرجع الإسلامي الشامل", text: "تطبيق المصحف الكامل والرقية الشرعية والأذكار — إهداء وصدقة جارية • إسلام جودة", url: location.href };
-        try { if (navigator.share) await navigator.share(shareData); else { await navigator.clipboard.writeText(location.href); showToast("تم نسخ رابط التطبيق للمشاركة"); } } catch (e) {}
+        const shareUrl = location.href.startsWith("http") ? location.href.split("#")[0] : "https://eslamegouda-pixel.github.io/minhaj/";
+        const shareData = {
+          title: "تطبيق مِنْهاج — المصحف والأذكار ومواقيت الصلاة",
+          text: "تطبيق مِنْهاج الإسلامي (المصحف الكامل، الأذكار، الرقية، مواقيت الصلاة والقبلة — يعمل بدون إنترنت) • إهداء وصدقة جارية: إسلام جودة",
+          url: shareUrl
+        };
+        try {
+          if (navigator.share) await navigator.share(shareData);
+          else { await navigator.clipboard.writeText(shareData.text + "\n" + shareUrl); showToast("تم نسخ رسالة ورابط التطبيق للمشاركة"); }
+        } catch (e) {}
       });
+
+      // === V17: ONE-TAP SMART INSTALL BANNER & HOME 1-TAP OFFLINE MUSHAF BAR ===
+      let deferredInstallPrompt = null;
+      const INSTALL_DISMISS_KEY = "minhaj_install_banner_dismissed_v1";
+
+      function isAppStandalone() {
+        return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      }
+
+      function detectMobilePlatform() {
+        const ua = navigator.userAgent || "";
+        const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        const isInAppBrowser = /FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat/i.test(ua);
+        return { isIOS, isInAppBrowser };
+      }
+
+      function renderSmartInstallUI() {
+        const banner = document.getElementById("smartInstallBanner");
+        const titleEl = document.getElementById("smartInstallTitle");
+        const subEl = document.getElementById("smartInstallSub");
+        const btnEl = document.getElementById("smartInstallBtn");
+        const moreBtn = document.getElementById("installFromMoreBtn");
+        if (!banner || !btnEl) return;
+
+        if (isAppStandalone()) {
+          banner.classList.remove("show");
+          if (moreBtn) moreBtn.style.display = "none";
+          return;
+        }
+
+        const { isIOS, isInAppBrowser } = detectMobilePlatform();
+        const dismissed = localStorage.getItem(INSTALL_DISMISS_KEY) === "1";
+
+        if (moreBtn) moreBtn.style.display = (deferredInstallPrompt || isIOS) ? "flex" : "none";
+
+        if (dismissed) {
+          banner.classList.remove("show");
+          return;
+        }
+
+        if (deferredInstallPrompt) {
+          titleEl.textContent = "ثبّت «مِنْهاج» على هاتفك بضغطة واحدة";
+          subEl.textContent = "يعمل كتطبيق مستقل وبدون إنترنت بعد التثبيت";
+          btnEl.textContent = "تثبيت الآن";
+          btnEl.style.display = "inline-block";
+          banner.classList.add("show");
+        } else if (isInAppBrowser) {
+          titleEl.textContent = "لتثبيت «مِنْهاج» على هاتفك";
+          subEl.textContent = "اضغط (⋮) بالأعلى واختر «الفتح في Chrome» ثم اضغط تثبيت";
+          btnEl.style.display = "none";
+          banner.classList.add("show");
+        } else if (isIOS) {
+          titleEl.textContent = "ثبّت «مِنْهاج» على شاشة الآيفون";
+          subEl.textContent = "اضغط زر المشاركة (⬆) بالأسفل ثم اختر «إضافة إلى الشاشة الرئيسية»";
+          btnEl.style.display = "none";
+          banner.classList.add("show");
+        } else {
+          banner.classList.remove("show");
+        }
+      }
+
+      async function triggerOneTapInstall() {
+        const { isIOS } = detectMobilePlatform();
+        if (deferredInstallPrompt) {
+          try {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === "accepted") {
+              deferredInstallPrompt = null;
+              localStorage.setItem(INSTALL_DISMISS_KEY, "1");
+              showToast("جاري تثبيت تطبيق مِنْهاج على هاتفك ✓");
+              renderSmartInstallUI();
+            }
+          } catch (_) {}
+        } else if (isIOS) {
+          showToast("اضغط زر المشاركة (⬆) بالأسفل ثم «إضافة إلى الشاشة الرئيسية»");
+        } else {
+          showToast("من قائمة المتصفح (⋮) اختر «تثبيت التطبيق»");
+        }
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        renderSmartInstallUI();
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        localStorage.setItem(INSTALL_DISMISS_KEY, "1");
+        renderSmartInstallUI();
+        showToast("تم تثبيت تطبيق مِنْهاج بنجاح ✓");
+      });
+
+      const smartInstallBtn = document.getElementById("smartInstallBtn");
+      if (smartInstallBtn) smartInstallBtn.addEventListener("click", triggerOneTapInstall);
+      const installFromMoreBtn = document.getElementById("installFromMoreBtn");
+      if (installFromMoreBtn) installFromMoreBtn.addEventListener("click", triggerOneTapInstall);
+      const smartInstallDismissBtn = document.getElementById("smartInstallDismissBtn");
+      if (smartInstallDismissBtn) {
+        smartInstallDismissBtn.addEventListener("click", () => {
+          localStorage.setItem(INSTALL_DISMISS_KEY, "1");
+          renderSmartInstallUI();
+        });
+      }
+
+      function updateHomeOfflineBar() {
+        const bar = document.getElementById("homeOfflineBar");
+        const titleEl = document.getElementById("homeOfflineTitle");
+        const subEl = document.getElementById("homeOfflineSub");
+        const btnEl = document.getElementById("homeOfflineBtn");
+        if (!bar || !btnEl) return;
+        const count = (typeof verifiedCachedPages !== "undefined" && verifiedCachedPages) ? verifiedCachedPages.size : 0;
+        if (count >= 604) {
+          bar.classList.remove("show");
+          return;
+        }
+        bar.classList.add("show");
+        const running = typeof offlineJob !== "undefined" && offlineJob && offlineJob.running;
+        if (running) {
+          titleEl.textContent = "جاري تجهيز المصحف بدون إنترنت...";
+          subEl.textContent = "محفوظ " + toArabicDigits(count) + " من ٦٠٤ صفحة (يعمل في الخلفية)";
+          btnEl.textContent = "إيقاف مؤقت";
+        } else if (count > 0) {
+          titleEl.textContent = "استكمال تحميل المصحف بدون إنترنت";
+          subEl.textContent = "محفوظ " + toArabicDigits(count) + " من ٦٠٤ صفحة — متبقّي " + toArabicDigits(604 - count);
+          btnEl.textContent = "استكمال";
+        } else {
+          titleEl.textContent = "تجهيز المصحف للعمل بدون إنترنت";
+          subEl.textContent = "بضغطة واحدة — يُحمّل مرة واحدة ويعمل دائماً بدون باقة";
+          btnEl.textContent = "تحميل الآن";
+        }
+      }
+
+      const homeOfflineBtn = document.getElementById("homeOfflineBtn");
+      if (homeOfflineBtn) {
+        homeOfflineBtn.addEventListener("click", () => {
+          const fullBtn = document.getElementById("downloadFullMushafBtn");
+          if (fullBtn) fullBtn.click();
+          else switchView("viewQuran");
+        });
+      }
+
+      renderSmartInstallUI();
+      setTimeout(updateHomeOfflineBar, 600);
 
       // === V3 ENHANCEMENTS: INLINE MUSHAF FONT, DECK UNDO/COPY, CUSTOM TASBIH, CITY PICKER & LIVE DUAL-SENSOR COMPASS ===
       const qTahfeezBtn = document.getElementById("quranOpenTahfeezBtn");
