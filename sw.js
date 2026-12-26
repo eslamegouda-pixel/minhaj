@@ -1,7 +1,22 @@
-const CACHE_NAME = "islamic-pwa-v15";
+const CACHE_NAME = "islamic-pwa-v16";
 const MUSHAF_IMG_CACHE = "minhaj-mushaf-pages-v2";
 const TAFSIR_CACHE = "minhaj-tafsir-v1";
 const MUSHAF_REMOTE_PREFIX = "https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/kfgqpc/hafs-wasat/";
+const MUSHAF_CDN_PREFIX = "https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/kfgqpc/hafs-wasat/";
+
+function getMushafPageFile(url) {
+  if (url.startsWith(MUSHAF_CDN_PREFIX) && url.endsWith(".jpg")) return url.slice(MUSHAF_CDN_PREFIX.length);
+  if (url.startsWith(MUSHAF_REMOTE_PREFIX) && url.endsWith(".jpg")) return url.slice(MUSHAF_REMOTE_PREFIX.length);
+  return null;
+}
+
+function fetchMushafWithFallback(pageFile, cacheMode) {
+  const opts = cacheMode ? { cache: cacheMode } : undefined;
+  return fetch(MUSHAF_CDN_PREFIX + pageFile, opts).then((res) => {
+    if (res && res.ok) return res;
+    return fetch(MUSHAF_REMOTE_PREFIX + pageFile, opts);
+  }).catch(() => fetch(MUSHAF_REMOTE_PREFIX + pageFile, opts));
+}
 
 const APP_SHELL = [
   "./",
@@ -50,24 +65,26 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = req.url;
 
-  if (url.startsWith(MUSHAF_REMOTE_PREFIX) && url.endsWith(".jpg")) {
+  const mushafFile = getMushafPageFile(url);
+  if (mushafFile) {
+    const canonicalKey = MUSHAF_REMOTE_PREFIX + mushafFile;
     if (req.cache === "reload") {
       event.respondWith(
-        fetch(req).then((res) => {
+        fetchMushafWithFallback(mushafFile, "reload").then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(MUSHAF_IMG_CACHE).then((c) => c.put(url, copy)).catch(() => {});
+            caches.open(MUSHAF_IMG_CACHE).then((c) => c.put(canonicalKey, copy)).catch(() => {});
           }
           return res;
-        }).catch(() => caches.open(MUSHAF_IMG_CACHE).then((c) => c.match(url)))
+        }).catch(() => caches.open(MUSHAF_IMG_CACHE).then((c) => c.match(canonicalKey)))
       );
       return;
     }
     event.respondWith(
       caches.open(MUSHAF_IMG_CACHE).then((cache) =>
-        cache.match(url).then((cached) =>
-          cached || fetch(req).then((res) => {
-            if (res && res.ok) cache.put(url, res.clone()).catch(() => {});
+        cache.match(canonicalKey).then((cached) =>
+          cached || fetchMushafWithFallback(mushafFile).then((res) => {
+            if (res && res.ok) cache.put(canonicalKey, res.clone()).catch(() => {});
             return res;
           })
         )

@@ -774,9 +774,11 @@
     }
     .overlay-title { font-size: 0.92rem; font-weight: 800; color: var(--gold-light); }
     .overlay-scroll {
-      flex: 1; overflow-y: auto; padding: 12px 14px 20px;
+      flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain; padding: 12px 14px 36px;
       display: flex; flex-direction: column; gap: 12px; scrollbar-width: none;
     }
+    .overlay-scroll > * { flex-shrink: 0; }
     .overlay-scroll::-webkit-scrollbar { display: none; }
 
     /* ===== DECK READER MANUSCRIPT ===== */
@@ -2752,15 +2754,27 @@
         </div>
         <div class="deck-list" id="homeFavoritesList"></div>
 
-        <div class="about-card" id="aboutMinhajCard">
-          <h3>حول التطبيق والمصادر</h3>
-          <div><strong>مِنْهاج</strong> تطبيق ويب إسلامي (PWA) يعمل بدون إنترنت بعد التنزيل.</div>
-          <div style="margin-top:6px;">
-            <strong>مصدر صور صفحات مصحف المدينة النبوية:</strong>
-            تُحمَّل صفحات مصحف المدينة الكاملة (مجمع الملك فهد — رواية حفص، مسار <code>kfgqpc/hafs-wasat</code>) بصيغة JPG من مستودع
-            <a href="https://github.com/QuranHub/quran-pages-images" target="_blank" rel="noopener noreferrer" dir="ltr" style="display:inline-block; unicode-bidi:isolate;">QuranHub/quran-pages-images</a> (ترخيص Unlicense — ملكية عامة).
-          </div>
-          <div style="margin-top:4px;">الخطوط العربية (Cairo و Amiri) مضمّنة محلياً داخل التطبيق للعمل دون اتصال.</div>
+        <div class="lux-card" style="font-size:0.8rem; line-height:1.8; color:var(--text-secondary);">
+          <h3 class="section-title" style="margin-bottom:8px;">عن تطبيق مِنْهاج</h3>
+          <p style="margin:0 0 6px;">
+            <strong style="color:var(--gold-light);">مِنْهاج</strong> تطبيق إسلامي مجاني خالص لوجه الله، يعمل بالكامل بدون إنترنت بعد تحميل صفحات المصحف، ليكون رفيقك اليومي في القرآن الكريم والأذكار والرقية ومواقيت الصلاة.
+          </p>
+          <p style="margin:0 0 6px;">
+            <strong style="color:var(--text-primary);">المصحف والتلاوات:</strong> مصحف المدينة النبوية الرسمي (مجمع الملك فهد — رواية حفص عن عاصم)، مع التفسير الميسّر وتلاوات نخبة من القرّاء.
+          </p>
+          <p style="margin:0;">
+            <strong style="color:var(--text-primary);">الأذكار والمواقيت:</strong> أذكار ورقية موثّقة بمصادرها، ومواقيت صلاة دقيقة وبوصلة قبلة تعمل حسب موقعك الحالي.
+          </p>
+          <details style="margin-top:8px; padding-top:6px; border-top:1px solid rgba(212,175,55,0.14); font-size:0.72rem; color:var(--text-muted);">
+            <summary style="cursor:pointer; color:var(--gold-soft); font-weight:700; outline:none;">المصادر التقنية والتراخيص</summary>
+            <div style="margin-top:6px; line-height:1.7;">
+              صور المصحف من مشروع
+              <a href="https://github.com/QuranHub/quran-pages-images" target="_blank" rel="noopener noreferrer" dir="ltr" style="display:inline-block; unicode-bidi:isolate; color:var(--gold-light);">QuranHub/quran-pages-images</a>
+              (ملكية عامة — Unlicense)، والتفسير الميسّر عبر
+              <span dir="ltr" style="display:inline-block;">AlQuran.cloud</span>،
+              والخطوط العربية مضمّنة محلياً للعمل دون اتصال.
+            </div>
+          </details>
         </div>
 
         <footer class="signature-footer">
@@ -2872,13 +2886,13 @@
       <!-- TAB 4: PRAYER & QIBLA -->
       <section class="tab-view" id="viewPrayer">
         <div class="lux-card gold-border" style="display:flex; flex-direction:column; gap:9px;">
-          <div class="section-head">
-            <div>
-              <h3 class="section-title">مواقيت الصلاة ومتابعة الالتزام</h3>
-              <p class="section-hint" id="prayerLocSub">القاهرة، مصر — الهيئة المصرية للمساحة</p>
+          <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; margin-bottom:12px;">
+            <div style="width:100%;">
+              <h3 class="section-title" style="margin:0; justify-content:center; text-align:center;">مواقيت الصلاة ومتابعة الالتزام</h3>
+              <p class="section-hint" id="prayerLocSub" style="margin:4px 0 0; text-align:center;">القاهرة، مصر — الهيئة المصرية للمساحة</p>
             </div>
-            <div style="display:flex; gap:5px; align-items:center;">
-              <select class="reciter-select" id="citySelect" aria-label="اختيار المدينة" style="max-width:120px; padding:5px 8px; font-size:0.72rem;"></select>
+            <div style="display:flex; gap:6px; align-items:center; justify-content:center; flex-wrap:wrap; width:100%;">
+              <select class="reciter-select" id="citySelect" aria-label="اختيار المدينة" style="max-width:140px; padding:6px 10px; font-size:0.75rem;"></select>
               <button type="button" class="pill-btn" id="openNotifFromPrayerBtn" aria-label="إعدادات الأذان والإشعارات">الأذان والإشعارات</button>
               <button type="button" class="pill-btn active" id="updateGpsBtn">GPS</button>
             </div>
@@ -4213,9 +4227,15 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       }
 
       const MUSHAF_IMG_BASE = "https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/kfgqpc/hafs-wasat/";
+      const MUSHAF_CDN_BASE = "https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/kfgqpc/hafs-wasat/";
 
       function pageImageUrl(pg) {
         return MUSHAF_IMG_BASE + String(Math.max(1, Math.min(604, Number(pg) || 1))) + ".jpg";
+      }
+
+      function pageImageFetchUrls(pg) {
+        const n = String(Math.max(1, Math.min(604, Number(pg) || 1))) + ".jpg";
+        return [MUSHAF_CDN_BASE + n, MUSHAF_IMG_BASE + n];
       }
 
       function getJuzForPage(pg) {
@@ -4278,8 +4298,14 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         img.className = "mushaf-page-img";
         img.alt = "صفحة " + toArabicDigits(pg) + " من مصحف المدينة النبوية";
         img.decoding = "async";
-        img.src = pageImageUrl(pg);
+        let usedCdnFallback = false;
+        img.src = pageImageFetchUrls(pg)[0];
         img.addEventListener("error", () => {
+          if (!usedCdnFallback) {
+            usedCdnFallback = true;
+            img.src = pageImageFetchUrls(pg)[1];
+            return;
+          }
           zoomLayer.innerHTML =
             '<div class="mushaf-img-fallback">' +
               '<strong>تعذّر تحميل صورة الصفحة (' + toArabicDigits(pg) + ')</strong><br/>' +
@@ -4549,14 +4575,19 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
 
       async function fetchPageWithRetry(url, fetchOpts, maxAttempts) {
         let lastErr = null;
+        const m = String(url).match(/(\d+\.jpg)$/);
+        const candidates = m ? [MUSHAF_CDN_BASE + m[1], MUSHAF_IMG_BASE + m[1]] : [url];
         for (let attempt = 1; attempt <= maxAttempts; attempt++) {
           if (offlineJob.abort) return { aborted: true };
-          try {
-            const res = await fetch(url, fetchOpts);
-            if (res && res.ok) return { ok: true, res };
-            lastErr = new Error("HTTP " + (res ? res.status : 0));
-          } catch (e) {
-            lastErr = e;
+          for (const candidateUrl of candidates) {
+            if (offlineJob.abort) return { aborted: true };
+            try {
+              const res = await fetch(candidateUrl, fetchOpts);
+              if (res && res.ok) return { ok: true, res };
+              lastErr = new Error("HTTP " + (res ? res.status : 0));
+            } catch (e) {
+              lastErr = e;
+            }
           }
           if (attempt < maxAttempts) {
             await new Promise((r) => setTimeout(r, 450 * attempt));
@@ -4926,13 +4957,15 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
 
       function renderTasbih() {
         const sel = document.getElementById("tasbihPhraseSelect");
+        const allPhrases = [...TASBIH_PHRASES, ...(state.customTasbih || [])];
         if (!sel.options.length) {
-          TASBIH_PHRASES.forEach((p, idx) => {
+          allPhrases.forEach((p, idx) => {
             const opt = document.createElement("option");
-            opt.value = idx; opt.textContent = p; sel.appendChild(opt);
+            opt.value = String(idx); opt.textContent = p; sel.appendChild(opt);
           });
         }
-        sel.value = state.tasbih.phraseIdx || 0;
+        const safeIdx = Math.max(0, Math.min(allPhrases.length - 1, Number(state.tasbih.phraseIdx) || 0));
+        sel.value = String(safeIdx);
         document.getElementById("tasbihCountDisplay").textContent = state.tasbih.count;
         document.getElementById("tasbihTargetDisplay").textContent = "الهدف: " + state.tasbih.target;
         document.getElementById("tasbihTotalAll").textContent = "إجمالي تسبيحاتك: " + state.tasbih.totalAll;
@@ -5662,15 +5695,15 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       function refreshTasbihSelect() {
         const sel = document.getElementById("tasbihPhraseSelect");
         if (!sel) return;
-        const prevVal = sel.value;
         sel.innerHTML = "";
-        const all = [...TASBIH_PHRASES, ...state.customTasbih];
-        all.forEach((ph) => {
+        const all = [...TASBIH_PHRASES, ...(state.customTasbih || [])];
+        all.forEach((ph, idx) => {
           const opt = document.createElement("option");
-          opt.value = ph; opt.textContent = ph;
+          opt.value = String(idx); opt.textContent = ph;
           sel.appendChild(opt);
         });
-        if (prevVal && all.includes(prevVal)) sel.value = prevVal;
+        const safeIdx = Math.max(0, Math.min(all.length - 1, Number(state.tasbih.phraseIdx) || 0));
+        sel.value = String(safeIdx);
       }
       refreshTasbihSelect();
       const addCustomBtn = document.getElementById("addCustomTasbihBtn");
@@ -5682,8 +5715,11 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           if (!state.customTasbih.includes(val)) state.customTasbih.unshift(val);
           state.tasbihCount = 0;
           saveState();
+          const newIdx = TASBIH_PHRASES.length + state.customTasbih.length - 1;
+          state.tasbih.phraseIdx = newIdx;
+          saveState();
           refreshTasbihSelect();
-          document.getElementById("tasbihPhraseSelect").value = val;
+          document.getElementById("tasbihPhraseSelect").value = String(newIdx);
           customInput.value = "";
           if (typeof renderTasbih === "function") renderTasbih();
           showToast("تمت إضافة ذِكرك الخاص إلى المسبحة");
