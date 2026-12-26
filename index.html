@@ -1242,6 +1242,115 @@
       color: var(--gold);
     }
 
+    .about-app-card {
+      background: linear-gradient(180deg, rgba(11, 29, 22, 0.96), rgba(7, 19, 15, 0.98)) !important;
+      background-image: none !important;
+      border: 1px solid rgba(212, 175, 55, 0.28) !important;
+      padding: 16px 15px !important;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      text-align: right;
+    }
+    .about-app-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    }
+    .about-app-sub {
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+      font-weight: 500;
+      margin: 0;
+    }
+    .about-feat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .about-feat-item {
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(212, 175, 55, 0.14);
+      font-size: 0.77rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+    .about-feat-item strong {
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .app-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .app-meta-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .app-meta-k {
+      font-size: 0.67rem;
+      color: var(--gold-soft);
+      font-weight: 700;
+    }
+    .app-meta-v {
+      font-size: 0.76rem;
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .app-contact-row {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(226, 188, 92, 0.09);
+      border: 1px solid rgba(226, 188, 92, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .app-contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(226, 188, 92, 0.18);
+      border: 1px solid rgba(226, 188, 92, 0.48);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      direction: ltr;
+      unicode-bidi: isolate;
+      transition: transform 0.15s ease, background 0.18s ease;
+    }
+    .app-contact-btn:active { transform: scale(0.97); }
+    .about-tech-details {
+      padding-top: 8px;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+    .about-tech-details summary {
+      cursor: pointer;
+      color: var(--gold-light);
+      font-weight: 700;
+      outline: none;
+      padding: 2px 0;
+    }
+
     .deck-ref-label {
       display: inline-block;
       font-weight: 800;
@@ -2989,25 +3098,55 @@
         </div>
         <div class="deck-list" id="homeFavoritesList"></div>
 
-        <div class="lux-card" style="font-size:0.8rem; line-height:1.8; color:var(--text-secondary);">
-          <h3 class="section-title" style="margin-bottom:8px;">عن تطبيق مِنْهاج</h3>
-          <p style="margin:0 0 6px;">
-            <strong style="color:var(--gold-light);">مِنْهاج</strong> تطبيق إسلامي مجاني خالص لوجه الله، يعمل بالكامل بدون إنترنت بعد تحميل صفحات المصحف، ليكون رفيقك اليومي في القرآن الكريم والأذكار والرقية ومواقيت الصلاة.
-          </p>
-          <p style="margin:0 0 6px;">
-            <strong style="color:var(--text-primary);">المصحف والتلاوات:</strong> مصحف المدينة النبوية الرسمي (مجمع الملك فهد — رواية حفص عن عاصم)، مع التفسير الميسّر وتلاوات نخبة من القرّاء.
-          </p>
-          <p style="margin:0;">
-            <strong style="color:var(--text-primary);">الأذكار والمواقيت:</strong> أذكار ورقية موثّقة بمصادرها، ومواقيت صلاة دقيقة وبوصلة قبلة تعمل حسب موقعك الحالي.
-          </p>
-          <details style="margin-top:8px; padding-top:6px; border-top:1px solid rgba(212,175,55,0.14); font-size:0.72rem; color:var(--text-muted);">
-            <summary style="cursor:pointer; color:var(--gold-soft); font-weight:700; outline:none;">المصادر التقنية والتراخيص</summary>
-            <div style="margin-top:6px; line-height:1.7;">
+        <div class="lux-card about-app-card">
+          <div class="about-app-head">
+            <h3 class="section-title" style="margin:0; font-size:0.96rem;">عن تطبيق مِنْهاج</h3>
+            <p class="about-app-sub">تطبيق إسلامي مجاني خالص لوجه الله، يعمل بالكامل بدون إنترنت بعد تحميل صفحات المصحف.</p>
+          </div>
+
+          <div class="about-feat-list">
+            <div class="about-feat-item">
+              <strong>المصحف والتلاوات:</strong>
+              مصحف المدينة النبوية الرسمي (مجمع الملك فهد — رواية حفص)، مع التفسير الميسّر وتلاوات نخبة من القرّاء.
+            </div>
+            <div class="about-feat-item">
+              <strong>الأذكار والمواقيت:</strong>
+              رقية وأذكار موثّقة بالكتاب والسنة الصحيحة، مع مواقيت صلاة دقيقة وبوصلة قبلة حسب موقعك.
+            </div>
+          </div>
+
+          <div class="app-meta-grid" aria-label="معلومات التطبيق">
+            <div class="app-meta-item">
+              <span class="app-meta-k">الإصدار</span>
+              <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v21)</span>
+            </div>
+            <div class="app-meta-item">
+              <span class="app-meta-k">سنة الإصدار</span>
+              <span class="app-meta-v">٢٠٢٦ م • ١٤٤٨ هـ</span>
+            </div>
+            <div class="app-meta-item">
+              <span class="app-meta-k">الترخيص</span>
+              <span class="app-meta-v">مجاني • صدقة جارية</span>
+            </div>
+            <div class="app-meta-item">
+              <span class="app-meta-k">الخصوصية</span>
+              <span class="app-meta-v">بلا إعلانات أو تتبع</span>
+            </div>
+          </div>
+
+          <div class="app-contact-row">
+            <span style="font-size:0.75rem; color:var(--text-primary); font-weight:700;">للتواصل والملاحظات:</span>
+            <a class="app-contact-btn" href="mailto:eslam.esmail.g@gmail.com?subject=%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A9%20%D8%AD%D9%88%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D9%90%D9%86%D9%92%D9%87%D8%A7%D8%AC%20(v21)">✉ eslam.esmail.g@gmail.com</a>
+          </div>
+
+          <details class="about-tech-details">
+            <summary>المصادر التقنية والتراخيص</summary>
+            <div style="margin-top:7px; line-height:1.7;">
               صور المصحف من مشروع
               <a href="https://github.com/QuranHub/quran-pages-images" target="_blank" rel="noopener noreferrer" dir="ltr" style="display:inline-block; unicode-bidi:isolate; color:var(--gold-light);">QuranHub/quran-pages-images</a>
               (ملكية عامة — Unlicense)، والتفسير الميسّر عبر
-              <span dir="ltr" style="display:inline-block;">AlQuran.cloud</span>،
-              وصوت الأذان عبر <span dir="ltr" style="display:inline-block;">islamcan.com</span> (مضمّن محلياً للعمل بدون إنترنت)، والخطوط العربية مضمّنة محلياً.
+              <span dir="ltr" style="display:inline-block; color:var(--text-primary);">AlQuran.cloud</span>،
+              وصوت الأذان عبر <span dir="ltr" style="display:inline-block; color:var(--text-primary);">islamcan.com</span> (مضمّن محليًا للعمل بدون إنترنت)، والخطوط العربية مضمّنة محليًا.
             </div>
           </details>
         </div>
