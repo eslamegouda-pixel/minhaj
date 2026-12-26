@@ -1,4 +1,4 @@
-const CACHE_NAME = "islamic-pwa-v19";
+const CACHE_NAME = "islamic-pwa-v20";
 const MUSHAF_IMG_CACHE = "minhaj-mushaf-pages-v2";
 const TAFSIR_CACHE = "minhaj-tafsir-v1";
 const MUSHAF_REMOTE_PREFIX = "https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/kfgqpc/hafs-wasat/";
@@ -49,7 +49,9 @@ self.addEventListener("install", (event) => {
     caches.open(CACHE_NAME).then((cache) =>
       Promise.allSettled(
         APP_SHELL.map((asset) =>
-          cache.add(asset).catch(() => {})
+          fetch(new Request(asset, { cache: "reload" }))
+            .then((res) => (res && res.ok ? cache.put(asset, res) : null))
+            .catch(() => {})
         )
       )
     )
@@ -121,9 +123,17 @@ self.addEventListener("fetch", (event) => {
 
   if (req.mode === "navigate") {
     event.respondWith(
-      caches.match(req, { ignoreSearch: true }).then((cached) =>
-        cached || fetch(req).catch(() => caches.match("./index.html"))
-      )
+      fetch(new Request(req, { cache: "no-cache" }))
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put("./index.html", copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match(req, { ignoreSearch: true }).then((cached) => cached || caches.match("./index.html"))
+        )
     );
     return;
   }
