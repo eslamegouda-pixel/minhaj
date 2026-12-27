@@ -1,4 +1,4 @@
-const CACHE_NAME = "islamic-pwa-v22";
+const CACHE_NAME = "islamic-pwa-v24";
 const MUSHAF_IMG_CACHE = "minhaj-mushaf-pages-v2";
 const TAFSIR_CACHE = "minhaj-tafsir-v1";
 const MUSHAF_REMOTE_PREFIX = "https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/kfgqpc/hafs-wasat/";
@@ -60,7 +60,7 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  const keep = new Set([CACHE_NAME, MUSHAF_IMG_CACHE, TAFSIR_CACHE]);
+  const keep = new Set([CACHE_NAME, MUSHAF_IMG_CACHE, TAFSIR_CACHE, "minhaj-adhkar-audio-v1", "minhaj-ruqyah-audio-v1"]);
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k)))

@@ -100,6 +100,269 @@
       src: url("./amiri-latin-700-normal.woff2") format("woff2");
       unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
+  
+    /* v23 Polish: Single-Screen Free Tasbih + Official Tafsir Source + Wide-Mode Mini Audio Pill */
+    #wirdTasbihPane .tasbih-compact-card {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 12px !important;
+    }
+    #wirdTasbihPane .custom-tasbih-input {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+    }
+    #wirdTasbihPane .tasbih-beads-stage {
+      height: 36px;
+      margin: 0;
+      gap: 6px;
+    }
+    #wirdTasbihPane .tasbih-bead {
+      width: 21px;
+      height: 21px;
+    }
+    #wirdTasbihPane .tasbih-bead.center-bead {
+      width: 29px;
+      height: 29px;
+    }
+    #wirdTasbihPane .medallion-wrap {
+      padding: 2px 0;
+      gap: 4px;
+    }
+    #wirdTasbihPane .medallion-btn {
+      width: 116px;
+      height: 116px;
+    }
+    #wirdTasbihPane .medallion-count {
+      font-size: 1.9rem;
+    }
+    #wirdTasbihPane .medallion-sub {
+      font-size: 0.68rem;
+    }
+    .ayah-bubble-source {
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+      opacity: 0.88;
+      margin-top: 2px;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+    .mushaf-mini-audio-pill {
+      display: none;
+      position: absolute;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+      transform: translateX(-50%);
+      z-index: 36;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(7, 30, 24, 0.92);
+      border: 1px solid rgba(217, 180, 74, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    #quranOverlay.mushaf-wide-mode.mushaf-audio-session .mushaf-mini-audio-pill {
+      display: inline-flex;
+    }
+    .mushaf-mini-audio-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(217, 180, 74, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.82rem;
+      padding: 0;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .mushaf-mini-audio-btn:active {
+      transform: scale(0.92);
+    }
+    .mushaf-mini-audio-btn.play-main {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(145deg, #e4be55, #b48622);
+      color: #061c16;
+      border-color: rgba(255, 244, 200, 0.6);
+      font-weight: 800;
+    }
+    .mushaf-mini-audio-btn.close-mini {
+      width: 26px;
+      height: 26px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+  
+    /* v24: Audio Adhkar Bar + Dedicated Official Audio Ruqyah Tab */
+    .wird-sub-4 {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .wird-sub-4 .seg-btn {
+      padding: 8px 4px;
+      font-size: 0.72rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .deck-audio-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: 0 0 12px;
+      padding: 7px 10px;
+      border-radius: 14px;
+      background: rgba(217, 180, 74, 0.08);
+      border: 1px solid rgba(217, 180, 74, 0.24);
+    }
+    .deck-audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 180, 74, 0.42);
+      background: rgba(7, 36, 28, 0.85);
+      color: var(--gold-light);
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .deck-audio-btn:active { transform: scale(0.95); }
+    .deck-audio-btn.playing {
+      background: linear-gradient(135deg, #e4be55, #b48622);
+      color: #061c16;
+      border-color: rgba(255, 244, 200, 0.7);
+    }
+    .deck-audio-status {
+      width: 100%;
+      text-align: center;
+      font-size: 0.67rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+    .ra-player-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .ra-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ra-verse-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(4, 20, 16, 0.58);
+      border: 1px solid rgba(217, 180, 74, 0.22);
+      text-align: center;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .ra-verse-meta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .ra-verse-text {
+      font-family: "Amiri", "Traditional Arabic", serif;
+      font-size: 1.2rem;
+      line-height: 2.05;
+      color: var(--text-primary);
+      text-align: center;
+      direction: rtl;
+    }
+    .ra-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .ra-packages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 350px) {
+      .ra-packages-grid { grid-template-columns: 1fr; }
+    }
+    .ra-pkg-card {
+      text-align: right;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
+    }
+    .ra-pkg-card:active { transform: scale(0.98); }
+    .ra-pkg-card.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(217, 180, 74, 0.35), 0 10px 24px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(160deg, rgba(217, 180, 74, 0.12), rgba(7, 34, 26, 0.92));
+    }
+    .ra-pkg-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+    .ra-pkg-desc {
+      font-size: 0.69rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+    .ra-pkg-badge {
+      align-self: flex-start;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(217, 180, 74, 0.14);
+      color: var(--gold-light);
+      border: 1px solid rgba(217, 180, 74, 0.28);
+    }
+    .ra-pkg-badge.sunnah {
+      background: rgba(52, 211, 153, 0.14);
+      color: #a7f3d0;
+      border-color: rgba(52, 211, 153, 0.32);
+    }
+    .ra-scholarly-note {
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: rgba(217, 180, 74, 0.06);
+      border: 1px solid rgba(217, 180, 74, 0.22);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .ra-scholarly-note strong { color: var(--gold-light); }
+
   </style>
   <style>
     :root {
@@ -890,7 +1153,7 @@
     #quranOverlay.mushaf-wide-mode #mushafAyahPills {
       display: none !important;
     }
-    #quranOverlay.mushaf-wide-mode:not(.mushaf-audio-active) .audio-bar {
+    #quranOverlay.mushaf-wide-mode .audio-bar {
       display: none !important;
     }
     /* Make Mushaf image fill available height/width cleanly without excessive side padding */
@@ -1544,7 +1807,7 @@
     .occasion-body { font-size: 0.77rem; line-height: 1.65; color: var(--text-primary); margin: 0; }
 
     /* v22 Fixed 3-Zone Deck Reader & Eye-Friendly Typography */
-    #deckOverlay {
+    #deckOverlay.open {
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -3363,7 +3626,7 @@
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge">v22 • 1.0</span>
+            <span class="home-about-ver-badge">v24 • 1.0</span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -3430,9 +3693,10 @@
 
       <!-- TAB 3: WIRD (RUQYAH, ADHKAR, TASBIH) -->
       <section class="tab-view" id="viewWird">
-        <div class="seg-bar">
+        <div class="seg-bar wird-sub-4">
           <button type="button" class="seg-btn active" data-wird-sub="ruqyah">الرقية والأدعية</button>
           <button type="button" class="seg-btn" data-wird-sub="adhkar">الأذكار اليومية</button>
+          <button type="button" class="seg-btn" data-wird-sub="ruqyah_audio">الرقية الصوتية</button>
           <button type="button" class="seg-btn" data-wird-sub="tasbih">المسبحة الحرة</button>
         </div>
         <div id="wirdRuqyahPane">
@@ -3441,22 +3705,75 @@
         <div id="wirdAdhkarPane" style="display:none;">
           <div class="deck-list" id="adhkarDecksList"></div>
         </div>
-        <div id="wirdTasbihPane" style="display:none;">
-          <div class="lux-card gold-border" style="display:flex; flex-direction:column; gap:10px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-              <select class="reciter-select" id="tasbihPhraseSelect" style="max-width:none; flex:1;"></select>
+        <div id="wirdRuqyahAudioPane" style="display:none;">
+          <div class="lux-card gold-border ra-player-card">
+            <div class="ra-top-row">
+              <div style="font-size:0.86rem; font-weight:800; color:var(--gold-light);" id="raCurrentTitle">الرقية الشرعية الجامعة</div>
+              <div style="display:flex; gap:4px; align-items:center;">
+                <button type="button" class="pill-btn active" data-ra-repeat="1">١×</button>
+                <button type="button" class="pill-btn" data-ra-repeat="3">٣×</button>
+                <button type="button" class="pill-btn" data-ra-repeat="7">٧×</button>
+              </div>
             </div>
-            <div class="ref-toggle-wrap" id="tasbihRefWrap" style="margin-top:0;"><button type="button" class="ref-toggle-btn" id="tasbihRefToggleBtn" aria-expanded="true">📖 إخفاء الدليل ⌃</button><div class="deck-ref-box" id="tasbihRefBox" style="margin-top:2px;"><span class="deck-ref-label">المصدر والدليل:</span> <span id="tasbihRefText"></span></div></div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <select class="reciter-select" id="raReciterSelect" aria-label="اختيار القارئ للرقية الصوتية" style="max-width:none; flex:1; padding:7px 10px; font-size:0.78rem;">
+                <option value="ar.mahermuaiqly">ماهر المعيقلي</option>
+                <option value="ar.alafasy">مشاري راشد العفاسي</option>
+                <option value="ar.ahmedajamy">أحمد العجمي</option>
+                <option value="ar.abdurrahmaansudais">عبد الرحمن السديس</option>
+                <option value="ar.saoodshuraym">سعود الشريم</option>
+                <option value="ar.husary">محمود خليل الحصري (مرتل)</option>
+                <option value="ar.minshawi">محمد صديق المنشاوي (مرتل)</option>
+                <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد (مرتل)</option>
+                <option value="ar.shaatree">أبو بكر الشاطري</option>
+                <option value="ar.hudhaify">علي الحذيفي</option>
+                <option value="ar.muhammadayyoub">محمد أيوب</option>
+                <option value="ar.muhammadjibreel">محمد جبريل</option>
+                <option value="ar.abdullahbasfar">عبد الله بصفر</option>
+              </select>
+            </div>
+            <div class="ra-verse-box" id="raVerseBox">
+              <div class="ra-verse-meta" id="raVerseMeta">اختر باقة رقية واضغط تشغيل للاستماع</div>
+              <div class="ra-verse-text" id="raVerseText">﴿وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِّلْمُؤْمِنِينَ﴾</div>
+            </div>
+            <div class="bar-track" style="margin:0;"><div class="bar-fill" id="raProgressFill"></div></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.69rem; color:var(--text-secondary);">
+              <span id="raProgressMeta">جاهز للتشغيل • ٢٥ آية</span>
+              <span>يُحفظ تلقائياً بدون نت</span>
+            </div>
+            <div class="ra-controls-row">
+              <button type="button" class="icon-btn" id="raPrevBtn" aria-label="الآية السابقة" title="الآية السابقة"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+              <button type="button" class="play-btn" id="raPlayBtn" aria-label="تشغيل الرقية الصوتية" title="تشغيل / إيقاف">▶</button>
+              <button type="button" class="icon-btn" id="raNextBtn" aria-label="الآية التالية" title="الآية التالية"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+              <button type="button" class="icon-btn" id="raStopBtn" aria-label="إيقاف وتصفير" title="إيقاف وتصفير">⏹</button>
+            </div>
+          </div>
+
+          <div class="ra-packages-grid" id="raPackagesGrid"></div>
+
+          <div class="ra-scholarly-note">
+            <strong>توضيح شرعي:</strong> القرآن الكريم كله شفاء ورحمة للمؤمنين. وما ثبت تحديده بنص نبوي صحيح في الرقية هو: <strong>الفاتحة، آية الكرسي، خواتيم البقرة، والمعوذات</strong>. أما تقسيم بقية الآيات للعين والحسد والسحر والمس فهو من <strong>اجتهاد أهل العلم الثقات</strong> لمناسبة المعاني، وليس تخصيصاً توقيفياً بحديث مستقل. جميع الآيات والتلاوات من المصحف الرسمي مباشرةً.
+          </div>
+        </div>
+        <div id="wirdTasbihPane" style="display:none;">
+          <div class="lux-card gold-border tasbih-compact-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <select class="reciter-select" id="tasbihPhraseSelect" style="max-width:none; flex:1; padding:7px 10px; font-size:0.8rem;"></select>
+            </div>
             <div class="custom-tasbih-row">
-              <input type="text" class="custom-tasbih-input" id="customTasbihInput" placeholder="أضف ذِكرًا أو دعاءً خاصًا بك للتسبيح به..." />
+              <input type="text" class="custom-tasbih-input" id="customTasbihInput" placeholder="أضف ذِكرًا أو دعاءً خاصًا بك..." />
               <button type="button" class="pill-btn active" id="addCustomTasbihBtn">+ إضافة</button>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
               <div style="display:flex; gap:5px;">
                 <button type="button" class="pill-btn active" data-tasbih-target="33">33</button>
                 <button type="button" class="pill-btn" data-tasbih-target="100">100</button>
                 <button type="button" class="pill-btn" data-tasbih-target="1000">1000</button>
               </div>
+              <button type="button" class="ref-toggle-btn" id="tasbihRefToggleBtn" aria-expanded="false" style="margin:0;">📖 إظهار الدليل ⌄</button>
+            </div>
+            <div class="ref-toggle-wrap" id="tasbihRefWrap" style="margin:0;">
+              <div class="deck-ref-box" id="tasbihRefBox" style="margin-top:2px; display:none;"><span class="deck-ref-label">المصدر والدليل:</span> <span id="tasbihRefText"></span></div>
             </div>
             <div class="tasbih-beads-stage" id="tasbihBeadsTrack" title="اسحب أو اضغط للتسبيح">
               <span class="tasbih-bead"></span>
@@ -3674,6 +3991,11 @@
       <div class="overlay-scroll deck-middle-scroll">
         <div class="manuscript-box" id="deckManuscriptBox">
           <div style="font-size:0.8rem; font-weight:800; color:var(--gold-light); margin-bottom:10px;" id="deckItemTitle"></div>
+          <div class="deck-audio-bar" id="deckAudioBar">
+            <button type="button" class="deck-audio-btn" id="deckPlayItemBtn">🔊 استماع للذكر</button>
+            <button type="button" class="deck-audio-btn" id="deckPlayAllBtn">▶ استماع متواصل</button>
+            <div class="deck-audio-status" id="deckAudioStatus">تلاوة قرآنية وأذكار حصن المسلم • تُحفظ بدون نت</div>
+          </div>
           <div class="manuscript-text" id="deckItemText"></div>
           <div class="deck-fadl-line" id="deckItemFadl"></div>
           <div class="ref-toggle-wrap" id="deckRefWrap" style="display:none;"><button type="button" class="ref-toggle-btn" id="deckRefToggleBtn" aria-expanded="false">📖 إظهار الدليل ⌄</button><div class="deck-ref-box" id="deckItemRefBox" style="display:none; margin-top:4px;"><span class="deck-ref-label">المصدر والدليل:</span> <span id="deckItemRefText"></span></div></div>
@@ -3743,6 +4065,7 @@
         </div>
         <div class="ayah-bubble-verse" id="ayahBubbleVerse"></div>
         <div class="ayah-bubble-text" id="ayahBubbleText">جاري تحميل التفسير الميسر...</div>
+        <div class="ayah-bubble-source">المصدر: التفسير الميسّر — مجمع الملك فهد لطباعة المصحف الشريف</div>
         <div class="ayah-bubble-actions">
           <button type="button" class="pill-btn active" id="ayahBubblePlayBtn">▶ استماع للآية</button>
           <button type="button" class="pill-btn" id="ayahBubbleBookmarkBtn">★ علامة توقف</button>
@@ -3754,7 +4077,7 @@
           <div class="tafsir-sheet-head">
             <div>
               <div style="font-size:0.86rem; font-weight:800; color:var(--gold);" id="tafsirSheetTitle">التفسير الميسر</div>
-              <div style="font-size:0.66rem; color:var(--text-secondary);">المصدر: التفسير الميسّر — <span dir="ltr">alquran.cloud</span> • يُحفظ تلقائياً بدون نت</div>
+              <div style="font-size:0.68rem; color:var(--text-secondary); line-height:1.45;">المصدر: <strong style="color:var(--gold-light);">التفسير الميسّر</strong> — مجمع الملك فهد لطباعة المصحف الشريف بالمدينة المنورة • يُحفظ تلقائياً بدون نت</div>
             </div>
             <button type="button" class="icon-btn" id="closeTafsirBtn" aria-label="إغلاق التفسير">✕</button>
           </div>
@@ -3783,6 +4106,12 @@
         <span class="mushaf-page-indicator" id="mushafPageIndicator">صفحة ١ / ٦٠٤</span>
         <button type="button" class="mushaf-nav-btn" id="mushafNextPageBtn"><span>التالية</span><span>‹</span></button>
         <button type="button" class="mushaf-tools-toggle-btn" id="mushafToggleToolsBtn" aria-expanded="false" aria-label="إظهار أو إخفاء الأدوات والقارئ">⚙ الأدوات</button>
+      </div>
+      <div class="mushaf-mini-audio-pill" id="mushafMiniAudioPill" role="region" aria-label="تحكم مصغّر بالتلاوة">
+        <button type="button" class="mushaf-mini-audio-btn" id="miniAudioPrevBtn" aria-label="الآية السابقة" title="الآية السابقة"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+        <button type="button" class="mushaf-mini-audio-btn play-main" id="miniAudioPlayBtn" aria-label="تشغيل أو إيقاف التلاوة" title="تشغيل / إيقاف">▶</button>
+        <button type="button" class="mushaf-mini-audio-btn" id="miniAudioNextBtn" aria-label="الآية التالية" title="الآية التالية"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+        <button type="button" class="mushaf-mini-audio-btn close-mini" id="miniAudioCloseBtn" aria-label="إيقاف وإخفاء الشريط المصغر" title="إيقاف وإخفاء">✕</button>
       </div>
       <div class="audio-bar">
         <select class="reciter-select" id="reciterSelect" aria-label="اختيار القارئ">
@@ -3923,7 +4252,7 @@
         <div class="app-meta-grid" aria-label="معلومات الإصدار">
           <div class="app-meta-item">
             <span class="app-meta-k">رقم الإصدار</span>
-            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v22)</span>
+            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v24)</span>
           </div>
           <div class="app-meta-item">
             <span class="app-meta-k">سنة الإصدار</span>
@@ -4901,6 +5230,139 @@
         "text": "اللَّهُمَّ آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ"
       }
     ]
+  },
+  {
+    "id": "personal_dua",
+    "title": "دعاء خاص (ورد إسلام جودة)",
+    "cat": "ruqyah",
+    "timeHint": "دعاء شخصي عام ومأثور • ٢٥ فقرة",
+    "items": [
+      {
+        "title": "الرقية والتحصين",
+        "target": 3,
+        "text": "بِسْمِ اللهِ الخَالِقِ الأَكْبَرِ، وَهُوَ حِرْزٌ مَانِعٌ مِمَّا يُخَافُ وَيُحْذَرُ"
+      },
+      {
+        "title": "الرقية والتحصين",
+        "target": 3,
+        "text": "لَا قُدْرَةَ لِمَخْلُوقٍ مَعَ قُدْرَةِ الخَالِقِ"
+      },
+      {
+        "title": "الرقية والتحصين",
+        "target": 1,
+        "text": "لَجَمَ كُلَّ مَا نَرَاهُ بِلِجَامِ القُدْرَةِ، لَا يَتَكَلَّمُ فِيهِ إِلَّا بِخَيْرٍ أَوْ يَصْمُتُوا"
+      },
+      {
+        "title": "الرقية والتحصين",
+        "target": 1,
+        "text": "﴿حم عسق﴾ حِمَايَتُهُ مِمَّا يَخَافُ، ﴿كهيعص﴾ كِفَايَتُهُ"
+      },
+      {
+        "title": "الرقية والتحصين",
+        "target": 3,
+        "text": "﴿فَسَيَكْفِيكَهُمُ اللَّهُ وَهُوَ السَّمِيعُ العَلِيمُ﴾"
+      },
+      {
+        "title": "الرقية والتحصين",
+        "target": 3,
+        "text": "وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ العَظِيمِ العَظِيمِ"
+      },
+      {
+        "title": "الرقية والتحصين",
+        "target": 1,
+        "text": "اللَّهُمَّ اجْعَلْ تَاجَ العِزِّ وَالكَرَامِ عَلَى رَأْسِهِ،\nوَسَيْفَ الهَيْبَةِ فِي يَدِهِ، وَالقُوَّةَ فِي بَدَنِهِ،\nوَالحَلَاوَةَ فِي فَمِهِ، وَالقَمَرَ المُنِيرَ فِي وَجْهِهِ،\nاللَّهُمَّ يَا رَبَّنَا اجْعَلْ تَاجَ العِزِّ وَالكَرَامِ عَلَى رَأْسِهِ"
+      },
+      {
+        "title": "الرقية والتحصين",
+        "target": 3,
+        "text": "سُبْحَانَكَ يَا خَلَّاقُ يَا عَلِيمُ"
+      },
+      {
+        "title": "الرقية والتحصين",
+        "target": 1,
+        "text": "وَالحَلَاوَةَ فِي فَمِهِ، وَالقَمَرَ المُنِيرَ فِي وَجْهِهِ،\nاللَّهُمَّ يَا رَبَّنَا اجْعَلْ يَا رَبِّي تَاجَ العِزِّ وَالكَرَامِ عَلَى رَأْسِهِ،\nوَسَيْفَ الهَيْبَةِ فِي يَدِهِ، وَالقُوَّةَ فِي بَدَنِهِ،\nوَالحَلَاوَةَ فِي فَمِهِ، وَالقَمَرَ المُنِيرَ فِي وَجْهِهِ"
+      },
+      {
+        "title": "الرقية والتحصين",
+        "target": 1,
+        "text": "اللَّهُمَّ يَا رَبَّنَا احْرُسْهُ بِعَيْنِكَ الَّتِي لَا تَنَامُ،\nاللَّهُمَّ يَا رَبَّنَا احْرُسْهُ مِنْ شَيَاطِينِ الإِنْسِ وَالجِنِّ بِعَيْنِكَ الَّتِي لَا تَنَامُ،\nاللَّهُمَّ يَا رَبَّنَا احْرُسْهُ بِعَيْنِكَ الَّتِي لَا تَنَامُ مِنْ شَيَاطِينِ الإِنْسِ وَالجِنِّ بِعَيْنِكَ الَّتِي لَا تَنَامُ"
+      },
+      {
+        "title": "الرقية والتحصين",
+        "target": 3,
+        "text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\nبِسْمِ اللهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلَا فِي السَّمَاءِ، فَسَيَكْفِيكَهُمُ اللَّهُ وَهُوَ السَّمِيعُ العَلِيمُ"
+      },
+      {
+        "title": "الرقية والتحصين",
+        "target": 3,
+        "text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\nاللَّهُمَّ يَا رَبَّنَا إِنَّنَا لَا نَسْأَلُكَ رَدَّ القَضَاءِ بَلْ نَسْأَلُكَ اللُّطْفَ فِيهِ"
+      },
+      {
+        "title": "الرقية والتحصين",
+        "target": 3,
+        "text": "بِحَقِّ حَبِيبِكَ مُحَمَّدٍ بِقَدْرِ حُبِّكَ فِيهِ، فَرِّجْ عَنْهُ مَا هُوَ فِيهِ"
+      },
+      {
+        "title": "الرقية والتحصين",
+        "target": 3,
+        "text": "بِحَقِّ الحَسَنِ وَأَخِيهِ، وَجَدِّهِ وَأَبِيهِ، وَالقُرْآنِ وَمَا فِيهِ"
+      },
+      {
+        "title": "الرقية والتحصين",
+        "target": 1,
+        "text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\n﴿إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا﴾\nحَتَّى تَنَالُوا جَنَّةً وَنَعِيمًا، اللهُ يَجْزِي مَنْ يُصَلِّي مَرَّةً عَشْرًا وَيُسْكِنُهُ فِي النَّعِيمِ مُقِيمًا،\nصَدَقَ اللهُ العَظِيمُ وَالحَمْدُ لِلَّهِ رَبِّ العَالَمِينَ"
+      },
+      {
+        "title": "الرقية والتحصين",
+        "target": 1,
+        "text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\n﴿سُبْحَانَ رَبِّكَ رَبِّ العِزَّةِ عَمَّا يَصِفُونَ  وَسَلَامٌ عَلَى المُرْسَلِينَ  وَالحَمْدُ لِلَّهِ رَبِّ العَالَمِينَ﴾\nوَآخِرُ دَعْوَانَا أَنِ الحَمْدُ لِلَّهِ رَبِّ العَالَمِينَ"
+      },
+      {
+        "title": "الدعاء الجامع",
+        "target": 1,
+        "text": "اللَّهُمَّ يَا سَامِعَ الصَّوْتِ، وَيَا سَابِقَ الفَوْتِ، وَيَا كَاسِيَ العِظَامِ لَحْمًا بَعْدَ المَوْتِ، وَيَا مَنْ أَجَابَ نُوحًا حِينَ نَادَاهُ، وَكَشَفَ الضُّرَّ عَنْ أَيُّوبَ فِي بَلْوَاهُ، وَسَمِعَ يَعْقُوبَ فِي شَكْوَاهُ، وَرَدَّ إِلَيْهِ يُوسُفَ وَأَخَاهُ، وَبِرَحْمَتِهِ ارْتَدَّ بَصِيرًا وَأَعَادَ النُّورَ إِلَى عَيْنَاهُ، لَيْسَ بِعَزِيزٍ عَلَيْكَ وَلَيْسَ بِعَسِيرٍ عَلَيْكَ أَنْ تَرْزُقَنِي {{WISH}}، سُبْحَانَكَ لَا إِلهَ إِلَّا أَنْتَ يَا ذَا الجَلَالِ وَالإِكْرَامِ، يَا رَبِّ، يَا رَبِّ، يَا رَبِّ."
+      },
+      {
+        "title": "الدعاء الجامع",
+        "target": 1,
+        "text": "يَا مَنْ نَجَّيْتَ مُحَمَّدًا صَلَّى اللهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ حِينَ نَسَجَتْ عَلَى الغَارِ خُيُوطُ العَنْكَبُوتِ، وَأَمَّنْتَ يُونُسَ فِي بَطْنِ الحُوتِ، وَحَفِظْتَ مُوسَى فِي اليَمِّ وَالتَّابُوتِ، لَيْسَ بِعَسِيرٍ عَلَيْكَ أَنْ تَرْزُقَنِي {{WISH}}، سُبْحَانَكَ لَا إِلهَ إِلَّا أَنْتَ يَا ذَا الجَلَالِ وَالإِكْرَامِ، يَا رَبِّ، يَا رَبِّ، يَا رَبِّ."
+      },
+      {
+        "title": "الدعاء الجامع",
+        "target": 1,
+        "text": "يَا خَالِقَ السَّمَاوَاتِ وَالأَرْضِ، وَاللَّيْلِ وَالنَّهَارِ، وَالشَّمْسِ وَالقَمَرِ، وَالنُّجُومِ وَالكَوَاكِبِ، وَالشَّجَرِ وَالدَّوَابِّ، وَالمَاءِ وَالتُّرَابِ، وَكُلِّ شَيْءٍ، وَعَلَّمْتَ الإِنْسَانَ مَا لَمْ يَعْلَمْ، وَرَفَعْتَ السَّمَاوَاتِ بِغَيْرِ عَمَدٍ نَرَاهَا، لَيْسَ بِعَسِيرٍ عَلَيْكَ وَلَيْسَ بِعَزِيزٍ عَلَيْكَ أَنْ تَرْزُقَنِي {{WISH}}، سُبْحَانَكَ لَا إِلهَ إِلَّا أَنْتَ يَا ذَا الجَلَالِ وَالإِكْرَامِ، يَا رَبِّ، يَا رَبِّ، يَا رَبِّ."
+      },
+      {
+        "title": "الدعاء الجامع",
+        "target": 1,
+        "text": "اللَّهُمَّ إِنِّي عَبْدُكَ الذَّلِيلُ الفَقِيرُ المِسْكِينُ، سَجَدْتُ لِوَجْهِكَ العَظِيمِ ابْتِهَالًا وَتَضَرُّعًا وَرَجَاءً، بِضَعْفِي وَعَجْزِي وَقِلَّةِ حِيلَتِي وَهَوَانِي عَلَى النَّاسِ، وَيَقِينًا وَاعْتِرَافًا وَتَصْدِيقًا بِأَنَّكَ أَنْتَ اللهُ وَحْدَكَ لَا شَرِيكَ لَكَ، لَكَ المُلْكُ وَلَكَ الحَمْدُ، بِيَدِكَ الخَيْرُ كُلُّهُ، وَأَنْتَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ."
+      },
+      {
+        "title": "الدعاء الجامع",
+        "target": 1,
+        "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنَّكَ أَنْتَ اللهُ الأَحَدُ الصَّمَدُ، الَّذِي لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ، وَلَمْ يَتَّخِذْ صَاحِبَةً وَلَا وَلَدًا، وَأَسْأَلُكَ اللَّهُمَّ بِاسْمِكَ الأَعْظَمِ الَّذِي إِذَا سُئِلْتَ بِهِ أَعْطَيْتَ، وَإِذَا دُعِيتَ بِهِ أَجَبْتَ، وَإِذَا اسْتُرْحِمْتَ بِهِ رَحِمْتَ، وَإِذَا اسْتُفْرِجْتَ بِهِ فَرَّجْتَ، يَا أَرْحَمَ الرَّاحِمِينَ، يَا مَالِكَ يَوْمِ الدِّينِ، إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ، ارْزُقْنِي {{WISH}}، سُبْحَانَكَ لَا إِلهَ إِلَّا أَنْتَ يَا ذَا الجَلَالِ وَالإِكْرَامِ."
+      },
+      {
+        "title": "الدعاء الجامع",
+        "target": 1,
+        "text": "اللَّهُمَّ يَا ذَا العِزَّةِ وَالجَبَرُوتِ، يَا مَالِكَ المُلْكِ وَالمَلَكُوتِ، أَسْأَلُكَ اللَّهُمَّ بِكُلِّ اسْمٍ هُوَ لَكَ سَمَّيْتَ بِهِ نَفْسَكَ، أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الغَيْبِ عِنْدَكَ، أَوْ عَلَّمْتَهُ أَحَدًا مِنْ خَلْقِكَ، أَنْ تَرْزُقَنِي {{WISH}}، سُبْحَانَكَ لَا إِلهَ إِلَّا أَنْتَ يَا ذَا الجَلَالِ وَالإِكْرَامِ، يَا رَبِّ، يَا رَبِّ، يَا رَبِّ."
+      },
+      {
+        "title": "الدعاء الجامع",
+        "target": 1,
+        "text": "يَا مَالِكَ المُلْكِ، يَا مَالِكَ المُلْكِ، يَا مَنْ تُؤْتِي المُلْكَ مَنْ تَشَاءُ، وَتَنْزِعُ المُلْكَ مِمَّنْ تَشَاءُ، وَتُعِزُّ مَنْ تَشَاءُ بِغَيْرِ حِسَابٍ، لَيْسَ بِعَسِيرٍ عَلَيْكَ وَلَيْسَ بِعَزِيزٍ عَلَيْكَ أَنْ {{WISH}}، سُبْحَانَكَ لَا إِلهَ إِلَّا أَنْتَ يَا ذَا الجَلَالِ وَالإِكْرَامِ."
+      },
+      {
+        "title": "الدعاء الجامع",
+        "target": 1,
+        "text": "اللَّهُمَّ إِنَّكَ قُلْتَ وَقَوْلُكَ الحَقُّ: ﴿ادْعُونِي أَسْتَجِبْ لَكُمْ﴾، اللَّهُمَّ إِنَّا دَعَوْنَاكَ كَمَا أَمَرْتَنَا فَاسْتَجِبْ لَنَا كَمَا وَعَدْتَنَا، يَا أَكْرَمَ مَنْ سُئِلَ وَيَا أَجْوَدَ مَنْ أَعْطَى، وَحَسْبُنَا اللهُ وَنِعْمَ الوَكِيلُ.\nاللَّهُمَّ أَصْلِحْ حَالَنَا، وَاجْبُرْ بِخَاطِرِنَا، وَفُكَّ كَرْبَنَا، وَأَرِحْ بَالَنَا، اللَّهُمَّ حَقِّقْ لَنَا كُلَّ مَا نَتَمَنَّاهُ وَكُلَّ مَا فِي قُلُوبِنَا، وَاقْضِ حَوَائِجَنَا، وَارْزُقْنَا ضِعْفَ مَا نَتَمَنَّاهُ، وَأَدْخِلْنَا جَنَّتَكَ، وَاجْعَلْ أُمَّهَاتِنَا وَآبَاءَنَا مِنَ الفَائِزِينَ."
+      },
+      {
+        "title": "سورة الفاتحة",
+        "target": 3,
+        "text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ﴿١﴾\nالحَمْدُ لِلَّهِ رَبِّ العَالَمِينَ ﴿٢﴾ الرَّحْمَنِ الرَّحِيمِ ﴿٣﴾\nمَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾\nاهْدِنَا الصِّرَاطَ المُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ المَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾"
+      }
+    ]
   }
 ];
 
@@ -4909,7 +5371,7 @@
         "أَسْتَغْفِرُ اللهَ العَظِيمَ وَأَتُوبُ إِلَيْهِ",
         "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
         "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ العَلِيِّ العَظِيمِ",
-        "سُبْحَانَ اللهِ، وَالحَمْدُ لِلَّهِ، وَلَا إِلٰهَ إِلَّا اللهُ، وَاللهُ أَكْبَرُ"
+        "سُبْحَانَ اللهِ، وَالحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللهُ، وَاللهُ أَكْبَرُ"
       ];
 
       const TASBIH_REFS = [
@@ -5013,6 +5475,33 @@ const ITEM_REFS = {
   "maghfira": [
     "صحيح البخاري (٦٣٠٦) — سيّد الاستغفار: «من قالها موقنًا بها فمات فهو من أهل الجنة»",
     "القرآن الكريم — سورة البقرة (آية ٢٠١) • صحيح البخاري (٦٣٨٩): كان أكثر دعاء النبي ﷺ"
+  ],
+  "personal_dua": [
+    "دعاء مأثور عن بعض الصالحين في التحصين (غير منسوب بلفظه للحديث النبوي — يُدعى به لعموم معناه الطيب)",
+    "دعاء جامع في التوكل وتعظيم قدرة الله (معناه صحيح وموافق لأصل التوكل)",
+    "دعاء مأثور في كفّ الأذى وحفظ اللسان (غير منسوب للحديث النبوي — يُدعى به لعموم معناه)",
+    "مقتبس من فواتح سورتي الشورى ومريم مع دعاء بالحماية والكفاية (دعاء مأثور عن بعض الصالحين)",
+    "القرآن الكريم — سورة البقرة (آية ١٣٧)",
+    "صحيح البخاري (٤٢٠٥) وصحيح مسلم (٢٧٠٤) — «كنزٌ من كنوز الجنة»",
+    "دعاء عام بالعزّ والهيبة والقبول (غير منسوب للحديث النبوي — يُدعى به لعموم الخير)",
+    "تسبيح وثناء ثابت معناه في القرآن الكريم — سورة الحجر (٨٦) ويس (٨١)",
+    "دعاء عام بالقبول والحكمة (غير منسوب للحديث النبوي — يُدعى به لعموم الخير)",
+    "دعاء مأثور بحفظ الله ورعايته (موافق لقوله تعالى: ﴿وَلَا يَئُودُهُ حِفْظُهُمَا﴾ البقرة: ٢٥٥)",
+    "سنن أبي داود (٥٠٨٨) وسنن الترمذي (٣٣٨٨) — حديث صحيح في التحصين صباحًا ومساءً (٣ مرات)",
+    "دعاء جامع في سؤال اللطف في القضاء (معناه حسن ومأثور في أدعية الصالحين)",
+    "دعاء تضرّع وتفريج كرب (يُرجى به الفرج — والأولى في التوسل الدعاء بأسماء الله الحسنى)",
+    "دعاء تضرّع مأثور في بعض الأوراد الشعبية (والأولى الاقتصار على التوسل بالقرآن وأسماء الله الحسنى)",
+    "القرآن الكريم — سورة الأحزاب (آية ٥٦) • وصحيح مسلم (٤٠٨): «من صلى عليّ واحدة صلى الله عليه بها عشرًا»",
+    "القرآن الكريم — سورة الصافات (آيات ١٨٠ – ١٨٢) وسورة يونس (آية ١٠)",
+    "دعاء تضرّع واستجابة بالأنبياء ومعجزات الله في القرآن (موافق لآيات نوح وأيوب ويعقوب عليهم السلام)",
+    "دعاء تضرّع بتفريج الكرب بذكر إنجاء النبي ﷺ ويونس وموسى عليهم السلام",
+    "دعاء جامع بالتوسل بخلق الله وقدرته وعظمته (موافق لآيات التوحيد)",
+    "دعاء تذلّل وخضوع لله تعالى في طلب العفو وتفريج الكرب",
+    "سنن أبي داود (١٤٩٣) وسنن الترمذي (٣٤٧٥) — حديث صحيح: «لقد سأل الله بالاسم الأعظم»",
+    "دعاء جامع بأسماء الله الحسنى وصفاته العلى",
+    "القرآن الكريم — سورة آل عمران (آية ٢٦) مع دعاء بتفريج الهمّ وقضاء الحاجة",
+    "القرآن الكريم — سورة غافر (آية ٦٠): ﴿وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ﴾",
+    "القرآن الكريم — سورة الفاتحة • صحيح البخاري (٢٢٧٦): «وما يدريك أنها رقية»"
   ]
 };
 
@@ -5041,13 +5530,13 @@ if (!DECKS.some((d) => d.id === "adhkar_prayer")) {
       {
         title: "التهليل عقب الصلاة",
         target: 1,
-        text: "لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الجَدِّ مِنْكَ الجَدُّ",
+        text: "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الجَدِّ مِنْكَ الجَدُّ",
         ref: "صحيح البخاري (٨٤٤) وصحيح مسلم (٥٩٣)"
       },
       {
         title: "التسبيح والتحميد والتكبير",
         target: 33,
-        text: "سُبْحَانَ اللهِ (٣٣) • الحَمْدُ لِلَّهِ (٣٣) • اللهُ أَكْبَرُ (٣٣) • وتمام المائة: لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+        text: "سُبْحَانَ اللهِ (٣٣) • الحَمْدُ لِلَّهِ (٣٣) • اللهُ أَكْبَرُ (٣٣) • وتمام المائة: لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
         ref: "صحيح مسلم (٥٩٧) — «غُفرت خطاياه وإن كانت مثل زبد البحر»"
       },
       {
@@ -5082,7 +5571,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       {
         title: "ذكر من تعارّ من الليل",
         target: 1,
-        text: "لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، الحَمْدُ لِلَّهِ، وَسُبْحَانَ اللهِ، وَلَا إِلٰهَ إِلَّا اللهُ، وَاللهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ، اللَّهُمَّ اغْفِرْ لِي",
+        text: "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، الحَمْدُ لِلَّهِ، وَسُبْحَانَ اللهِ، وَلَا إِلَهَ إِلَّا اللهُ، وَاللهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ، اللَّهُمَّ اغْفِرْ لِي",
         ref: "صحيح البخاري (١١٥٤) — «من تعارّ من الليل فقالها ثم دعا استُجيب له»"
       }
     ]
@@ -5091,6 +5580,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
 
       const ADHKAR_IDS = new Set(["adhkar_morning", "adhkar_evening", "adhkar_sleep", "adhkar_prayer", "adhkar_wakeup"]);
       const DECK_ICON_META = {
+        personal_dua:   { cls: "ic-gold",     svg: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L12 3z" fill="rgba(217,180,74,0.24)" stroke="#f6e2a1" stroke-width="1.6" stroke-linejoin="round"/></svg>' },
         ruqyah_main:    { cls: "ic-emerald",  svg: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(52,211,153,0.22)" stroke="#a7f3d0" stroke-width="1.8"/><path d="M12 7l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4L12 7z" fill="#f6e2a1" stroke="#f6e2a1" stroke-width="0.6"/></svg>' },
         hasad:          { cls: "ic-sapphire", svg: '<svg viewBox="0 0 24 24" fill="none"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z" fill="rgba(147,197,253,0.2)" stroke="#bfdbfe" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="rgba(246,226,161,0.35)" stroke="#f6e2a1" stroke-width="1.7"/></svg>' },
         karb:           { cls: "ic-teal",     svg: '<svg viewBox="0 0 24 24" fill="none"><path d="M4 14.5c2-2 4-2 6 0s4 2 6 0 4-2 4-2" stroke="#99f6e4" stroke-width="1.9" stroke-linecap="round"/><path d="M4 18.5c2-2 4-2 6 0s4 2 6 0 4-2 4-2" stroke="#a7f3d0" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="8" r="3.5" fill="rgba(246,226,161,0.28)" stroke="#f6e2a1" stroke-width="1.7"/></svg>' },
@@ -6709,6 +7199,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         document.querySelectorAll("[data-wird-sub]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-wird-sub") === mode));
         document.getElementById("wirdRuqyahPane").style.display = mode === "ruqyah" ? "block" : "none";
         document.getElementById("wirdAdhkarPane").style.display = mode === "adhkar" ? "block" : "none";
+        document.getElementById("wirdRuqyahAudioPane").style.display = mode === "ruqyah_audio" ? "block" : "none";
         document.getElementById("wirdTasbihPane").style.display = mode === "tasbih" ? "block" : "none";
       }
       document.querySelectorAll("[data-wird-sub]").forEach((b) => b.addEventListener("click", () => setWirdSub(b.getAttribute("data-wird-sub"))));
@@ -6773,7 +7264,528 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       document.getElementById("audioNextBtn").addEventListener("click", () => playAyahAt(Math.min(quranAyahs.length - 1, quranPlayIdx + 1)));
 
       // Deck & Tasbih Controls
-      document.getElementById("closeDeckBtn").addEventListener("click", () => document.getElementById("deckOverlay").classList.remove("open"));
+      document.getElementById("closeDeckBtn").addEventListener("click", () => {
+        if (typeof stopDeckAudio === "function") stopDeckAudio();
+        document.getElementById("deckOverlay").classList.remove("open");
+      });
+
+      // ===== v24: OFFICIAL AUDIO ADHKAR & AUDIO RUQYAH ENGINE =====
+      const ADHKAR_AUDIO_CACHE = "minhaj-adhkar-audio-v1";
+      const RUQYAH_AUDIO_CACHE = "minhaj-ruqyah-audio-v1";
+      const HISN_JSON_URLS = [
+        "https://cdn.jsdelivr.net/gh/YousefAsalya/Islamic-Pro-azkar-API@main/data/ar.json",
+        "https://cdn.jsdelivr.net/gh/rn0x/Adhkar-json@main/adhkar.json"
+      ];
+      const HISN_AUDIO_CDN = "https://cdn.jsdelivr.net/gh/YousefAsalya/Islamic-Pro-azkar-API@main";
+      const HISN_AUDIO_FALLBACK = "https://www.hisnmuslim.com/audio/ar/";
+
+      const deckAudio = new Audio();
+      const ruqyahAudio = new Audio();
+      let deckAudioPlaying = false;
+      let deckAudioContinuous = false;
+      let deckAudioQueue = [];
+      let deckAudioQIdx = 0;
+      let deckAudioBlobUrl = null;
+      let hisnIndexPromise = null;
+      let quranLookupPromise = null;
+
+      function cleanUthmaniForUi(str) {
+        return String(str || "")
+          .replace(/\u0671/g, "ا")
+          .replace(/[\u0610-\u061A\u06D6-\u06ED\u08D3-\u08FF\u0670\u0640\u06DD]/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function normalizeArForMatch(str) {
+        return String(str || "")
+          .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u06DD]/g, "")
+          .replace(/[أإآٱ]/g, "ا")
+          .replace(/ة/g, "ه")
+          .replace(/ى/g, "ي")
+          .replace(/[^\u0621-\u064A\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      async function getQuranAyahLookup() {
+        if (quranLookupPromise) return quranLookupPromise;
+        quranLookupPromise = (async () => {
+          const db = await loadEmbeddedQuran();
+          const surahMap = new Map();
+          (db.s || []).forEach((s) => surahMap.set(s[0], s[1]));
+          const ayMap = new Map();
+          (db.p || []).forEach((pg) => {
+            (pg[1] || []).forEach((ay) => {
+              const sNum = ay[0], aNum = ay[1], gid = ay[2];
+              const words = (ay[5] || []).map((w) => w[1]).filter(Boolean).join(" ");
+              ayMap.set(sNum + ":" + aNum, {
+                surah: sNum,
+                ayah: aNum,
+                gid: gid,
+                surahName: cleanUthmaniForUi(surahMap.get(sNum) || ("سورة " + sNum)),
+                text: cleanUthmaniForUi(words)
+              });
+            });
+          });
+          return ayMap;
+        })();
+        return quranLookupPromise;
+      }
+
+      async function fetchAudioWithCache(urls, cacheName) {
+        const list = Array.isArray(urls) ? urls : [urls];
+        if ("caches" in window) {
+          const cache = await caches.open(cacheName);
+          for (const u of list) {
+            const hit = await cache.match(u);
+            if (hit) return URL.createObjectURL(await hit.blob());
+          }
+          for (const u of list) {
+            try {
+              const res = await fetch(u);
+              if (res && res.ok) {
+                await cache.put(u, res.clone()).catch(() => {});
+                return URL.createObjectURL(await res.blob());
+              }
+            } catch (e) {}
+          }
+        }
+        return list[0];
+      }
+
+      async function loadHisnAudioIndex() {
+        if (hisnIndexPromise) return hisnIndexPromise;
+        hisnIndexPromise = (async () => {
+          let data = null;
+          if ("caches" in window) {
+            const c = await caches.open(ADHKAR_AUDIO_CACHE);
+            for (const u of HISN_JSON_URLS) {
+              const hit = await c.match(u);
+              if (hit) { try { data = await hit.json(); break; } catch (e) {} }
+            }
+            if (!data) {
+              for (const u of HISN_JSON_URLS) {
+                try {
+                  const res = await fetch(u);
+                  if (res && res.ok) {
+                    await c.put(u, res.clone()).catch(() => {});
+                    data = await res.json();
+                    break;
+                  }
+                } catch (e) {}
+              }
+            }
+          } else {
+            for (const u of HISN_JSON_URLS) {
+              try {
+                const res = await fetch(u);
+                if (res && res.ok) { data = await res.json(); break; }
+              } catch (e) {}
+            }
+          }
+          const flat = [];
+          if (Array.isArray(data)) {
+            data.forEach((cat) => {
+              (cat.array || []).forEach((it) => {
+                if (it && it.text && it.audio) {
+                  const norm = normalizeArForMatch(it.text);
+                  if (norm.length >= 8) {
+                    flat.push({
+                      norm: norm,
+                      tokens: norm.split(" ").filter((w) => w.length > 1),
+                      audio: String(it.audio),
+                      filename: it.filename ? String(it.filename) : ""
+                    });
+                  }
+                }
+              });
+            });
+          }
+          return flat;
+        })();
+        return hisnIndexPromise;
+      }
+
+      function detectQuranRangeForDeckItem(it) {
+        const title = normalizeArForMatch(it.title || "");
+        const text = normalizeArForMatch(it.text || "");
+        if (title.includes("الفاتحه") || text.includes("الحمد لله رب العالمين الرحمن الرحيم مالك يوم الدين")) return [[1, 1, 7]];
+        if (title.includes("ايه الكرسي") || text.includes("الله لا اله الا هو الحي القيوم لا تاخذه سنه")) return [[2, 255, 255]];
+        if (title.includes("اخر ايتين") || text.includes("امن الرسول بما انزل اليه من ربه والمومنون")) return [[2, 285, 286]];
+        if (title.includes("الاخلاص") || text.includes("قل هو الله احد")) return [[112, 1, 4]];
+        if (title.includes("الفلق") || text.includes("قل اعوذ برب الفلق")) return [[113, 1, 5]];
+        if (title.includes("الناس") || text.includes("قل اعوذ برب الناس")) return [[114, 1, 6]];
+        return null;
+      }
+
+      async function resolveDeckItemAudioUrls(it) {
+        const qRanges = detectQuranRangeForDeckItem(it);
+        if (qRanges) {
+          const ayMap = await getQuranAyahLookup();
+          const reciter = (state && state.reciter) || "ar.alafasy";
+          const tracks = [];
+          qRanges.forEach(([s, a1, a2]) => {
+            for (let a = a1; a <= a2; a++) {
+              const info = ayMap.get(s + ":" + a);
+              if (info) tracks.push([getDirectAyahAudioUrl(reciter, info.gid)]);
+            }
+          });
+          if (tracks.length) return { kind: "quran", tracks: tracks };
+        }
+        const flat = await loadHisnAudioIndex();
+        const targetNorm = normalizeArForMatch(it.text || "");
+        const targetTokens = targetNorm.split(" ").filter((w) => w.length > 1);
+        if (!flat.length || !targetTokens.length) return null;
+        let best = null, bestScore = 0;
+        const targetHead = targetNorm.slice(0, 42);
+        for (const row of flat) {
+          if (row.norm.includes(targetHead) || targetNorm.includes(row.norm.slice(0, 42))) {
+            best = row; bestScore = 1; break;
+          }
+          const rSet = new Set(row.tokens);
+          let hit = 0;
+          for (const tk of targetTokens) if (rSet.has(tk)) hit++;
+          const score = hit / Math.max(targetTokens.length, Math.min(row.tokens.length, targetTokens.length + 6));
+          if (score > bestScore) { bestScore = score; best = row; }
+        }
+        if (!best || bestScore < 0.52) return null;
+        const rel = best.audio.startsWith("/") ? best.audio : ("/" + best.audio.replace(/^https?:\/\/[^/]+\//, ""));
+        const urls = [];
+        if (best.audio.startsWith("http")) urls.push(best.audio);
+        urls.push(HISN_AUDIO_CDN + rel);
+        if (best.filename) urls.push(HISN_AUDIO_FALLBACK + best.filename + ".mp3");
+        return { kind: "hisn", tracks: [urls] };
+      }
+
+      function syncDeckAudioUI(statusMsg) {
+        const playBtn = document.getElementById("deckPlayItemBtn");
+        const allBtn = document.getElementById("deckPlayAllBtn");
+        const stEl = document.getElementById("deckAudioStatus");
+        if (playBtn) {
+          playBtn.classList.toggle("playing", deckAudioPlaying && !deckAudioContinuous);
+          playBtn.textContent = (deckAudioPlaying && !deckAudioContinuous) ? "⏸ إيقاف الصوت" : "🔊 استماع للذكر";
+        }
+        if (allBtn) {
+          allBtn.classList.toggle("playing", deckAudioPlaying && deckAudioContinuous);
+          allBtn.textContent = (deckAudioPlaying && deckAudioContinuous) ? "⏸ إيقاف المتواصل" : "▶ استماع متواصل";
+        }
+        if (stEl && statusMsg) stEl.textContent = statusMsg;
+      }
+
+      function stopDeckAudio() {
+        deckAudio.pause();
+        deckAudioPlaying = false;
+        deckAudioContinuous = false;
+        deckAudioQueue = [];
+        deckAudioQIdx = 0;
+        if (deckAudioBlobUrl && deckAudioBlobUrl.startsWith("blob:")) {
+          try { URL.revokeObjectURL(deckAudioBlobUrl); } catch (e) {}
+          deckAudioBlobUrl = null;
+        }
+        syncDeckAudioUI("تلاوة قرآنية وأذكار حصن المسلم • تُحفظ بدون نت");
+      }
+
+      async function playDeckAudioQueueAt(idx) {
+        if (!deckAudioPlaying || idx >= deckAudioQueue.length) {
+          if (deckAudioContinuous) {
+            const d = DECKS.find((x) => x.id === activeDeckId);
+            const view = d ? getDeckViewList(d) : [];
+            if (activeDeckIdx + 1 < view.length) {
+              activeDeckIdx++;
+              renderDeckReader();
+              startDeckAudio(true);
+              return;
+            }
+          }
+          stopDeckAudio();
+          return;
+        }
+        deckAudioQIdx = idx;
+        const urlList = deckAudioQueue[idx];
+        try {
+          if (deckAudioBlobUrl && deckAudioBlobUrl.startsWith("blob:")) {
+            try { URL.revokeObjectURL(deckAudioBlobUrl); } catch (e) {}
+            deckAudioBlobUrl = null;
+          }
+          const src = await fetchAudioWithCache(urlList, ADHKAR_AUDIO_CACHE);
+          if (!deckAudioPlaying) return;
+          deckAudioBlobUrl = src;
+          deckAudio.src = src;
+          await deckAudio.play();
+        } catch (e) {
+          showToast("تعذّر تشغيل الصوت — تأكد من الاتصال بالإنترنت في أول تشغيل");
+          stopDeckAudio();
+        }
+      }
+
+      async function startDeckAudio(continuous) {
+        if (typeof stopQuranAudio === "function") stopQuranAudio();
+        if (typeof stopRuqyahAudio === "function") stopRuqyahAudio(false);
+        const d = DECKS.find((x) => x.id === activeDeckId);
+        if (!d) return;
+        const view = getDeckViewList(d);
+        const entry = view[activeDeckIdx];
+        if (!entry) return;
+        deckAudioPlaying = true;
+        deckAudioContinuous = !!continuous;
+        syncDeckAudioUI("جاري تجهيز الصوت...");
+        try {
+          const resolved = await resolveDeckItemAudioUrls(entry.it);
+          if (!deckAudioPlaying) return;
+          if (!resolved || !resolved.tracks.length) {
+            if (continuous && activeDeckIdx + 1 < view.length) {
+              activeDeckIdx++;
+              renderDeckReader();
+              startDeckAudio(true);
+              return;
+            }
+            showToast("لا يتوفر تسجيل صوتي لهذا الذكر — يمكنك قراءته");
+            stopDeckAudio();
+            return;
+          }
+          deckAudioQueue = resolved.tracks;
+          syncDeckAudioUI(resolved.kind === "quran" ? "يتلو الآية بصوت القارئ المختار • يُحفظ بدون نت" : "يستمع من تسجيلات حصن المسلم (حمد الدريهم) • يُحفظ بدون نت");
+          playDeckAudioQueueAt(0);
+        } catch (e) {
+          showToast("تعذّر تحميل الصوت — تأكد من الإنترنت");
+          stopDeckAudio();
+        }
+      }
+
+      deckAudio.addEventListener("ended", () => {
+        if (deckAudioPlaying) playDeckAudioQueueAt(deckAudioQIdx + 1);
+      });
+
+      const deckPlayItemBtn = document.getElementById("deckPlayItemBtn");
+      const deckPlayAllBtn = document.getElementById("deckPlayAllBtn");
+      if (deckPlayItemBtn) {
+        deckPlayItemBtn.addEventListener("click", () => {
+          if (deckAudioPlaying && !deckAudioContinuous) stopDeckAudio();
+          else startDeckAudio(false);
+        });
+      }
+      if (deckPlayAllBtn) {
+        deckPlayAllBtn.addEventListener("click", () => {
+          if (deckAudioPlaying && deckAudioContinuous) stopDeckAudio();
+          else startDeckAudio(true);
+        });
+      }
+
+      // ===== OFFICIAL AUDIO RUQYAH PACKAGES (100% EMBEDDED QURAN + 16 RECITERS) =====
+      const RUQYAH_AUDIO_PACKAGES = [
+        {
+          id: "sunnah_ruqyah",
+          title: "الرقية الشرعية الجامعة",
+          desc: "الفاتحة • آية الكرسي • خواتيم البقرة • الإخلاص والفلق والناس",
+          badge: "ثابتة في السنة الصحيحة",
+          sunnah: true,
+          ranges: [[1,1,7], [2,255,255], [2,285,286], [112,1,4], [113,1,5], [114,1,6]]
+        },
+        {
+          id: "ayn_hasad",
+          title: "آيات التحصين من العين والحسد",
+          desc: "الفاتحة • الفلق • الناس • البقرة ١٠٩ • النساء ٥٤ • الكهف ٣٩ • القلم ٥١–٥٢",
+          badge: "قرآن كريم • اجتهاد أهل العلم",
+          sunnah: false,
+          ranges: [[1,1,7], [113,1,5], [114,1,6], [2,109,109], [4,54,54], [18,39,39], [68,51,52]]
+        },
+        {
+          id: "sihr",
+          title: "آيات إبطال السحر",
+          desc: "البقرة ١٠٢ • الأعراف ١١٧–١٢٢ • يونس ٨١–٨٢ • طه ٦٩ • الفرقان ٢٣",
+          badge: "قرآن كريم • اجتهاد أهل العلم",
+          sunnah: false,
+          ranges: [[2,102,102], [7,117,122], [10,81,82], [20,69,69], [25,23,23]]
+        },
+        {
+          id: "sakeenah_mass",
+          title: "آيات السكينة ودفع أذى المس",
+          desc: "آية الكرسي • الصافات ١–١٠ • المؤمنون ٩٧–٩٨ • الحشر ٢١–٢٤ • الجن ١–٩ • السكينة",
+          badge: "قرآن كريم • اجتهاد أهل العلم",
+          sunnah: false,
+          ranges: [[2,255,255], [37,1,10], [23,97,98], [59,21,24], [72,1,9], [9,26,26], [9,40,40], [48,4,4], [48,18,18], [48,26,26]]
+        }
+      ];
+
+      let raActivePkgId = "sunnah_ruqyah";
+      let raTracks = [];
+      let raIdx = 0;
+      let raRepeatTarget = 1;
+      let raRepeatCur = 1;
+      let raIsPlaying = false;
+      let raBlobUrl = null;
+
+      function syncRaPlayBtn() {
+        const btn = document.getElementById("raPlayBtn");
+        if (!btn) return;
+        btn.innerHTML = raIsPlaying
+          ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
+          : '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+      }
+
+      async function buildRaTracks(pkgId) {
+        const pkg = RUQYAH_AUDIO_PACKAGES.find((p) => p.id === pkgId) || RUQYAH_AUDIO_PACKAGES[0];
+        const ayMap = await getQuranAyahLookup();
+        const out = [];
+        pkg.ranges.forEach(([s, a1, a2]) => {
+          for (let a = a1; a <= a2; a++) {
+            const info = ayMap.get(s + ":" + a);
+            if (info) out.push(info);
+          }
+        });
+        return { pkg, tracks: out };
+      }
+
+      function renderRaPackages() {
+        const grid = document.getElementById("raPackagesGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        RUQYAH_AUDIO_PACKAGES.forEach((p) => {
+          const total = p.ranges.reduce((acc, r) => acc + (r[2] - r[1] + 1), 0);
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "ra-pkg-card" + (p.id === raActivePkgId ? " active" : "");
+          card.innerHTML =
+            '<div class="ra-pkg-title">' + p.title + '</div>' +
+            '<div class="ra-pkg-desc">' + p.desc + '</div>' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; gap:4px; margin-top:auto; width:100%;">' +
+              '<span class="ra-pkg-badge' + (p.sunnah ? ' sunnah' : '') + '">' + p.badge + '</span>' +
+              '<span style="font-size:0.65rem; color:var(--text-secondary);">' + toArabicDigits(total) + ' آية</span>' +
+            '</div>';
+          card.addEventListener("click", () => selectRaPackage(p.id, true));
+          grid.appendChild(card);
+        });
+      }
+
+      function updateRaDisplay() {
+        const pkg = RUQYAH_AUDIO_PACKAGES.find((p) => p.id === raActivePkgId) || RUQYAH_AUDIO_PACKAGES[0];
+        const titleEl = document.getElementById("raCurrentTitle");
+        const metaEl = document.getElementById("raVerseMeta");
+        const textEl = document.getElementById("raVerseText");
+        const fillEl = document.getElementById("raProgressFill");
+        const progEl = document.getElementById("raProgressMeta");
+        if (titleEl) titleEl.textContent = pkg.title;
+        const total = raTracks.length || pkg.ranges.reduce((acc, r) => acc + (r[2] - r[1] + 1), 0);
+        const cur = raTracks[raIdx];
+        if (cur) {
+          if (metaEl) metaEl.textContent = cur.surahName + " • آية " + toArabicDigits(cur.ayah);
+          if (textEl) textEl.textContent = "﴿ " + cur.text + " ﴾";
+        }
+        const pct = total ? Math.round(((raIdx + (raIsPlaying ? 1 : 0)) / total) * 100) : 0;
+        if (fillEl) fillEl.style.width = Math.min(100, pct) + "%";
+        if (progEl) {
+          progEl.textContent = "آية " + toArabicDigits(Math.min(raIdx + 1, total)) + " من " + toArabicDigits(total) +
+            (raRepeatTarget > 1 ? (" • الدورة " + toArabicDigits(raRepeatCur) + " من " + toArabicDigits(raRepeatTarget)) : "");
+        }
+        syncRaPlayBtn();
+      }
+
+      function stopRuqyahAudio(resetIdx = true) {
+        ruqyahAudio.pause();
+        raIsPlaying = false;
+        if (resetIdx) { raIdx = 0; raRepeatCur = 1; }
+        if (raBlobUrl && raBlobUrl.startsWith("blob:")) {
+          try { URL.revokeObjectURL(raBlobUrl); } catch (e) {}
+          raBlobUrl = null;
+        }
+        updateRaDisplay();
+      }
+
+      async function playRaTrackAt(idx) {
+        if (typeof stopQuranAudio === "function") stopQuranAudio();
+        if (typeof stopDeckAudio === "function") stopDeckAudio();
+        if (!raTracks.length) {
+          const built = await buildRaTracks(raActivePkgId);
+          raTracks = built.tracks;
+        }
+        if (!raTracks.length) return;
+        if (idx >= raTracks.length) {
+          if (raRepeatCur < raRepeatTarget) {
+            raRepeatCur++;
+            idx = 0;
+          } else {
+            stopRuqyahAudio(true);
+            showToast("تمت تلاوة باقة الرقية بحمد الله");
+            return;
+          }
+        }
+        raIdx = Math.max(0, idx);
+        raIsPlaying = true;
+        updateRaDisplay();
+        const cur = raTracks[raIdx];
+        const recSel = document.getElementById("raReciterSelect");
+        const reciter = (recSel && recSel.value) || (state && state.reciter) || "ar.mahermuaiqly";
+        const url = getDirectAyahAudioUrl(reciter, cur.gid);
+        try {
+          if (raBlobUrl && raBlobUrl.startsWith("blob:")) {
+            try { URL.revokeObjectURL(raBlobUrl); } catch (e) {}
+            raBlobUrl = null;
+          }
+          const src = await fetchAudioWithCache([url], RUQYAH_AUDIO_CACHE);
+          if (!raIsPlaying) return;
+          raBlobUrl = src;
+          ruqyahAudio.src = src;
+          await ruqyahAudio.play();
+        } catch (e) {
+          raIsPlaying = false;
+          syncRaPlayBtn();
+          showToast("تعذّر تشغيل التلاوة — تأكد من الاتصال بالإنترنت في أول استماع");
+        }
+      }
+
+      async function selectRaPackage(pkgId, autoPlay) {
+        stopRuqyahAudio(true);
+        raActivePkgId = pkgId;
+        renderRaPackages();
+        const built = await buildRaTracks(pkgId);
+        raTracks = built.tracks;
+        raIdx = 0;
+        raRepeatCur = 1;
+        updateRaDisplay();
+        if (autoPlay) playRaTrackAt(0);
+      }
+
+      ruqyahAudio.addEventListener("ended", () => {
+        if (raIsPlaying) playRaTrackAt(raIdx + 1);
+      });
+
+      const raPlayBtn = document.getElementById("raPlayBtn");
+      const raPrevBtn = document.getElementById("raPrevBtn");
+      const raNextBtn = document.getElementById("raNextBtn");
+      const raStopBtn = document.getElementById("raStopBtn");
+      const raReciterSelect = document.getElementById("raReciterSelect");
+
+      if (raPlayBtn) {
+        raPlayBtn.addEventListener("click", () => {
+          if (raIsPlaying) {
+            ruqyahAudio.pause();
+            raIsPlaying = false;
+            syncRaPlayBtn();
+          } else {
+            playRaTrackAt(raIdx);
+          }
+        });
+      }
+      if (raPrevBtn) raPrevBtn.addEventListener("click", () => playRaTrackAt(Math.max(0, raIdx - 1)));
+      if (raNextBtn) raNextBtn.addEventListener("click", () => playRaTrackAt(raIdx + 1));
+      if (raStopBtn) raStopBtn.addEventListener("click", () => stopRuqyahAudio(true));
+      if (raReciterSelect) {
+        raReciterSelect.addEventListener("change", () => {
+          if (raIsPlaying) playRaTrackAt(raIdx);
+        });
+      }
+      document.querySelectorAll("[data-ra-repeat]").forEach((b) => {
+        b.addEventListener("click", () => {
+          raRepeatTarget = Number(b.getAttribute("data-ra-repeat")) || 1;
+          raRepeatCur = 1;
+          document.querySelectorAll("[data-ra-repeat]").forEach((x) => x.classList.toggle("active", x === b));
+          updateRaDisplay();
+        });
+      });
+
+      renderRaPackages();
+      syncRaPlayBtn();
       document.getElementById("deckTapBtn").addEventListener("pointerdown", (e) => triggerRipple(e.currentTarget, e));
       document.getElementById("deckTapBtn").addEventListener("click", tapDeck);
       document.getElementById("deckPrevBtn").addEventListener("click", () => { if (activeDeckIdx > 0) { activeDeckIdx--; renderDeckReader(); } });
@@ -7464,14 +8476,53 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
           syncToolsBtnUI();
         });
 
-        // Auto-reveal audio bar whenever recitation plays so pause/reciter controls stay handy
+        // v23: Compact floating mini audio pill in Wide Mushaf Mode (stays visible when paused mid-session until dismissed)
+        const miniPrevBtn = document.getElementById("miniAudioPrevBtn");
+        const miniPlayBtn = document.getElementById("miniAudioPlayBtn");
+        const miniNextBtn = document.getElementById("miniAudioNextBtn");
+        const miniCloseBtn = document.getElementById("miniAudioCloseBtn");
+        const mainPlayBtn = document.getElementById("audioPlayBtn");
+        const mainPrevBtn = document.getElementById("audioPrevBtn");
+        const mainNextBtn = document.getElementById("audioNextBtn");
+        const closeQuranBtn = document.getElementById("closeQuranBtn");
+
+        function syncMiniPlayIcon(isPlaying) {
+          if (!miniPlayBtn) return;
+          miniPlayBtn.innerHTML = isPlaying
+            ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
+            : '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+        }
+        syncMiniPlayIcon(false);
+
+        if (miniPrevBtn && mainPrevBtn) miniPrevBtn.addEventListener("click", () => mainPrevBtn.click());
+        if (miniPlayBtn && mainPlayBtn) miniPlayBtn.addEventListener("click", () => mainPlayBtn.click());
+        if (miniNextBtn && mainNextBtn) miniNextBtn.addEventListener("click", () => mainNextBtn.click());
+        if (miniCloseBtn) {
+          miniCloseBtn.addEventListener("click", () => {
+            if (typeof stopQuranAudio === "function") stopQuranAudio();
+            else if (typeof quranAudio !== "undefined" && quranAudio) quranAudio.pause();
+            qOverlay.classList.remove("mushaf-audio-session");
+            qOverlay.classList.remove("mushaf-audio-active");
+            syncMiniPlayIcon(false);
+          });
+        }
+        if (closeQuranBtn) {
+          closeQuranBtn.addEventListener("click", () => {
+            qOverlay.classList.remove("mushaf-audio-session");
+          });
+        }
+
         if (typeof quranAudio !== "undefined" && quranAudio) {
-          quranAudio.addEventListener("play", () => qOverlay.classList.add("mushaf-audio-active"));
-          quranAudio.addEventListener("ended", () => qOverlay.classList.remove("mushaf-audio-active"));
+          quranAudio.addEventListener("play", () => {
+            qOverlay.classList.add("mushaf-audio-session");
+            qOverlay.classList.add("mushaf-audio-active");
+            syncMiniPlayIcon(true);
+          });
           quranAudio.addEventListener("pause", () => {
-            setTimeout(() => {
-              if (quranAudio.paused) qOverlay.classList.remove("mushaf-audio-active");
-            }, 4000);
+            syncMiniPlayIcon(false);
+          });
+          quranAudio.addEventListener("ended", () => {
+            syncMiniPlayIcon(false);
           });
         }
         syncToolsBtnUI();
@@ -8894,8 +9945,8 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
         if (typeof showToast === "function") showToast("يرجى كتابة رسالتك أولًا");
         return;
       }
-      const fullSubject = "[مِنْهاج v22 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
-      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v22)";
+      const fullSubject = "[مِنْهاج v24 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
+      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v24)";
       const mailUrl = "mailto:eslam.esmail.g@gmail.com?subject=" + encodeURIComponent(fullSubject) + "&body=" + encodeURIComponent(fullBody);
       window.location.href = mailUrl;
       if (typeof showToast === "function") showToast("تم فتح تطبيق البريد برسالتك الجاهزة");
