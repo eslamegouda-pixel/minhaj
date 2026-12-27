@@ -3557,6 +3557,190 @@
       color: #061c16 !important;
       border-color: rgba(255, 244, 200, 0.65) !important;
     }
+  
+    /* v30: Full Parchment (Light Mode) Visual Integrity + Tap-to-Ayah Highlight & Chips + Compact Top Bar */
+    #toggleMushafPaperBtn {
+      padding: 5px 8px !important;
+      font-size: 0.68rem !important;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .mushaf-tap-line-highlight {
+      position: absolute;
+      pointer-events: none;
+      z-index: 12;
+      border-radius: 6px;
+      background: rgba(217, 180, 74, 0.24);
+      border: 1px solid rgba(217, 180, 74, 0.62);
+      box-shadow: 0 0 12px rgba(217, 180, 74, 0.22);
+      transition: top 0.16s ease, height 0.16s ease;
+    }
+    .ayah-bubble-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .ayah-bubble-chips::-webkit-scrollbar { display: none; }
+    .ayah-bubble-chip {
+      flex: 0 0 auto;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 180, 74, 0.34);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ayah-bubble-chip.active {
+      background: linear-gradient(135deg, #e4be55, #b48622);
+      color: #061c16;
+      border-color: rgba(255, 244, 200, 0.75);
+    }
+
+    /* === PARCHMENT (LIGHT MODE) COMPLETE CONTRAST & SURFACE FIXES === */
+    [data-theme="parchment"] #deckOverlay .manuscript-box {
+      background: linear-gradient(180deg, #fffdf8, #f7eedc) !important;
+      border: 1px solid rgba(168, 123, 30, 0.34) !important;
+      box-shadow: 0 8px 24px rgba(102, 74, 22, 0.09) !important;
+    }
+    [data-theme="parchment"] #deckOverlay .manuscript-text,
+    [data-theme="parchment"] .manuscript-text {
+      color: #1b160e !important;
+      text-shadow: none !important;
+    }
+    [data-theme="parchment"] #deckOverlay .deck-fadl-line {
+      color: #5a4c36 !important;
+    }
+    [data-theme="parchment"] #deckOverlay .deck-bottom-dock {
+      background: linear-gradient(180deg, rgba(248, 241, 226, 0.96), rgba(239, 228, 206, 0.99)) !important;
+      border-top: 1px solid rgba(168, 123, 30, 0.3) !important;
+    }
+    [data-theme="parchment"] #deckOverlay .deck-stat-box,
+    [data-theme="parchment"] #deckOverlay .deck-nav-btn,
+    [data-theme="parchment"] #deckOverlay .deck-dock-stat,
+    [data-theme="parchment"] #deckOverlay .pill-btn {
+      background: rgba(255, 252, 245, 0.92) !important;
+      border-color: rgba(168, 123, 30, 0.32) !important;
+      color: #2b2112 !important;
+    }
+    [data-theme="parchment"] #deckOverlay .deck-audio-bar {
+      background: rgba(168, 123, 30, 0.08) !important;
+      border-color: rgba(168, 123, 30, 0.25) !important;
+    }
+    [data-theme="parchment"] .deck-audio-btn {
+      background: rgba(168, 123, 30, 0.13) !important;
+      color: #5d3f08 !important;
+      border-color: rgba(168, 123, 30, 0.42) !important;
+    }
+    [data-theme="parchment"] .deck-audio-btn.playing {
+      background: linear-gradient(135deg, #c99728, #9b6f12) !important;
+      color: #fffdf8 !important;
+    }
+    [data-theme="parchment"] .deck-audio-status {
+      color: #6b5a3e !important;
+    }
+    [data-theme="parchment"] .deck-ref-box {
+      background: rgba(168, 123, 30, 0.1) !important;
+      border-color: rgba(168, 123, 30, 0.3) !important;
+      color: #3a2d18 !important;
+    }
+    [data-theme="parchment"] .ref-toggle-btn {
+      background: rgba(168, 123, 30, 0.12) !important;
+      border-color: rgba(168, 123, 30, 0.36) !important;
+      color: #6b4808 !important;
+    }
+    [data-theme="parchment"] .mushaf-tools-strip {
+      background: rgba(246, 238, 222, 0.97) !important;
+      border-bottom: 1px solid rgba(168, 123, 30, 0.26) !important;
+    }
+    [data-theme="parchment"] .mushaf-tool-chip {
+      background: rgba(255, 252, 245, 0.94) !important;
+      border-color: rgba(168, 123, 30, 0.34) !important;
+      color: #3a2d18 !important;
+    }
+    [data-theme="parchment"] .mushaf-ayah-pills {
+      background: rgba(246, 238, 222, 0.97) !important;
+      border-top: 1px solid rgba(168, 123, 30, 0.26) !important;
+    }
+    [data-theme="parchment"] .ayah-pill-chip {
+      background: rgba(255, 252, 245, 0.94) !important;
+      border-color: rgba(168, 123, 30, 0.34) !important;
+      color: #3a2d18 !important;
+    }
+    [data-theme="parchment"] .ayah-pill-chip.active {
+      background: linear-gradient(135deg, #c99728, #9b6f12) !important;
+      color: #fffdf8 !important;
+    }
+    [data-theme="parchment"] .mushaf-mini-audio-pill {
+      background: rgba(255, 251, 242, 0.96) !important;
+      border-color: rgba(168, 123, 30, 0.48) !important;
+      box-shadow: 0 6px 20px rgba(90, 66, 20, 0.18) !important;
+    }
+    [data-theme="parchment"] .mushaf-mini-audio-btn {
+      background: rgba(168, 123, 30, 0.1) !important;
+      color: #6b4808 !important;
+      border-color: rgba(168, 123, 30, 0.34) !important;
+    }
+    [data-theme="parchment"] .mushaf-mini-audio-btn.play-main {
+      background: linear-gradient(145deg, #c99728, #9b6f12) !important;
+      color: #fffdf8 !important;
+    }
+    [data-theme="parchment"] .mushaf-quick-play-btn {
+      background: rgba(168, 123, 30, 0.14) !important;
+      color: #6b4808 !important;
+      border-color: rgba(168, 123, 30, 0.44) !important;
+    }
+    [data-theme="parchment"] .mushaf-quick-play-btn.playing {
+      background: linear-gradient(145deg, #c99728, #9b6f12) !important;
+      color: #fffdf8 !important;
+    }
+    [data-theme="parchment"] .ra-verse-box,
+    [data-theme="parchment"] #wirdRuqyahAudioPane .ra-verse-box {
+      background: rgba(255, 252, 245, 0.96) !important;
+      border-color: rgba(168, 123, 30, 0.32) !important;
+    }
+    [data-theme="parchment"] .ra-verse-text {
+      color: #1b160e !important;
+    }
+    [data-theme="parchment"] .about-creator-card {
+      background: linear-gradient(160deg, rgba(255, 251, 240, 0.98), rgba(244, 234, 212, 0.96)) !important;
+      border-color: rgba(168, 123, 30, 0.42) !important;
+    }
+    [data-theme="parchment"] .about-creator-text {
+      color: #2b2112 !important;
+    }
+    [data-theme="parchment"] .about-creator-dua {
+      background: rgba(168, 123, 30, 0.1) !important;
+      border-color: rgba(168, 123, 30, 0.32) !important;
+      color: #5d3f08 !important;
+    }
+    [data-theme="parchment"] .ayah-tap-bubble {
+      background: linear-gradient(160deg, rgba(255, 252, 245, 0.98), rgba(246, 238, 220, 0.99)) !important;
+      border-color: rgba(168, 123, 30, 0.56) !important;
+      color: #1b160e !important;
+      box-shadow: 0 12px 32px rgba(72, 52, 16, 0.22) !important;
+    }
+    [data-theme="parchment"] .ayah-bubble-verse {
+      color: #5d3f08 !important;
+      background: rgba(168, 123, 30, 0.1) !important;
+      border-color: rgba(168, 123, 30, 0.28) !important;
+    }
+    [data-theme="parchment"] .ayah-bubble-text {
+      color: #2b2112 !important;
+    }
+    [data-theme="parchment"] .ayah-bubble-chip {
+      background: rgba(168, 123, 30, 0.1) !important;
+      color: #5d3f08 !important;
+      border-color: rgba(168, 123, 30, 0.34) !important;
+    }
+    [data-theme="parchment"] .ayah-bubble-chip.active {
+      background: linear-gradient(135deg, #c99728, #9b6f12) !important;
+      color: #fffdf8 !important;
+    }
   </style>
 </head>
 <body>
@@ -3775,7 +3959,7 @@
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge">v29 • 1.0</span>
+            <span class="home-about-ver-badge">v30 • 1.0</span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -4213,6 +4397,7 @@
             <button type="button" class="icon-btn" id="closeAyahBubbleBtn" style="width:28px;height:28px;font-size:0.8rem;" aria-label="إغلاق">✕</button>
           </div>
         </div>
+        <div class="ayah-bubble-chips" id="ayahBubbleChips"></div>
         <div class="ayah-bubble-verse" id="ayahBubbleVerse"></div>
         <div class="ayah-bubble-text" id="ayahBubbleText">جاري تحميل التفسير الميسر...</div>
         <div class="ayah-bubble-source">المصدر: التفسير الميسّر — مجمع الملك فهد لطباعة المصحف الشريف</div>
@@ -4402,7 +4587,7 @@
         <div class="app-meta-grid" aria-label="معلومات الإصدار">
           <div class="app-meta-item">
             <span class="app-meta-k">رقم الإصدار</span>
-            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v29)</span>
+            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v30)</span>
           </div>
           <div class="app-meta-item">
             <span class="app-meta-k">سنة الإصدار</span>
@@ -6177,6 +6362,9 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       async function openMushafPage(pageNum, animDir, targetSurahNum) {
         stopQuranAudio();
         quranPlayIdx = 0;
+        const _ab = document.getElementById("ayahTapBubble");
+        if (_ab) _ab.classList.remove("open");
+        if (typeof window.__minhajClearTapLineHighlight === "function") window.__minhajClearTapLineHighlight();
         const pg = Math.max(1, Math.min(604, Number(pageNum) || 1));
         currentMushafPage = pg;
         state.lastMushafPage = pg;
@@ -6272,8 +6460,17 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         else if (dir === "prev" && currentMushafPage > 1) { playPaperRustle(); openMushafPage(currentMushafPage - 1, "prev"); }
       }
 
+      function stopOtherAudioPlayers(except) {
+        try { if (except !== "quran" && quranIsPlaying) stopQuranAudio(); } catch (e) {}
+        try { if (except !== "tahfeez" && typeof tfAudio !== "undefined" && !tfAudio.paused) tfAudio.pause(); } catch (e) {}
+        try { if (except !== "ruqyah" && typeof window.__minhajStopRuqyahAudio === "function") window.__minhajStopRuqyahAudio(); } catch (e) {}
+        try { if (except !== "deck" && typeof window.__minhajStopDeckAudio === "function") window.__minhajStopDeckAudio(); } catch (e) {}
+      }
+      window.__minhajStopOtherAudio = stopOtherAudioPlayers;
+
       function playAyahAt(idx) {
         if (!quranAyahs[idx] || !quranAyahs[idx].audio) return;
+        stopOtherAudioPlayers("quran");
         quranPlayIdx = idx;
         quranIsPlaying = true;
         document.getElementById("audioPlayBtn").innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
@@ -7765,6 +7962,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         if (stEl && statusMsg) stEl.textContent = statusMsg;
       }
 
+      window.__minhajStopDeckAudio = () => { if (deckAudioPlaying) stopDeckAudio(); };
       function stopDeckAudio() {
         deckPlayToken++;
         deckAudioA.pause();
@@ -8050,6 +8248,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         syncRaPlayBtn();
       }
 
+      window.__minhajStopRuqyahAudio = () => { if (raIsPlaying) stopRuqyahAudio(false); };
       function stopRuqyahAudio(resetIdx = true) {
         raPlayToken++;
         raPlayerA.pause();
@@ -9342,6 +9541,31 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
   let singleTapTimer = null;
   let lastTapAt = 0;
 
+  function clearTapLineHighlight() {
+    const old = document.getElementById("mushafTapLineHighlight");
+    if (old) old.remove();
+  }
+  window.__minhajClearTapLineHighlight = clearTapLineHighlight;
+
+  function showTapLineHighlight(img, offX, offY, drawnW, drawnH, box, targetLine) {
+    clearTapLineHighlight();
+    if (!stage || !img) return;
+    const sRect = stage.getBoundingClientRect();
+    const lineCount = box.lEnd - box.lStart + 1;
+    const lineH = ((box.y1 - box.y0) * drawnH) / lineCount;
+    const topPx = (offY + box.y0 * drawnH + (targetLine - box.lStart) * lineH) - sRect.top + stage.scrollTop;
+    const leftPx = (offX + box.x0 * drawnW) - sRect.left + stage.scrollLeft;
+    const widthPx = (box.x1 - box.x0) * drawnW;
+    const band = document.createElement("div");
+    band.id = "mushafTapLineHighlight";
+    band.className = "mushaf-tap-line-highlight";
+    band.style.top = Math.max(0, topPx) + "px";
+    band.style.left = Math.max(0, leftPx) + "px";
+    band.style.width = Math.max(40, widthPx) + "px";
+    band.style.height = Math.max(14, lineH) + "px";
+    stage.appendChild(band);
+  }
+
   function resolveAyahAtTap(clientX, clientY) {
     const ayahs = B.getQuranAyahs();
     if (!ayahs || !ayahs.length) return -1;
@@ -9350,30 +9574,62 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
     const rect = img.getBoundingClientRect();
     if (!rect.width || !rect.height) return -1;
 
+    // Subtract CSS padding (important for Senior Read Modes 1 & 2)
+    const cs = getComputedStyle(img);
+    const padL = parseFloat(cs.paddingLeft) || 0;
+    const padR = parseFloat(cs.paddingRight) || 0;
+    const padT = parseFloat(cs.paddingTop) || 0;
+    const padB = parseFloat(cs.paddingBottom) || 0;
+    const contentW = Math.max(1, rect.width - padL - padR);
+    const contentH = Math.max(1, rect.height - padT - padB);
+
     // Compute exact rendered image box inside object-fit:contain
     const natW = img.naturalWidth || 807;
     const natH = img.naturalHeight || 1205;
-    const scale = Math.min(rect.width / natW, rect.height / natH);
+    const scale = Math.min(contentW / natW, contentH / natH);
     const drawnW = natW * scale;
     const drawnH = natH * scale;
-    const offX = rect.left + (rect.width - drawnW) / 2;
-    const offY = rect.top + (rect.height - drawnH) / 2;
+    const offX = rect.left + padL + (contentW - drawnW) / 2;
+    const offY = rect.top + padT + (contentH - drawnH) / 2;
 
     const nx = (clientX - offX) / drawnW;
     const ny = (clientY - offY) / drawnH;
     if (nx < 0 || nx > 1 || ny < 0 || ny > 1) return -1;
 
     const pg = B.getCurrentPage();
-    // Measured exact INNER text boundaries of kfgqpc/hafs-wasat (excluding ornate outer frame)
-    const box = (pg <= 2)
-      ? { x0: 0.210, x1: 0.790, y0: 0.285, y1: 0.755, lStart: pg === 1 ? 2 : 3, lEnd: 8 }
-      : { x0: 0.105, x1: 0.895, y0: 0.070, y1: 0.940, lStart: 1, lEnd: 15 };
+    // Compute actual min line number on this page to detect top Surah header + Bismillah pages (e.g. p.50)
+    let minLine = 15;
+    for (let i = 0; i < ayahs.length; i++) {
+      const wds = ayahs[i].words || [];
+      for (let j = 0; j < wds.length; j++) {
+        if (wds[j].line_number < minLine) minLine = wds[j].line_number;
+      }
+    }
+
+    // Calibrated exact INNER ink boundaries of kfgqpc/hafs-wasat (measured from live screenshot)
+    let box;
+    if (pg <= 2) {
+      box = { x0: 0.205, x1: 0.795, y0: 0.275, y1: 0.760, lStart: pg === 1 ? 2 : 3, lEnd: 8 };
+    } else if (minLine === 3) {
+      // Top Surah banner (~1.5 lines) + Bismillah (~0.9 lines) occupy 0.062..0.208; lines 3..15 occupy 0.208..0.931
+      if (ny >= 0.060 && ny < 0.208) {
+        box = { x0: 0.104, x1: 0.896, y0: 0.208, y1: 0.931, lStart: 3, lEnd: 15 };
+        showTapLineHighlight(img, offX, offY, drawnW, drawnH, box, 3);
+        return 0;
+      }
+      box = { x0: 0.104, x1: 0.896, y0: 0.208, y1: 0.931, lStart: 3, lEnd: 15 };
+    } else {
+      box = { x0: 0.104, x1: 0.896, y0: 0.062, y1: 0.931, lStart: 1, lEnd: 15 };
+    }
 
     if (nx < box.x0 - 0.04 || nx > box.x1 + 0.04 || ny < box.y0 - 0.03 || ny > box.y1 + 0.03) return -1;
 
     const lineCount = box.lEnd - box.lStart + 1;
     const normY = Math.max(0, Math.min(0.999, (ny - box.y0) / (box.y1 - box.y0)));
     const targetLine = box.lStart + Math.floor(normY * lineCount);
+
+    // Show subtle golden line band right on the tapped line
+    showTapLineHighlight(img, offX, offY, drawnW, drawnH, box, targetLine);
 
     // RTL horizontal position (0 = right edge start of Arabic line, 1 = left edge end of Arabic line)
     const rtlX = Math.max(0, Math.min(0.999, 1 - ((nx - box.x0) / (box.x1 - box.x0))));
@@ -9403,12 +9659,13 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
       return lineWords[lineWords.length - 1].ayahIdx;
     }
 
-    // Fallback: nearest line_number present on this page
+    // Fallback when tapping a mid-page Surah header/Bismillah: prefer the start of the Surah right below it
     let bestIdx = 0, bestDist = 999;
     for (let i = 0; i < ayahs.length; i++) {
       const wds = ayahs[i].words || [];
       for (let j = 0; j < wds.length; j++) {
-        const d = Math.abs(wds[j].line_number - targetLine);
+        const diff = wds[j].line_number - targetLine;
+        const d = Math.abs(diff) - (diff > 0 ? 0.15 : 0);
         if (d < bestDist) { bestDist = d; bestIdx = i; }
       }
     }
@@ -9435,6 +9692,22 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
     }
 
     bTitle.textContent = a.surahName + " • آية " + B.toArabicDigits(a.num) + " (ص " + B.toArabicDigits(pg) + ")";
+    const bChips = document.getElementById("ayahBubbleChips");
+    if (bChips) {
+      bChips.innerHTML = "";
+      const lo = Math.max(0, ayahIdx - 2);
+      const hi = Math.min(ayahs.length - 1, ayahIdx + 2);
+      for (let ci = lo; ci <= hi; ci++) {
+        const ca = ayahs[ci];
+        if (!ca) continue;
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "ayah-bubble-chip" + (ci === ayahIdx ? " active" : "");
+        chip.textContent = "آية " + B.toArabicDigits(ca.num);
+        chip.addEventListener("click", () => showAyahBubble(ci, tapY));
+        bChips.appendChild(chip);
+      }
+    }
     const bVerse = document.getElementById("ayahBubbleVerse");
     if (bVerse) {
       const txt = (a.words || []).filter(w => w.char_type_name !== "end").map(w => w.text_uthmani).join(" ").replace(/[\u06D6-\u06ED]/g, "").replace(/\s+/g, " ").trim();
@@ -9464,7 +9737,7 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
       if (!res || !res.ok) throw new Error("fetch");
       const json = await res.json();
       const list = (json && json.data && json.data.ayahs) || [];
-      const match = list[ayahIdx] || list.find((x) => x.numberInSurah === a.num);
+      const match = list.find((x) => x.surah && Number(x.surah.number) === Number(a.surahNum) && Number(x.numberInSurah) === Number(a.num)) || list[ayahIdx];
       bText.textContent = (match && match.text) ? match.text : "لم يُعثر على تفسير لهذه الآية.";
     } catch (_) {
       if (selectedAyahIdx === ayahIdx) {
@@ -9502,7 +9775,7 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
   }
 
   window.__minhajShowAyahBubble = showAyahBubble;
-  if (bClose && bubble) bClose.addEventListener("click", () => bubble.classList.remove("open"));
+  if (bClose && bubble) bClose.addEventListener("click", () => { bubble.classList.remove("open"); clearTapLineHighlight(); });
   if (bPlay && bubble) {
     bPlay.addEventListener("click", () => {
       if (selectedAyahIdx >= 0) B.playAyahAt(selectedAyahIdx);
@@ -9533,7 +9806,7 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
     });
   }
   const closeQ = document.getElementById("closeQuranBtn");
-  if (closeQ && bubble) closeQ.addEventListener("click", () => bubble.classList.remove("open"));
+  if (closeQ && bubble) closeQ.addEventListener("click", () => { bubble.classList.remove("open"); clearTapLineHighlight(); });
 
   // ===== B. SENIOR LARGE-FONT MODE =====
   const st = B.getState();
@@ -10344,8 +10617,8 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
         if (typeof showToast === "function") showToast("يرجى كتابة رسالتك أولًا");
         return;
       }
-      const fullSubject = "[مِنْهاج v29 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
-      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v29)";
+      const fullSubject = "[مِنْهاج v30 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
+      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v30)";
       const mailUrl = "mailto:eslam.esmail.g@gmail.com?subject=" + encodeURIComponent(fullSubject) + "&body=" + encodeURIComponent(fullBody);
       window.location.href = mailUrl;
       if (typeof showToast === "function") showToast("تم فتح تطبيق البريد برسالتك الجاهزة");
