@@ -3538,6 +3538,25 @@
       text-align-last: right;
     }
 
+  
+    /* v29: Full-View Ruqyah Verse Box (Zero Inner Scroll) + Quick Play Button in Mushaf Top Bar */
+    #wirdRuqyahAudioPane .ra-verse-box, #raVerseBox {
+      min-height: 96px;
+      max-height: none !important;
+      overflow: visible !important;
+      justify-content: center !important;
+      padding: 12px 13px;
+    }
+    .mushaf-quick-play-btn {
+      border-color: rgba(217, 180, 74, 0.5) !important;
+      color: var(--gold-light) !important;
+      background: rgba(217, 180, 74, 0.12) !important;
+    }
+    .mushaf-quick-play-btn.playing {
+      background: linear-gradient(145deg, #e4be55, #b48622) !important;
+      color: #061c16 !important;
+      border-color: rgba(255, 244, 200, 0.65) !important;
+    }
   </style>
 </head>
 <body>
@@ -3756,7 +3775,7 @@
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge">v28 • 1.0</span>
+            <span class="home-about-ver-badge">v29 • 1.0</span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -3847,8 +3866,8 @@
             </div>
             <div style="display:flex; align-items:center; gap:6px;">
               <select class="reciter-select" id="raReciterSelect" aria-label="اختيار القارئ للرقية الصوتية" style="max-width:none; flex:1; padding:7px 10px; font-size:0.78rem;">
+                <option value="ar.alafasy" selected>مشاري راشد العفاسي</option>
                 <option value="ar.mahermuaiqly">ماهر المعيقلي</option>
-                <option value="ar.alafasy">مشاري راشد العفاسي</option>
                 <option value="ar.ahmedajamy">أحمد العجمي</option>
                 <option value="ar.abdurrahmaansudais">عبد الرحمن السديس</option>
                 <option value="ar.saoodshuraym">سعود الشريم</option>
@@ -4168,6 +4187,7 @@
         </div>
         <div style="display:flex; gap:5px; align-items:center;">
           <button type="button" class="paper-pill-btn" id="toggleMushafPaperBtn">ورق المدينة</button>
+          <button type="button" class="icon-btn mushaf-quick-play-btn" id="mushafQuickPlayBtn" title="تشغيل / إيقاف التلاوة" aria-label="تشغيل أو إيقاف التلاوة"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
           <button type="button" class="icon-btn" id="toggleZenBtn" title="وضع الخشوع" aria-label="وضع الخشوع"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
           <button type="button" class="icon-btn" id="saveBookmarkBtn" title="حفظ الفاصل" aria-label="حفظ الفاصل"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
         </div>
@@ -4245,7 +4265,7 @@
       </div>
       <div class="audio-bar">
         <select class="reciter-select" id="reciterSelect" aria-label="اختيار القارئ">
-          <option value="ar.alafasy">مشاري راشد العفاسي</option>
+          <option value="ar.alafasy" selected>مشاري راشد العفاسي</option>
           <option value="ar.husary">محمود خليل الحصري (مرتل)</option>
           <option value="ar.husarymujawwad">محمود خليل الحصري (مجود)</option>
           <option value="ar.minshawi">محمد صديق المنشاوي (مرتل)</option>
@@ -4282,7 +4302,7 @@
           <div class="prayer-row"><span>السورة</span><select class="reciter-select" id="tfSurah"></select></div>
           <div class="prayer-row"><span>القارئ</span>
             <select class="reciter-select" id="tfReciter">
-          <option value="ar.alafasy">مشاري راشد العفاسي</option>
+          <option value="ar.alafasy" selected>مشاري راشد العفاسي</option>
           <option value="ar.husary">محمود خليل الحصري (مرتل)</option>
           <option value="ar.husarymujawwad">محمود خليل الحصري (مجود)</option>
           <option value="ar.minshawi">محمد صديق المنشاوي (مرتل)</option>
@@ -4382,7 +4402,7 @@
         <div class="app-meta-grid" aria-label="معلومات الإصدار">
           <div class="app-meta-item">
             <span class="app-meta-k">رقم الإصدار</span>
-            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v28)</span>
+            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v29)</span>
           </div>
           <div class="app-meta-item">
             <span class="app-meta-k">سنة الإصدار</span>
@@ -4393,8 +4413,8 @@
             <span class="app-meta-v">مجاني • صدقة جارية</span>
           </div>
           <div class="app-meta-item">
-            <span class="app-meta-k">الإهداء والتطوير</span>
-            <span class="app-meta-v">إسلام جودة</span>
+            <span class="app-meta-k">العمل بدون إنترنت</span>
+            <span class="app-meta-v">مدعوم بالكامل</span>
           </div>
         </div>
 
@@ -6154,8 +6174,9 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         return sheet;
       }
 
-      async function openMushafPage(pageNum, animDir) {
+      async function openMushafPage(pageNum, animDir, targetSurahNum) {
         stopQuranAudio();
+        quranPlayIdx = 0;
         const pg = Math.max(1, Math.min(604, Number(pageNum) || 1));
         currentMushafPage = pg;
         state.lastMushafPage = pg;
@@ -6175,11 +6196,22 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           const payload = await fetchMushafPageData(pg, reciter);
           if (pg !== currentMushafPage) return; // خروج فوري إذا انتقل المستخدم لصفحة أخرى أثناء التحميل
           quranAyahs = payload.ayahs || [];
-          const first = quranAyahs[0];
+          let startIdx = 0;
+          if (targetSurahNum) {
+            const foundIdx = quranAyahs.findIndex((a) => Number(a.surahNum) === Number(targetSurahNum));
+            if (foundIdx >= 0) startIdx = foundIdx;
+          }
+          quranPlayIdx = startIdx;
+          const first = quranAyahs[startIdx] || quranAyahs[0];
           const juzNum = first ? (first.juz || getJuzForPage(pg)) : getJuzForPage(pg);
           const juzLabel = JUZ_NAMES_AR[juzNum - 1] || ("الجزء " + toArabicDigits(juzNum));
           document.getElementById("quranReaderTitle").textContent = first ? first.surahName : ("صفحة " + toArabicDigits(pg));
           document.getElementById("quranReaderMeta").textContent = juzLabel + " • صفحة " + toArabicDigits(pg) + " من ٦٠٤";
+          setTimeout(() => {
+            if (targetSurahNum && startIdx > 0 && typeof window.__highlightMushafAyahPill === "function") {
+              window.__highlightMushafAyahPill(startIdx);
+            }
+          }, 0);
           if (typeof window.__renderMushafAyahPills === "function") window.__renderMushafAyahPills(quranAyahs, -1);
         } catch (e) {
           if (pg !== currentMushafPage) return;
@@ -7087,7 +7119,9 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         const q = (document.getElementById("surahSearchInput").value || "").trim().toLowerCase();
         const box = document.getElementById("surahListContainer");
         box.innerHTML = "";
-        surahs.filter((s) => !q || cleanSurahDisplayName(s.name).includes(q) || String(s.number) === q).forEach((s) => {
+        const normAr = (t) => String(t || "").replace(/[ً-ٰٟۖ-ۭ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").trim().toLowerCase();
+        const nq = normAr(q);
+        surahs.filter((s) => !nq || normAr(cleanSurahDisplayName(s.name)).includes(nq) || String(s.number) === q).forEach((s) => {
           const row = document.createElement("div");
           row.className = "surah-row";
           const startPg = SURAH_START_PAGES[s.number - 1] || 1;
@@ -7097,7 +7131,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
               '<div><div style="font-family:var(--font-quran); font-size:1.05rem; font-weight:700;">' + cleanSurahDisplayName(s.name) + '</div><div style="font-size:0.68rem; color:var(--text-secondary);">' + (s.revelationType === "Meccan" ? "مكية" : "مدنية") + ' • ' + toArabicDigits(s.numberOfAyahs) + ' آية</div></div>' +
             '</div>' +
             '<span class="pct-pill">ص ' + toArabicDigits(startPg) + '</span>';
-          row.addEventListener("click", () => openMushafPage(startPg, "none"));
+          row.addEventListener("click", () => openMushafPage(startPg, "none", s.number));
           box.appendChild(row);
         });
 
@@ -7444,18 +7478,30 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       }
       document.getElementById("mushafJumpGoBtn").addEventListener("click", doJump);
       document.getElementById("mushafJumpInput").addEventListener("keydown", (e) => { if (e.key === "Enter") doJump(); });
-      document.getElementById("reciterSelect").addEventListener("change", () => openMushafPage(currentMushafPage, "none"));
-      document.getElementById("audioPlayBtn").addEventListener("click", () => { if (quranIsPlaying) stopQuranAudio(); else playAyahAt(quranPlayIdx >= 0 ? quranPlayIdx : 0); });
+      document.getElementById("reciterSelect").addEventListener("change", (e) => {
+        if (state) { state.reciter = e.target.value; saveState(); }
+        const curAyah = quranAyahs[getSafeQuranPlayIdx()];
+        openMushafPage(currentMushafPage, "none", curAyah ? curAyah.surahNum : undefined);
+      });
+      function getSafeQuranPlayIdx() {
+        return (quranPlayIdx >= 0 && quranPlayIdx < quranAyahs.length) ? quranPlayIdx : 0;
+      }
+      document.getElementById("audioPlayBtn").addEventListener("click", () => { if (quranIsPlaying) stopQuranAudio(); else playAyahAt(getSafeQuranPlayIdx()); });
       document.getElementById("audioPrevBtn").addEventListener("click", () => playAyahAt(Math.max(0, quranPlayIdx - 1)));
       document.getElementById("audioNextBtn").addEventListener("click", () => playAyahAt(Math.min(quranAyahs.length - 1, quranPlayIdx + 1)));
 
       // v25: Floating Mini Audio Pill wired directly inside main IIFE scope (100% synced with quranAudio)
       function syncMiniAudioPillIcon(playing) {
-        const mp = document.getElementById("miniAudioPlayBtn");
-        if (!mp) return;
-        mp.innerHTML = playing
+        const iconSvg = playing
           ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
           : '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+        const mp = document.getElementById("miniAudioPlayBtn");
+        if (mp) mp.innerHTML = iconSvg;
+        const qp = document.getElementById("mushafQuickPlayBtn");
+        if (qp) {
+          qp.innerHTML = iconSvg;
+          qp.classList.toggle("playing", !!playing);
+        }
       }
       syncMiniAudioPillIcon(false);
       quranAudio.addEventListener("play", () => {
@@ -7471,7 +7517,9 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       const v25MiniClose = document.getElementById("miniAudioCloseBtn");
       const v25CloseQuran = document.getElementById("closeQuranBtn");
       if (v25MiniPrev) v25MiniPrev.addEventListener("click", () => playAyahAt(Math.max(0, quranPlayIdx - 1)));
-      if (v25MiniPlay) v25MiniPlay.addEventListener("click", () => { if (quranIsPlaying) stopQuranAudio(); else playAyahAt(quranPlayIdx >= 0 ? quranPlayIdx : 0); });
+      if (v25MiniPlay) v25MiniPlay.addEventListener("click", () => { if (quranIsPlaying) stopQuranAudio(); else playAyahAt(getSafeQuranPlayIdx()); });
+      const v29QuickPlay = document.getElementById("mushafQuickPlayBtn");
+      if (v29QuickPlay) v29QuickPlay.addEventListener("click", () => { if (quranIsPlaying) stopQuranAudio(); else playAyahAt(getSafeQuranPlayIdx()); });
       if (v25MiniNext) v25MiniNext.addEventListener("click", () => playAyahAt(Math.min(quranAyahs.length - 1, quranPlayIdx + 1)));
       if (v25MiniClose) {
         v25MiniClose.addEventListener("click", () => {
@@ -7918,7 +7966,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       function getRaActivePlayer() { return raActiveSlot === 0 ? raPlayerA : raPlayerB; }
       function getRaReciter() {
         const recSel = document.getElementById("raReciterSelect");
-        return (recSel && recSel.value) || (state && state.reciter) || "ar.mahermuaiqly";
+        return (recSel && recSel.value) || (state && state.reciter) || "ar.alafasy";
       }
 
       function syncRaPlayBtn() {
@@ -7975,7 +8023,23 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         const cur = raTracks[raIdx];
         if (cur) {
           if (metaEl) metaEl.textContent = cur.surahName + " • آية " + toArabicDigits(cur.ayah);
-          if (textEl) textEl.textContent = "﴿ " + cur.text + " ﴾";
+          if (textEl) {
+            textEl.textContent = "﴿ " + cur.text + " ﴾";
+            const len = (cur.text || "").length;
+            if (len > 320) {
+              textEl.style.fontSize = "0.94rem";
+              textEl.style.lineHeight = "1.78";
+            } else if (len > 200) {
+              textEl.style.fontSize = "1.03rem";
+              textEl.style.lineHeight = "1.86";
+            } else if (len > 120) {
+              textEl.style.fontSize = "1.12rem";
+              textEl.style.lineHeight = "1.94";
+            } else {
+              textEl.style.fontSize = "1.2rem";
+              textEl.style.lineHeight = "2.05";
+            }
+          }
         }
         const pct = total ? Math.round(((raIdx + (raIsPlaying ? 1 : 0)) / total) * 100) : 0;
         if (fillEl) fillEl.style.width = Math.min(100, pct) + "%";
@@ -8292,13 +8356,15 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         const box = document.getElementById("globalSearchResults");
         box.innerHTML = "";
         if (!q) return;
-        surahs.filter((s) => cleanSurahDisplayName(s.name).includes(q)).slice(0, 5).forEach((s) => {
+        const normAr = (t) => String(t || "").replace(/[ً-ٰٟۖ-ۭ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").trim().toLowerCase();
+        const nq = normAr(q);
+        surahs.filter((s) => normAr(cleanSurahDisplayName(s.name)).includes(nq) || String(s.number) === q).slice(0, 5).forEach((s) => {
           const b = document.createElement("button"); b.type = "button"; b.className = "surah-row";
           b.innerHTML = '<span>' + cleanSurahDisplayName(s.name) + '</span><span class="pct-pill">سورة</span>';
-          b.addEventListener("click", () => { document.getElementById("searchModal").classList.remove("open"); openMushafPage(SURAH_START_PAGES[s.number - 1] || 1, "none"); });
+          b.addEventListener("click", () => { document.getElementById("searchModal").classList.remove("open"); openMushafPage(SURAH_START_PAGES[s.number - 1] || 1, "none", s.number); });
           box.appendChild(b);
         });
-        DECKS.filter((d) => d.title.includes(q)).slice(0, 5).forEach((d) => {
+        DECKS.filter((d) => normAr(d.title).includes(nq)).slice(0, 5).forEach((d) => {
           const b = document.createElement("button"); b.type = "button"; b.className = "surah-row";
           b.innerHTML = '<span>' + d.title + '</span><span class="pct-pill">دعاء</span>';
           b.addEventListener("click", () => { document.getElementById("searchModal").classList.remove("open"); openDeck(d.id); });
@@ -10278,8 +10344,8 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
         if (typeof showToast === "function") showToast("يرجى كتابة رسالتك أولًا");
         return;
       }
-      const fullSubject = "[مِنْهاج v28 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
-      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v28)";
+      const fullSubject = "[مِنْهاج v29 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
+      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v29)";
       const mailUrl = "mailto:eslam.esmail.g@gmail.com?subject=" + encodeURIComponent(fullSubject) + "&body=" + encodeURIComponent(fullBody);
       window.location.href = mailUrl;
       if (typeof showToast === "function") showToast("تم فتح تطبيق البريد برسالتك الجاهزة");
