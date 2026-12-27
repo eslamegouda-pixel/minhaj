@@ -1,4 +1,4 @@
-const CACHE_NAME = "islamic-pwa-v47";
+const CACHE_NAME = "islamic-pwa-v48";
 const MUSHAF_IMG_CACHE = "minhaj-mushaf-pages-v2";
 const TAFSIR_CACHE = "minhaj-tafsir-v1";
 const AUDIO_CACHE = "minhaj-quran-audio-v1";
@@ -69,9 +69,19 @@ self.addEventListener("message", (event) => {
 self.addEventListener("activate", (event) => {
   const keep = new Set([CACHE_NAME, MUSHAF_IMG_CACHE, TAFSIR_CACHE, AUDIO_CACHE, "minhaj-adhkar-audio-v1", "minhaj-ruqyah-audio-v1"]);
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k)))
-    )
+    Promise.all([
+      caches.keys().then((keys) =>
+        Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k)))
+      ),
+      // v48: Purge any legacy opaque (0-byte readable) audio responses from AUDIO_CACHE
+      caches.open(AUDIO_CACHE).then((c) =>
+        c.keys().then((reqs) =>
+          Promise.all(reqs.map((rq) =>
+            c.match(rq).then((res) => (!res || res.type === "opaque" || !res.ok) ? c.delete(rq) : null)
+          ))
+        )
+      ).catch(() => {})
+    ])
   );
   self.clients.claim();
 });
@@ -86,7 +96,7 @@ self.addEventListener("fetch", (event) => {
       caches.open(AUDIO_CACHE).then((c) =>
         c.match(req).then((hit) =>
           hit || fetch(req).then((r) => {
-            if (r && r.ok) {
+            if (r && r.ok && r.type !== "opaque") {
               c.put(req, r.clone()).then(() =>
                 c.keys().then((keys) => {
                   if (keys.length > 180) {

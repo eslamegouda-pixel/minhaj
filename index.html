@@ -4931,7 +4931,7 @@
         <div class="app-meta-grid" aria-label="معلومات الإصدار">
           <div class="app-meta-item">
             <span class="app-meta-k">رقم الإصدار</span>
-            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v47)</span>
+            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v48)</span>
           </div>
           <div class="app-meta-item">
             <span class="app-meta-k">سنة الإصدار</span>
@@ -6971,7 +6971,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         if (quranAyahRepeatMode === 1 && quranPageStream && quranPageStream.page === currentMushafPage && quranPageStream.reciter === curRec && quranAudio.src === quranPageStream.blobUrl && quranAudio.duration && isFinite(quranAudio.duration)) {
           const seg = quranPageStream.offsets[idx];
           if (seg) {
-            quranAudio.currentTime = (seg.startByte / quranPageStream.totalBytes) * quranAudio.duration;
+            quranAudio.currentTime = (typeof seg.startTime === "number") ? Math.min(quranAudio.duration - 0.05, seg.startTime) : ((seg.startByte / quranPageStream.totalBytes) * quranAudio.duration);
             if (typeof syncMinhajPositionState === "function") syncMinhajPositionState(quranAudio);
             try { await quranAudio.play(); } catch (_) {}
             return;
@@ -7015,7 +7015,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
               if (myQToken !== quranStreamToken || !quranIsPlaying || !quranPageStream) return;
               const seg = quranPageStream.offsets[idx];
               if (seg && idx > 0 && quranAudio.duration && isFinite(quranAudio.duration)) {
-                quranAudio.currentTime = Math.min(quranAudio.duration - 0.1, (seg.startByte / quranPageStream.totalBytes) * quranAudio.duration);
+                quranAudio.currentTime = (typeof seg.startTime === "number") ? Math.min(quranAudio.duration - 0.05, seg.startTime) : Math.min(quranAudio.duration - 0.1, (seg.startByte / quranPageStream.totalBytes) * quranAudio.duration);
               } else {
                 quranAudio.currentTime = 0;
               }
@@ -7129,9 +7129,14 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
 
       quranAudio.addEventListener("timeupdate", () => {
         if (!quranIsPlaying || !quranPageStream || quranAudio.src !== quranPageStream.blobUrl || !quranAudio.duration || !isFinite(quranAudio.duration)) return;
-        const frac = Math.max(0, Math.min(0.999999, quranAudio.currentTime / quranAudio.duration));
-        const curByte = frac * quranPageStream.totalBytes;
-        const seg = quranPageStream.offsets.find((o) => curByte >= o.startByte && curByte < o.endByte);
+        const tNow = quranAudio.currentTime || 0;
+        const useTime = quranPageStream.offsets.length && typeof quranPageStream.offsets[0].startTime === "number";
+        const seg = useTime
+          ? (quranPageStream.offsets.find((o) => tNow >= o.startTime && tNow < o.endTime) || quranPageStream.offsets[quranPageStream.offsets.length - 1])
+          : quranPageStream.offsets.find((o) => {
+              const curByte = Math.max(0, Math.min(0.999999, tNow / quranAudio.duration)) * quranPageStream.totalBytes;
+              return curByte >= o.startByte && curByte < o.endByte;
+            });
         if (seg && seg.trackIdx !== quranPlayIdx && quranAyahs[seg.trackIdx]) {
           quranPlayIdx = seg.trackIdx;
           const statusEl = document.getElementById("mushafAudioStatus");
@@ -8744,18 +8749,60 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         return u8.subarray(start, end);
       }
 
+      // v48: Exact MPEG Layer III frame-header duration parser (accurate for all CBR & VBR bitrates: 32..320 kbps)
+      function measureMp3DurationSec(u8) {
+        if (!u8 || u8.length < 16) return 0;
+        const brV1L3 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0];
+        const brV2L3 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0];
+        const srMap = {
+          3: [44100, 48000, 32000, 0], // MPEG-1
+          2: [22050, 24000, 16000, 0], // MPEG-2
+          0: [11025, 12000, 8000, 0]   // MPEG-2.5
+        };
+        let pos = 0;
+        let totalSec = 0;
+        let frames = 0;
+        const len = u8.length;
+        while (pos + 4 <= len) {
+          if (u8[pos] !== 0xff || (u8[pos + 1] & 0xe0) !== 0xe0) { pos++; continue; }
+          const ver = (u8[pos + 1] >> 3) & 0x03;
+          const layer = (u8[pos + 1] >> 1) & 0x03;
+          const brIdx = (u8[pos + 2] >> 4) & 0x0f;
+          const srIdx = (u8[pos + 2] >> 2) & 0x03;
+          const pad = (u8[pos + 2] >> 1) & 0x01;
+          if (ver === 1 || layer !== 1 || brIdx === 0 || brIdx === 15 || srIdx === 3) { pos++; continue; }
+          const kbps = (ver === 3) ? brV1L3[brIdx] : brV2L3[brIdx];
+          const sr = srMap[ver][srIdx];
+          if (!kbps || !sr) { pos++; continue; }
+          const samples = (ver === 3) ? 1152 : 576;
+          const frameLen = Math.floor(((samples / 8) * (kbps * 1000)) / sr) + pad;
+          if (frameLen < 16 || pos + frameLen > len) break;
+          totalSec += samples / sr;
+          frames++;
+          pos += frameLen;
+        }
+        return frames > 0 ? totalSec : 0;
+      }
+
       async function fetchRawMp3Bytes(url, cacheName) {
         let buf = null;
         if ("caches" in window) {
           try {
             const cache = await caches.open(cacheName || "minhaj-quran-audio-v1");
             const hit = await cache.match(url);
-            if (hit) buf = await hit.arrayBuffer();
-            else {
-              const res = await fetch(url, { mode: "cors" });
-              if (res && res.ok) {
-                await cache.put(url, res.clone()).catch(() => {});
-                buf = await res.arrayBuffer();
+            // v48: Reject opaque or 0-byte cached responses!
+            if (hit && hit.type !== "opaque" && hit.ok) {
+              const ab = await hit.arrayBuffer();
+              if (ab && ab.byteLength > 512) buf = ab;
+            }
+            if (!buf) {
+              const res = await fetch(url, { mode: "cors", cache: "no-store" });
+              if (res && res.ok && res.type !== "opaque") {
+                const ab = await res.clone().arrayBuffer();
+                if (ab && ab.byteLength > 512) {
+                  await cache.put(url, res).catch(() => {});
+                  buf = ab;
+                }
               }
             }
           } catch (_) {}
@@ -8763,19 +8810,27 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         if (!buf) {
           try {
             const res = await fetch(url, { mode: "cors" });
-            if (res && res.ok) buf = await res.arrayBuffer();
+            if (res && res.ok && res.type !== "opaque") {
+              const ab = await res.arrayBuffer();
+              if (ab && ab.byteLength > 512) buf = ab;
+            }
           } catch (_) {}
         }
-        if (!buf) return null;
-        return stripMp3Id3(new Uint8Array(buf));
+        if (!buf || buf.byteLength <= 512) return null;
+        const clean = stripMp3Id3(new Uint8Array(buf));
+        return (clean && clean.length > 512) ? clean : null;
       }
 
       async function buildContinuousMp3Stream(urls, cacheName, repeatCount, streamKey) {
         const reps = Math.max(1, Number(repeatCount) || 1);
-        if (streamKey) {
-          const hit = await stitchedIdbGet(streamKey);
-          if (hit && hit.blob && Array.isArray(hit.offsets) && hit.totalBytes > 0) {
-            return { blobUrl: URL.createObjectURL(hit.blob), offsets: hit.offsets, totalBytes: hit.totalBytes, fromIdb: true };
+        const versionedKey = streamKey ? ("v48:" + streamKey) : "";
+        if (versionedKey) {
+          const hit = await stitchedIdbGet(versionedKey);
+          if (hit && hit.blob && hit.blob.size > 1024 && Array.isArray(hit.offsets) && hit.offsets.length && typeof hit.offsets[0].startTime === "number" && hit.totalBytes > 1024) {
+            const totalDuration = hit.offsets[hit.offsets.length - 1].endTime || 0;
+            if (totalDuration > 0.5) {
+              return { blobUrl: URL.createObjectURL(hit.blob), offsets: hit.offsets, totalBytes: hit.totalBytes, totalDuration, fromIdb: true };
+            }
           }
         }
         const uniqueUrls = [...new Set(urls)];
@@ -8786,37 +8841,50 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           while (cur < uniqueUrls.length) {
             const u = uniqueUrls[cur++];
             const bytes = await fetchRawMp3Bytes(u, cacheName);
-            if (bytes && bytes.length > 0) results.set(u, bytes);
+            if (bytes && bytes.length > 512) {
+              const dur = measureMp3DurationSec(bytes);
+              if (dur > 0.15) results.set(u, { bytes, dur });
+            }
           }
         }
         await Promise.all(Array.from({ length: Math.min(conc, uniqueUrls.length) }, () => worker()));
         const chunks = [];
-        const offsets = []; // { trackIdx, rep, startByte, endByte }
+        const offsets = []; // { trackIdx, rep, startTime, endTime, startByte, endByte }
         let totalBytes = 0;
+        let totalDuration = 0;
         for (let rep = 1; rep <= reps; rep++) {
           for (let i = 0; i < urls.length; i++) {
-            const b = results.get(urls[i]);
-            if (!b) return null; // Fall back to per-ayah if any track unavailable
-            offsets.push({ trackIdx: i, rep, startByte: totalBytes, endByte: totalBytes + b.length });
-            chunks.push(b);
-            totalBytes += b.length;
+            const entry = results.get(urls[i]);
+            if (!entry || !entry.bytes || entry.bytes.length <= 512 || entry.dur <= 0.15) return null;
+            offsets.push({
+              trackIdx: i,
+              rep,
+              startTime: totalDuration,
+              endTime: totalDuration + entry.dur,
+              startByte: totalBytes,
+              endByte: totalBytes + entry.bytes.length
+            });
+            chunks.push(entry.bytes);
+            totalBytes += entry.bytes.length;
+            totalDuration += entry.dur;
           }
         }
         results.clear();
-        if (!totalBytes) return null;
+        if (totalBytes < urls.length * 512 || totalDuration <= 0.5) return null;
         const blob = new Blob(chunks, { type: "audio/mpeg" });
         chunks.length = 0;
-        if (streamKey) {
-          stitchedIdbPut(streamKey, blob, offsets, totalBytes).catch(() => {});
+        if (!blob || blob.size < totalBytes) return null;
+        if (versionedKey) {
+          stitchedIdbPut(versionedKey, blob, offsets, totalBytes).catch(() => {});
         }
         const blobUrl = URL.createObjectURL(blob);
-        return { blobUrl, offsets, totalBytes, fromIdb: false };
+        return { blobUrl, offsets, totalBytes, totalDuration, fromIdb: false };
       }
 
       async function prebuildNextMushafPageStream(nextPage, reciter) {
         if (!nextPage || nextPage < 1 || nextPage > 604) return;
         const key = "quran:p" + nextPage + ":" + (reciter || "ar.alafasy");
-        const exists = await stitchedIdbGet(key);
+        const exists = await stitchedIdbGet("v48:" + key);
         if (exists) return;
         try {
           const pgData = await fetchMushafPageData(nextPage, reciter || "ar.alafasy");
@@ -9325,7 +9393,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           if (sameStream && raPlayerA.duration && isFinite(raPlayerA.duration)) {
             const seg = raStream.offsets.find((o) => o.trackIdx === raIdx && o.rep === raRepeatCur) || raStream.offsets[0];
             if (seg) {
-              raPlayerA.currentTime = (seg.startByte / raStream.totalBytes) * raPlayerA.duration;
+              raPlayerA.currentTime = (typeof seg.startTime === "number") ? Math.min(raPlayerA.duration - 0.05, seg.startTime) : ((seg.startByte / raStream.totalBytes) * raPlayerA.duration);
               await raPlayerA.play();
               return;
             }
@@ -9351,7 +9419,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
             if (myToken !== raPlayToken || !raIsPlaying || !raStream) return;
             const seg = raStream.offsets.find((o) => o.trackIdx === raIdx && o.rep === raRepeatCur);
             if (seg && raIdx > 0 && raPlayerA.duration && isFinite(raPlayerA.duration)) {
-              raPlayerA.currentTime = (seg.startByte / raStream.totalBytes) * raPlayerA.duration;
+              raPlayerA.currentTime = (typeof seg.startTime === "number") ? Math.min(raPlayerA.duration - 0.05, seg.startTime) : ((seg.startByte / raStream.totalBytes) * raPlayerA.duration);
             } else {
               raPlayerA.currentTime = 0;
             }
@@ -9390,9 +9458,14 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
 
       raPlayerA.addEventListener("timeupdate", () => {
         if (!raIsPlaying || !raStream || !raPlayerA.duration || !isFinite(raPlayerA.duration)) return;
-        const frac = Math.max(0, Math.min(0.999999, raPlayerA.currentTime / raPlayerA.duration));
-        const curByte = frac * raStream.totalBytes;
-        const seg = raStream.offsets.find((o) => curByte >= o.startByte && curByte < o.endByte);
+        const tNow = raPlayerA.currentTime || 0;
+        const useTime = raStream.offsets.length && typeof raStream.offsets[0].startTime === "number";
+        const seg = useTime
+          ? (raStream.offsets.find((o) => tNow >= o.startTime && tNow < o.endTime) || raStream.offsets[raStream.offsets.length - 1])
+          : raStream.offsets.find((o) => {
+              const curByte = Math.max(0, Math.min(0.999999, tNow / raPlayerA.duration)) * raStream.totalBytes;
+              return curByte >= o.startByte && curByte < o.endByte;
+            });
         if (seg && (seg.trackIdx !== raIdx || seg.rep !== raRepeatCur)) {
           raIdx = seg.trackIdx;
           raRepeatCur = seg.rep;
