@@ -4295,7 +4295,7 @@
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge"><bdi>v33 • 1.0</bdi></span>
+            <span class="home-about-ver-badge"><bdi>v36 • 1.0</bdi></span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -5096,7 +5096,7 @@
             <button type="button" class="pill-btn active" id="testAdhanBtn" style="flex:1; justify-content:center;">🔊 تجربة الأذان الآن</button>
             <button type="button" class="pill-btn" id="stopAdhanBtn" style="display:none;">⏹ إيقاف</button>
           </div>
-          <button type="button" class="pill-btn" id="exportPrayerIcsBtn" style="width:100%; justify-content:center; padding:9px;">📅 إضافة مواقيت ٧ أيام لتقويم الهاتف (.ics)</button>
+          <button type="button" class="pill-btn" id="exportPrayerIcsBtn" style="width:100%; justify-content:center; padding:9px;">📅 إضافة مواقيت سنة كاملة (٣٦٥ يوماً) لتقويم الهاتف (.ics)</button>
         </div>
 
         <div class="lux-card" style="display:flex; flex-direction:column; gap:11px;">
@@ -9443,25 +9443,51 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       if (oldCompBtn) {
         const freshCompBtn = oldCompBtn.cloneNode(true);
         oldCompBtn.parentNode.replaceChild(freshCompBtn, oldCompBtn);
-        freshCompBtn.addEventListener("click", async () => {
-          try {
-            if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
-              const perm = await DeviceOrientationEvent.requestPermission();
-              if (perm !== "granted") { showToast("يرجى السماح بصلاحية البوصلة من المتصفح"); return; }
-            }
-          } catch (err) {}
+        const needsIosCompassPerm = (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function");
+
+        function activateCompassSensors(silent) {
           if (!compassSensorActive) {
             compassSensorActive = true;
             window.addEventListener("deviceorientationabsolute", handleOrientation, true);
             window.addEventListener("deviceorientation", handleOrientation, true);
           }
-          showToast("جاري قراءة حسّاس البوصلة...");
+          state.compassAutoEnabled = true;
+          saveState();
+          freshCompBtn.classList.add("active");
+          freshCompBtn.textContent = "البوصلة مفعّلة ✓";
+          if (!silent) showToast("جاري قراءة حسّاس البوصلة...");
+        }
+
+        // v34: Always attach passive compass listeners on load (works immediately on Android without tapping!)
+        // AND if a browser requires requestPermission(), auto-request it seamlessly when user taps the Prayer tab
+        activateCompassSensors(true);
+        document.querySelectorAll('.nav-item[data-tab="viewPrayer"]').forEach((tabBtn) => {
+          tabBtn.addEventListener("click", async () => {
+            if (needsIosCompassPerm && !compassReceivedEvent) {
+              try {
+                const perm = await DeviceOrientationEvent.requestPermission();
+                if (perm === "granted") activateCompassSensors(true);
+              } catch (_) {}
+            } else if (!compassSensorActive) {
+              activateCompassSensors(true);
+            }
+          });
+        });
+
+        freshCompBtn.addEventListener("click", async () => {
+          try {
+            if (needsIosCompassPerm) {
+              const perm = await DeviceOrientationEvent.requestPermission();
+              if (perm !== "granted") { showToast("يرجى السماح بصلاحية البوصلة من المتصفح"); return; }
+            }
+          } catch (err) {}
+          activateCompassSensors(false);
           setTimeout(() => {
             if (!compassReceivedEvent) {
               const hint = document.getElementById("compassStatusHint");
               const inFrame = (window.self !== window.top);
               if (hint) hint.textContent = inFrame
-                ? "نافذة المعاينة تحجب حسّاس البوصلة تلقائياً — ستعمل البوصلة الحية مباشرة عند فتح التطبيق على رابط Netlify، ويمكنك الآن تحريك الشريط أسفلها"
+                ? "نافذة المعاينة تحجب حسّاس البوصلة تلقائياً — ستعمل البوصلة الحية مباشرة عند فتح التطبيق على رابطه المباشر، ويمكنك الآن تحريك الشريط أسفلها"
                 : "لم يستجب حسّاس البوصلة — تأكد من تفعيل صلاحية الحركة في المتصفح أو استخدم الشريط أسفله";
             }
           }, 1600);
@@ -10793,6 +10819,21 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
 </script>
 
   <!-- Live In-App Adhan / Dhikr Banner -->
+  
+  <div class="modal-backdrop" id="calendarPromptModal" role="dialog" aria-modal="true" aria-labelledby="calPromptTitle">
+    <div class="modal-sheet" style="max-width:410px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <h3 id="calPromptTitle" style="margin:0; font-size:0.98rem; font-weight:800; color:var(--gold-light);">🕌 فعّل تنبيهات الأذان لسنة كاملة</h3>
+        <button type="button" class="icon-btn" id="closeCalPromptBtn" aria-label="إغلاق" style="width:32px; height:32px; font-size:0.85rem;">✕</button>
+      </div>
+      <p id="calPromptBody" style="margin:0 0 14px 0; font-size:0.82rem; line-height:1.75; color:var(--text-secondary);">لتعمل تنبيهات مواقيت الصلاة حتى والتطبيق مغلق والشاشة مقفلة، أضف جدول مواقيت <bdi>٣٦٥</bdi> يوماً إلى تقويم هاتفك بضغطة واحدة — وسنذكّرك تلقائياً بتجديده قبل انتهاء السنة.</p>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="pill-btn active" id="calPromptInstallBtn" style="width:100%; justify-content:center; padding:11px 14px; font-size:0.85rem;">📅 تفعيل مواقيت السنة الآن (٣٦٥ يوماً)</button>
+        <button type="button" class="pill-btn" id="calPromptLaterBtn" style="width:100%; justify-content:center; padding:9px 12px; font-size:0.78rem;">لاحقاً</button>
+      </div>
+    </div>
+  </div>
+
   <div id="liveReminderBanner" class="live-reminder-banner" role="status" aria-live="polite">
     <div style="flex:1; min-width:0;">
       <div id="liveReminderTitle" style="font-weight:800; color:var(--gold-light); font-size:0.86rem;"></div>
@@ -10820,7 +10861,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   const PRAYER_AR = { Fajr: "الفجر", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء" };
 
   let prefs = {
-    adhanEnabled: false,
+    adhanEnabled: true,
     prayers: { Fajr: true, Dhuhr: true, Asr: true, Maghrib: true, Isha: true },
     voice: "makkah",
     dhikrEnabled: false,
@@ -10828,7 +10869,9 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     quietHours: true,
     lastDhikrIdx: -1,
     lastDhikrAt: 0,
-    lastAdhanFiredKey: ""
+    lastAdhanFiredKey: "",
+    calendarIcsExportedAt: 0,
+    calendarPromptDismissedAt: 0
   };
   try {
     const saved = JSON.parse(localStorage.getItem(NOTIF_PREF_KEY) || "null");
@@ -10863,30 +10906,77 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   const bAct = document.getElementById("liveReminderActionBtn");
   const bClose = document.getElementById("closeLiveReminderBtn");
 
-  let adhanAudio = null;
+  // v34: Single persistent Audio element unlocked on user interaction so mobile PWA autoplay works reliably
+  const adhanAudio = new Audio();
+  adhanAudio.preload = "auto";
+  adhanAudio.playsInline = true;
+  let adhanUnlocked = false;
+  let adhanPlaying = false;
+  let adhanNeedsTap = false;
+  let sharedAudioCtx = null;
   let bannerTimer = null;
+
+  function unlockAdhanAudioOnce() {
+    if (adhanUnlocked) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC && !sharedAudioCtx) sharedAudioCtx = new AC();
+      if (sharedAudioCtx && sharedAudioCtx.state === "suspended") {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+    } catch (_) {}
+    try {
+      if (!adhanAudio.src) adhanAudio.src = ADHAN_AUDIO_URLS.makkah[0];
+      adhanAudio.muted = true;
+      const p = adhanAudio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          adhanAudio.pause();
+          adhanAudio.currentTime = 0;
+          adhanAudio.muted = false;
+          adhanUnlocked = true;
+        }).catch(() => {
+          adhanAudio.muted = false;
+        });
+      } else {
+        adhanAudio.muted = false;
+        adhanUnlocked = true;
+      }
+    } catch (_) {
+      adhanAudio.muted = false;
+    }
+  }
+  ["pointerdown", "touchstart", "click"].forEach((ev) => {
+    document.addEventListener(ev, unlockAdhanAudioOnce, { once: true, passive: true });
+  });
 
   function showToastMsg(msg) {
     if (window.__minhajBridge && window.__minhajBridge.showToast) window.__minhajBridge.showToast(msg);
   }
 
-  function showLiveBanner(title, body, showStopAdhan) {
+  function showLiveBanner(title, body, showStopAdhan, needsManualTap) {
     if (!banner || !bTitle || !bBody) return;
     bTitle.textContent = title;
     bBody.textContent = body;
-    if (bAct) bAct.style.display = showStopAdhan ? "inline-flex" : "none";
+    adhanNeedsTap = !!needsManualTap;
+    if (bAct) {
+      bAct.style.display = (showStopAdhan || needsManualTap) ? "inline-flex" : "none";
+      bAct.textContent = needsManualTap ? "🔊 تشغيل الأذان" : "⏹ إيقاف الأذان";
+    }
     banner.classList.add("show");
     clearTimeout(bannerTimer);
     bannerTimer = setTimeout(() => {
-      if (!showStopAdhan) banner.classList.remove("show");
-    }, showStopAdhan ? 25000 : 8500);
+      if (!showStopAdhan && !adhanNeedsTap) banner.classList.remove("show");
+    }, (showStopAdhan || needsManualTap) ? 45000 : 8500);
   }
 
   function playSoftChime() {
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
-      const ctx = new AC();
+      if (!sharedAudioCtx) sharedAudioCtx = new AC();
+      if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume().catch(() => {});
+      const ctx = sharedAudioCtx;
       [523.25, 659.25, 783.99].forEach((freq, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -10903,34 +10993,68 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   }
 
   function stopAdhanAudio() {
-    if (adhanAudio) {
-      try { adhanAudio.pause(); adhanAudio.currentTime = 0; } catch (e) {}
-      adhanAudio = null;
-    }
+    adhanPlaying = false;
+    adhanNeedsTap = false;
+    try { adhanAudio.pause(); adhanAudio.currentTime = 0; } catch (e) {}
     if (stopAdhanBtn) stopAdhanBtn.style.display = "none";
-    if (bAct) bAct.style.display = "none";
+    if (bAct) {
+      bAct.style.display = "none";
+      bAct.textContent = "⏹ إيقاف الأذان";
+    }
   }
 
-  async function playAdhanSound() {
+  function playAdhanSound(fromUserGesture) {
     stopAdhanAudio();
-    if (prefs.voice === "chime") { playSoftChime(); return; }
+    if (prefs.voice === "chime") { playSoftChime(); return Promise.resolve(true); }
     const urls = ADHAN_AUDIO_URLS[prefs.voice] || ADHAN_AUDIO_URLS.makkah;
     const list = Array.isArray(urls) ? urls : [urls];
-    for (let i = 0; i < list.length; i++) {
-      try {
-        adhanAudio = new Audio(list[i]);
-        adhanAudio.onended = () => stopAdhanAudio();
-        adhanAudio.onerror = () => {
-          if (i + 1 >= list.length) { stopAdhanAudio(); playSoftChime(); }
-        };
-        if (stopAdhanBtn) stopAdhanBtn.style.display = "inline-flex";
-        await adhanAudio.play();
-        return;
-      } catch (e) {
+    let idx = 0;
+
+    function tryIndex(i) {
+      if (i >= list.length) {
         stopAdhanAudio();
+        playSoftChime();
+        return Promise.resolve(false);
       }
+      adhanAudio.muted = false;
+      adhanAudio.volume = 1;
+      if (!adhanAudio.src || !adhanAudio.src.endsWith(list[i].replace("./", ""))) {
+        adhanAudio.src = list[i];
+      }
+      adhanAudio.currentTime = 0;
+      adhanAudio.onended = () => stopAdhanAudio();
+      adhanAudio.onerror = () => {
+        if (adhanPlaying) tryIndex(i + 1);
+      };
+      adhanPlaying = true;
+      if (stopAdhanBtn) stopAdhanBtn.style.display = "inline-flex";
+      if (bAct) { bAct.style.display = "inline-flex"; bAct.textContent = "⏹ إيقاف الأذان"; }
+
+      let playPromise;
+      try {
+        playPromise = adhanAudio.play();
+      } catch (err) {
+        return tryIndex(i + 1);
+      }
+      if (playPromise && typeof playPromise.then === "function") {
+        return playPromise.then(() => {
+          adhanUnlocked = true;
+          adhanNeedsTap = false;
+          return true;
+        }).catch((err) => {
+          if (err && err.name === "NotAllowedError" && !fromUserGesture) {
+            adhanPlaying = false;
+            adhanNeedsTap = true;
+            if (bAct) { bAct.style.display = "inline-flex"; bAct.textContent = "🔊 تشغيل الأذان"; }
+            showToastMsg("المتصفح قيّد الصوت التلقائي — اضغط «تشغيل الأذان» في الشريط العلوي");
+            return false;
+          }
+          return tryIndex(i + 1);
+        });
+      }
+      return Promise.resolve(true);
     }
-    playSoftChime();
+    return tryIndex(idx);
   }
 
   async function dispatchSystemNotification(title, body, tag) {
@@ -10966,11 +11090,11 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
       if (reqPermBtn) reqPermBtn.textContent = "مفعّلة ✓";
     } else if (Notification.permission === "denied") {
       permStatusEl.textContent = inFrame
-        ? "نافذة المعاينة تحجب إشعارات النظام — ستعمل تلقائياً عند الرفع على Netlify"
+        ? "نافذة المعاينة تحجب إشعارات النظام — افتح التطبيق على رابطه المباشر"
         : "الإشعارات محظورة من إعدادات المتصفح — فعّلها من شريط العنوان";
     } else {
       permStatusEl.textContent = inFrame
-        ? "اضغط لتفعيل الإشعارات (إشعارات النظام تعمل على رابط Netlify)"
+        ? "اضغط لتفعيل الإشعارات بعد فتح التطبيق على رابطه المباشر"
         : "الإشعارات غير مفعّلة بعد — اضغط لتفعيلها";
     }
   }
@@ -10998,7 +11122,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   if (openPrayerBtn) openPrayerBtn.addEventListener("click", openNotifModal);
   if (closeBtn && overlay) closeBtn.addEventListener("click", () => overlay.classList.remove("open"));
   if (bClose && banner) bClose.addEventListener("click", () => banner.classList.remove("show"));
-  if (bAct) bAct.addEventListener("click", () => { stopAdhanAudio(); if (banner) banner.classList.remove("show"); });
+  if (bAct) bAct.addEventListener("click", () => { if (adhanNeedsTap) { playAdhanSound(true); return; } stopAdhanAudio(); if (banner) banner.classList.remove("show"); });
 
   if (reqPermBtn) {
     reqPermBtn.addEventListener("click", async () => {
@@ -11007,14 +11131,20 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         const res = await Notification.requestPermission();
         updatePermUI();
         if (res === "granted") showToastMsg("تم تفعيل إشعارات «مِنْهاج» بنجاح ✓");
-        else showToastMsg("تعذّر تفعيل إشعارات النظام هنا — ستعمل على رابط Netlify");
+        else showToastMsg("تعذّر تفعيل إشعارات النظام هنا — افتح التطبيق على رابطه المباشر");
       } catch (e) { showToastMsg("فعّل الإشعارات بعد فتح التطبيق على رابط مستقل"); }
     });
   }
 
   if (adhanToggle) adhanToggle.addEventListener("click", () => {
     prefs.adhanEnabled = !prefs.adhanEnabled; savePrefs(); syncUI();
-    showToastMsg(prefs.adhanEnabled ? "تم تفعيل تنبيه الأذان للصلوات المختارة" : "تم إيقاف تنبيه الأذان");
+    if (prefs.adhanEnabled) {
+      unlockAdhanAudioOnce();
+      scheduleNextPrayerTimer();
+      showToastMsg("تم تفعيل الأذان ✓ (يعمل والتطبيق مفتوح؛ للشاشة المغلقة أضف جدول التقويم بالأسفل)");
+    } else {
+      showToastMsg("تم إيقاف تنبيه الأذان");
+    }
   });
   if (voiceSelect) voiceSelect.addEventListener("change", () => { prefs.voice = voiceSelect.value; savePrefs(); });
   document.querySelectorAll(".adhan-p-chip").forEach((btn) => {
@@ -11025,10 +11155,11 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     });
   });
 
-  if (testAdhanBtn) testAdhanBtn.addEventListener("click", async () => {
-    showLiveBanner("🕌 حان الآن موعد الصلاة (تجربة الأذان)", "حيّ على الصلاة • حيّ على الفلاح", true);
-    await dispatchSystemNotification("مِنْهاج — تجربة تنبيه الأذان", "حان الآن موعد الصلاة • بارك الله في وقتك", "minhaj-adhan-test");
-    playAdhanSound();
+  if (testAdhanBtn) testAdhanBtn.addEventListener("click", () => {
+    showLiveBanner("🕌 حان الآن موعد الصلاة (تجربة الأذان)", "حيّ على الصلاة • حيّ على الفلاح", true, false);
+    // v34: Call playAdhanSound(true) synchronously BEFORE async notification to preserve mobile user-gesture activation
+    playAdhanSound(true);
+    dispatchSystemNotification("مِنْهاج — تجربة تنبيه الأذان", "حان الآن موعد الصلاة • بارك الله في وقتك", "minhaj-adhan-test");
   });
   if (stopAdhanBtn) stopAdhanBtn.addEventListener("click", stopAdhanAudio);
 
@@ -11071,7 +11202,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         const fmtIcs = (dt) => dt.getFullYear() + pad(dt.getMonth() + 1) + pad(dt.getDate()) + "T" + pad(dt.getHours()) + pad(dt.getMinutes()) + "00";
         const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Minhaj//PrayerTimes//AR", "CALSCALE:GREGORIAN"];
         const map = [["Fajr", "fajr"], ["Dhuhr", "dhuhr"], ["Asr", "asr"], ["Maghrib", "maghrib"], ["Isha", "isha"]];
-        for (let day = 0; day < 7; day++) {
+        for (let day = 0; day < 365; day++) {
           const d = new Date(); d.setDate(d.getDate() + day);
           const pt = new window.adhan.PrayerTimes(coords, d, params);
           map.forEach(([key, prop]) => {
@@ -11098,10 +11229,15 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.href = url; a.download = "minhaj-prayers-7days.ics";
+        a.href = url; a.download = "minhaj-prayers-365days.ics";
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
-        showToastMsg("تم تنزيل جدول ٧ أيام — افتحه لإضافته لتقويم هاتفك");
+        prefs.calendarIcsExportedAt = Date.now();
+        prefs.calendarPromptDismissedAt = 0;
+        savePrefs();
+        const calModalEl = document.getElementById("calendarPromptModal");
+        if (calModalEl) calModalEl.classList.remove("open");
+        showToastMsg("تم تنزيل جدول سنة كاملة (٣٦٥ يوماً) — افتحه لإضافته لتقويم هاتفك مرة واحدة ✓");
       } catch (e) { showToastMsg("تعذّر إنشاء ملف التقويم"); }
     });
   }
@@ -11119,18 +11255,22 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         const lng = typeof raw.lng === "number" ? raw.lng : 31.2357;
         const pt = new window.adhan.PrayerTimes(new window.adhan.Coordinates(lat, lng), now, window.adhan.CalculationMethod.Egyptian());
         const map = [["Fajr", "fajr"], ["Dhuhr", "dhuhr"], ["Asr", "asr"], ["Maghrib", "maghrib"], ["Isha", "isha"]];
+        const nowMs = now.getTime();
         for (const [key, prop] of map) {
           if (!prefs.prayers[key]) continue;
           const t = pt[prop];
-          if (t && t.getHours() === hh && t.getMinutes() === mm) {
+          if (!t) continue;
+          const diffMs = nowMs - t.getTime();
+          // v34: 2-minute grace window (0..120s) so mobile timer throttling never skips a prayer
+          if (diffMs >= 0 && diffMs <= 120000) {
             const fireKey = todayStr + "-" + key;
             if (prefs.lastAdhanFiredKey !== fireKey) {
               prefs.lastAdhanFiredKey = fireKey; savePrefs();
               const title = "🕌 حان الآن موعد صلاة " + PRAYER_AR[key];
               const body = "الله أكبر • حان وقت صلاة " + PRAYER_AR[key];
-              showLiveBanner(title, body, true);
+              showLiveBanner(title, body, true, false);
               dispatchSystemNotification(title, body, "minhaj-adhan-" + key);
-              playAdhanSound();
+              playAdhanSound(false);
             }
           }
         }
@@ -11143,15 +11283,104 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
       if (!inQuiet && Date.now() - (prefs.lastDhikrAt || 0) >= intervalMs) {
         prefs.lastDhikrAt = Date.now();
         const txt = pickNextDhikr();
-        showLiveBanner("✨ تذكير بذكر الله", txt, false);
+        showLiveBanner("✨ تذكير بذكر الله", txt, false, false);
         playSoftChime();
         dispatchSystemNotification("مِنْهاج — ألا بذكر الله تطمئن القلوب", txt, "minhaj-dhikr");
       }
     }
   }
 
+  let nextPrayerTimer = null;
+  function scheduleNextPrayerTimer() {
+    clearTimeout(nextPrayerTimer);
+    if (!prefs.adhanEnabled || !window.adhan) return;
+    try {
+      const now = new Date();
+      const raw = JSON.parse(localStorage.getItem("minhaj_super_v2") || "{}");
+      const lat = typeof raw.lat === "number" ? raw.lat : 30.0444;
+      const lng = typeof raw.lng === "number" ? raw.lng : 31.2357;
+      const pt = new window.adhan.PrayerTimes(new window.adhan.Coordinates(lat, lng), now, window.adhan.CalculationMethod.Egyptian());
+      const map = [["Fajr", "fajr"], ["Dhuhr", "dhuhr"], ["Asr", "asr"], ["Maghrib", "maghrib"], ["Isha", "isha"]];
+      let soonestMs = Infinity;
+      for (const [key, prop] of map) {
+        if (!prefs.prayers[key] || !pt[prop]) continue;
+        const delta = pt[prop].getTime() - now.getTime();
+        if (delta > 500 && delta < soonestMs) soonestMs = delta;
+      }
+      if (isFinite(soonestMs) && soonestMs < 18 * 3600 * 1000) {
+        nextPrayerTimer = setTimeout(() => {
+          checkScheduledReminders();
+          scheduleNextPrayerTimer();
+        }, soonestMs + 400);
+      }
+    } catch (_) {}
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      checkScheduledReminders();
+      scheduleNextPrayerTimer();
+    }
+  });
+
   syncUI();
-  setInterval(checkScheduledReminders, 20000);
+  checkScheduledReminders();
+  scheduleNextPrayerTimer();
+  setInterval(checkScheduledReminders, 15000);
+  // v36: First-launch & 350-day annual renewal prompt for 365-day Prayer Calendar (.ics)
+  function maybeShowCalendarPrompt(forceCheck) {
+    const modal = document.getElementById("calendarPromptModal");
+    if (!modal) return false;
+    const titleEl = document.getElementById("calPromptTitle");
+    const bodyEl = document.getElementById("calPromptBody");
+    const ctaBtn = document.getElementById("calPromptInstallBtn");
+    const laterBtn = document.getElementById("calPromptLaterBtn");
+    const now = Date.now();
+    const DAY_MS = 86400000;
+    const exportedAt = Number(prefs.calendarIcsExportedAt || 0);
+    const dismissedAt = Number(prefs.calendarPromptDismissedAt || 0);
+
+    // Snooze for 7 days if user tapped "لاحقاً"
+    if (!forceCheck && dismissedAt > 0 && (now - dismissedAt) < 7 * DAY_MS) return false;
+
+    const isFirstTime = exportedAt === 0;
+    const isNearExpiry = exportedAt > 0 && (now - exportedAt) >= 350 * DAY_MS;
+    if (!isFirstTime && !isNearExpiry) return false;
+
+    if (isNearExpiry) {
+      if (titleEl) titleEl.textContent = "🔄 اقترب انتهاء جدول مواقيت السنة";
+      if (bodyEl) bodyEl.innerHTML = 'مضى قرابة عام على آخر إضافة لمواقيت الصلاة في تقويم هاتفك. جدّد جدول <bdi>٣٦٥</bdi> يوماً جديداً بضغطة واحدة لتستمر التنبيهات طوال العام القادم حتى والشاشة مقفلة.';
+      if (ctaBtn) ctaBtn.textContent = "📅 تجديد مواقيت السنة الآن (٣٦٥ يوماً)";
+      if (laterBtn) laterBtn.textContent = "تذكيري لاحقاً";
+    } else {
+      if (titleEl) titleEl.textContent = "🕌 فعّل تنبيهات الأذان لسنة كاملة";
+      if (bodyEl) bodyEl.innerHTML = 'لتعمل تنبيهات مواقيت الصلاة حتى والتطبيق مغلق والشاشة مقفلة، أضف جدول مواقيت <bdi>٣٦٥</bdi> يوماً إلى تقويم هاتفك بضغطة واحدة — وسنذكّرك تلقائياً بتجديده قبل انتهاء السنة.';
+      if (ctaBtn) ctaBtn.textContent = "📅 تفعيل مواقيت السنة الآن (٣٦٥ يوماً)";
+      if (laterBtn) laterBtn.textContent = "لاحقاً";
+    }
+    modal.classList.add("open");
+    return true;
+  }
+
+  const calInstallBtn = document.getElementById("calPromptInstallBtn");
+  const calLaterBtn = document.getElementById("calPromptLaterBtn");
+  const calCloseBtn = document.getElementById("closeCalPromptBtn");
+  const calModal = document.getElementById("calendarPromptModal");
+  function dismissCalendarPrompt() {
+    prefs.calendarPromptDismissedAt = Date.now();
+    savePrefs();
+    if (calModal) calModal.classList.remove("open");
+  }
+  if (calInstallBtn && exportIcsBtn) {
+    calInstallBtn.addEventListener("click", () => exportIcsBtn.click());
+  }
+  if (calLaterBtn) calLaterBtn.addEventListener("click", dismissCalendarPrompt);
+  if (calCloseBtn) calCloseBtn.addEventListener("click", dismissCalendarPrompt);
+
+  // Show politely after splash screen finishes
+  setTimeout(() => { maybeShowCalendarPrompt(false); }, 1400);
+
+  window.__minhajAdhanDebug = { playAdhanSound, stopAdhanAudio, checkScheduledReminders, scheduleNextPrayerTimer, maybeShowCalendarPrompt, getPrefs: () => prefs, setExportedAt: (ts) => { prefs.calendarIcsExportedAt = ts; prefs.calendarPromptDismissedAt = 0; savePrefs(); } };
 })();
 </script>
 <script>
@@ -11195,7 +11424,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         return;
       }
       const fullSubject = "[مِنْهاج v32 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
-      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v33)";
+      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v36)";
       const mailUrl = "mailto:eslam.esmail.g@gmail.com?subject=" + encodeURIComponent(fullSubject) + "&body=" + encodeURIComponent(fullBody);
       window.location.href = mailUrl;
       if (typeof showToast === "function") showToast("تم فتح تطبيق البريد برسالتك الجاهزة");
@@ -11356,6 +11585,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
 
     // 2) Unified Back-Button Stack covering all 17 overlays/modals + #ayahTapBubble + tabs
     const OVERLAY_CLOSE_MAP = [
+      ["calendarPromptModal", "closeCalPromptBtn"],
       ["wishModal", "closeWishModalBtn"],
       ["searchModal", "closeSearchModalBtn"],
       ["settingsModal", "closeSettingsModalBtn"],
