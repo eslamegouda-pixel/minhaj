@@ -3473,6 +3473,71 @@
       margin-top: 6px !important;
     }
 
+  
+    /* v27: Stable Audio Ruqyah Verse Box */
+    #wirdRuqyahAudioPane .ra-verse-box {
+      min-height: 108px;
+      max-height: 185px;
+      overflow-y: auto;
+      justify-content: flex-start;
+    }
+
+  
+    /* v28: Full-Width Justified About Text + Creator Bio & Dua Request Card */
+    #aboutOverlay .about-story-card {
+      padding: 15px 14px !important;
+      gap: 12px !important;
+    }
+    #aboutOverlay .about-story-card p {
+      text-align: justify !important;
+      text-justify: inter-word !important;
+      text-align-last: right !important;
+      line-height: 1.95 !important;
+      font-size: 0.9rem !important;
+    }
+    #aboutOverlay .app-meta-k {
+      color: rgba(246, 226, 161, 0.78) !important;
+      font-size: 0.72rem !important;
+    }
+    .about-creator-card {
+      padding: 15px 14px !important;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-color: rgba(217, 180, 74, 0.42) !important;
+      background: linear-gradient(160deg, rgba(217, 180, 74, 0.08), rgba(6, 28, 22, 0.92)) !important;
+    }
+    .about-creator-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .about-creator-text {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.95;
+      color: var(--text-primary);
+      text-align: justify;
+      text-justify: inter-word;
+      text-align-last: right;
+    }
+    .about-dua-banner {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(217, 180, 74, 0.11);
+      border: 1px solid rgba(217, 180, 74, 0.34);
+      color: var(--gold-light);
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.85;
+      text-align: justify;
+      text-justify: inter-word;
+      text-align-last: right;
+    }
+
   </style>
 </head>
 <body>
@@ -3691,7 +3756,7 @@
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge">v26 • 1.0</span>
+            <span class="home-about-ver-badge">v28 • 1.0</span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -4317,7 +4382,7 @@
         <div class="app-meta-grid" aria-label="معلومات الإصدار">
           <div class="app-meta-item">
             <span class="app-meta-k">رقم الإصدار</span>
-            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v26)</span>
+            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v28)</span>
           </div>
           <div class="app-meta-item">
             <span class="app-meta-k">سنة الإصدار</span>
@@ -4330,6 +4395,16 @@
           <div class="app-meta-item">
             <span class="app-meta-k">الإهداء والتطوير</span>
             <span class="app-meta-v">إسلام جودة</span>
+          </div>
+        </div>
+
+        <div class="lux-card about-creator-card" aria-label="عن مُنشئ التطبيق والمحتوى">
+          <div class="about-creator-title">✦ عن مُنشئ التطبيق والمحتوى</div>
+          <p class="about-creator-text">
+            فكرة وإعداد وتطوير: <strong style="color:var(--gold-light);">إسلام جودة</strong> — أُنشئ تطبيق <strong style="color:var(--gold-light);">مِنْهاج</strong> خالصاً لوجه الله الكريم كصدقة جارية ومشروع إسلامي مجاني بالكامل لخدمة كتاب الله وسنة نبيه ﷺ، وتيسير تلاوة القرآن الكريم والمحافظة على الأذكار والرقية الشرعية اليومية على كل مسلم في أي وقت وبدون إنترنت.
+          </p>
+          <div class="about-dua-banner">
+            نسألكم الدعاء بظهر الغيب لمُنشئ التطبيق ولوالديه وأهله بأن يتقبّل الله هذا العمل خالصاً لوجهه الكريم، وأن يغفر لنا ويرحمنا ويجعله صدقة جارية نافعة في ميزان الحسنات.
           </div>
         </div>
 
@@ -6179,6 +6254,9 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         if (qOv) { qOv.classList.add("mushaf-audio-session"); qOv.classList.add("mushaf-audio-active"); }
         if (typeof syncMiniAudioPillIcon === "function") syncMiniAudioPillIcon(true);
         quranAudio.src = quranAyahs[idx].audio;
+        if (quranAyahs[idx + 1] && quranAyahs[idx + 1].audio) {
+          try { const pre = new Audio(); pre.preload = "auto"; pre.src = quranAyahs[idx + 1].audio; } catch (e) {}
+        }
         quranAudio.play().catch(() => {
           quranIsPlaying = false;
           document.getElementById("audioPlayBtn").innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
@@ -7425,15 +7503,24 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       const HISN_AUDIO_CDN = "https://cdn.jsdelivr.net/gh/YousefAsalya/Islamic-Pro-azkar-API@main";
       const HISN_AUDIO_FALLBACK = "https://www.hisnmuslim.com/audio/ar/";
 
-      const deckAudio = new Audio();
-      const ruqyahAudio = new Audio();
+      const deckAudioA = new Audio();
+      const deckAudioB = new Audio();
+      deckAudioA.preload = "auto";
+      deckAudioB.preload = "auto";
+      let deckActiveSlot = 0; // 0 -> A, 1 -> B
       let deckAudioPlaying = false;
       let deckAudioContinuous = false;
       let deckAudioQueue = [];
       let deckAudioQIdx = 0;
-      let deckAudioBlobUrl = null;
+      let deckPlayToken = 0;
+      let deckPreloadedIdx = -1;
+      let deckPreloadedSlot = -1;
+      const audioBlobCache = new Map(); // url -> objectURL (reused without re-decoding)
       let hisnIndexPromise = null;
       let quranLookupPromise = null;
+
+      function getDeckActiveAudio() { return deckActiveSlot === 0 ? deckAudioA : deckAudioB; }
+      function getDeckStandbyAudio() { return deckActiveSlot === 0 ? deckAudioB : deckAudioA; }
 
       function cleanUthmaniForUi(str) {
         return String(str || "")
@@ -7481,18 +7568,27 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
 
       async function fetchAudioWithCache(urls, cacheName) {
         const list = Array.isArray(urls) ? urls : [urls];
+        for (const u of list) {
+          if (audioBlobCache.has(u)) return audioBlobCache.get(u);
+        }
         if ("caches" in window) {
           const cache = await caches.open(cacheName);
           for (const u of list) {
             const hit = await cache.match(u);
-            if (hit) return URL.createObjectURL(await hit.blob());
+            if (hit) {
+              const blobUrl = URL.createObjectURL(await hit.blob());
+              audioBlobCache.set(u, blobUrl);
+              return blobUrl;
+            }
           }
           for (const u of list) {
             try {
               const res = await fetch(u);
               if (res && res.ok) {
                 await cache.put(u, res.clone()).catch(() => {});
-                return URL.createObjectURL(await res.blob());
+                const blobUrl = URL.createObjectURL(await res.blob());
+                audioBlobCache.set(u, blobUrl);
+                return blobUrl;
               }
             } catch (e) {}
           }
@@ -7622,20 +7718,50 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       }
 
       function stopDeckAudio() {
-        deckAudio.pause();
+        deckPlayToken++;
+        deckAudioA.pause();
+        deckAudioB.pause();
         deckAudioPlaying = false;
         deckAudioContinuous = false;
         deckAudioQueue = [];
         deckAudioQIdx = 0;
-        if (deckAudioBlobUrl && deckAudioBlobUrl.startsWith("blob:")) {
-          try { URL.revokeObjectURL(deckAudioBlobUrl); } catch (e) {}
-          deckAudioBlobUrl = null;
-        }
+        deckPreloadedIdx = -1;
+        deckPreloadedSlot = -1;
         syncDeckAudioUI("تلاوة قرآنية وأذكار حصن المسلم • تُحفظ بدون نت");
       }
 
-      async function playDeckAudioQueueAt(idx) {
-        if (!deckAudioPlaying || idx >= deckAudioQueue.length) {
+      function preloadDeckNext(nextIdx, token) {
+        if (nextIdx >= deckAudioQueue.length) {
+          // Also warm the next card's first track in continuous mode
+          if (deckAudioContinuous) {
+            const d = DECKS.find((x) => x.id === activeDeckId);
+            const view = d ? getDeckViewList(d) : [];
+            if (activeDeckIdx + 1 < view.length) {
+              resolveDeckItemAudioUrls(view[activeDeckIdx + 1].it).then((res) => {
+                if (token !== deckPlayToken || !res || !res.tracks.length) return;
+                fetchAudioWithCache(res.tracks[0], ADHKAR_AUDIO_CACHE).catch(() => {});
+              }).catch(() => {});
+            }
+          }
+          return;
+        }
+        const standbySlot = deckActiveSlot === 0 ? 1 : 0;
+        const standby = standbySlot === 0 ? deckAudioA : deckAudioB;
+        fetchAudioWithCache(deckAudioQueue[nextIdx], ADHKAR_AUDIO_CACHE).then((src) => {
+          if (token !== deckPlayToken || !deckAudioPlaying) return;
+          standby.src = src;
+          standby.load();
+          deckPreloadedIdx = nextIdx;
+          deckPreloadedSlot = standbySlot;
+        }).catch(() => {});
+        if (nextIdx + 1 < deckAudioQueue.length) {
+          fetchAudioWithCache(deckAudioQueue[nextIdx + 1], ADHKAR_AUDIO_CACHE).catch(() => {});
+        }
+      }
+
+      async function playDeckAudioQueueAt(idx, token) {
+        if (token !== deckPlayToken || !deckAudioPlaying) return;
+        if (idx >= deckAudioQueue.length) {
           if (deckAudioContinuous) {
             const d = DECKS.find((x) => x.id === activeDeckId);
             const view = d ? getDeckViewList(d) : [];
@@ -7650,18 +7776,26 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           return;
         }
         deckAudioQIdx = idx;
-        const urlList = deckAudioQueue[idx];
         try {
-          if (deckAudioBlobUrl && deckAudioBlobUrl.startsWith("blob:")) {
-            try { URL.revokeObjectURL(deckAudioBlobUrl); } catch (e) {}
-            deckAudioBlobUrl = null;
+          if (deckPreloadedIdx === idx && deckPreloadedSlot !== -1) {
+            const oldAudio = getDeckActiveAudio();
+            oldAudio.pause();
+            deckActiveSlot = deckPreloadedSlot;
+            deckPreloadedIdx = -1;
+            deckPreloadedSlot = -1;
+            const curAudio = getDeckActiveAudio();
+            curAudio.currentTime = 0;
+            await curAudio.play();
+          } else {
+            const src = await fetchAudioWithCache(deckAudioQueue[idx], ADHKAR_AUDIO_CACHE);
+            if (token !== deckPlayToken || !deckAudioPlaying) return;
+            const curAudio = getDeckActiveAudio();
+            curAudio.src = src;
+            await curAudio.play();
           }
-          const src = await fetchAudioWithCache(urlList, ADHKAR_AUDIO_CACHE);
-          if (!deckAudioPlaying) return;
-          deckAudioBlobUrl = src;
-          deckAudio.src = src;
-          await deckAudio.play();
+          if (token === deckPlayToken && deckAudioPlaying) preloadDeckNext(idx + 1, token);
         } catch (e) {
+          if (token !== deckPlayToken) return;
           showToast("تعذّر تشغيل الصوت — تأكد من الاتصال بالإنترنت في أول تشغيل");
           stopDeckAudio();
         }
@@ -7670,6 +7804,11 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       async function startDeckAudio(continuous) {
         if (typeof stopQuranAudio === "function") stopQuranAudio();
         if (typeof stopRuqyahAudio === "function") stopRuqyahAudio(false);
+        const myToken = ++deckPlayToken;
+        deckAudioA.pause();
+        deckAudioB.pause();
+        deckPreloadedIdx = -1;
+        deckPreloadedSlot = -1;
         const d = DECKS.find((x) => x.id === activeDeckId);
         if (!d) return;
         const view = getDeckViewList(d);
@@ -7680,7 +7819,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         syncDeckAudioUI("جاري تجهيز الصوت...");
         try {
           const resolved = await resolveDeckItemAudioUrls(entry.it);
-          if (!deckAudioPlaying) return;
+          if (myToken !== deckPlayToken || !deckAudioPlaying) return;
           if (!resolved || !resolved.tracks.length) {
             if (continuous && activeDeckIdx + 1 < view.length) {
               activeDeckIdx++;
@@ -7694,16 +7833,20 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           }
           deckAudioQueue = resolved.tracks;
           syncDeckAudioUI(resolved.kind === "quran" ? "يتلو الآية بصوت القارئ المختار • يُحفظ بدون نت" : "يستمع من تسجيلات حصن المسلم (حمد الدريهم) • يُحفظ بدون نت");
-          playDeckAudioQueueAt(0);
+          playDeckAudioQueueAt(0, myToken);
         } catch (e) {
+          if (myToken !== deckPlayToken) return;
           showToast("تعذّر تحميل الصوت — تأكد من الإنترنت");
           stopDeckAudio();
         }
       }
 
-      deckAudio.addEventListener("ended", () => {
-        if (deckAudioPlaying) playDeckAudioQueueAt(deckAudioQIdx + 1);
-      });
+      function onDeckTrackEnded(slot) {
+        if (!deckAudioPlaying || slot !== deckActiveSlot) return;
+        playDeckAudioQueueAt(deckAudioQIdx + 1, deckPlayToken);
+      }
+      deckAudioA.addEventListener("ended", () => onDeckTrackEnded(0));
+      deckAudioB.addEventListener("ended", () => onDeckTrackEnded(1));
 
       const deckPlayItemBtn = document.getElementById("deckPlayItemBtn");
       const deckPlayAllBtn = document.getElementById("deckPlayAllBtn");
@@ -7720,7 +7863,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         });
       }
 
-      // ===== OFFICIAL AUDIO RUQYAH PACKAGES (100% EMBEDDED QURAN + 16 RECITERS) =====
+      // ===== OFFICIAL GAPLESS DUAL-BUFFER AUDIO RUQYAH (100% EMBEDDED QURAN + 16 RECITERS) =====
       const RUQYAH_AUDIO_PACKAGES = [
         {
           id: "sunnah_ruqyah",
@@ -7756,13 +7899,27 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         }
       ];
 
+      const raPlayerA = new Audio();
+      const raPlayerB = new Audio();
+      raPlayerA.preload = "auto";
+      raPlayerB.preload = "auto";
+      let raActiveSlot = 0; // 0 -> A, 1 -> B
       let raActivePkgId = "sunnah_ruqyah";
       let raTracks = [];
       let raIdx = 0;
       let raRepeatTarget = 1;
       let raRepeatCur = 1;
       let raIsPlaying = false;
-      let raBlobUrl = null;
+      let raPlayToken = 0;
+      let raPreloadedIdx = -1;
+      let raPreloadedSlot = -1;
+      let raPreloadedReciter = "";
+
+      function getRaActivePlayer() { return raActiveSlot === 0 ? raPlayerA : raPlayerB; }
+      function getRaReciter() {
+        const recSel = document.getElementById("raReciterSelect");
+        return (recSel && recSel.value) || (state && state.reciter) || "ar.mahermuaiqly";
+      }
 
       function syncRaPlayBtn() {
         const btn = document.getElementById("raPlayBtn");
@@ -7830,21 +7987,55 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       }
 
       function stopRuqyahAudio(resetIdx = true) {
-        ruqyahAudio.pause();
+        raPlayToken++;
+        raPlayerA.pause();
+        raPlayerB.pause();
         raIsPlaying = false;
+        raPreloadedIdx = -1;
+        raPreloadedSlot = -1;
         if (resetIdx) { raIdx = 0; raRepeatCur = 1; }
-        if (raBlobUrl && raBlobUrl.startsWith("blob:")) {
-          try { URL.revokeObjectURL(raBlobUrl); } catch (e) {}
-          raBlobUrl = null;
-        }
         updateRaDisplay();
       }
 
-      async function playRaTrackAt(idx) {
+      function preloadRaLookahead(fromIdx, token, reciter) {
+        if (!raTracks.length) return;
+        const nextIdx = (fromIdx + 1 < raTracks.length) ? (fromIdx + 1) : (raRepeatCur < raRepeatTarget ? 0 : -1);
+        if (nextIdx >= 0) {
+          const standbySlot = raActiveSlot === 0 ? 1 : 0;
+          const standby = standbySlot === 0 ? raPlayerA : raPlayerB;
+          const nextUrl = getDirectAyahAudioUrl(reciter, raTracks[nextIdx].gid);
+          fetchAudioWithCache([nextUrl], RUQYAH_AUDIO_CACHE).then((src) => {
+            if (token !== raPlayToken || !raIsPlaying) return;
+            standby.src = src;
+            standby.load();
+            raPreloadedIdx = nextIdx;
+            raPreloadedSlot = standbySlot;
+            raPreloadedReciter = reciter;
+          }).catch(() => {});
+        }
+        // Prefetch 3 more upcoming ayahs into CacheStorage in the background for zero-gap continuous flow
+        for (let step = 2; step <= 4; step++) {
+          const k = fromIdx + step;
+          if (k < raTracks.length) {
+            const u = getDirectAyahAudioUrl(reciter, raTracks[k].gid);
+            fetchAudioWithCache([u], RUQYAH_AUDIO_CACHE).catch(() => {});
+          }
+        }
+      }
+
+      async function playRaTrackAt(idx, existingToken) {
         if (typeof stopQuranAudio === "function") stopQuranAudio();
         if (typeof stopDeckAudio === "function") stopDeckAudio();
+        const myToken = (typeof existingToken === "number") ? existingToken : ++raPlayToken;
+        if (typeof existingToken !== "number") {
+          raPlayerA.pause();
+          raPlayerB.pause();
+          raPreloadedIdx = -1;
+          raPreloadedSlot = -1;
+        }
         if (!raTracks.length) {
           const built = await buildRaTracks(raActivePkgId);
+          if (myToken !== raPlayToken) return;
           raTracks = built.tracks;
         }
         if (!raTracks.length) return;
@@ -7862,20 +8053,28 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         raIsPlaying = true;
         updateRaDisplay();
         const cur = raTracks[raIdx];
-        const recSel = document.getElementById("raReciterSelect");
-        const reciter = (recSel && recSel.value) || (state && state.reciter) || "ar.mahermuaiqly";
+        const reciter = getRaReciter();
         const url = getDirectAyahAudioUrl(reciter, cur.gid);
         try {
-          if (raBlobUrl && raBlobUrl.startsWith("blob:")) {
-            try { URL.revokeObjectURL(raBlobUrl); } catch (e) {}
-            raBlobUrl = null;
+          if (raPreloadedIdx === raIdx && raPreloadedSlot !== -1 && raPreloadedReciter === reciter) {
+            const oldP = getRaActivePlayer();
+            oldP.pause();
+            raActiveSlot = raPreloadedSlot;
+            raPreloadedIdx = -1;
+            raPreloadedSlot = -1;
+            const curP = getRaActivePlayer();
+            curP.currentTime = 0;
+            await curP.play();
+          } else {
+            const src = await fetchAudioWithCache([url], RUQYAH_AUDIO_CACHE);
+            if (myToken !== raPlayToken || !raIsPlaying) return;
+            const curP = getRaActivePlayer();
+            curP.src = src;
+            await curP.play();
           }
-          const src = await fetchAudioWithCache([url], RUQYAH_AUDIO_CACHE);
-          if (!raIsPlaying) return;
-          raBlobUrl = src;
-          ruqyahAudio.src = src;
-          await ruqyahAudio.play();
+          if (myToken === raPlayToken && raIsPlaying) preloadRaLookahead(raIdx, myToken, reciter);
         } catch (e) {
+          if (myToken !== raPlayToken) return;
           raIsPlaying = false;
           syncRaPlayBtn();
           showToast("تعذّر تشغيل التلاوة — تأكد من الاتصال بالإنترنت في أول استماع");
@@ -7884,9 +8083,11 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
 
       async function selectRaPackage(pkgId, autoPlay) {
         stopRuqyahAudio(true);
+        const myToken = raPlayToken;
         raActivePkgId = pkgId;
         renderRaPackages();
         const built = await buildRaTracks(pkgId);
+        if (myToken !== raPlayToken) return;
         raTracks = built.tracks;
         raIdx = 0;
         raRepeatCur = 1;
@@ -7894,9 +8095,12 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         if (autoPlay) playRaTrackAt(0);
       }
 
-      ruqyahAudio.addEventListener("ended", () => {
-        if (raIsPlaying) playRaTrackAt(raIdx + 1);
-      });
+      function onRaEnded(slot) {
+        if (!raIsPlaying || slot !== raActiveSlot) return;
+        playRaTrackAt(raIdx + 1, raPlayToken);
+      }
+      raPlayerA.addEventListener("ended", () => onRaEnded(0));
+      raPlayerB.addEventListener("ended", () => onRaEnded(1));
 
       const raPlayBtn = document.getElementById("raPlayBtn");
       const raPrevBtn = document.getElementById("raPrevBtn");
@@ -7907,7 +8111,9 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       if (raPlayBtn) {
         raPlayBtn.addEventListener("click", () => {
           if (raIsPlaying) {
-            ruqyahAudio.pause();
+            raPlayToken++;
+            raPlayerA.pause();
+            raPlayerB.pause();
             raIsPlaying = false;
             syncRaPlayBtn();
           } else {
@@ -7920,6 +8126,8 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       if (raStopBtn) raStopBtn.addEventListener("click", () => stopRuqyahAudio(true));
       if (raReciterSelect) {
         raReciterSelect.addEventListener("change", () => {
+          raPreloadedIdx = -1;
+          raPreloadedSlot = -1;
           if (raIsPlaying) playRaTrackAt(raIdx);
         });
       }
@@ -10070,8 +10278,8 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
         if (typeof showToast === "function") showToast("يرجى كتابة رسالتك أولًا");
         return;
       }
-      const fullSubject = "[مِنْهاج v26 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
-      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v26)";
+      const fullSubject = "[مِنْهاج v28 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
+      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v28)";
       const mailUrl = "mailto:eslam.esmail.g@gmail.com?subject=" + encodeURIComponent(fullSubject) + "&body=" + encodeURIComponent(fullBody);
       window.location.href = mailUrl;
       if (typeof showToast === "function") showToast("تم فتح تطبيق البريد برسالتك الجاهزة");

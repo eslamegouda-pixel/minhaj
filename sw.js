@@ -1,4 +1,4 @@
-const CACHE_NAME = "islamic-pwa-v26";
+const CACHE_NAME = "islamic-pwa-v28";
 const MUSHAF_IMG_CACHE = "minhaj-mushaf-pages-v2";
 const TAFSIR_CACHE = "minhaj-tafsir-v1";
 const MUSHAF_REMOTE_PREFIX = "https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/kfgqpc/hafs-wasat/";
