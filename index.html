@@ -4295,7 +4295,7 @@
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge"><bdi>v39 • 1.0</bdi></span>
+            <span class="home-about-ver-badge"><bdi>v40 • 1.0</bdi></span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -4927,7 +4927,7 @@
         <div class="app-meta-grid" aria-label="معلومات الإصدار">
           <div class="app-meta-item">
             <span class="app-meta-k">رقم الإصدار</span>
-            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v39)</span>
+            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v40)</span>
           </div>
           <div class="app-meta-item">
             <span class="app-meta-k">سنة الإصدار</span>
@@ -6699,8 +6699,8 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         return sheet;
       }
 
-      async function openMushafPage(pageNum, animDir, targetSurahNum) {
-        stopQuranAudio();
+      async function openMushafPage(pageNum, animDir, targetSurahNum, keepAudioSession) {
+        if (!keepAudioSession) stopQuranAudio();
         quranPlayIdx = 0;
         const _ab = document.getElementById("ayahTapBubble");
         if (_ab) _ab.classList.remove("open");
@@ -6808,6 +6808,86 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       }
       window.__minhajStopOtherAudio = stopOtherAudioPlayers;
 
+      // === V40: LOCK-SCREEN MEDIA SESSION API (KEEPS QURAN / RUQYAH / ADHKAR PLAYING WHEN SCREEN LOCKS) ===
+      let __minhajActiveMediaKind = "";
+      function updateMinhajMediaSession(kind, title, artist) {
+        __minhajActiveMediaKind = kind || __minhajActiveMediaKind;
+        if (!("mediaSession" in navigator)) return;
+        try {
+          if (typeof MediaMetadata !== "undefined") {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: title || "تطبيق مِنْهاج",
+              artist: artist || "مشاري راشد العفاسي",
+              album: "مِنْهاج — القرآن والرقية والأذكار",
+              artwork: [
+                { src: "./icon-192.png", sizes: "192x192", type: "image/png" },
+                { src: "./icon-512.png", sizes: "512x512", type: "image/png" }
+              ]
+            });
+          }
+          navigator.mediaSession.playbackState = "playing";
+        } catch (_) {}
+      }
+      function setMinhajMediaPaused() {
+        if (!("mediaSession" in navigator)) return;
+        try { navigator.mediaSession.playbackState = "paused"; } catch (_) {}
+      }
+      if ("mediaSession" in navigator) {
+        try {
+          navigator.mediaSession.setActionHandler("play", () => {
+            if (__minhajActiveMediaKind === "ruqyah") {
+              const b = document.getElementById("raPlayBtn"); if (b) b.click();
+            } else if (__minhajActiveMediaKind === "deck") {
+              const b = document.getElementById("deckPlayAllBtn"); if (b) b.click();
+            } else if (__minhajActiveMediaKind === "quran" || quranAyahs.length) {
+              if (quranAudio.src && quranAudio.paused) {
+                quranAudio.play().then(() => {
+                  quranIsPlaying = true;
+                  updateMinhajMediaSession("quran");
+                }).catch(() => {});
+              } else {
+                playAyahAt(Math.max(0, quranPlayIdx));
+              }
+            }
+          });
+          navigator.mediaSession.setActionHandler("pause", () => {
+            if (__minhajActiveMediaKind === "ruqyah") {
+              const b = document.getElementById("raPlayBtn"); if (b) b.click();
+            } else if (__minhajActiveMediaKind === "deck") {
+              if (typeof window.__minhajStopDeckAudio === "function") window.__minhajStopDeckAudio();
+            } else {
+              quranAudio.pause();
+              quranIsPlaying = false;
+              const btn = document.getElementById("audioPlayBtn");
+              if (btn) btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+              if (typeof syncMiniAudioPillIcon === "function") syncMiniAudioPillIcon(false);
+            }
+            setMinhajMediaPaused();
+          });
+          navigator.mediaSession.setActionHandler("stop", () => {
+            stopOtherAudioPlayers("none");
+            setMinhajMediaPaused();
+          });
+          navigator.mediaSession.setActionHandler("nexttrack", () => {
+            if (__minhajActiveMediaKind === "ruqyah") {
+              const b = document.getElementById("raNextBtn"); if (b) b.click();
+            } else if (__minhajActiveMediaKind === "quran" && quranAyahs.length) {
+              if (quranPlayIdx + 1 < quranAyahs.length) playAyahAt(quranPlayIdx + 1);
+              else if (currentMushafPage < 604) openMushafPage(currentMushafPage + 1, "next", null, true).then(() => playAyahAt(0));
+            }
+          });
+          navigator.mediaSession.setActionHandler("previoustrack", () => {
+            if (__minhajActiveMediaKind === "ruqyah") {
+              const b = document.getElementById("raPrevBtn"); if (b) b.click();
+            } else if (__minhajActiveMediaKind === "quran" && quranPlayIdx > 0) {
+              playAyahAt(quranPlayIdx - 1);
+            }
+          });
+        } catch (_) {}
+      }
+      window.__minhajMediaSession = { update: updateMinhajMediaSession, pause: setMinhajMediaPaused };
+
+
       function playAyahAt(idx) {
         if (!quranAyahs[idx] || !quranAyahs[idx].audio) return;
         stopOtherAudioPlayers("quran");
@@ -6818,6 +6898,9 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         if (statusEl) {
           statusEl.textContent = "يتلو: " + quranAyahs[idx].surahName + " • آية " + toArabicDigits(quranAyahs[idx].num);
         }
+        const recSelEl = document.getElementById("reciterSelect");
+        const recName = (recSelEl && recSelEl.options && recSelEl.selectedIndex >= 0) ? recSelEl.options[recSelEl.selectedIndex].text : "مشاري راشد العفاسي";
+        updateMinhajMediaSession("quran", quranAyahs[idx].surahName + " — آية " + toArabicDigits(quranAyahs[idx].num), recName);
         if (typeof window.__highlightMushafAyahPill === "function") window.__highlightMushafAyahPill(idx);
         if (typeof window.__minhajHighlightPlayingAyah === "function") window.__minhajHighlightPlayingAyah(idx);
         const qOv = document.getElementById("quranOverlay");
@@ -6896,7 +6979,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         }
         quranAyahRepeatDone = 0;
         if (quranPlayIdx + 1 < quranAyahs.length) playAyahAt(quranPlayIdx + 1);
-        else if (currentMushafPage < 604) openMushafPage(currentMushafPage + 1, "next").then(() => playAyahAt(0));
+        else if (currentMushafPage < 604) openMushafPage(currentMushafPage + 1, "next", null, true).then(() => playAyahAt(0));
         else stopQuranAudio();
       });
 
@@ -8227,6 +8310,12 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       const deckAudioB = new Audio();
       deckAudioA.preload = "auto";
       deckAudioB.preload = "auto";
+      [deckAudioA, deckAudioB].forEach((pl) => {
+        pl.addEventListener("play", () => {
+          const tEl = document.getElementById("deckOverlayTitle");
+          updateMinhajMediaSession("deck", (tEl && tEl.textContent) || "الأذكار الصوتية", "تطبيق مِنْهاج");
+        });
+      });
       let deckActiveSlot = 0; // 0 -> A, 1 -> B
       let deckAudioPlaying = false;
       let deckAudioContinuous = false;
@@ -8630,6 +8719,14 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       const raPlayerB = new Audio();
       raPlayerA.preload = "auto";
       raPlayerB.preload = "auto";
+      [raPlayerA, raPlayerB].forEach((pl) => {
+        pl.addEventListener("play", () => {
+          const tEl = document.getElementById("raNowPlayingTitle");
+          const rSel = document.getElementById("raReciterSelect");
+          const rName = (rSel && rSel.options && rSel.selectedIndex >= 0) ? rSel.options[rSel.selectedIndex].text : "مشاري راشد العفاسي";
+          updateMinhajMediaSession("ruqyah", (tEl && tEl.textContent) || "الرقية الشرعية الصوتية", rName);
+        });
+      });
       let raActiveSlot = 0; // 0 -> A, 1 -> B
       let raActivePkgId = "sunnah_ruqyah";
       let raTracks = [];
@@ -11307,7 +11404,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         return;
       }
       const fullSubject = "[مِنْهاج v32 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
-      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v39)";
+      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v40)";
       const mailUrl = "mailto:eslam.esmail.g@gmail.com?subject=" + encodeURIComponent(fullSubject) + "&body=" + encodeURIComponent(fullBody);
       window.location.href = mailUrl;
       if (typeof showToast === "function") showToast("تم فتح تطبيق البريد برسالتك الجاهزة");
