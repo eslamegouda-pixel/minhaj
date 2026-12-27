@@ -1,8 +1,9 @@
-const CACHE_NAME = "islamic-pwa-v52";
+const CACHE_NAME = "islamic-pwa-v53";
 const MUSHAF_IMG_CACHE = "minhaj-mushaf-pages-v2";
 const TAFSIR_CACHE = "minhaj-tafsir-v1";
 const AUDIO_CACHE = "minhaj-quran-audio-v1";
 const MUSHAF_REMOTE_PREFIX = "https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/kfgqpc/hafs-wasat/";
+const MUSHAF_PINNED_FALLBACK = "https://raw.githubusercontent.com/QuranHub/quran-pages-images/9661ebc/kfgqpc/hafs-wasat/";
 const MUSHAF_CDN_PREFIX = "https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@9661ebc/kfgqpc/hafs-wasat/";
 
 function getMushafPageFile(url) {
@@ -15,8 +16,8 @@ function fetchMushafWithFallback(pageFile, cacheMode) {
   const opts = cacheMode ? { cache: cacheMode } : undefined;
   return fetch(MUSHAF_CDN_PREFIX + pageFile, opts).then((res) => {
     if (res && res.ok) return res;
-    return fetch(MUSHAF_REMOTE_PREFIX + pageFile, opts);
-  }).catch(() => fetch(MUSHAF_REMOTE_PREFIX + pageFile, opts));
+    return fetch(MUSHAF_PINNED_FALLBACK + pageFile, opts);
+  }).catch(() => fetch(MUSHAF_PINNED_FALLBACK + pageFile, opts));
 }
 
 const APP_SHELL = [
