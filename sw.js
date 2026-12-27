@@ -1,6 +1,7 @@
-const CACHE_NAME = "islamic-pwa-v42";
+const CACHE_NAME = "islamic-pwa-v46";
 const MUSHAF_IMG_CACHE = "minhaj-mushaf-pages-v2";
 const TAFSIR_CACHE = "minhaj-tafsir-v1";
+const AUDIO_CACHE = "minhaj-quran-audio-v1";
 const MUSHAF_REMOTE_PREFIX = "https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/kfgqpc/hafs-wasat/";
 const MUSHAF_CDN_PREFIX = "https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@9661ebc/kfgqpc/hafs-wasat/";
 
@@ -66,7 +67,7 @@ self.addEventListener("message", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  const keep = new Set([CACHE_NAME, MUSHAF_IMG_CACHE, TAFSIR_CACHE, "minhaj-adhkar-audio-v1", "minhaj-ruqyah-audio-v1"]);
+  const keep = new Set([CACHE_NAME, MUSHAF_IMG_CACHE, TAFSIR_CACHE, AUDIO_CACHE, "minhaj-adhkar-audio-v1", "minhaj-ruqyah-audio-v1"]);
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k)))
@@ -79,6 +80,29 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = req.url;
+
+  if (url.includes("everyayah.com/data/") || url.includes("cdn.islamic.network/quran/audio/")) {
+    event.respondWith(
+      caches.open(AUDIO_CACHE).then((c) =>
+        c.match(req).then((hit) =>
+          hit || fetch(req).then((r) => {
+            if (r && r.ok) {
+              c.put(req, r.clone()).then(() =>
+                c.keys().then((keys) => {
+                  if (keys.length > 180) {
+                    const excess = keys.slice(0, keys.length - 180);
+                    return Promise.all(excess.map((k) => c.delete(k)));
+                  }
+                })
+              ).catch(() => {});
+            }
+            return r;
+          })
+        )
+      )
+    );
+    return;
+  }
 
   const mushafFile = getMushafPageFile(url);
   if (mushafFile) {
