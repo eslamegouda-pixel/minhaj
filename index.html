@@ -3408,7 +3408,72 @@
     .live-reminder-banner.show {
       transform: translate(-50%, 0); opacity: 1; pointer-events: auto;
     }
-</style>
+
+    /* v25: Fix 2x2 Sub-Tab Grid + Floating Mini Audio Pill Above Bottom Nav + Auto-Fit Deck Card */
+    .seg-bar.wird-sub-4 {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 6px !important;
+    }
+    .seg-bar.wird-sub-4 .seg-btn {
+      padding: 8px 6px !important;
+      font-size: 0.78rem !important;
+      white-space: nowrap;
+    }
+    #mushafMiniAudioPill.mushaf-mini-audio-pill {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 66px);
+      transform: translateX(-50%);
+      z-index: 95;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(6, 28, 22, 0.94);
+      border: 1.5px solid rgba(217, 180, 74, 0.72);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.62), 0 0 18px rgba(217, 180, 74, 0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    #quranOverlay.open.mushaf-wide-mode.mushaf-audio-session #mushafMiniAudioPill {
+      display: inline-flex !important;
+    }
+    /* Slimmer Deck Audio Bar & Auto-Fit Manuscript Card */
+    #deckOverlay .deck-audio-bar {
+      margin: 0 0 8px !important;
+      padding: 5px 8px !important;
+      gap: 6px !important;
+    }
+    #deckOverlay .deck-audio-btn {
+      padding: 5px 11px !important;
+      font-size: 0.72rem !important;
+    }
+    #deckOverlay .deck-audio-status {
+      display: none;
+      font-size: 0.64rem !important;
+      margin-top: 2px;
+    }
+    #deckOverlay .deck-audio-bar.audio-live .deck-audio-status {
+      display: block;
+    }
+    #deckOverlay .manuscript-box {
+      padding: 10px 14px !important;
+    }
+    #deckOverlay #deckItemTitle {
+      margin-bottom: 6px !important;
+    }
+    #deckOverlay .deck-fadl-line {
+      margin-top: 6px !important;
+      font-size: 0.72rem !important;
+      line-height: 1.45 !important;
+    }
+    #deckOverlay .ref-toggle-wrap {
+      margin-top: 6px !important;
+    }
+
+  </style>
 </head>
 <body>
   <div class="app-frame" id="appFrame">
@@ -3626,7 +3691,7 @@
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge">v24 • 1.0</span>
+            <span class="home-about-ver-badge">v25 • 1.0</span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -4252,7 +4317,7 @@
         <div class="app-meta-grid" aria-label="معلومات الإصدار">
           <div class="app-meta-item">
             <span class="app-meta-k">رقم الإصدار</span>
-            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v24)</span>
+            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v25)</span>
           </div>
           <div class="app-meta-item">
             <span class="app-meta-k">سنة الإصدار</span>
@@ -5233,134 +5298,142 @@
   },
   {
     "id": "personal_dua",
-    "title": "دعاء خاص (ورد إسلام جودة)",
+    "title": "رقية شرعية ( اسلام )",
     "cat": "ruqyah",
-    "timeHint": "دعاء شخصي عام ومأثور • ٢٥ فقرة",
+    "timeHint": "ورد خاص مضاف • ١٦ فقرة",
     "items": [
       {
         "title": "الرقية والتحصين",
         "target": 3,
-        "text": "بِسْمِ اللهِ الخَالِقِ الأَكْبَرِ، وَهُوَ حِرْزٌ مَانِعٌ مِمَّا يُخَافُ وَيُحْذَرُ"
+        "text": "بسم الله الخالق الأكبر وهو حفظ المانع من مما يخاف ويحذر"
       },
       {
         "title": "الرقية والتحصين",
         "target": 3,
-        "text": "لَا قُدْرَةَ لِمَخْلُوقٍ مَعَ قُدْرَةِ الخَالِقِ"
+        "text": "لا قدرة لمخلوق معه قدرة الخالق"
       },
       {
         "title": "الرقية والتحصين",
         "target": 1,
-        "text": "لَجَمَ كُلَّ مَا نَرَاهُ بِلِجَامِ القُدْرَةِ، لَا يَتَكَلَّمُ فِيهِ إِلَّا بِخَيْرٍ أَوْ يَصْمُتُوا"
+        "text": "لجم كل ما نراه بلزام القدره لا يتكلم فيه الا بخير او يصمتوا"
       },
       {
         "title": "الرقية والتحصين",
         "target": 1,
-        "text": "﴿حم عسق﴾ حِمَايَتُهُ مِمَّا يَخَافُ، ﴿كهيعص﴾ كِفَايَتُهُ"
-      },
-      {
-        "title": "الرقية والتحصين",
-        "target": 3,
-        "text": "﴿فَسَيَكْفِيكَهُمُ اللَّهُ وَهُوَ السَّمِيعُ العَلِيمُ﴾"
+        "text": "(ح م ع س ق ) حمايته مما يخاف (ك ه ي ع ص) كفايته"
       },
       {
         "title": "الرقية والتحصين",
         "target": 3,
-        "text": "وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ العَظِيمِ العَظِيمِ"
-      },
-      {
-        "title": "الرقية والتحصين",
-        "target": 1,
-        "text": "اللَّهُمَّ اجْعَلْ تَاجَ العِزِّ وَالكَرَامِ عَلَى رَأْسِهِ،\nوَسَيْفَ الهَيْبَةِ فِي يَدِهِ، وَالقُوَّةَ فِي بَدَنِهِ،\nوَالحَلَاوَةَ فِي فَمِهِ، وَالقَمَرَ المُنِيرَ فِي وَجْهِهِ،\nاللَّهُمَّ يَا رَبَّنَا اجْعَلْ تَاجَ العِزِّ وَالكَرَامِ عَلَى رَأْسِهِ"
+        "text": "فسيكفيكهم الله وهو السميع العليم"
       },
       {
         "title": "الرقية والتحصين",
         "target": 3,
-        "text": "سُبْحَانَكَ يَا خَلَّاقُ يَا عَلِيمُ"
+        "text": "ولا حول ولا قوة إلا بالله العظيم العظيم"
       },
       {
         "title": "الرقية والتحصين",
         "target": 1,
-        "text": "وَالحَلَاوَةَ فِي فَمِهِ، وَالقَمَرَ المُنِيرَ فِي وَجْهِهِ،\nاللَّهُمَّ يَا رَبَّنَا اجْعَلْ يَا رَبِّي تَاجَ العِزِّ وَالكَرَامِ عَلَى رَأْسِهِ،\nوَسَيْفَ الهَيْبَةِ فِي يَدِهِ، وَالقُوَّةَ فِي بَدَنِهِ،\nوَالحَلَاوَةَ فِي فَمِهِ، وَالقَمَرَ المُنِيرَ فِي وَجْهِهِ"
-      },
-      {
-        "title": "الرقية والتحصين",
-        "target": 1,
-        "text": "اللَّهُمَّ يَا رَبَّنَا احْرُسْهُ بِعَيْنِكَ الَّتِي لَا تَنَامُ،\nاللَّهُمَّ يَا رَبَّنَا احْرُسْهُ مِنْ شَيَاطِينِ الإِنْسِ وَالجِنِّ بِعَيْنِكَ الَّتِي لَا تَنَامُ،\nاللَّهُمَّ يَا رَبَّنَا احْرُسْهُ بِعَيْنِكَ الَّتِي لَا تَنَامُ مِنْ شَيَاطِينِ الإِنْسِ وَالجِنِّ بِعَيْنِكَ الَّتِي لَا تَنَامُ"
+        "text": "اللهم اجعل تاج العز والكرام على رأسه\nوسيف الهيبة في يده والقوة في بدنه\nوالحلاوة في فمه والقمر المنير في وجهه\nاللهم يا ربنا اجعل تاج العز والكرام على رأسه"
       },
       {
         "title": "الرقية والتحصين",
         "target": 3,
-        "text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\nبِسْمِ اللهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلَا فِي السَّمَاءِ، فَسَيَكْفِيكَهُمُ اللَّهُ وَهُوَ السَّمِيعُ العَلِيمُ"
+        "text": "سبحانك يا خلاق يا عليم"
+      },
+      {
+        "title": "الرقية والتحصين",
+        "target": 1,
+        "text": "والحلاوة في فمه والقمر المنير في وجهه\nاللهم يا ربنا اجعل يا ربي تاج العز والكرام على رأسه وسيف الهيبة في يده والقوة في بدنه\nوالحلاوة في فمه والقمر المنير في وجهه"
+      },
+      {
+        "title": "الرقية والتحصين",
+        "target": 1,
+        "text": "اللهم يا ربنا احرسه بعينك التي لا تنام\nاللهم يا ربنا احرسه من شياطين الانس والجن بعينك التي لا تنام\nاللهم يا ربنا احرسه بعينك التي لا تنام من شياطين الانس والجن بعينك التي لا تنام"
       },
       {
         "title": "الرقية والتحصين",
         "target": 3,
-        "text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\nاللَّهُمَّ يَا رَبَّنَا إِنَّنَا لَا نَسْأَلُكَ رَدَّ القَضَاءِ بَلْ نَسْأَلُكَ اللُّطْفَ فِيهِ"
+        "text": "بسم الله الرحمن الرحيم\nبسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء فسيكفيكهم الله وهو السميع العليم"
       },
       {
         "title": "الرقية والتحصين",
         "target": 3,
-        "text": "بِحَقِّ حَبِيبِكَ مُحَمَّدٍ بِقَدْرِ حُبِّكَ فِيهِ، فَرِّجْ عَنْهُ مَا هُوَ فِيهِ"
+        "text": "بسم الله الرحمن الرحيم\nاللهم يا ربنا إننا لا نسألك رد القضاء بل نسألك اللطف فيه"
       },
       {
         "title": "الرقية والتحصين",
         "target": 3,
-        "text": "بِحَقِّ الحَسَنِ وَأَخِيهِ، وَجَدِّهِ وَأَبِيهِ، وَالقُرْآنِ وَمَا فِيهِ"
+        "text": "بحق حبيبك محمد بقدر حبك فيه فرج عنه ما هو فيه"
       },
       {
         "title": "الرقية والتحصين",
-        "target": 1,
-        "text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\n﴿إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا﴾\nحَتَّى تَنَالُوا جَنَّةً وَنَعِيمًا، اللهُ يَجْزِي مَنْ يُصَلِّي مَرَّةً عَشْرًا وَيُسْكِنُهُ فِي النَّعِيمِ مُقِيمًا،\nصَدَقَ اللهُ العَظِيمُ وَالحَمْدُ لِلَّهِ رَبِّ العَالَمِينَ"
-      },
-      {
-        "title": "الرقية والتحصين",
-        "target": 1,
-        "text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\n﴿سُبْحَانَ رَبِّكَ رَبِّ العِزَّةِ عَمَّا يَصِفُونَ  وَسَلَامٌ عَلَى المُرْسَلِينَ  وَالحَمْدُ لِلَّهِ رَبِّ العَالَمِينَ﴾\nوَآخِرُ دَعْوَانَا أَنِ الحَمْدُ لِلَّهِ رَبِّ العَالَمِينَ"
-      },
-      {
-        "title": "الدعاء الجامع",
-        "target": 1,
-        "text": "اللَّهُمَّ يَا سَامِعَ الصَّوْتِ، وَيَا سَابِقَ الفَوْتِ، وَيَا كَاسِيَ العِظَامِ لَحْمًا بَعْدَ المَوْتِ، وَيَا مَنْ أَجَابَ نُوحًا حِينَ نَادَاهُ، وَكَشَفَ الضُّرَّ عَنْ أَيُّوبَ فِي بَلْوَاهُ، وَسَمِعَ يَعْقُوبَ فِي شَكْوَاهُ، وَرَدَّ إِلَيْهِ يُوسُفَ وَأَخَاهُ، وَبِرَحْمَتِهِ ارْتَدَّ بَصِيرًا وَأَعَادَ النُّورَ إِلَى عَيْنَاهُ، لَيْسَ بِعَزِيزٍ عَلَيْكَ وَلَيْسَ بِعَسِيرٍ عَلَيْكَ أَنْ تَرْزُقَنِي {{WISH}}، سُبْحَانَكَ لَا إِلهَ إِلَّا أَنْتَ يَا ذَا الجَلَالِ وَالإِكْرَامِ، يَا رَبِّ، يَا رَبِّ، يَا رَبِّ."
-      },
-      {
-        "title": "الدعاء الجامع",
-        "target": 1,
-        "text": "يَا مَنْ نَجَّيْتَ مُحَمَّدًا صَلَّى اللهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ حِينَ نَسَجَتْ عَلَى الغَارِ خُيُوطُ العَنْكَبُوتِ، وَأَمَّنْتَ يُونُسَ فِي بَطْنِ الحُوتِ، وَحَفِظْتَ مُوسَى فِي اليَمِّ وَالتَّابُوتِ، لَيْسَ بِعَسِيرٍ عَلَيْكَ أَنْ تَرْزُقَنِي {{WISH}}، سُبْحَانَكَ لَا إِلهَ إِلَّا أَنْتَ يَا ذَا الجَلَالِ وَالإِكْرَامِ، يَا رَبِّ، يَا رَبِّ، يَا رَبِّ."
-      },
-      {
-        "title": "الدعاء الجامع",
-        "target": 1,
-        "text": "يَا خَالِقَ السَّمَاوَاتِ وَالأَرْضِ، وَاللَّيْلِ وَالنَّهَارِ، وَالشَّمْسِ وَالقَمَرِ، وَالنُّجُومِ وَالكَوَاكِبِ، وَالشَّجَرِ وَالدَّوَابِّ، وَالمَاءِ وَالتُّرَابِ، وَكُلِّ شَيْءٍ، وَعَلَّمْتَ الإِنْسَانَ مَا لَمْ يَعْلَمْ، وَرَفَعْتَ السَّمَاوَاتِ بِغَيْرِ عَمَدٍ نَرَاهَا، لَيْسَ بِعَسِيرٍ عَلَيْكَ وَلَيْسَ بِعَزِيزٍ عَلَيْكَ أَنْ تَرْزُقَنِي {{WISH}}، سُبْحَانَكَ لَا إِلهَ إِلَّا أَنْتَ يَا ذَا الجَلَالِ وَالإِكْرَامِ، يَا رَبِّ، يَا رَبِّ، يَا رَبِّ."
-      },
-      {
-        "title": "الدعاء الجامع",
-        "target": 1,
-        "text": "اللَّهُمَّ إِنِّي عَبْدُكَ الذَّلِيلُ الفَقِيرُ المِسْكِينُ، سَجَدْتُ لِوَجْهِكَ العَظِيمِ ابْتِهَالًا وَتَضَرُّعًا وَرَجَاءً، بِضَعْفِي وَعَجْزِي وَقِلَّةِ حِيلَتِي وَهَوَانِي عَلَى النَّاسِ، وَيَقِينًا وَاعْتِرَافًا وَتَصْدِيقًا بِأَنَّكَ أَنْتَ اللهُ وَحْدَكَ لَا شَرِيكَ لَكَ، لَكَ المُلْكُ وَلَكَ الحَمْدُ، بِيَدِكَ الخَيْرُ كُلُّهُ، وَأَنْتَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ."
-      },
-      {
-        "title": "الدعاء الجامع",
-        "target": 1,
-        "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنَّكَ أَنْتَ اللهُ الأَحَدُ الصَّمَدُ، الَّذِي لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ، وَلَمْ يَتَّخِذْ صَاحِبَةً وَلَا وَلَدًا، وَأَسْأَلُكَ اللَّهُمَّ بِاسْمِكَ الأَعْظَمِ الَّذِي إِذَا سُئِلْتَ بِهِ أَعْطَيْتَ، وَإِذَا دُعِيتَ بِهِ أَجَبْتَ، وَإِذَا اسْتُرْحِمْتَ بِهِ رَحِمْتَ، وَإِذَا اسْتُفْرِجْتَ بِهِ فَرَّجْتَ، يَا أَرْحَمَ الرَّاحِمِينَ، يَا مَالِكَ يَوْمِ الدِّينِ، إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ، ارْزُقْنِي {{WISH}}، سُبْحَانَكَ لَا إِلهَ إِلَّا أَنْتَ يَا ذَا الجَلَالِ وَالإِكْرَامِ."
-      },
-      {
-        "title": "الدعاء الجامع",
-        "target": 1,
-        "text": "اللَّهُمَّ يَا ذَا العِزَّةِ وَالجَبَرُوتِ، يَا مَالِكَ المُلْكِ وَالمَلَكُوتِ، أَسْأَلُكَ اللَّهُمَّ بِكُلِّ اسْمٍ هُوَ لَكَ سَمَّيْتَ بِهِ نَفْسَكَ، أَوِ اسْتَأْثَرْتَ بِهِ فِي عِلْمِ الغَيْبِ عِنْدَكَ، أَوْ عَلَّمْتَهُ أَحَدًا مِنْ خَلْقِكَ، أَنْ تَرْزُقَنِي {{WISH}}، سُبْحَانَكَ لَا إِلهَ إِلَّا أَنْتَ يَا ذَا الجَلَالِ وَالإِكْرَامِ، يَا رَبِّ، يَا رَبِّ، يَا رَبِّ."
-      },
-      {
-        "title": "الدعاء الجامع",
-        "target": 1,
-        "text": "يَا مَالِكَ المُلْكِ، يَا مَالِكَ المُلْكِ، يَا مَنْ تُؤْتِي المُلْكَ مَنْ تَشَاءُ، وَتَنْزِعُ المُلْكَ مِمَّنْ تَشَاءُ، وَتُعِزُّ مَنْ تَشَاءُ بِغَيْرِ حِسَابٍ، لَيْسَ بِعَسِيرٍ عَلَيْكَ وَلَيْسَ بِعَزِيزٍ عَلَيْكَ أَنْ {{WISH}}، سُبْحَانَكَ لَا إِلهَ إِلَّا أَنْتَ يَا ذَا الجَلَالِ وَالإِكْرَامِ."
-      },
-      {
-        "title": "الدعاء الجامع",
-        "target": 1,
-        "text": "اللَّهُمَّ إِنَّكَ قُلْتَ وَقَوْلُكَ الحَقُّ: ﴿ادْعُونِي أَسْتَجِبْ لَكُمْ﴾، اللَّهُمَّ إِنَّا دَعَوْنَاكَ كَمَا أَمَرْتَنَا فَاسْتَجِبْ لَنَا كَمَا وَعَدْتَنَا، يَا أَكْرَمَ مَنْ سُئِلَ وَيَا أَجْوَدَ مَنْ أَعْطَى، وَحَسْبُنَا اللهُ وَنِعْمَ الوَكِيلُ.\nاللَّهُمَّ أَصْلِحْ حَالَنَا، وَاجْبُرْ بِخَاطِرِنَا، وَفُكَّ كَرْبَنَا، وَأَرِحْ بَالَنَا، اللَّهُمَّ حَقِّقْ لَنَا كُلَّ مَا نَتَمَنَّاهُ وَكُلَّ مَا فِي قُلُوبِنَا، وَاقْضِ حَوَائِجَنَا، وَارْزُقْنَا ضِعْفَ مَا نَتَمَنَّاهُ، وَأَدْخِلْنَا جَنَّتَكَ، وَاجْعَلْ أُمَّهَاتِنَا وَآبَاءَنَا مِنَ الفَائِزِينَ."
-      },
-      {
-        "title": "سورة الفاتحة",
         "target": 3,
-        "text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ﴿١﴾\nالحَمْدُ لِلَّهِ رَبِّ العَالَمِينَ ﴿٢﴾ الرَّحْمَنِ الرَّحِيمِ ﴿٣﴾\nمَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾\nاهْدِنَا الصِّرَاطَ المُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ المَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾"
+        "text": "بحق الحسن وأخيه وجده وأبيه والقرآن ما فيه"
+      },
+      {
+        "title": "الصلاة على النبي ﷺ",
+        "target": 1,
+        "text": "بسم الله الرحمن الرحيم\nإن الله وملائكته يصلون على النبي\nيا أيها الذين آمنوا صلوا عليه وسلموا تسليما حتى تنالوا جنة ونعيما\nالله يجذي من يصلي مرة عشرة ويسكن في النعيم وقيما\nصدق الله العظيم والحمد لله رب العالمين"
+      },
+      {
+        "title": "ختام الدعاء",
+        "target": 1,
+        "text": "بسم الله الرحمن الرحيم\nسبحان ربك رب العزة عما يصفون وسلام على المرسلين\nوآخر دعوانا الحمد لله رب العالمين"
+      }
+    ]
+  },
+  {
+    "id": "personal_hawaij",
+    "title": "دعاء قضاء الحوائج",
+    "cat": "ruqyah",
+    "timeHint": "دعاء خاص مضاف • ٩ فقرات",
+    "items": [
+      {
+        "title": "دعاء قضاء الحوائج (١)",
+        "target": 1,
+        "text": "اللهم ياسامع الصوت وياسابق الفوت وياكاسي العظام لحما بعد الموت ويامن اجاب نوح حين ناداه وكشف الضر عن ايوب في بلواه وسمع يعقوب في شكواه ورد إلية يوسف وأخاه وبرحمته ارتد بصيرا واعاد النور الى عيناه وليس بعزيز عليك وليس بعسير عليك ان ترزقني [WISH]، سبحانك لااله الا انت ياذا الجلال والاكرام يارب يارب يارب"
+      },
+      {
+        "title": "دعاء قضاء الحوائج (٢)",
+        "target": 1,
+        "text": "يامن نجيت محمد صلى الله عليه واله وسلم حين نسجت على الغار خيوط العنكبوت وأمنت يونس في بطن الحوت وحفظت موسى في اليم والتابوت ليس بعسير عليك ان ترزقني [WISH]، سبحانك لااله الا انت ياذا الجلال والاكرام يارب يارب يارب"
+      },
+      {
+        "title": "دعاء قضاء الحوائج (٣)",
+        "target": 1,
+        "text": "ياخالق السماوات والارض والليل والنهار والشمس والقمر والنجوم والكواكب والشجر والدواب والماء والتراب وكل شئ وعلمت الانسان مالم يعلم ورفعت السماوات بغير عمد نراه ليس بعسير عليك وليس بعزيز عليك ان ترزقني [WISH]، سبحانك لااله الا انت ياذا الجلال والاكرام يارب يارب يارب"
+      },
+      {
+        "title": "دعاء قضاء الحوائج (٤)",
+        "target": 1,
+        "text": "اللهم اني عبدك الذليل الفقير المسكين سجدت لوجهك العظيم ابتهالا وتضرعا ورجاء وضعفي وعجزي وقلة حيلتي وهواني على الناس ويقينا واعترافا وتصديقا بأنك انت الله وحدك لا شريك لك لك الملك ولك الحمد بيدك الخير كله وانت على كل شئ قدير"
+      },
+      {
+        "title": "دعاء قضاء الحوائج (٥)",
+        "target": 1,
+        "text": "اللهم اني اسئلك بأنك انت الله الاحد الصمد الذي لم يلد ولم يولد ولم يكن له كفوا احد ولم يتخذ صاحبة ولا ولد واسألك اللهم باسمك الاعظم الذي اذا سئلت به اعطيت وأذا دعيت به اجبت واذا استرحمت به رحمت واذا استفرجت به فرجت ياارحم الراحمين يامالك يوم الدين اياك نعبد واياك نستعين ارزقني [WISH]، سبحانك لااله الا انت ياذا الجلال والاكرام"
+      },
+      {
+        "title": "دعاء قضاء الحوائج (٦)",
+        "target": 1,
+        "text": "اللهم ياذا العزة والجبروت يامالك الملك والملكوت اسالك اللهم بكل اسم هو لك سميت به نفسك او استاثرت به في علم الغيب عندك او علمته احد من خلقك ان ترزقني [WISH]، سبحانك لااله الا انت ياذا الجلال والاكرام يارب يارب يارب"
+      },
+      {
+        "title": "دعاء قضاء الحوائج (٧)",
+        "target": 1,
+        "text": "يامالك الملك يامالك الملك يامن تؤتي الملك من تشاء وتنزع الملك ممن تشاء وتعز من تشاء بغير حساب ليس بعسير عليك وليس بعزيز عليك ان [WISH]، سبحانك لااله الا انت ياذا الجلال، اللهم انك قلت وقولك الحق ادعوني استجب لكم اللهم انا دعوناك كما امرتنا فاستجب لنا كما وعدتنا يااكرم من سئل وياأجود من اعطى وحسبنا الله ونعم الوكيل"
+      },
+      {
+        "title": "قراءة سورة الفاتحة (بنية قضاء الحاجة)",
+        "target": 3,
+        "text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ (١)\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ (٢) الرَّحْمَنِ الرَّحِيمِ (٣) مَالِكِ يَوْمِ الدِّينِ (٤) إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ (٥) اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ (٦) صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ (٧)"
+      },
+      {
+        "title": "ختام الدعاء",
+        "target": 1,
+        "text": "اللهم اصلح حالنا وحال من ارسل هذا الدعاء واجبر بخاطرنا وخاطره وفك كربنا وكربه واريح بالنا وباله اللهم حقق لنا وله كل ما نتمناه وكل ما في قلبنا وقلبه واقضي حوائجنا وحوائجه وارزقنا ضعف ما نتمناه ويتمناه وادخلنا وادخله جنتك واجعل امنا وابينا وامه وابيه من الفائزين بجنتك"
       }
     ]
   }
@@ -5477,31 +5550,33 @@ const ITEM_REFS = {
     "القرآن الكريم — سورة البقرة (آية ٢٠١) • صحيح البخاري (٦٣٨٩): كان أكثر دعاء النبي ﷺ"
   ],
   "personal_dua": [
-    "دعاء مأثور عن بعض الصالحين في التحصين (غير منسوب بلفظه للحديث النبوي — يُدعى به لعموم معناه الطيب)",
-    "دعاء جامع في التوكل وتعظيم قدرة الله (معناه صحيح وموافق لأصل التوكل)",
-    "دعاء مأثور في كفّ الأذى وحفظ اللسان (غير منسوب للحديث النبوي — يُدعى به لعموم معناه)",
-    "مقتبس من فواتح سورتي الشورى ومريم مع دعاء بالحماية والكفاية (دعاء مأثور عن بعض الصالحين)",
-    "القرآن الكريم — سورة البقرة (آية ١٣٧)",
-    "صحيح البخاري (٤٢٠٥) وصحيح مسلم (٢٧٠٤) — «كنزٌ من كنوز الجنة»",
-    "دعاء عام بالعزّ والهيبة والقبول (غير منسوب للحديث النبوي — يُدعى به لعموم الخير)",
-    "تسبيح وثناء ثابت معناه في القرآن الكريم — سورة الحجر (٨٦) ويس (٨١)",
-    "دعاء عام بالقبول والحكمة (غير منسوب للحديث النبوي — يُدعى به لعموم الخير)",
-    "دعاء مأثور بحفظ الله ورعايته (موافق لقوله تعالى: ﴿وَلَا يَئُودُهُ حِفْظُهُمَا﴾ البقرة: ٢٥٥)",
-    "سنن أبي داود (٥٠٨٨) وسنن الترمذي (٣٣٨٨) — حديث صحيح في التحصين صباحًا ومساءً (٣ مرات)",
-    "دعاء جامع في سؤال اللطف في القضاء (معناه حسن ومأثور في أدعية الصالحين)",
-    "دعاء تضرّع وتفريج كرب (يُرجى به الفرج — والأولى في التوسل الدعاء بأسماء الله الحسنى)",
-    "دعاء تضرّع مأثور في بعض الأوراد الشعبية (والأولى الاقتصار على التوسل بالقرآن وأسماء الله الحسنى)",
-    "القرآن الكريم — سورة الأحزاب (آية ٥٦) • وصحيح مسلم (٤٠٨): «من صلى عليّ واحدة صلى الله عليه بها عشرًا»",
-    "القرآن الكريم — سورة الصافات (آيات ١٨٠ – ١٨٢) وسورة يونس (آية ١٠)",
-    "دعاء تضرّع واستجابة بالأنبياء ومعجزات الله في القرآن (موافق لآيات نوح وأيوب ويعقوب عليهم السلام)",
-    "دعاء تضرّع بتفريج الكرب بذكر إنجاء النبي ﷺ ويونس وموسى عليهم السلام",
-    "دعاء جامع بالتوسل بخلق الله وقدرته وعظمته (موافق لآيات التوحيد)",
-    "دعاء تذلّل وخضوع لله تعالى في طلب العفو وتفريج الكرب",
-    "سنن أبي داود (١٤٩٣) وسنن الترمذي (٣٤٧٥) — حديث صحيح: «لقد سأل الله بالاسم الأعظم»",
-    "دعاء جامع بأسماء الله الحسنى وصفاته العلى",
-    "القرآن الكريم — سورة آل عمران (آية ٢٦) مع دعاء بتفريج الهمّ وقضاء الحاجة",
-    "القرآن الكريم — سورة غافر (آية ٦٠): ﴿وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ﴾",
-    "القرآن الكريم — سورة الفاتحة • صحيح البخاري (٢٢٧٦): «وما يدريك أنها رقية»"
+    "ورد خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "ورد خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "ورد خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "ورد خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "ورد خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "ورد خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "ورد خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "ورد خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "ورد خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "ورد خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "ورد خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "ورد خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "ورد خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "ورد خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "ورد خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "ورد خاص مضاف بناءً على طلب المستخدم (إسلام)"
+  ],
+  "personal_hawaij": [
+    "دعاء خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "دعاء خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "دعاء خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "دعاء خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "دعاء خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "دعاء خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "دعاء خاص مضاف بناءً على طلب المستخدم (إسلام)",
+    "القرآن الكريم — سورة الفاتحة (تُقرأ ٣ مرات بنية قضاء الحاجة)",
+    "دعاء خاص مضاف بناءً على طلب المستخدم (إسلام)"
   ]
 };
 
@@ -5580,6 +5655,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
 
       const ADHKAR_IDS = new Set(["adhkar_morning", "adhkar_evening", "adhkar_sleep", "adhkar_prayer", "adhkar_wakeup"]);
       const DECK_ICON_META = {
+        personal_hawaij:{ cls: "ic-emerald",  svg: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 21c4.5-2.5 8-6.2 8-11a4.5 4.5 0 0 0-8-2.8A4.5 4.5 0 0 0 4 10c0 4.8 3.5 8.5 8 11z" fill="rgba(52,211,153,0.22)" stroke="#a7f3d0" stroke-width="1.6" stroke-linejoin="round"/></svg>' },
         personal_dua:   { cls: "ic-gold",     svg: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L12 3z" fill="rgba(217,180,74,0.24)" stroke="#f6e2a1" stroke-width="1.6" stroke-linejoin="round"/></svg>' },
         ruqyah_main:    { cls: "ic-emerald",  svg: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(52,211,153,0.22)" stroke="#a7f3d0" stroke-width="1.8"/><path d="M12 7l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4L12 7z" fill="#f6e2a1" stroke="#f6e2a1" stroke-width="0.6"/></svg>' },
         hasad:          { cls: "ic-sapphire", svg: '<svg viewBox="0 0 24 24" fill="none"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z" fill="rgba(147,197,253,0.2)" stroke="#bfdbfe" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="rgba(246,226,161,0.35)" stroke="#f6e2a1" stroke-width="1.7"/></svg>' },
@@ -6099,6 +6175,9 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           statusEl.textContent = "يتلو: " + quranAyahs[idx].surahName + " • آية " + toArabicDigits(quranAyahs[idx].num);
         }
         if (typeof window.__highlightMushafAyahPill === "function") window.__highlightMushafAyahPill(idx);
+        const qOv = document.getElementById("quranOverlay");
+        if (qOv) { qOv.classList.add("mushaf-audio-session"); qOv.classList.add("mushaf-audio-active"); }
+        if (typeof syncMiniAudioPillIcon === "function") syncMiniAudioPillIcon(true);
         quranAudio.src = quranAyahs[idx].audio;
         quranAudio.play().catch(() => {
           quranIsPlaying = false;
@@ -6113,6 +6192,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         document.getElementById("audioPlayBtn").innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
         const statusEl = document.getElementById("mushafAudioStatus");
         if (statusEl) statusEl.textContent = "اسحب للتقليب • كبّر بإصبعين";
+        if (typeof syncMiniAudioPillIcon === "function") syncMiniAudioPillIcon(false);
       }
 
       quranAudio.addEventListener("ended", () => {
@@ -6657,6 +6737,28 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
 
         const box = document.getElementById("deckManuscriptBox");
         box.classList.remove("deck-slide"); void box.offsetWidth; box.classList.add("deck-slide");
+        autoFitDeckCard();
+      }
+
+      function autoFitDeckCard() {
+        requestAnimationFrame(() => {
+          const scrollArea = document.querySelector("#deckOverlay .deck-middle-scroll");
+          const txtEl = document.getElementById("deckItemText");
+          if (!scrollArea || !txtEl) return;
+          let fs = 1.26;
+          let lh = 1.95;
+          txtEl.style.fontSize = fs + "rem";
+          txtEl.style.lineHeight = String(lh);
+          scrollArea.scrollTop = 0;
+          let guard = 0;
+          while (scrollArea.scrollHeight > scrollArea.clientHeight + 2 && fs > 0.90 && guard < 14) {
+            fs = Math.round((fs - 0.05) * 100) / 100;
+            lh = Math.max(1.56, Math.round((lh - 0.05) * 100) / 100);
+            txtEl.style.fontSize = fs + "rem";
+            txtEl.style.lineHeight = String(lh);
+            guard++;
+          }
+        });
       }
 
       function tapDeck() {
@@ -7263,6 +7365,44 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       document.getElementById("audioPrevBtn").addEventListener("click", () => playAyahAt(Math.max(0, quranPlayIdx - 1)));
       document.getElementById("audioNextBtn").addEventListener("click", () => playAyahAt(Math.min(quranAyahs.length - 1, quranPlayIdx + 1)));
 
+      // v25: Floating Mini Audio Pill wired directly inside main IIFE scope (100% synced with quranAudio)
+      function syncMiniAudioPillIcon(playing) {
+        const mp = document.getElementById("miniAudioPlayBtn");
+        if (!mp) return;
+        mp.innerHTML = playing
+          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
+          : '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+      }
+      syncMiniAudioPillIcon(false);
+      quranAudio.addEventListener("play", () => {
+        const qOv = document.getElementById("quranOverlay");
+        if (qOv) { qOv.classList.add("mushaf-audio-session"); qOv.classList.add("mushaf-audio-active"); }
+        syncMiniAudioPillIcon(true);
+      });
+      quranAudio.addEventListener("pause", () => syncMiniAudioPillIcon(false));
+      quranAudio.addEventListener("ended", () => syncMiniAudioPillIcon(false));
+      const v25MiniPrev = document.getElementById("miniAudioPrevBtn");
+      const v25MiniPlay = document.getElementById("miniAudioPlayBtn");
+      const v25MiniNext = document.getElementById("miniAudioNextBtn");
+      const v25MiniClose = document.getElementById("miniAudioCloseBtn");
+      const v25CloseQuran = document.getElementById("closeQuranBtn");
+      if (v25MiniPrev) v25MiniPrev.addEventListener("click", () => playAyahAt(Math.max(0, quranPlayIdx - 1)));
+      if (v25MiniPlay) v25MiniPlay.addEventListener("click", () => { if (quranIsPlaying) stopQuranAudio(); else playAyahAt(quranPlayIdx >= 0 ? quranPlayIdx : 0); });
+      if (v25MiniNext) v25MiniNext.addEventListener("click", () => playAyahAt(Math.min(quranAyahs.length - 1, quranPlayIdx + 1)));
+      if (v25MiniClose) {
+        v25MiniClose.addEventListener("click", () => {
+          stopQuranAudio();
+          const qOv = document.getElementById("quranOverlay");
+          if (qOv) { qOv.classList.remove("mushaf-audio-session"); qOv.classList.remove("mushaf-audio-active"); }
+        });
+      }
+      if (v25CloseQuran) {
+        v25CloseQuran.addEventListener("click", () => {
+          const qOv = document.getElementById("quranOverlay");
+          if (qOv) qOv.classList.remove("mushaf-audio-session");
+        });
+      }
+
       // Deck & Tasbih Controls
       document.getElementById("closeDeckBtn").addEventListener("click", () => {
         if (typeof stopDeckAudio === "function") stopDeckAudio();
@@ -7459,6 +7599,8 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       }
 
       function syncDeckAudioUI(statusMsg) {
+        const bar = document.getElementById("deckAudioBar");
+        if (bar) bar.classList.toggle("audio-live", !!deckAudioPlaying);
         const playBtn = document.getElementById("deckPlayItemBtn");
         const allBtn = document.getElementById("deckPlayAllBtn");
         const stEl = document.getElementById("deckAudioStatus");
@@ -7801,6 +7943,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       const deckModeShortBtnEl = document.getElementById("deckModeShortBtn");
       if (deckModeFullBtnEl) {
         deckModeFullBtnEl.addEventListener("click", () => {
+          if (typeof stopDeckAudio === "function") stopDeckAudio();
           deckShortMode = false;
           activeDeckIdx = 0;
           renderDeckReader();
@@ -7808,6 +7951,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       }
       if (deckModeShortBtnEl) {
         deckModeShortBtnEl.addEventListener("click", () => {
+          if (typeof stopDeckAudio === "function") stopDeckAudio();
           deckShortMode = true;
           activeDeckIdx = 0;
           renderDeckReader();
@@ -8476,55 +8620,7 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
           syncToolsBtnUI();
         });
 
-        // v23: Compact floating mini audio pill in Wide Mushaf Mode (stays visible when paused mid-session until dismissed)
-        const miniPrevBtn = document.getElementById("miniAudioPrevBtn");
-        const miniPlayBtn = document.getElementById("miniAudioPlayBtn");
-        const miniNextBtn = document.getElementById("miniAudioNextBtn");
-        const miniCloseBtn = document.getElementById("miniAudioCloseBtn");
-        const mainPlayBtn = document.getElementById("audioPlayBtn");
-        const mainPrevBtn = document.getElementById("audioPrevBtn");
-        const mainNextBtn = document.getElementById("audioNextBtn");
-        const closeQuranBtn = document.getElementById("closeQuranBtn");
-
-        function syncMiniPlayIcon(isPlaying) {
-          if (!miniPlayBtn) return;
-          miniPlayBtn.innerHTML = isPlaying
-            ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
-            : '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-        }
-        syncMiniPlayIcon(false);
-
-        if (miniPrevBtn && mainPrevBtn) miniPrevBtn.addEventListener("click", () => mainPrevBtn.click());
-        if (miniPlayBtn && mainPlayBtn) miniPlayBtn.addEventListener("click", () => mainPlayBtn.click());
-        if (miniNextBtn && mainNextBtn) miniNextBtn.addEventListener("click", () => mainNextBtn.click());
-        if (miniCloseBtn) {
-          miniCloseBtn.addEventListener("click", () => {
-            if (typeof stopQuranAudio === "function") stopQuranAudio();
-            else if (typeof quranAudio !== "undefined" && quranAudio) quranAudio.pause();
-            qOverlay.classList.remove("mushaf-audio-session");
-            qOverlay.classList.remove("mushaf-audio-active");
-            syncMiniPlayIcon(false);
-          });
-        }
-        if (closeQuranBtn) {
-          closeQuranBtn.addEventListener("click", () => {
-            qOverlay.classList.remove("mushaf-audio-session");
-          });
-        }
-
-        if (typeof quranAudio !== "undefined" && quranAudio) {
-          quranAudio.addEventListener("play", () => {
-            qOverlay.classList.add("mushaf-audio-session");
-            qOverlay.classList.add("mushaf-audio-active");
-            syncMiniPlayIcon(true);
-          });
-          quranAudio.addEventListener("pause", () => {
-            syncMiniPlayIcon(false);
-          });
-          quranAudio.addEventListener("ended", () => {
-            syncMiniPlayIcon(false);
-          });
-        }
+        // Mini audio pill listeners live in main IIFE scope (v25)
         syncToolsBtnUI();
       })();
 
@@ -9945,8 +10041,8 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
         if (typeof showToast === "function") showToast("يرجى كتابة رسالتك أولًا");
         return;
       }
-      const fullSubject = "[مِنْهاج v24 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
-      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v24)";
+      const fullSubject = "[مِنْهاج v25 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
+      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v25)";
       const mailUrl = "mailto:eslam.esmail.g@gmail.com?subject=" + encodeURIComponent(fullSubject) + "&body=" + encodeURIComponent(fullBody);
       window.location.href = mailUrl;
       if (typeof showToast === "function") showToast("تم فتح تطبيق البريد برسالتك الجاهزة");
