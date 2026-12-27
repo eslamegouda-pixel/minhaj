@@ -3741,6 +3741,223 @@
       background: linear-gradient(135deg, #c99728, #9b6f12) !important;
       color: #fffdf8 !important;
     }
+  
+    /* v32: Phase 1 Complete Parchment Contrast + Phase 2 Speed/Repeat & Weekly Summary UI */
+    .mushaf-audio-opt-btn {
+      min-width: 34px;
+      height: 32px;
+      padding: 0 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 180, 74, 0.36);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .mushaf-audio-opt-btn.active {
+      background: linear-gradient(135deg, #e4be55, #b48622);
+      color: #061c16;
+      border-color: rgba(255, 244, 200, 0.75);
+    }
+    .weekly-summary-card {
+      padding: 14px !important;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .weekly-summary-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .weekly-summary-sub {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+    }
+    .weekly-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .weekly-stat-box {
+      padding: 8px 6px;
+      border-radius: 12px;
+      background: rgba(217, 180, 74, 0.08);
+      border: 1px solid rgba(217, 180, 74, 0.22);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .weekly-stat-v {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+    .weekly-stat-k {
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+    }
+    .weekly-bars-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      align-items: end;
+      padding-top: 4px;
+    }
+    .weekly-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .weekly-bar-track {
+      width: 100%;
+      max-width: 24px;
+      height: 44px;
+      border-radius: 999px;
+      background: rgba(217, 180, 74, 0.12);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      padding: 2px;
+    }
+    .weekly-bar-fill {
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #e4be55, #b48622);
+      transition: height 0.3s ease;
+    }
+    .weekly-bar-col.today .weekly-bar-track {
+      border: 1px solid var(--gold);
+    }
+    .weekly-bar-lbl {
+      font-size: 0.62rem;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    /* === v32 COMPLETE PARCHMENT (LIGHT MODE) WCAG >= 4.5 CONTRAST OVERRIDES === */
+    [data-theme="parchment"] .deck-time-hint {
+      color: #5c4b32 !important;
+    }
+    [data-theme="parchment"] .ra-pkg-card.active {
+      background: linear-gradient(155deg, #fbf0d3, #f2dfb1) !important;
+      border-color: #a87b1e !important;
+      box-shadow: 0 6px 18px rgba(130, 92, 20, 0.16) !important;
+    }
+    [data-theme="parchment"] .ra-pkg-card.active .ra-pkg-title {
+      color: #1b160e !important;
+    }
+    [data-theme="parchment"] .ra-pkg-card.active .ra-pkg-desc {
+      color: #4f3f27 !important;
+    }
+    [data-theme="parchment"] .ra-pkg-badge.sunnah {
+      background: rgba(15, 92, 62, 0.13) !important;
+      color: #0e583b !important;
+      border-color: rgba(15, 92, 62, 0.34) !important;
+    }
+    [data-theme="parchment"] .ra-pkg-badge {
+      color: #6b4808 !important;
+      background: rgba(168, 123, 30, 0.12) !important;
+      border-color: rgba(168, 123, 30, 0.34) !important;
+    }
+    [data-theme="parchment"] .medallion-btn,
+    [data-theme="parchment"] .deck-dock-medallion {
+      background: radial-gradient(circle at 32% 28%, #fffdf8, #f2e4c4) !important;
+      border: 2.5px solid #b48622 !important;
+      box-shadow: 0 8px 22px rgba(120, 86, 18, 0.2), inset 0 0 14px rgba(180, 134, 34, 0.14) !important;
+    }
+    [data-theme="parchment"] .medallion-count,
+    [data-theme="parchment"] .deck-dock-medallion .medallion-count {
+      color: #6b4808 !important;
+      text-shadow: none !important;
+    }
+    [data-theme="parchment"] .medallion-sub,
+    [data-theme="parchment"] .deck-dock-medallion .medallion-sub {
+      color: #4f3f27 !important;
+    }
+    [data-theme="parchment"] .custom-tasbih-input {
+      background: #fffdf8 !important;
+      color: #1b160e !important;
+      border-color: rgba(168, 123, 30, 0.38) !important;
+    }
+    [data-theme="parchment"] .custom-tasbih-input::placeholder {
+      color: #6b5a3e !important;
+      opacity: 1;
+    }
+    [data-theme="parchment"] #aboutOverlay .app-meta-k,
+    [data-theme="parchment"] .app-meta-k {
+      color: #6b5a3e !important;
+    }
+    [data-theme="parchment"] .faq-item {
+      background: #fffdf8 !important;
+      border-color: rgba(168, 123, 30, 0.28) !important;
+    }
+    [data-theme="parchment"] .faq-item summary {
+      color: #6b4808 !important;
+    }
+    [data-theme="parchment"] .faq-item p {
+      color: #2b2112 !important;
+    }
+    [data-theme="parchment"] .home-tool-pill {
+      background: linear-gradient(155deg, #fffdf8, #f4ead4) !important;
+      border-color: rgba(168, 123, 30, 0.36) !important;
+      color: #5d3f08 !important;
+    }
+    [data-theme="parchment"] .home-tool-pill span {
+      color: #4a3512 !important;
+    }
+    [data-theme="parchment"] .home-tool-pill svg path,
+    [data-theme="parchment"] .home-tool-pill svg rect,
+    [data-theme="parchment"] .home-tool-pill svg circle {
+      stroke: #8c6212 !important;
+    }
+    [data-theme="parchment"] .offline-banner-card,
+    [data-theme="parchment"] #homeOfflineBanner {
+      background: linear-gradient(155deg, #fffdf8, #f4ead4) !important;
+      border-color: rgba(168, 123, 30, 0.36) !important;
+    }
+    [data-theme="parchment"] .hero-prayer-card {
+      background: linear-gradient(145deg, #134a39, #0c3528) !important;
+      color: #fffdf8 !important;
+    }
+    [data-theme="parchment"] .hero-prayer-card .pill-btn,
+    [data-theme="parchment"] .hero-prayer-card #heroCityLabel,
+    [data-theme="parchment"] .hero-prayer-card #nextPrayerName,
+    [data-theme="parchment"] .hero-prayer-card #nextPrayerCountdown,
+    [data-theme="parchment"] .hero-prayer-card #nextPrayerTime {
+      color: #fffdf8 !important;
+    }
+    [data-theme="parchment"] .prayer-compliance-card,
+    [data-theme="parchment"] #prayerTrackerCard {
+      background: #fffdf8 !important;
+      border-color: rgba(168, 123, 30, 0.3) !important;
+    }
+    [data-theme="parchment"] .mushaf-audio-opt-btn {
+      background: rgba(168, 123, 30, 0.12) !important;
+      color: #5d3f08 !important;
+      border-color: rgba(168, 123, 30, 0.4) !important;
+    }
+    [data-theme="parchment"] .mushaf-audio-opt-btn.active {
+      background: linear-gradient(135deg, #c99728, #9b6f12) !important;
+      color: #fffdf8 !important;
+    }
+    [data-theme="parchment"] .weekly-stat-box {
+      background: rgba(168, 123, 30, 0.09) !important;
+      border-color: rgba(168, 123, 30, 0.28) !important;
+    }
+    [data-theme="parchment"] .weekly-stat-v {
+      color: #6b4808 !important;
+    }
+    [data-theme="parchment"] .weekly-stat-k,
+    [data-theme="parchment"] .weekly-bar-lbl {
+      color: #5a4c36 !important;
+    }
   </style>
 </head>
 <body>
@@ -3956,10 +4173,35 @@
         </div>
         <div class="deck-list" id="homeFavoritesList"></div>
 
+        <div class="lux-card weekly-summary-card" id="homeWeeklySummaryCard">
+          <div class="weekly-summary-head">
+            <div>
+              <h3 class="section-title" style="margin:0; font-size:0.88rem;">ملخص إنجازك الأسبوعي</h3>
+              <span class="weekly-summary-sub" id="weeklySummarySub">متابعة الورد والختمة خلال ٧ أيام</span>
+            </div>
+            <button type="button" class="pill-btn" id="weeklyOpenNotifBtn" style="font-size:0.7rem; padding:5px 10px;">🔔 تذكير الأذكار</button>
+          </div>
+          <div class="weekly-stats-row">
+            <div class="weekly-stat-box">
+              <span class="weekly-stat-v" id="weeklyKhatmahPct">٠٪</span>
+              <span class="weekly-stat-k" id="weeklyKhatmahPages">ص ١ من ٦٠٤</span>
+            </div>
+            <div class="weekly-stat-box">
+              <span class="weekly-stat-v" id="weeklyPrayersCount">٠ / ٣٥</span>
+              <span class="weekly-stat-k">صلوات الأسبوع</span>
+            </div>
+            <div class="weekly-stat-box">
+              <span class="weekly-stat-v" id="weeklyTasbihTotal">٠</span>
+              <span class="weekly-stat-k">إجمالي التسبيح</span>
+            </div>
+          </div>
+          <div class="weekly-bars-grid" id="weeklyBarsGrid" aria-label="مخطط إنجاز الأيام السبعة"></div>
+        </div>
+
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge">v30 • 1.0</span>
+            <span class="home-about-ver-badge">v32 • 1.0</span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -4471,6 +4713,8 @@
           <button type="button" class="icon-btn" id="audioPrevBtn" aria-label="الآية السابقة"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
           <button type="button" class="play-btn" id="audioPlayBtn" aria-label="تشغيل التلاوة">▶</button>
           <button type="button" class="icon-btn" id="audioNextBtn" aria-label="الآية التالية"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+          <button type="button" class="mushaf-audio-opt-btn" id="mushafSpeedBtn" title="سرعة التلاوة" aria-label="سرعة التلاوة">١×</button>
+          <button type="button" class="mushaf-audio-opt-btn" id="mushafRepeatBtn" title="تكرار الآية للحفظ" aria-label="تكرار الآية">×١</button>
         </div>
       </div>
     </div>
@@ -4587,7 +4831,7 @@
         <div class="app-meta-grid" aria-label="معلومات الإصدار">
           <div class="app-meta-item">
             <span class="app-meta-k">رقم الإصدار</span>
-            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v30)</span>
+            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v32)</span>
           </div>
           <div class="app-meta-item">
             <span class="app-meta-k">سنة الإصدار</span>
@@ -6479,10 +6723,12 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           statusEl.textContent = "يتلو: " + quranAyahs[idx].surahName + " • آية " + toArabicDigits(quranAyahs[idx].num);
         }
         if (typeof window.__highlightMushafAyahPill === "function") window.__highlightMushafAyahPill(idx);
+        if (typeof window.__minhajHighlightPlayingAyah === "function") window.__minhajHighlightPlayingAyah(idx);
         const qOv = document.getElementById("quranOverlay");
         if (qOv) { qOv.classList.add("mushaf-audio-session"); qOv.classList.add("mushaf-audio-active"); }
         if (typeof syncMiniAudioPillIcon === "function") syncMiniAudioPillIcon(true);
         quranAudio.src = quranAyahs[idx].audio;
+        quranAudio.playbackRate = Number(state.quranSpeed) || 1;
         if (quranAyahs[idx + 1] && quranAyahs[idx + 1].audio) {
           try { const pre = new Audio(); pre.preload = "auto"; pre.src = quranAyahs[idx + 1].audio; } catch (e) {}
         }
@@ -6500,9 +6746,59 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         const statusEl = document.getElementById("mushafAudioStatus");
         if (statusEl) statusEl.textContent = "اسحب للتقليب • كبّر بإصبعين";
         if (typeof syncMiniAudioPillIcon === "function") syncMiniAudioPillIcon(false);
+        const _abOpen = document.getElementById("ayahTapBubble")?.classList.contains("open");
+        if (!_abOpen && typeof window.__minhajClearTapLineHighlight === "function") window.__minhajClearTapLineHighlight();
+      }
+
+      const QURAN_SPEEDS = [1, 1.25, 0.75];
+      const QURAN_REPEATS = [1, 3, 0]; // 0 = infinite repeat for Hifz
+      let quranAyahRepeatMode = 1;
+      let quranAyahRepeatDone = 0;
+      const v32SpeedBtn = document.getElementById("mushafSpeedBtn");
+      const v32RepeatBtn = document.getElementById("mushafRepeatBtn");
+      function syncSpeedRepeatUI() {
+        const spd = Number(state.quranSpeed) || 1;
+        if (v32SpeedBtn) {
+          v32SpeedBtn.textContent = spd === 1 ? "١×" : (spd === 1.25 ? "١.٢٥×" : "٠.٧٥×");
+          v32SpeedBtn.classList.toggle("active", spd !== 1);
+        }
+        if (v32RepeatBtn) {
+          v32RepeatBtn.textContent = quranAyahRepeatMode === 0 ? "∞" : ("×" + toArabicDigits(quranAyahRepeatMode));
+          v32RepeatBtn.classList.toggle("active", quranAyahRepeatMode !== 1);
+        }
+      }
+      syncSpeedRepeatUI();
+      if (v32SpeedBtn) {
+        v32SpeedBtn.addEventListener("click", () => {
+          const cur = Number(state.quranSpeed) || 1;
+          const next = QURAN_SPEEDS[(QURAN_SPEEDS.indexOf(cur) + 1) % QURAN_SPEEDS.length];
+          state.quranSpeed = next;
+          saveState();
+          quranAudio.playbackRate = next;
+          syncSpeedRepeatUI();
+          showToast("سرعة التلاوة: " + (next === 1 ? "طبيعية (١×)" : next === 1.25 ? "سريعة (١.٢٥×)" : "بطيئة للحفظ (٠.٧٥×)"));
+        });
+      }
+      if (v32RepeatBtn) {
+        v32RepeatBtn.addEventListener("click", () => {
+          quranAyahRepeatMode = QURAN_REPEATS[(QURAN_REPEATS.indexOf(quranAyahRepeatMode) + 1) % QURAN_REPEATS.length];
+          quranAyahRepeatDone = 0;
+          syncSpeedRepeatUI();
+          showToast(quranAyahRepeatMode === 0 ? "تكرار مستمر للآية الحالية (للحفظ)" : quranAyahRepeatMode === 3 ? "تكرار كل آية ٣ مرات" : "تكرار عادي (مرة واحدة)");
+        });
       }
 
       quranAudio.addEventListener("ended", () => {
+        if (quranAyahRepeatMode === 0) {
+          playAyahAt(quranPlayIdx);
+          return;
+        }
+        if (quranAyahRepeatMode > 1 && quranAyahRepeatDone + 1 < quranAyahRepeatMode) {
+          quranAyahRepeatDone++;
+          playAyahAt(quranPlayIdx);
+          return;
+        }
+        quranAyahRepeatDone = 0;
         if (quranPlayIdx + 1 < quranAyahs.length) playAyahAt(quranPlayIdx + 1);
         else if (currentMushafPage < 604) openMushafPage(currentMushafPage + 1, "next").then(() => playAyahAt(0));
         else stopQuranAudio();
@@ -8099,13 +8395,19 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       if (deckPlayItemBtn) {
         deckPlayItemBtn.addEventListener("click", () => {
           if (deckAudioPlaying && !deckAudioContinuous) stopDeckAudio();
-          else startDeckAudio(false);
+          else {
+            if (typeof window.__minhajStopOtherAudio === "function") window.__minhajStopOtherAudio("deck");
+            startDeckAudio(false);
+          }
         });
       }
       if (deckPlayAllBtn) {
         deckPlayAllBtn.addEventListener("click", () => {
           if (deckAudioPlaying && deckAudioContinuous) stopDeckAudio();
-          else startDeckAudio(true);
+          else {
+            if (typeof window.__minhajStopOtherAudio === "function") window.__minhajStopOtherAudio("deck");
+            startDeckAudio(true);
+          }
         });
       }
 
@@ -9547,6 +9849,56 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
   }
   window.__minhajClearTapLineHighlight = clearTapLineHighlight;
 
+  function highlightAyahLineByIdx(ayahIdx) {
+    const ayahs = B.getQuranAyahs();
+    const a = ayahs && ayahs[ayahIdx];
+    const img = stage ? stage.querySelector(".mushaf-img-sheet:not(.mushaf-page-under) .mushaf-page-img") : null;
+    if (!a || !img || !stage) return;
+    const rect = img.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const cs = getComputedStyle(img);
+    const padL = parseFloat(cs.paddingLeft) || 0, padR = parseFloat(cs.paddingRight) || 0;
+    const padT = parseFloat(cs.paddingTop) || 0, padB = parseFloat(cs.paddingBottom) || 0;
+    const contentW = Math.max(1, rect.width - padL - padR);
+    const contentH = Math.max(1, rect.height - padT - padB);
+    const natW = img.naturalWidth || 807, natH = img.naturalHeight || 1205;
+    const scale = Math.min(contentW / natW, contentH / natH);
+    const drawnW = natW * scale, drawnH = natH * scale;
+    const offX = rect.left + padL + (contentW - drawnW) / 2;
+    const offY = rect.top + padT + (contentH - drawnH) / 2;
+    const pg = B.getCurrentPage();
+    let minLine = 15;
+    for (let i = 0; i < ayahs.length; i++) {
+      const wds = ayahs[i].words || [];
+      for (let j = 0; j < wds.length; j++) if (wds[j].line_number < minLine) minLine = wds[j].line_number;
+    }
+    let box;
+    if (pg <= 2) box = { x0: 0.255, x1: 0.745, y0: 0.365, y1: 0.672, lStart: pg === 1 ? 2 : 3, lEnd: 8 };
+    else if (minLine === 3) box = { x0: 0.104, x1: 0.896, y0: 0.208, y1: 0.931, lStart: 3, lEnd: 15 };
+    else box = { x0: 0.104, x1: 0.896, y0: 0.062, y1: 0.931, lStart: 1, lEnd: 15 };
+    const aLines = (a.words || []).map(w => w.line_number).filter(n => typeof n === "number");
+    if (!aLines.length) return;
+    const firstLn = Math.min(...aLines);
+    const lastLn = Math.max(...aLines);
+    clearTapLineHighlight();
+    const sRect = stage.getBoundingClientRect();
+    const lineCount = box.lEnd - box.lStart + 1;
+    const lineH = ((box.y1 - box.y0) * drawnH) / lineCount;
+    const topPx = (offY + box.y0 * drawnH + (firstLn - box.lStart) * lineH) - sRect.top + stage.scrollTop;
+    const spanH = Math.max(1, lastLn - firstLn + 1) * lineH;
+    const leftPx = (offX + box.x0 * drawnW) - sRect.left + stage.scrollLeft;
+    const widthPx = (box.x1 - box.x0) * drawnW;
+    const band = document.createElement("div");
+    band.id = "mushafTapLineHighlight";
+    band.className = "mushaf-tap-line-highlight";
+    band.style.top = Math.max(0, topPx) + "px";
+    band.style.left = Math.max(0, leftPx) + "px";
+    band.style.width = Math.max(40, widthPx) + "px";
+    band.style.height = Math.max(14, spanH) + "px";
+    stage.appendChild(band);
+  }
+  window.__minhajHighlightPlayingAyah = highlightAyahLineByIdx;
+
   function showTapLineHighlight(img, offX, offY, drawnW, drawnH, box, targetLine) {
     clearTapLineHighlight();
     if (!stage || !img) return;
@@ -9609,7 +9961,7 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
     // Calibrated exact INNER ink boundaries of kfgqpc/hafs-wasat (measured from live screenshot)
     let box;
     if (pg <= 2) {
-      box = { x0: 0.205, x1: 0.795, y0: 0.275, y1: 0.760, lStart: pg === 1 ? 2 : 3, lEnd: 8 };
+      box = { x0: 0.255, x1: 0.745, y0: 0.365, y1: 0.672, lStart: pg === 1 ? 2 : 3, lEnd: 8 };
     } else if (minLine === 3) {
       // Top Surah banner (~1.5 lines) + Bismillah (~0.9 lines) occupy 0.062..0.208; lines 3..15 occupy 0.208..0.931
       if (ny >= 0.060 && ny < 0.208) {
@@ -9678,6 +10030,7 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
     const a = ayahs && ayahs[ayahIdx];
     if (!a || !bubble) return;
     selectedAyahIdx = ayahIdx;
+    highlightAyahLineByIdx(ayahIdx);
     const pg = B.getCurrentPage();
 
     // Position bubble smartly away from the tapped half so the user still sees the tapped line
@@ -10617,8 +10970,8 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
         if (typeof showToast === "function") showToast("يرجى كتابة رسالتك أولًا");
         return;
       }
-      const fullSubject = "[مِنْهاج v30 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
-      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v30)";
+      const fullSubject = "[مِنْهاج v32 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
+      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v32)";
       const mailUrl = "mailto:eslam.esmail.g@gmail.com?subject=" + encodeURIComponent(fullSubject) + "&body=" + encodeURIComponent(fullBody);
       window.location.href = mailUrl;
       if (typeof showToast === "function") showToast("تم فتح تطبيق البريد برسالتك الجاهزة");
@@ -10706,6 +11059,64 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
     })
     .catch(() => checkAutoHijriOccasion());
 })();
+
+  // v32: Weekly Wird & Khatmah Visual Summary Card Updater
+  (function initV32WeeklySummary() {
+    function toAr(n) { return String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]); }
+    function updateWeeklySummary() {
+      const grid = document.getElementById("weeklyBarsGrid");
+      if (!grid) return;
+      let st = {};
+      try { st = JSON.parse(localStorage.getItem("minhaj_super_v2") || "{}"); } catch (e) {}
+      const khPg = Math.max(1, Math.min(604, Number((st.khatmah && st.khatmah.currentPage) || st.lastMushafPage || 1)));
+      const khPct = Math.round((khPg / 604) * 100);
+      const pctEl = document.getElementById("weeklyKhatmahPct");
+      const pgEl = document.getElementById("weeklyKhatmahPages");
+      if (pctEl) pctEl.textContent = toAr(khPct) + "٪";
+      if (pgEl) pgEl.textContent = "ص " + toAr(khPg) + " من ٦٠٤";
+
+      const tasbihTotal = Number(st.tasbihTotal || st.totalTasbih || 0);
+      const tEl = document.getElementById("weeklyTasbihTotal");
+      if (tEl) tEl.textContent = toAr(tasbihTotal);
+
+      const pLog = st.prayerTracker || st.prayerLog || {};
+      const dayNames = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
+      let weekPrayers = 0;
+      grid.innerHTML = "";
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        const dayObj = pLog[key] || {};
+        const done = Object.values(dayObj).filter(Boolean).length;
+        weekPrayers += done;
+        const pct = Math.min(100, Math.round((done / 5) * 100));
+        const col = document.createElement("div");
+        col.className = "weekly-bar-col" + (i === 0 ? " today" : "");
+        col.innerHTML =
+          '<div class="weekly-bar-track"><div class="weekly-bar-fill" style="height:' + Math.max(8, pct) + '%;"></div></div>' +
+          '<span class="weekly-bar-lbl">' + dayNames[d.getDay()] + '</span>';
+        grid.appendChild(col);
+      }
+      const prEl = document.getElementById("weeklyPrayersCount");
+      if (prEl) prEl.textContent = toAr(weekPrayers) + " / ٣٥";
+    }
+    const notifBtn = document.getElementById("weeklyOpenNotifBtn");
+    if (notifBtn) {
+      notifBtn.addEventListener("click", () => {
+        const mBtn = document.getElementById("openNotifModalBtn") || document.getElementById("notifSettingsBtn");
+        if (mBtn) mBtn.click();
+        else {
+          const moreTab = document.querySelector('.nav-item[data-tab="viewMore"]');
+          if (moreTab) moreTab.click();
+        }
+      });
+    }
+    updateWeeklySummary();
+    document.querySelectorAll('.nav-item[data-tab="viewHome"]').forEach(b => b.addEventListener("click", () => setTimeout(updateWeeklySummary, 80)));
+    window.__minhajUpdateWeeklySummary = updateWeeklySummary;
+  })();
+
 </script>
 </body>
 </html>
