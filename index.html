@@ -4295,7 +4295,7 @@
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge"><bdi>v37 • 1.0</bdi></span>
+            <span class="home-about-ver-badge"><bdi>v38 • 1.0</bdi></span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -5068,7 +5068,7 @@
           </div>
           <div class="notif-clarification-note" style="font-size:0.72rem; color:var(--text-secondary); line-height:1.55;">التنبيهات تعمل والتطبيق مفتوح؛ الإشعارات في الخلفية تحتاج إذن دائم</div>
           <div style="font-size:0.73rem; color:var(--text-secondary); line-height:1.65; background:rgba(212,175,55,0.07); border:1px solid rgba(212,175,55,0.2); border-radius:10px; padding:8px 10px;">
-            تعمل الإشعارات وصوت الأذان تلقائياً أثناء فتح التطبيق أو بقائه في تبويب نشط. ولضمان تنبيهات الصلاة حتى عند إغلاق المتصفح تماماً، يمكنك تصدير جدول ٧ أيام لتقويم الهاتف بالزر أسفله.
+            تعمل الإشعارات وصوت الأذان تلقائياً أثناء فتح التطبيق أو بقائه في تبويب نشط.
           </div>
         </div>
 
@@ -5096,7 +5096,6 @@
             <button type="button" class="pill-btn active" id="testAdhanBtn" style="flex:1; justify-content:center;">🔊 تجربة الأذان الآن</button>
             <button type="button" class="pill-btn" id="stopAdhanBtn" style="display:none;">⏹ إيقاف</button>
           </div>
-          <button type="button" class="pill-btn" id="exportPrayerIcsBtn" style="width:100%; justify-content:center; padding:9px;">📅 إضافة مواقيت سنة كاملة (٣٦٥ يوماً) لتقويم الهاتف (.ics)</button>
         </div>
 
         <div class="lux-card" style="display:flex; flex-direction:column; gap:11px;">
@@ -10878,7 +10877,6 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   const voiceSelect = document.getElementById("adhanVoiceSelect");
   const testAdhanBtn = document.getElementById("testAdhanBtn");
   const stopAdhanBtn = document.getElementById("stopAdhanBtn");
-  const exportIcsBtn = document.getElementById("exportPrayerIcsBtn");
   const dhikrToggle = document.getElementById("dhikrNotifToggle");
   const dhikrSelect = document.getElementById("dhikrIntervalSelect");
   const dhikrQuiet = document.getElementById("dhikrQuietToggle");
@@ -11172,54 +11170,6 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     await dispatchSystemNotification("مِنْهاج — ألا بذكر الله تطمئن القلوب", txt, "minhaj-dhikr");
   });
 
-  if (exportIcsBtn) {
-    exportIcsBtn.addEventListener("click", () => {
-      if (!window.adhan) { showToastMsg("مكتبة المواقيت غير متاحة"); return; }
-      try {
-        const raw = JSON.parse(localStorage.getItem("minhaj_super_v2") || "{}");
-        const lat = typeof raw.lat === "number" ? raw.lat : 30.0444;
-        const lng = typeof raw.lng === "number" ? raw.lng : 31.2357;
-        const coords = new window.adhan.Coordinates(lat, lng);
-        const params = window.adhan.CalculationMethod.Egyptian();
-        const pad = (n) => String(n).padStart(2, "0");
-        const fmtIcs = (dt) => dt.getFullYear() + pad(dt.getMonth() + 1) + pad(dt.getDate()) + "T" + pad(dt.getHours()) + pad(dt.getMinutes()) + "00";
-        const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Minhaj//PrayerTimes//AR", "CALSCALE:GREGORIAN"];
-        const map = [["Fajr", "fajr"], ["Dhuhr", "dhuhr"], ["Asr", "asr"], ["Maghrib", "maghrib"], ["Isha", "isha"]];
-        for (let day = 0; day < 365; day++) {
-          const d = new Date(); d.setDate(d.getDate() + day);
-          const pt = new window.adhan.PrayerTimes(coords, d, params);
-          map.forEach(([key, prop]) => {
-            if (!prefs.prayers[key]) return;
-            const st = pt[prop];
-            const en = new Date(st.getTime() + 15 * 60000);
-            lines.push(
-              "BEGIN:VEVENT",
-              "UID:minhaj-" + key + "-" + fmtIcs(st) + "@minhaj.app",
-              "DTSTART:" + fmtIcs(st),
-              "DTEND:" + fmtIcs(en),
-              "SUMMARY:أذان " + PRAYER_AR[key] + " — مِنْهاج",
-              "DESCRIPTION:حان الآن موعد صلاة " + PRAYER_AR[key],
-              "BEGIN:VALARM",
-              "TRIGGER:PT0M",
-              "ACTION:DISPLAY",
-              "DESCRIPTION:أذان " + PRAYER_AR[key],
-              "END:VALARM",
-              "END:VEVENT"
-            );
-          });
-        }
-        lines.push("END:VCALENDAR");
-        const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url; a.download = "minhaj-prayers-365days.ics";
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1200);
-        showToastMsg("تم تنزيل جدول سنة كاملة (٣٦٥ يوماً) — افتحه لإضافته لتقويم هاتفك مرة واحدة ✓");
-      } catch (e) { showToastMsg("تعذّر إنشاء ملف التقويم"); }
-    });
-  }
-
   function checkScheduledReminders() {
     const now = new Date();
     const hh = now.getHours();
@@ -11349,7 +11299,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         return;
       }
       const fullSubject = "[مِنْهاج v32 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
-      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v37)";
+      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v38)";
       const mailUrl = "mailto:eslam.esmail.g@gmail.com?subject=" + encodeURIComponent(fullSubject) + "&body=" + encodeURIComponent(fullBody);
       window.location.href = mailUrl;
       if (typeof showToast === "function") showToast("تم فتح تطبيق البريد برسالتك الجاهزة");
