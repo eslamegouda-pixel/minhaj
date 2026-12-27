@@ -375,7 +375,7 @@
       --bg-manuscript: #091d18;
       --text-primary: #f6f1e6;
       --text-secondary: #a4bdb5;
-      --text-muted: #6c877f;
+      --text-muted: #8ba79e;
       --gold: #d9b44a;
       --gold-light: #f6e2a1;
       --gold-deep: #9b7419;
@@ -423,7 +423,7 @@
       --bg-manuscript: #060606;
       --text-primary: #ede7db;
       --text-secondary: #9a9488;
-      --text-muted: #666158;
+      --text-muted: #8b8579;
       --border-dim: rgba(217, 180, 74, 0.14);
       --border-gold: rgba(217, 180, 74, 0.34);
     }
@@ -3958,6 +3958,99 @@
     [data-theme="parchment"] .weekly-bar-lbl {
       color: #5a4c36 !important;
     }
+  
+    /* ===== V33 POLISH: TOUCH TARGETS, CARD ALIGNMENT, MOTION & UPDATE BANNER ===== */
+    .star-btn {
+      position: relative;
+      overflow: visible;
+    }
+    .star-btn::after {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 14px;
+    }
+    .deck-card {
+      min-height: 142px;
+      justify-content: space-between;
+      transition: transform 90ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .deck-card:active, .ra-pkg-card:active, .quick-card:active {
+      transform: scale(0.97);
+      transition-duration: 90ms;
+    }
+    .deck-title {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.4em;
+    }
+    .deck-time-hint {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ra-pkg-card {
+      min-height: 118px;
+      justify-content: space-between;
+      transition: transform 90ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .tab-view.active > * {
+      animation: tabRiseV33 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes tabRiseV33 {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .bar-fill, .offline-progress-fill {
+      transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes heroPrayerGlowV33 {
+      0% { box-shadow: 0 0 0 0 rgba(217, 180, 74, 0.45); }
+      50% { box-shadow: 0 0 24px 2px rgba(217, 180, 74, 0.35); }
+      100% { box-shadow: 0 0 0 0 rgba(217, 180, 74, 0); }
+    }
+    #heroPrayerCard.prayer-glow-pulse {
+      animation: heroPrayerGlowV33 900ms ease-out;
+    }
+    .sw-update-banner {
+      position: fixed;
+      left: 50%;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 74px);
+      transform: translateX(-50%) translateY(20px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: min(92vw, 410px);
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(16, 62, 49, 0.97), rgba(7, 24, 19, 0.98));
+      border: 1px solid rgba(217, 180, 74, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+    .sw-update-banner.show {
+      display: flex;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tab-view.active > *, #heroPrayerCard.prayer-glow-pulse {
+        animation: none !important;
+      }
+      .deck-card, .ra-pkg-card, .quick-card, .bar-fill, .offline-progress-fill, .sw-update-banner {
+        transition: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -4181,6 +4274,7 @@
             </div>
             <button type="button" class="pill-btn" id="weeklyOpenNotifBtn" style="font-size:0.7rem; padding:5px 10px;">🔔 تذكير الأذكار</button>
           </div>
+          <div class="notif-clarification-note" style="font-size:0.68rem; color:var(--text-muted); margin-top:-4px; margin-bottom:8px; line-height:1.5;">التنبيهات تعمل والتطبيق مفتوح؛ الإشعارات في الخلفية تحتاج إذن دائم</div>
           <div class="weekly-stats-row">
             <div class="weekly-stat-box">
               <span class="weekly-stat-v" id="weeklyKhatmahPct">٠٪</span>
@@ -4201,7 +4295,7 @@
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge">v32 • 1.0</span>
+            <span class="home-about-ver-badge"><bdi>v33 • 1.0</bdi></span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -4253,14 +4347,16 @@
             <div style="font-size:0.8rem; font-weight:800; color:var(--text-primary);">تنزيل المصحف للعمل بدون إنترنت</div>
             <span class="offline-status-pill" id="mushafOfflineStatusPill">جاري فحص المحفوظ...</span>
           </div>
-          <div class="offline-meta-note" id="mushafOfflineStorageHint">الحجم التقديري للمصحف كاملاً: نحو ١٨٠ ميجابايت (٦٠٤ صفحة). يُحفظ في Cache Storage مع طلب التخزين الدائم، ويستكمل من حيث توقف تلقائياً.</div>
+          <div class="offline-meta-note" id="mushafOfflineStorageHint">الحجم التقديري للمصحف كاملاً: نحو <bdi>٩١</bdi> ميجابايت (<bdi>٦٠٤</bdi> صفحة مضغوطة بصيغة WebP). يُحفظ في Cache Storage مع طلب التخزين الدائم، ويستكمل من حيث توقف تلقائياً.</div>
+          <div class="offline-meta-note" id="mushafStorageEstimateLine" style="color:var(--gold-light); font-weight:700;">المساحة المستخدمة: جاري الفحص...</div>
           <div class="offline-progress-wrap" id="mushafOfflineProgressWrap">
             <div class="offline-progress-track"><div class="offline-progress-fill" id="mushafOfflineProgressFill"></div></div>
-            <div class="offline-meta-note" id="mushafOfflineProgressText">٠ / ٦٠٤ صفحة</div>
+            <div class="offline-meta-note" id="mushafOfflineProgressText"><bdi>٠ / ٦٠٤</bdi> صفحة</div>
           </div>
           <div class="offline-actions">
-            <button type="button" class="pill-btn active" id="downloadFullMushafBtn">تنزيل المصحف كاملاً (~١٨٠ ميجا)</button>
+            <button type="button" class="pill-btn active" id="downloadFullMushafBtn">تنزيل المصحف كاملاً (~٩١ ميجا)</button>
             <button type="button" class="pill-btn" id="updateCachedPagesBtn">تحديث الصفحات المحفوظة</button>
+            <button type="button" class="pill-btn" id="clearMushafCacheBtn" style="border-color:rgba(248,113,113,0.45); color:#fca5a5;">مسح صفحات المصحف المحفوظة</button>
           </div>
         </div>
         <div class="juz-grid" id="quranJuzGrid" style="display:none; grid-template-columns: repeat(2, 1fr); gap: 8px;"></div>
@@ -4970,6 +5066,7 @@
             </div>
             <button type="button" class="pill-btn active" id="reqNotifPermBtn" style="white-space:nowrap;">تفعيل الإشعارات</button>
           </div>
+          <div class="notif-clarification-note" style="font-size:0.72rem; color:var(--text-secondary); line-height:1.55;">التنبيهات تعمل والتطبيق مفتوح؛ الإشعارات في الخلفية تحتاج إذن دائم</div>
           <div style="font-size:0.73rem; color:var(--text-secondary); line-height:1.65; background:rgba(212,175,55,0.07); border:1px solid rgba(212,175,55,0.2); border-radius:10px; padding:8px 10px;">
             تعمل الإشعارات وصوت الأذان تلقائياً أثناء فتح التطبيق أو بقائه في تبويب نشط. ولضمان تنبيهات الصلاة حتى عند إغلاق المتصفح تماماً، يمكنك تصدير جدول ٧ أيام لتقويم الهاتف بالزر أسفله.
           </div>
@@ -6507,7 +6604,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       }
 
       const MUSHAF_IMG_BASE = "https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/kfgqpc/hafs-wasat/";
-      const MUSHAF_CDN_BASE = "https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/kfgqpc/hafs-wasat/";
+      const MUSHAF_CDN_BASE = "https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@9661ebc/kfgqpc/hafs-wasat/";
 
       function pageImageUrl(pg) {
         return MUSHAF_IMG_BASE + String(Math.max(1, Math.min(604, Number(pg) || 1))) + ".jpg";
@@ -6809,7 +6906,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
 
       const verifiedCachedPages = new Set();
       let offlineJob = { active: false, abort: false, mode: "" };
-      const AVG_PAGE_BYTES = 315 * 1024;
+      const AVG_PAGE_BYTES = 155 * 1024;
 
       function extractPageNumFromUrl(url) {
         if (!url || !url.startsWith(MUSHAF_IMG_BASE)) return 0;
@@ -6922,7 +7019,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
             fullBtn.textContent = "استكمال تنزيل المصحف (" + toArabicDigits(604 - count) + " متبقية)";
             fullBtn.disabled = false;
           } else {
-            fullBtn.textContent = "تنزيل المصحف كاملاً (~١٨٠ ميجا)";
+            fullBtn.textContent = "تنزيل المصحف كاملاً (~٩١ ميجا)";
             fullBtn.disabled = false;
           }
         }
@@ -6934,6 +7031,75 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
             updBtn.textContent = count > 0 ? ("تحديث الصفحات المحفوظة (" + toArabicDigits(count) + ")") : "تحديث الصفحات المحفوظة";
             updBtn.disabled = offlineJob.active || count === 0;
           }
+        }
+        const clearBtn = document.getElementById("clearMushafCacheBtn");
+        if (clearBtn) {
+          clearBtn.disabled = offlineJob.active || count === 0;
+        }
+        refreshStorageEstimateUI(count);
+      }
+
+      async function refreshStorageEstimateUI(cachedCount) {
+        const el = document.getElementById("mushafStorageEstimateLine");
+        if (!el) return;
+        const cnt = typeof cachedCount === "number" ? cachedCount : verifiedCachedPages.size;
+        if (navigator.storage && typeof navigator.storage.estimate === "function") {
+          try {
+            const est = await navigator.storage.estimate();
+            const usedMB = ((est.usage || 0) / (1024 * 1024)).toFixed(1);
+            const quotaMB = est.quota ? Math.round(est.quota / (1024 * 1024)) : null;
+            el.innerHTML = 'المحفوظ: <bdi>' + toArabicDigits(cnt) + ' / ٦٠٤</bdi> صفحة • المساحة المستخدمة: <bdi>' + toArabicDigits(usedMB) + ' ميجا</bdi>' +
+              (quotaMB ? ' (المتاح نحو <bdi>' + toArabicDigits(quotaMB) + ' ميجا</bdi>)' : '');
+            return;
+          } catch (_) {}
+        }
+        el.innerHTML = 'المحفوظ: <bdi>' + toArabicDigits(cnt) + ' / ٦٠٤</bdi> صفحة';
+      }
+
+      async function convertResponseToWebP760(res) {
+        try {
+          const origBlob = await res.clone().blob();
+          if (typeof createImageBitmap !== "function" || typeof document === "undefined") return res;
+          const bmp = await createImageBitmap(origBlob);
+          const targetW = Math.min(760, bmp.width || 760);
+          const scale = bmp.width ? (targetW / bmp.width) : 1;
+          const targetH = Math.max(1, Math.round((bmp.height || 1080) * scale));
+          const canvas = document.createElement("canvas");
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) { if (bmp.close) bmp.close(); return res; }
+          ctx.drawImage(bmp, 0, 0, targetW, targetH);
+          if (bmp.close) bmp.close();
+          const webpBlob = await new Promise((resolve) => canvas.toBlob((b) => resolve(b), "image/webp", 0.82));
+          if (webpBlob && webpBlob.type === "image/webp" && webpBlob.size > 0 && webpBlob.size < origBlob.size) {
+            return new Response(webpBlob, {
+              status: 200,
+              headers: { "Content-Type": "image/webp", "Cache-Control": "public, max-age=31536000" }
+            });
+          }
+          return res;
+        } catch (_) {
+          return res;
+        }
+      }
+
+      async function clearAllMushafCache() {
+        if (offlineJob.active) {
+          showToast("أوقف التنزيل الجاري أولاً قبل المسح");
+          return;
+        }
+        if (!("caches" in window)) return;
+        try {
+          await caches.delete(MUSHAF_IMG_CACHE);
+          verifiedCachedPages.clear();
+          state.downloadedJuzs = [];
+          saveState();
+          await syncVerifiedCacheState();
+          renderSurahList();
+          showToast("تم مسح جميع صفحات المصحف المحفوظة وتفريغ المساحة ✓");
+        } catch (_) {
+          showToast("تعذّر مسح الصفحات المحفوظة — حاول مجدداً");
         }
       }
 
@@ -7024,8 +7190,9 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
             if (r.aborted) break;
             if (r.ok && r.res) {
               try {
-                // في وضع التحديث لا نحذف القديمة أبداً قبل نجاح جلب الجديدة ووضعها بنجاح
-                await cache.put(url, r.res);
+                // v33: تحويل الصفحة إلى WebP 760px (0.82) مع الحفاظ على canonicalKey
+                const optimizedRes = await convertResponseToWebP760(r.res);
+                await cache.put(url, optimizedRes);
                 verifiedCachedPages.add(p);
                 doneCount++;
               } catch (putErr) {
@@ -7214,7 +7381,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
             '<span class="icon-3d sm ' + meta.cls + '">' + meta.svg + '</span>' +
             '<button type="button" class="star-btn ' + (isFav ? "starred" : "") + '" aria-label="تفضيل">' + (isFav ? "★" : "☆") + '</button>' +
           '</div>' +
-          '<div><div class="deck-title">' + d.title + '</div>' + (d.timeHint ? '<div class="deck-time-hint">' + d.timeHint + '</div>' : '') + '<div class="deck-meta">' + d.items.length + ' فقرة • ' + pct + '%</div></div>' +
+          '<div><div class="deck-title">' + d.title + '</div>' + (d.timeHint ? '<div class="deck-time-hint">' + d.timeHint + '</div>' : '') + '<div class="deck-meta"><bdi>' + toArabicDigits(d.items.length) + ' فقرة</bdi> • <bdi>' + toArabicDigits(pct) + '٪</bdi></div></div>' +
           '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;"></div></div>';
         card.querySelector(".star-btn").addEventListener("click", (e) => {
           e.stopPropagation();
@@ -7414,9 +7581,10 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         if (tRefText) {
           tRefText.textContent = (safeIdx < TASBIH_REFS.length) ? TASBIH_REFS[safeIdx] : "ذِكر خاص أضفته بنفسك";
         }
-        document.getElementById("tasbihCountDisplay").textContent = state.tasbih.count;
-        document.getElementById("tasbihTargetDisplay").textContent = "الهدف: " + state.tasbih.target;
-        document.getElementById("tasbihTotalAll").textContent = "إجمالي تسبيحاتك: " + state.tasbih.totalAll;
+        document.getElementById("tasbihCountDisplay").textContent = toArabicDigits(state.tasbih.count);
+        document.getElementById("tasbihTargetDisplay").innerHTML = 'الهدف: <bdi>' + toArabicDigits(state.tasbih.target) + '</bdi>';
+        document.getElementById("tasbihTotalAll").innerHTML = 'إجمالي تسبيحاتك: <bdi>' + toArabicDigits(state.tasbih.totalAll) + '</bdi>';
+        if (typeof window.__minhajUpdateWeeklySummary === "function") window.__minhajUpdateWeeklySummary();
         document.getElementById("tasbihBarFill").style.width = Math.min(100, Math.round((state.tasbih.count / state.tasbih.target) * 100)) + "%";
         document.querySelectorAll("[data-tasbih-target]").forEach((b) => {
           b.classList.toggle("active", Number(b.getAttribute("data-tasbih-target")) === state.tasbih.target);
@@ -7453,7 +7621,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
             const qDeg = Math.round(window.adhan.Qibla(coords));
             const locSub = document.getElementById("prayerLocSub");
             if (locSub && !locSub.textContent.includes("بدون نت")) {
-              locSub.textContent = (state.cityName || "القاهرة، مصر") + " — الهيئة المصرية للمساحة (حساب محلي بدون نت • الشروق " + toArabicDigits(fmtHHMM(pt.sunrise)) + ")";
+              locSub.innerHTML = (state.cityName || "القاهرة، مصر") + ' — الهيئة المصرية للمساحة (<bdi>حساب محلي بدون نت</bdi> • الشروق <bdi>' + toArabicDigits(fmtHHMM(pt.sunrise)) + '</bdi>)';
             }
             const qLbl = document.getElementById("qiblaDegLabel");
             if (qLbl && !isNaN(qDeg)) {
@@ -7483,15 +7651,26 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         return { key: "Fajr", name: "الفجر", timeStr: prayerTimes.Fajr, diffMs: tom - now };
       }
 
+      let __lastHeroPrayerKey = "";
       function updateHeroCountdown() {
         const info = getNextPrayerInfo();
         document.getElementById("heroNextPrayer").textContent = info.name;
-        document.getElementById("heroNextTime").textContent = "الموعد: " + info.timeStr;
+        document.getElementById("heroNextTime").innerHTML = 'الموعد: <bdi>' + toArabicDigits(info.timeStr) + '</bdi>';
         const sec = Math.max(0, Math.floor(info.diffMs / 1000));
         const hh = String(Math.floor(sec / 3600)).padStart(2, "0");
         const mm = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
         const ss = String(sec % 60).padStart(2, "0");
-        document.getElementById("heroCountdown").textContent = hh + ":" + mm + ":" + ss;
+        const cdEl = document.getElementById("heroCountdown");
+        cdEl.innerHTML = '<bdi>' + toArabicDigits(hh + ":" + mm + ":" + ss) + '</bdi>';
+        if (__lastHeroPrayerKey && __lastHeroPrayerKey !== info.key) {
+          const heroCard = document.getElementById("heroPrayerCard");
+          if (heroCard) {
+            heroCard.classList.remove("prayer-glow-pulse");
+            void heroCard.offsetWidth;
+            heroCard.classList.add("prayer-glow-pulse");
+          }
+        }
+        __lastHeroPrayerKey = info.key;
       }
 
       function renderPrayerView() {
@@ -7508,17 +7687,18 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           row.className = "prayer-row" + (k === nextInfo.key ? " next" : "");
           const lbl = st === "ontime" ? "✓ في وقتها" : st === "late" ? "◐ أُدّيت متأخرة" : "تسجيل الصلاة";
           row.innerHTML =
-            '<div><strong>' + PRAYER_NAMES_AR[k] + '</strong><span style="font-size:0.74rem; color:var(--text-secondary); margin-right:8px;">' + prayerTimes[k] + '</span></div>' +
+            '<div><strong>' + PRAYER_NAMES_AR[k] + '</strong><span style="font-size:0.74rem; color:var(--text-secondary); margin-right:8px;"><bdi>' + toArabicDigits(prayerTimes[k]) + '</bdi></span></div>' +
             '<button type="button" class="prayer-status-btn ' + (st !== "none" ? st : "") + '">' + lbl + '</button>';
           row.querySelector("button").addEventListener("click", () => {
             const nxt = st === "none" ? "ontime" : st === "ontime" ? "late" : "none";
             if (!state.prayerLogs[tk]) state.prayerLogs[tk] = {};
             state.prayerLogs[tk][k] = nxt;
             saveState(); renderPrayerView();
+            if (typeof window.__minhajUpdateWeeklySummary === "function") window.__minhajUpdateWeeklySummary();
           });
           box.appendChild(row);
         });
-        document.getElementById("heroCommitmentToday").textContent = "صلوات اليوم: " + countDone + " / 5";
+        document.getElementById("heroCommitmentToday").innerHTML = 'صلوات اليوم: <bdi>' + toArabicDigits(countDone) + ' / ٥</bdi>';
         const qDeg = Math.round(computeQiblaBearing(state.lat, state.lng));
         document.getElementById("compassNeedle").style.transform = "rotate(" + qDeg + "deg)";
         document.getElementById("qiblaDegLabel").textContent = "زاوية القبلة: " + toArabicDigits(qDeg) + "° — " + state.city;
@@ -7749,7 +7929,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       function applySettingsUI() {
         document.documentElement.setAttribute("data-theme", state.theme);
         document.documentElement.style.setProperty("--script-size", (1.3 * (state.fontScale / 100)).toFixed(2) + "rem");
-        document.getElementById("fontPctLabel").textContent = state.fontScale + "%";
+        document.getElementById("fontPctLabel").textContent = toArabicDigits(state.fontScale) + "٪";
         document.querySelectorAll("[data-set-theme]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-set-theme") === state.theme));
         document.getElementById("oledSwitch").classList.toggle("on", state.theme === "oled");
         document.getElementById("wakeLockSwitch").classList.toggle("on", Boolean(state.wakeLock));
@@ -9404,7 +9584,51 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
   </script>
 <script>
 document.querySelectorAll('.qa-btn,.mood-btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*22+'deg');b.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*22+'deg')});['pointerleave','pointerup','pointercancel'].forEach(n=>b.addEventListener(n,()=>{b.style.removeProperty('--rx');b.style.removeProperty('--ry')}))});
-if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')) navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => { try { reg.update(); } catch(_) {} }).catch(()=>{});
+if ('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')) {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+        try { reg.update(); } catch (_) {}
+        function showSwUpdateBar(worker) {
+          if (!worker) return;
+          let bar = document.getElementById("swUpdateBanner");
+          if (!bar) {
+            bar = document.createElement("div");
+            bar.id = "swUpdateBanner";
+            bar.className = "sw-update-banner";
+            bar.setAttribute("role", "status");
+            bar.setAttribute("aria-live", "polite");
+            bar.innerHTML = '<span>تحديث جديد متاح لتطبيق مِنْهاج</span><button type="button" id="swUpdateReloadBtn" class="pill-btn active">إعادة التحميل</button>';
+            document.body.appendChild(bar);
+          }
+          bar.classList.add("show");
+          const btn = document.getElementById("swUpdateReloadBtn");
+          if (btn) {
+            btn.onclick = () => {
+              btn.disabled = true;
+              btn.textContent = "جاري التحديث...";
+              try { worker.postMessage({ type: "SKIP_WAITING" }); } catch (_) {}
+            };
+          }
+        }
+        if (reg.waiting && navigator.serviceWorker.controller) {
+          showSwUpdateBar(reg.waiting);
+        }
+        reg.addEventListener("updatefound", () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener("statechange", () => {
+            if (nw.state === "installed" && navigator.serviceWorker.controller) {
+              showSwUpdateBar(nw);
+            }
+          });
+        });
+        let swReloading = false;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (swReloading) return;
+          swReloading = true;
+          window.location.reload();
+        });
+      }).catch(() => {});
+    }
   
       // === V19: WIDE MUSHAF READER TOOLS TOGGLE & AUDIO-BAR AUTO-SHOW ===
       (function () {
@@ -10971,7 +11195,7 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
         return;
       }
       const fullSubject = "[مِنْهاج v32 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
-      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v32)";
+      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v33)";
       const mailUrl = "mailto:eslam.esmail.g@gmail.com?subject=" + encodeURIComponent(fullSubject) + "&body=" + encodeURIComponent(fullBody);
       window.location.href = mailUrl;
       if (typeof showToast === "function") showToast("تم فتح تطبيق البريد برسالتك الجاهزة");
@@ -11075,11 +11299,11 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
       if (pctEl) pctEl.textContent = toAr(khPct) + "٪";
       if (pgEl) pgEl.textContent = "ص " + toAr(khPg) + " من ٦٠٤";
 
-      const tasbihTotal = Number(st.tasbihTotal || st.totalTasbih || 0);
+      const tasbihTotal = Number((st.tasbih && st.tasbih.totalAll) || st.tasbihTotal || st.totalTasbih || 0);
       const tEl = document.getElementById("weeklyTasbihTotal");
       if (tEl) tEl.textContent = toAr(tasbihTotal);
 
-      const pLog = st.prayerTracker || st.prayerLog || {};
+      const pLog = st.prayerLogs || st.prayerTracker || st.prayerLog || {};
       const dayNames = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
       let weekPrayers = 0;
       grid.innerHTML = "";
@@ -11088,7 +11312,7 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
         d.setDate(d.getDate() - i);
         const key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
         const dayObj = pLog[key] || {};
-        const done = Object.values(dayObj).filter(Boolean).length;
+        const done = Object.values(dayObj).filter((v) => v && v !== "none").length;
         weekPrayers += done;
         const pct = Math.min(100, Math.round((done / 5) * 100));
         const col = document.createElement("div");
@@ -11115,6 +11339,151 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
     updateWeeklySummary();
     document.querySelectorAll('.nav-item[data-tab="viewHome"]').forEach(b => b.addEventListener("click", () => setTimeout(updateWeeklySummary, 80)));
     window.__minhajUpdateWeeklySummary = updateWeeklySummary;
+  })();
+
+
+  // === V33: UNIFIED ANDROID BACK BUTTON STACK (17 OVERLAYS/MODALS + BUBBLE + TABS) & CACHE CLEAR ===
+  (function initV33NavigationAndCache() {
+    // 1) Bind Clear Mushaf Cache button
+    const clearBtn = document.getElementById("clearMushafCacheBtn");
+    if (clearBtn && typeof clearAllMushafCache === "function") {
+      clearBtn.addEventListener("click", () => {
+        if (window.confirm("هل تريد مسح جميع صفحات المصحف المحفوظة بدون إنترنت؟ يمكنك إعادة تنزيلها في أي وقت.")) {
+          clearAllMushafCache();
+        }
+      });
+    }
+
+    // 2) Unified Back-Button Stack covering all 17 overlays/modals + #ayahTapBubble + tabs
+    const OVERLAY_CLOSE_MAP = [
+      ["wishModal", "closeWishModalBtn"],
+      ["searchModal", "closeSearchModalBtn"],
+      ["settingsModal", "closeSettingsModalBtn"],
+      ["tafsirBackdrop", "closeTafsirBtn"],
+      ["aboutOverlay", "closeAboutOverlayBtn"],
+      ["supportOverlay", "closeSupportOverlayBtn"],
+      ["faqOverlay", "closeFaqOverlayBtn"],
+      ["notifOverlay", "closeNotifOverlayBtn"],
+      ["khatmahOverlay", "closeKhatmahOverlayBtn"],
+      ["imsakiyahOverlay", "closeImsakiyahOverlayBtn"],
+      ["zakatOverlay", "closeZakatOverlayBtn"],
+      ["qadaOverlay", "closeQadaOverlayBtn"],
+      ["ramadanOverlay", "closeRamadanOverlayBtn"],
+      ["wuduOverlay", "closeWuduOverlayBtn"],
+      ["tahfeezOverlay", "closeTahfeezBtn"],
+      ["deckOverlay", "closeDeckOverlayBtn"],
+      ["quranOverlay", "closeQuranOverlayBtn"]
+    ];
+
+    const navStack = [];
+    let handlingPopState = false;
+
+    function safePushState(payload) {
+      if (handlingPopState) return;
+      try {
+        history.pushState(payload, "", window.location.href);
+      } catch (_) {}
+    }
+
+    function isElOpen(el) {
+      if (!el) return false;
+      if (el.id === "ayahTapBubble") {
+        return el.classList.contains("open") || el.classList.contains("show") || el.style.display === "flex" || el.style.display === "block";
+      }
+      return el.classList.contains("open");
+    }
+
+    function closeById(id) {
+      const el = document.getElementById(id);
+      if (!el || !isElOpen(el)) return false;
+      if (id === "ayahTapBubble") {
+        el.classList.remove("open", "show");
+        el.style.display = "none";
+        return true;
+      }
+      const pair = OVERLAY_CLOSE_MAP.find((p) => p[0] === id);
+      const closeBtn = pair ? document.getElementById(pair[1]) : null;
+      if (closeBtn) {
+        closeBtn.click();
+      } else {
+        el.classList.remove("open");
+      }
+      return true;
+    }
+
+    // Observe all 17 overlays/modals + ayahTapBubble for open/close state changes
+    const prevOpenState = new Map();
+    const watchIds = OVERLAY_CLOSE_MAP.map((p) => p[0]).concat(["ayahTapBubble"]);
+    const mo = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        const el = m.target;
+        if (!el || !el.id) continue;
+        const nowOpen = isElOpen(el);
+        const wasOpen = !!prevOpenState.get(el.id);
+        if (nowOpen && !wasOpen) {
+          prevOpenState.set(el.id, true);
+          const idx = navStack.indexOf(el.id);
+          if (idx !== -1) navStack.splice(idx, 1);
+          navStack.push(el.id);
+          safePushState({ minhajNav: "overlay", id: el.id });
+        } else if (!nowOpen && wasOpen) {
+          prevOpenState.set(el.id, false);
+          const idx = navStack.indexOf(el.id);
+          if (idx !== -1) navStack.splice(idx, 1);
+        }
+      }
+    });
+
+    watchIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      prevOpenState.set(id, isElOpen(el));
+      mo.observe(el, { attributes: true, attributeFilter: ["class", "style"] });
+    });
+
+    // Track bottom tab changes so Android Back returns to viewHome before exiting
+    let currentTabId = "viewHome";
+    document.querySelectorAll(".nav-item[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextTab = btn.getAttribute("data-tab") || "viewHome";
+        if (nextTab !== currentTabId && nextTab !== "viewHome") {
+          safePushState({ minhajNav: "tab", tab: nextTab });
+        }
+        currentTabId = nextTab;
+      });
+    });
+
+    window.addEventListener("popstate", () => {
+      handlingPopState = true;
+      try {
+        // 1) Close ayahTapBubble first if visible
+        const bubble = document.getElementById("ayahTapBubble");
+        if (bubble && isElOpen(bubble)) {
+          closeById("ayahTapBubble");
+          return;
+        }
+        // 2) Close topmost open overlay/modal from navStack
+        while (navStack.length > 0) {
+          const topId = navStack.pop();
+          if (closeById(topId)) return;
+        }
+        // 3) Fallback scan in z-index priority order
+        for (const [id] of OVERLAY_CLOSE_MAP) {
+          if (closeById(id)) return;
+        }
+        // 4) If on a non-Home tab, return to viewHome
+        const activeView = document.querySelector(".tab-view.active");
+        if (activeView && activeView.id !== "viewHome") {
+          const homeBtn = document.querySelector('.nav-item[data-tab="viewHome"]');
+          if (homeBtn) homeBtn.click();
+          currentTabId = "viewHome";
+        }
+      } finally {
+        setTimeout(() => { handlingPopState = false; }, 30);
+      }
+    });
+
+    window.__minhajV33BackStackCount = OVERLAY_CLOSE_MAP.length;
   })();
 
 </script>

@@ -1,8 +1,8 @@
-const CACHE_NAME = "islamic-pwa-v32";
+const CACHE_NAME = "islamic-pwa-v33";
 const MUSHAF_IMG_CACHE = "minhaj-mushaf-pages-v2";
 const TAFSIR_CACHE = "minhaj-tafsir-v1";
 const MUSHAF_REMOTE_PREFIX = "https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/kfgqpc/hafs-wasat/";
-const MUSHAF_CDN_PREFIX = "https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main/kfgqpc/hafs-wasat/";
+const MUSHAF_CDN_PREFIX = "https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@9661ebc/kfgqpc/hafs-wasat/";
 
 function getMushafPageFile(url) {
   if (url.startsWith(MUSHAF_CDN_PREFIX) && url.endsWith(".jpg")) return url.slice(MUSHAF_CDN_PREFIX.length);
@@ -56,7 +56,13 @@ self.addEventListener("install", (event) => {
       )
     )
   );
-  self.skipWaiting();
+  // v33: Wait for user confirmation via «تحديث متاح — إعادة التحميل» banner
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("activate", (event) => {
