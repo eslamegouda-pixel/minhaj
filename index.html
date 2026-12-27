@@ -164,6 +164,7 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
+    #quranOverlay { overflow-x: hidden; overscroll-behavior-x: none; }
     #quranOverlay.mushaf-wide-mode.mushaf-audio-session .mushaf-mini-audio-pill {
       display: inline-flex;
     }
@@ -4931,7 +4932,7 @@
         <div class="app-meta-grid" aria-label="معلومات الإصدار">
           <div class="app-meta-item">
             <span class="app-meta-k">رقم الإصدار</span>
-            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v50)</span>
+            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v52)</span>
           </div>
           <div class="app-meta-item">
             <span class="app-meta-k">سنة الإصدار</span>
@@ -6378,7 +6379,13 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       let quranIsPlaying = false;
       let quranPageStream = null; // { page, reciter, blobUrl, offsets, totalBytes }
       let quranStreamToken = 0;
-      const quranAudio = new Audio();
+      const quranAudio = document.createElement("audio");
+      quranAudio.preload = "auto";
+      quranAudio.playsInline = true;
+      quranAudio.style.display = "none";
+      if (document.body) document.body.appendChild(quranAudio);
+      else document.addEventListener("DOMContentLoaded", () => document.body && document.body.appendChild(quranAudio), { once: true });
+      let quranMse = null; // v52: YouTube-style MediaSource (audio/mpeg, sequence mode) continuous stream across pages!
       const tfAudio = new Audio();
       let audioCtx = null;
       let wakeLockSentinel = null;
@@ -6942,6 +6949,119 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       window.__minhajMediaSession = { update: updateMinhajMediaSession, pause: setMinhajMediaPaused };
 
 
+      // ===== v52: TRUE MEDIASOURCE (MSE) CONTINUOUS QURAN STREAM (ZERO `ended` / ZERO `src` SWAPS ACROSS PAGES) =====
+      function supportsMseMp3() {
+        try {
+          return typeof MediaSource !== "undefined" && MediaSource.isTypeSupported("audio/mpeg");
+        } catch (_) { return false; }
+      }
+
+      function destroyQuranMse() {
+        if (!quranMse) return;
+        const old = quranMse;
+        quranMse = null;
+        old.aborted = true;
+        try {
+          if (old.ms && old.ms.readyState === "open") old.ms.endOfStream();
+        } catch (_) {}
+        if (old.blobUrl) {
+          try { URL.revokeObjectURL(old.blobUrl); } catch (_) {}
+        }
+      }
+
+      async function mseAppendPage(session, pageNum, startAyahIdx) {
+        if (!session || session.aborted || session !== quranMse) return false;
+        if (pageNum < 1 || pageNum > 604 || session.appendedPages.has(pageNum)) return false;
+        session.appending = true;
+        try {
+          const pgData = await fetchMushafPageData(pageNum, session.reciter);
+          if (!pgData || !pgData.ayahs || !pgData.ayahs.length) return false;
+          if (session.aborted || session !== quranMse) return false;
+          const ayahs = pgData.ayahs;
+          const fromIdx = Math.max(0, Number(startAyahIdx) || 0);
+          const slice = ayahs.slice(fromIdx);
+          if (!slice.length) return false;
+
+          // Fetch all ayahs of this page in parallel (CORS from EveryAyah / Cache API)
+          const fetched = new Array(slice.length);
+          let cursor = 0;
+          const conc = 5;
+          async function worker() {
+            while (cursor < slice.length) {
+              const j = cursor++;
+              if (session.aborted || session !== quranMse) return;
+              const u = slice[j].audio;
+              const bytes = await fetchRawMp3Bytes(u, "minhaj-quran-audio-v1");
+              if (bytes && bytes.length > 512) fetched[j] = bytes;
+            }
+          }
+          await Promise.all(Array.from({ length: Math.min(conc, slice.length) }, () => worker()));
+          if (session.aborted || session !== quranMse) return false;
+          for (let j = 0; j < fetched.length; j++) {
+            if (!fetched[j]) return false;
+          }
+
+          // Evict old played buffer if > 180s behind playhead so quota never fills up
+          const sb = session.sb;
+          if (sb && !sb.updating && quranAudio.currentTime > 180) {
+            try {
+              const removeEnd = Math.max(0, quranAudio.currentTime - 60);
+              if (sb.buffered.length && sb.buffered.start(0) < removeEnd - 10) {
+                sb.remove(sb.buffered.start(0), removeEnd);
+                await new Promise((r) => sb.addEventListener("updateend", r, { once: true }));
+              }
+            } catch (_) {}
+          }
+          if (session.aborted || session !== quranMse || !session.ms || session.ms.readyState !== "open") return false;
+
+          // Append each ayah sequentially into SourceBuffer (sb.mode = "sequence" handles exact timestamps automatically!)
+          for (let j = 0; j < fetched.length; j++) {
+            if (session.aborted || session !== quranMse || session.ms.readyState !== "open") return false;
+            const beforeEnd = (sb.buffered.length) ? sb.buffered.end(sb.buffered.length - 1) : session.totalBufferedSec;
+            if (sb.updating) {
+              await new Promise((r) => sb.addEventListener("updateend", r, { once: true }));
+            }
+            if (session.aborted || session !== quranMse || session.ms.readyState !== "open") return false;
+            sb.appendBuffer(fetched[j]);
+            await new Promise((r) => sb.addEventListener("updateend", r, { once: true }));
+            const afterEnd = (sb.buffered.length) ? sb.buffered.end(sb.buffered.length - 1) : (beforeEnd + measureMp3DurationSec(fetched[j]));
+            const ay = slice[j];
+            session.segments.push({
+              page: pageNum,
+              ayahIdx: fromIdx + j,
+              surahName: ay.surahName,
+              num: ay.num,
+              startTime: beforeEnd,
+              endTime: afterEnd,
+              ayahsRef: ayahs
+            });
+            session.totalBufferedSec = afterEnd;
+          }
+
+          session.appendedPages.add(pageNum);
+          session.nextPageToAppend = pageNum + 1;
+          if (pageNum >= 604 && session.ms.readyState === "open" && !sb.updating) {
+            try { session.ms.endOfStream(); } catch (_) {}
+          }
+          return true;
+        } catch (_) {
+          return false;
+        } finally {
+          if (session) session.appending = false;
+        }
+      }
+
+      async function pumpQuranMseBuffer(session) {
+        if (!session || session.aborted || session !== quranMse || session.appending) return;
+        // Keep at least 180 seconds (~3-4 pages) buffered ahead in Chrome's native C++ audio pipeline!
+        while (!session.aborted && session === quranMse && session.nextPageToAppend <= 604) {
+          const aheadSec = (session.totalBufferedSec || 0) - (quranAudio.currentTime || 0);
+          if (aheadSec >= 180 && session.appendedPages.size >= 3) break;
+          const ok = await mseAppendPage(session, session.nextPageToAppend, 0);
+          if (!ok) break;
+        }
+      }
+
       async function playAyahAt(idx) {
         if (!quranAyahs[idx] || !quranAyahs[idx].audio) return;
         stopOtherAudioPlayers("quran");
@@ -6967,7 +7087,75 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         const speed = Number(state.quranSpeed) || 1;
         quranAudio.playbackRate = speed;
 
-        // Fast path: continuous page MP3 stream is ALREADY loaded on quranAudio -> seek cleanly with zero reload!
+        // v52 MSE Fast path: if this exact page & ayah is ALREADY buffered in our active MediaSource stream, seek instantly!
+        if (quranAyahRepeatMode === 1 && quranMse && !quranMse.aborted && quranMse.reciter === curRec && quranAudio.src === quranMse.blobUrl) {
+          const hitSeg = quranMse.segments.find((s) => s.page === currentMushafPage && s.ayahIdx === idx);
+          if (hitSeg) {
+            quranAudio.currentTime = hitSeg.startTime;
+            if (typeof syncMinhajPositionState === "function") syncMinhajPositionState(quranAudio);
+            try { await quranAudio.play(); } catch (_) {}
+            pumpQuranMseBuffer(quranMse).catch(() => {});
+            return;
+          }
+        }
+
+        // v52 MSE Primary path (YouTube-style continuous multi-page stream with ZERO `ended` & ZERO `src` swaps!):
+        if (quranAyahRepeatMode === 1 && quranAyahs.length > 0 && supportsMseMp3()) {
+          quranAudio.pause();
+          destroyQuranMse();
+          if (quranPageStream && quranPageStream.blobUrl) {
+            try { URL.revokeObjectURL(quranPageStream.blobUrl); } catch (_) {}
+            quranPageStream = null;
+          }
+          if (statusEl) statusEl.textContent = "جاري تجهيز البث المتصل...";
+          try {
+            const ms = new MediaSource();
+            const msUrl = URL.createObjectURL(ms);
+            const session = {
+              token: myQToken,
+              reciter: curRec,
+              ms,
+              sb: null,
+              blobUrl: msUrl,
+              segments: [],
+              appendedPages: new Set(),
+              nextPageToAppend: currentMushafPage,
+              appending: false,
+              totalBufferedSec: 0,
+              aborted: false
+            };
+            quranMse = session;
+            quranAudio.src = msUrl;
+            quranAudio.playbackRate = speed;
+            await new Promise((resolve, reject) => {
+              const ok = () => { ms.removeEventListener("sourceopen", ok); resolve(); };
+              ms.addEventListener("sourceopen", ok, { once: true });
+              setTimeout(() => reject(new Error("sourceopen timeout")), 4000);
+            });
+            if (session.aborted || myQToken !== quranStreamToken || !quranIsPlaying) { destroyQuranMse(); return; }
+            const sb = ms.addSourceBuffer("audio/mpeg");
+            sb.mode = "sequence";
+            session.sb = sb;
+            const appendedFirst = await mseAppendPage(session, currentMushafPage, idx);
+            if (session.aborted || myQToken !== quranStreamToken || !quranIsPlaying) { destroyQuranMse(); return; }
+            if (appendedFirst && session.segments.length) {
+              quranAudio.currentTime = 0;
+              if (statusEl) {
+                statusEl.textContent = "يتلو: " + quranAyahs[idx].surahName + " • آية " + toArabicDigits(quranAyahs[idx].num);
+              }
+              await quranAudio.play();
+              if (typeof syncMinhajPositionState === "function") syncMinhajPositionState(quranAudio);
+              // Immediately buffer the next 3-4 pages (~3-5 minutes!) into the SAME live MediaSource stream!
+              pumpQuranMseBuffer(session).catch(() => {});
+              return;
+            }
+            destroyQuranMse();
+          } catch (_) {
+            destroyQuranMse();
+          }
+        }
+
+        // Fast path (non-MSE browsers like iOS Safari / Firefox): continuous page MP3 stream is ALREADY loaded on quranAudio -> seek cleanly!
         if (quranAyahRepeatMode === 1 && quranPageStream && quranPageStream.page === currentMushafPage && quranPageStream.reciter === curRec && quranAudio.src === quranPageStream.blobUrl && quranAudio.duration && isFinite(quranAudio.duration)) {
           const seg = quranPageStream.offsets[idx];
           if (seg) {
@@ -6984,6 +7172,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           try { URL.revokeObjectURL(quranPageStream.blobUrl); } catch (_) {}
           quranPageStream = null;
         }
+        if (typeof destroyQuranMse === "function") destroyQuranMse();
         if (typeof clearPrefetchedPageStream === "function") clearPrefetchedPageStream();
 
         // Primary path (normal continuous listening): load/stitch full page MP3 from IndexedDB/EveryAyah FIRST,
@@ -7129,6 +7318,38 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       }
 
       quranAudio.addEventListener("timeupdate", () => {
+        // v52: Active MediaSource continuous multi-page stream tracking + auto-pumping buffer
+        if (quranIsPlaying && quranMse && !quranMse.aborted && quranAudio.src === quranMse.blobUrl && quranMse.segments.length) {
+          const tNow = quranAudio.currentTime || 0;
+          const seg = quranMse.segments.find((o) => tNow >= o.startTime && tNow < o.endTime) || quranMse.segments[quranMse.segments.length - 1];
+          if (seg) {
+            if (seg.page !== currentMushafPage) {
+              currentMushafPage = seg.page;
+              quranAyahs = seg.ayahsRef || quranAyahs;
+              quranPlayIdx = seg.ayahIdx;
+              openMushafPage(seg.page, "next", null, true).catch(() => {});
+              const statusEl = document.getElementById("mushafAudioStatus");
+              if (statusEl) statusEl.textContent = "يتلو: " + seg.surahName + " • آية " + toArabicDigits(seg.num);
+              const recSelEl = document.getElementById("reciterSelect");
+              const recName = (recSelEl && recSelEl.options && recSelEl.selectedIndex >= 0) ? recSelEl.options[recSelEl.selectedIndex].text : "مشاري راشد العفاسي";
+              updateMinhajMediaSession("quran", seg.surahName + " — آية " + toArabicDigits(seg.num), recName);
+            } else if (seg.ayahIdx !== quranPlayIdx) {
+              quranPlayIdx = seg.ayahIdx;
+              const statusEl = document.getElementById("mushafAudioStatus");
+              if (statusEl) statusEl.textContent = "يتلو: " + seg.surahName + " • آية " + toArabicDigits(seg.num);
+              if (typeof window.__highlightMushafAyahPill === "function") window.__highlightMushafAyahPill(quranPlayIdx);
+              if (typeof window.__minhajHighlightPlayingAyah === "function") window.__minhajHighlightPlayingAyah(quranPlayIdx);
+              const recSelEl = document.getElementById("reciterSelect");
+              const recName = (recSelEl && recSelEl.options && recSelEl.selectedIndex >= 0) ? recSelEl.options[recSelEl.selectedIndex].text : "مشاري راشد العفاسي";
+              updateMinhajMediaSession("quran", seg.surahName + " — آية " + toArabicDigits(seg.num), recName);
+            }
+          }
+          // Keep 3+ minutes buffered ahead silently in the same live MediaSource stream
+          if (!quranMse.appending && quranMse.nextPageToAppend <= 604 && ((quranMse.totalBufferedSec || 0) - tNow) < 120) {
+            pumpQuranMseBuffer(quranMse).catch(() => {});
+          }
+          return;
+        }
         if (!quranIsPlaying || !quranPageStream || quranAudio.src !== quranPageStream.blobUrl || !quranAudio.duration || !isFinite(quranAudio.duration)) return;
         const tNow = quranAudio.currentTime || 0;
         const useTime = quranPageStream.offsets.length && typeof quranPageStream.offsets[0].startTime === "number";
@@ -9257,7 +9478,11 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         }
       ];
 
-      const raPlayerA = new Audio();
+      const raPlayerA = document.createElement("audio");
+      raPlayerA.playsInline = true;
+      raPlayerA.style.display = "none";
+      if (document.body) document.body.appendChild(raPlayerA);
+      else document.addEventListener("DOMContentLoaded", () => document.body && document.body.appendChild(raPlayerA), { once: true });
       const raPlayerB = new Audio();
       raPlayerA.preload = "auto";
       raPlayerB.preload = "auto";
@@ -10567,7 +10792,11 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     pillsBar.querySelectorAll(".ayah-pill-chip").forEach((c) => {
       const isMe = Number(c.getAttribute("data-ayah-idx")) === activeIdx;
       c.classList.toggle("playing", isMe);
-      if (isMe) c.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      if (isMe && c.parentElement) {
+        const bar = c.parentElement;
+        const targetLeft = c.offsetLeft - (bar.clientWidth / 2) + (c.clientWidth / 2);
+        try { bar.scrollTo({ left: targetLeft, behavior: "smooth" }); } catch (_) { bar.scrollLeft = targetLeft; }
+      }
     });
   };
 
