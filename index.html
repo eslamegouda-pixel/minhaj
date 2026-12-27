@@ -4295,7 +4295,7 @@
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge"><bdi>v40 • 1.0</bdi></span>
+            <span class="home-about-ver-badge"><bdi>v42 • 1.0</bdi></span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -4927,7 +4927,7 @@
         <div class="app-meta-grid" aria-label="معلومات الإصدار">
           <div class="app-meta-item">
             <span class="app-meta-k">رقم الإصدار</span>
-            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v40)</span>
+            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v42)</span>
           </div>
           <div class="app-meta-item">
             <span class="app-meta-k">سنة الإصدار</span>
@@ -6906,10 +6906,17 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         const qOv = document.getElementById("quranOverlay");
         if (qOv) { qOv.classList.add("mushaf-audio-session"); qOv.classList.add("mushaf-audio-active"); }
         if (typeof syncMiniAudioPillIcon === "function") syncMiniAudioPillIcon(true);
-        quranAudio.src = quranAyahs[idx].audio;
+        const qUrl = quranAyahs[idx].audio;
+        quranAudio.src = (typeof audioBlobCache !== "undefined" && audioBlobCache.has(qUrl)) ? audioBlobCache.get(qUrl) : qUrl;
         quranAudio.playbackRate = Number(state.quranSpeed) || 1;
-        if (quranAyahs[idx + 1] && quranAyahs[idx + 1].audio) {
-          try { const pre = new Audio(); pre.preload = "auto"; pre.src = quranAyahs[idx + 1].audio; } catch (e) {}
+        // v42: Warm up next 5 ayahs on current page into audioBlobCache for gapless locked-screen playback
+        if (typeof fetchAudioWithCache === "function") {
+          for (let step = 1; step <= 5; step++) {
+            const nxt = quranAyahs[idx + step];
+            if (nxt && nxt.audio && !audioBlobCache.has(nxt.audio)) {
+              fetchAudioWithCache([nxt.audio], RUQYAH_AUDIO_CACHE).catch(() => {});
+            }
+          }
         }
         quranAudio.play().catch(() => {
           quranIsPlaying = false;
@@ -8587,22 +8594,18 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         }
         deckAudioQIdx = idx;
         try {
-          if (deckPreloadedIdx === idx && deckPreloadedSlot !== -1) {
-            const oldAudio = getDeckActiveAudio();
-            oldAudio.pause();
-            deckActiveSlot = deckPreloadedSlot;
-            deckPreloadedIdx = -1;
-            deckPreloadedSlot = -1;
-            const curAudio = getDeckActiveAudio();
-            curAudio.currentTime = 0;
-            await curAudio.play();
-          } else {
-            const src = await fetchAudioWithCache(deckAudioQueue[idx], ADHKAR_AUDIO_CACHE);
-            if (token !== deckPlayToken || !deckAudioPlaying) return;
-            const curAudio = getDeckActiveAudio();
-            curAudio.src = src;
-            await curAudio.play();
-          }
+          // v42: Zero-await synchronous src assignment from RAM (audioBlobCache)
+          deckActiveSlot = 0;
+          deckPreloadedIdx = -1;
+          deckPreloadedSlot = -1;
+          const qUrls = Array.isArray(deckAudioQueue[idx]) ? deckAudioQueue[idx] : [deckAudioQueue[idx]];
+          let syncDeckSrc = null;
+          for (const u of qUrls) { if (audioBlobCache.has(u)) { syncDeckSrc = audioBlobCache.get(u); break; } }
+          const src = syncDeckSrc || (await fetchAudioWithCache(qUrls, ADHKAR_AUDIO_CACHE));
+          if (token !== deckPlayToken || !deckAudioPlaying) return;
+          deckAudioA.src = src;
+          deckAudioA.currentTime = 0;
+          await deckAudioA.play();
           if (token === deckPlayToken && deckAudioPlaying) preloadDeckNext(idx + 1, token);
         } catch (e) {
           if (token !== deckPlayToken) return;
@@ -8721,10 +8724,12 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       raPlayerB.preload = "auto";
       [raPlayerA, raPlayerB].forEach((pl) => {
         pl.addEventListener("play", () => {
-          const tEl = document.getElementById("raNowPlayingTitle");
+          const tEl = document.getElementById("raCurrentTitle");
+          const vEl = document.getElementById("raVerseMeta");
           const rSel = document.getElementById("raReciterSelect");
           const rName = (rSel && rSel.options && rSel.selectedIndex >= 0) ? rSel.options[rSel.selectedIndex].text : "مشاري راشد العفاسي";
-          updateMinhajMediaSession("ruqyah", (tEl && tEl.textContent) || "الرقية الشرعية الصوتية", rName);
+          const title = ((tEl && tEl.textContent) || "الرقية الشرعية الصوتية") + ((vEl && vEl.textContent) ? (" — " + vEl.textContent) : "");
+          updateMinhajMediaSession("ruqyah", title, rName);
         });
       });
       let raActiveSlot = 0; // 0 -> A, 1 -> B
@@ -8842,26 +8847,20 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         if (!raTracks.length) return;
         const nextIdx = (fromIdx + 1 < raTracks.length) ? (fromIdx + 1) : (raRepeatCur < raRepeatTarget ? 0 : -1);
         if (nextIdx >= 0) {
-          const standbySlot = raActiveSlot === 0 ? 1 : 0;
-          const standby = standbySlot === 0 ? raPlayerA : raPlayerB;
           const nextUrl = getDirectAyahAudioUrl(reciter, raTracks[nextIdx].gid);
-          fetchAudioWithCache([nextUrl], RUQYAH_AUDIO_CACHE).then((src) => {
+          fetchAudioWithCache([nextUrl], RUQYAH_AUDIO_CACHE).catch(() => {});
+        }
+        // v42: Warm up ALL remaining ayahs of the active Ruqyah package into RAM (audioBlobCache)
+        // sequentially while the screen is still ON so locked-screen transitions need 0 network/cache awaits.
+        (async () => {
+          for (let k = fromIdx + 1; k < raTracks.length; k++) {
             if (token !== raPlayToken || !raIsPlaying) return;
-            standby.src = src;
-            standby.load();
-            raPreloadedIdx = nextIdx;
-            raPreloadedSlot = standbySlot;
-            raPreloadedReciter = reciter;
-          }).catch(() => {});
-        }
-        // Prefetch 3 more upcoming ayahs into CacheStorage in the background for zero-gap continuous flow
-        for (let step = 2; step <= 4; step++) {
-          const k = fromIdx + step;
-          if (k < raTracks.length) {
             const u = getDirectAyahAudioUrl(reciter, raTracks[k].gid);
-            fetchAudioWithCache([u], RUQYAH_AUDIO_CACHE).catch(() => {});
+            if (!audioBlobCache.has(u)) {
+              try { await fetchAudioWithCache([u], RUQYAH_AUDIO_CACHE); } catch (_) {}
+            }
           }
-        }
+        })();
       }
 
       async function playRaTrackAt(idx, existingToken) {
@@ -8897,21 +8896,24 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         const reciter = getRaReciter();
         const url = getDirectAyahAudioUrl(reciter, cur.gid);
         try {
-          if (raPreloadedIdx === raIdx && raPreloadedSlot !== -1 && raPreloadedReciter === reciter) {
-            const oldP = getRaActivePlayer();
-            oldP.pause();
-            raActiveSlot = raPreloadedSlot;
-            raPreloadedIdx = -1;
-            raPreloadedSlot = -1;
-            const curP = getRaActivePlayer();
-            curP.currentTime = 0;
-            await curP.play();
-          } else {
-            const src = await fetchAudioWithCache([url], RUQYAH_AUDIO_CACHE);
+          // v42: Zero-await synchronous src assignment from RAM (audioBlobCache) so Android Chrome
+          // never sees an async gap between ayahs when the screen is locked.
+          raActiveSlot = 0;
+          raPreloadedIdx = -1;
+          raPreloadedSlot = -1;
+          const syncSrc = audioBlobCache.get(url);
+          const src = syncSrc || (await fetchAudioWithCache([url], RUQYAH_AUDIO_CACHE));
+          if (myToken !== raPlayToken || !raIsPlaying) return;
+          raPlayerA.src = src;
+          raPlayerA.currentTime = 0;
+          const playPromise = raPlayerA.play();
+          try {
+            await playPromise;
+          } catch (firstErr) {
             if (myToken !== raPlayToken || !raIsPlaying) return;
-            const curP = getRaActivePlayer();
-            curP.src = src;
-            await curP.play();
+            await new Promise((r) => setTimeout(r, 250));
+            if (myToken !== raPlayToken || !raIsPlaying) return;
+            await raPlayerA.play();
           }
           if (myToken === raPlayToken && raIsPlaying) preloadRaLookahead(raIdx, myToken, reciter);
         } catch (e) {
@@ -11404,7 +11406,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         return;
       }
       const fullSubject = "[مِنْهاج v32 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
-      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v40)";
+      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v42)";
       const mailUrl = "mailto:eslam.esmail.g@gmail.com?subject=" + encodeURIComponent(fullSubject) + "&body=" + encodeURIComponent(fullBody);
       window.location.href = mailUrl;
       if (typeof showToast === "function") showToast("تم فتح تطبيق البريد برسالتك الجاهزة");
