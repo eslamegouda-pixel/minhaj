@@ -1,4 +1,4 @@
-const CACHE_NAME = "islamic-pwa-v53";
+const CACHE_NAME = "islamic-pwa-v54";
 const MUSHAF_IMG_CACHE = "minhaj-mushaf-pages-v2";
 const TAFSIR_CACHE = "minhaj-tafsir-v1";
 const AUDIO_CACHE = "minhaj-quran-audio-v1";
@@ -20,45 +20,61 @@ function fetchMushafWithFallback(pageFile, cacheMode) {
   }).catch(() => fetch(MUSHAF_PINNED_FALLBACK + pageFile, opts));
 }
 
-const APP_SHELL = [
+const CORE_SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
   "./adhan.umd.min.js",
   "./adhan-makkah.mp3",
-  "./content.json",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./cairo-arabic-400-normal.woff2",
+  "./cairo-arabic-700-normal.woff2",
+  "./amiri-arabic-400-normal.woff2",
+  "./amiri-arabic-700-normal.woff2"
+];
+const OPTIONAL_SHELL = [
   "./icon.svg",
   "./icon-maskable.svg",
   "./icon-180.png",
-  "./icon-192.png",
-  "./icon-512.png",
   "./icon-maskable-192.png",
   "./icon-maskable-512.png",
-  "./cairo-arabic-400-normal.woff2",
   "./cairo-latin-400-normal.woff2",
-  "./cairo-arabic-700-normal.woff2",
   "./cairo-latin-700-normal.woff2",
   "./cairo-arabic-800-normal.woff2",
   "./cairo-latin-800-normal.woff2",
-  "./amiri-arabic-400-normal.woff2",
   "./amiri-latin-400-normal.woff2",
-  "./amiri-arabic-700-normal.woff2",
   "./amiri-latin-700-normal.woff2"
 ];
 
+// v54: Atomic Install — all CORE_SHELL assets MUST succeed; if any fails, abort install & preserve previous cache!
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(
-        APP_SHELL.map((asset) =>
-          fetch(new Request(asset, { cache: "reload" }))
-            .then((res) => (res && res.ok ? cache.put(asset, res) : null))
-            .catch(() => {})
-        )
-      )
-    )
+    caches.open(CACHE_NAME).then(async (cache) => {
+      try {
+        await Promise.all(
+          CORE_SHELL.map(async (asset) => {
+            const res = await fetch(new Request(asset, { cache: "reload" }));
+            if (!res || !res.ok) throw new Error("Core asset failed: " + asset);
+            await cache.put(asset, res);
+          })
+        );
+        // Best-effort for secondary icons/latin fonts
+        await Promise.allSettled(
+          OPTIONAL_SHELL.map((asset) =>
+            fetch(new Request(asset, { cache: "reload" }))
+              .then((res) => (res && res.ok ? cache.put(asset, res) : null))
+              .catch(() => {})
+          )
+        );
+      } catch (err) {
+        // Roll back partial new cache so previous working version stays completely untouched
+        await caches.delete(CACHE_NAME).catch(() => {});
+        throw err;
+      }
+    })
   );
-  // v33: Wait for user confirmation via «تحديث متاح — إعادة التحميل» banner
+  // Wait for user confirmation via «تحديث متاح — إعادة التحميل» banner
 });
 
 self.addEventListener("message", (event) => {

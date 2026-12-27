@@ -4296,7 +4296,7 @@
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge" id="homeAboutVerBadge"><bdi>v53 • 1.0</bdi></span>
+            <span class="home-about-ver-badge" id="homeAboutVerBadge"><bdi>v54 • 1.0</bdi></span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -4950,7 +4950,7 @@
         <div class="app-meta-grid" aria-label="معلومات الإصدار">
           <div class="app-meta-item">
             <span class="app-meta-k">رقم الإصدار</span>
-            <span class="app-meta-v" id="aboutAppVerText" dir="ltr" style="text-align:right;">1.0 (v53)</span>
+            <span class="app-meta-v" id="aboutAppVerText" dir="ltr" style="text-align:right;">1.0 (v54)</span>
           </div>
           <div class="app-meta-item">
             <span class="app-meta-k">سنة الإصدار</span>
@@ -6417,23 +6417,49 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       function toArabicDigits(num) { return String(num).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]); }
       function cleanQuranText(t) { return String(t || "").replace(/^\uFEFF/, "").trim(); }
 
-      window.MINHAJ_APP_VERSION = "v53";
+      window.MINHAJ_APP_VERSION = "v54";
       window.MINHAJ_SEMVER = "1.0";
       const STATE_SCHEMA_VERSION = 2;
       let stateLoaded = false;
+      let stateReadOnly = false;
+      let stateReadOnlyReason = "";
       let lastStorageErrToastAt = 0;
+      window.__minhajIsStateReadOnly = () => stateReadOnly;
+
+      function syncAppVersionLabels() {
+        try {
+          const v = window.MINHAJ_APP_VERSION || "v54";
+          const sv = window.MINHAJ_SEMVER || "1.0";
+          const hb = document.getElementById("homeAboutVerBadge");
+          if (hb) hb.innerHTML = "<bdi>" + v + " • " + sv + "</bdi>";
+          const ab = document.getElementById("aboutAppVerText");
+          if (ab) ab.textContent = sv + " (" + v + ")";
+        } catch (_) {}
+      }
 
       function migrateStateIfNeeded(parsed) {
         if (!parsed || typeof parsed !== "object") return parsed;
         const prevSchema = Number(parsed.schemaVersion || 1);
+        if (prevSchema > STATE_SCHEMA_VERSION) {
+          // Newer schema from a future version: never downgrade or overwrite!
+          stateReadOnly = true;
+          stateReadOnlyReason = "future_schema";
+          return parsed;
+        }
         if (prevSchema < STATE_SCHEMA_VERSION) {
+          let backupOk = false;
           try {
             localStorage.setItem(STORAGE_KEY + "_pre_migration_backup", JSON.stringify({
               backedUpAt: new Date().toISOString(),
               fromSchema: prevSchema,
               data: parsed
             }));
-          } catch (_) {}
+            backupOk = !!localStorage.getItem(STORAGE_KEY + "_pre_migration_backup");
+          } catch (_) { backupOk = false; }
+          if (!backupOk) {
+            // Do not mutate schema if pre-migration backup could not be written
+            return parsed;
+          }
           // Non-destructive migration: preserve every existing field untouched
           if (parsed.hijriManualOffset === undefined) parsed.hijriManualOffset = null;
           if (!parsed.tz && parsed.city && parsed.city.includes("مصر")) parsed.tz = "Africa/Cairo";
@@ -6443,19 +6469,51 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       }
 
       function loadState() {
+        syncAppVersionLabels();
+        let raw = null;
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = migrateStateIfNeeded(JSON.parse(raw));
-            state = { ...state, ...parsed, schemaVersion: STATE_SCHEMA_VERSION };
-          } else {
-            state.schemaVersion = STATE_SCHEMA_VERSION;
+          raw = localStorage.getItem(STORAGE_KEY);
+        } catch (e) {
+          stateReadOnly = true;
+          stateReadOnlyReason = "storage_unavailable";
+          stateLoaded = true;
+          return;
+        }
+        if (raw) {
+          let parsed = null;
+          try {
+            parsed = JSON.parse(raw);
+            if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+              throw new Error("invalid_state_object");
+            }
+          } catch (parseErr) {
+            // Preserve raw corrupt data untouched and lock saves so default state never overwrites it
+            try { localStorage.setItem(STORAGE_KEY + "_corrupt_backup_" + Date.now(), raw); } catch (_) {}
+            stateReadOnly = true;
+            stateReadOnlyReason = "corrupt_json";
+            stateLoaded = true;
+            setTimeout(() => {
+              try { if (typeof showToast === "function") showToast("تنبيه: تعذّر قراءة بياناتك المحفوظة — تم حفظ نسخة أمان خام ولن يتم الكتابة فوقها"); } catch (_) {}
+            }, 900);
+            return;
           }
-        } catch (e) {}
+          const migrated = migrateStateIfNeeded(parsed);
+          if (stateReadOnly && stateReadOnlyReason === "future_schema") {
+            state = { ...state, ...migrated };
+            stateLoaded = true;
+            setTimeout(() => {
+              try { if (typeof showToast === "function") showToast("بياناتك محفوظة من إصدار أحدث — تم فتح التطبيق في وضع القراءة فقط لحمايتها"); } catch (_) {}
+            }, 900);
+            return;
+          }
+          state = { ...state, ...migrated };
+        } else {
+          state.schemaVersion = STATE_SCHEMA_VERSION;
+        }
         stateLoaded = true;
       }
       function saveState() {
-        if (!stateLoaded) return;
+        if (!stateLoaded || stateReadOnly) return;
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {
@@ -8238,7 +8296,16 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
             const tz = getSelectedCityTimeZone();
             const coords = new window.adhan.Coordinates(Number(lat), Number(lng));
             const params = getAdhanParamsForState();
-            const pt = new window.adhan.PrayerTimes(coords, new Date(), params);
+            // Derive calendar YYYY-MM-DD in the selected city's timezone (not device date)
+            let cityDate = new Date();
+            try {
+              const dp = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+              const cy = Number((dp.find((p) => p.type === "year") || {}).value);
+              const cm = Number((dp.find((p) => p.type === "month") || {}).value);
+              const cd = Number((dp.find((p) => p.type === "day") || {}).value);
+              if (cy && cm && cd) cityDate = new Date(cy, cm - 1, cd, 12, 0, 0);
+            } catch (_) {}
+            const pt = new window.adhan.PrayerTimes(coords, cityDate, params);
             prayerTimes = {
               Fajr: fmtHHMM(pt.fajr, tz),
               Dhuhr: fmtHHMM(pt.dhuhr, tz),
@@ -12393,7 +12460,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         if (typeof showToast === "function") showToast("يرجى كتابة رسالتك أولًا");
         return;
       }
-      const appVer = window.MINHAJ_APP_VERSION || "v53";
+      const appVer = window.MINHAJ_APP_VERSION || "v54";
       const appSemver = window.MINHAJ_SEMVER || "1.0";
       const fullSubject = "[مِنْهاج " + appVer + " - " + topic + "] " + (subj || "ملاحظة من مستخدم");
       const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار " + appSemver + " - " + appVer + ")";
@@ -12478,12 +12545,13 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         return mv;
       }
     } catch (_) {}
-    // Priority 2: Monthly moon-sighting offset from announcement.json (applied ONLY to its matching Hijri month)
+    // Priority 2: Monthly moon-sighting offset from announcement.json (must match BOTH hijriYear AND hijriMonth)
     if (cachedAnnData && typeof cachedAnnData === "object") {
       const rawP = getRawHijriParts(baseDate || new Date());
+      const annYear = Number(cachedAnnData.hijriYear || 0);
       const annMonth = Number(cachedAnnData.hijriMonth || 0);
       const annOff = parseInt(cachedAnnData.hijriOffset, 10);
-      if (annMonth > 0 && annMonth === rawP.month && !Number.isNaN(annOff) && annOff >= -2 && annOff <= 2) {
+      if (annYear > 0 && annYear === rawP.year && annMonth > 0 && annMonth === rawP.month && !Number.isNaN(annOff) && annOff >= -2 && annOff <= 2) {
         return annOff;
       }
     }
@@ -12499,13 +12567,16 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   };
   window.__minhajRefreshHijriDisplays = function () {
     try {
-      const hEl = document.getElementById("homeHijriDate");
+      const hEl = document.getElementById("heroHijriDate");
       if (hEl) {
         const adj = window.__minhajGetHijriAdjustedDate(new Date());
         hEl.textContent = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(adj);
       }
     } catch (_) {}
   };
+  // Always apply current manual/cached Hijri offset immediately on every open
+  window.__minhajApplyAnnouncement = (d) => { cachedAnnData = d; window.__minhajRefreshHijriDisplays(); };
+  window.__minhajRefreshHijriDisplays();
 
   function checkAutoHijriOccasion() {
     try {
@@ -12564,12 +12635,14 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
       if (!grid) return;
       let st = {};
       try { st = JSON.parse(localStorage.getItem("minhaj_super_v2") || "{}"); } catch (e) {}
-      const khPg = Math.max(1, Math.min(604, Number((st.khatmah && st.khatmah.currentPage) || st.lastMushafPage || 1)));
-      const khPct = Math.round((khPg / 604) * 100);
+      const hasKh = !!(st.khatmah && typeof st.khatmah === "object");
+      const khDone = !!(hasKh && st.khatmah.completed);
+      const khPg = hasKh ? Math.max(1, Math.min(604, Number(st.khatmah.currentPage || 1))) : 1;
+      const khPct = khDone ? 100 : (hasKh ? Math.min(99, Math.round(((khPg - 1) / 604) * 100)) : 0);
       const pctEl = document.getElementById("weeklyKhatmahPct");
       const pgEl = document.getElementById("weeklyKhatmahPages");
       if (pctEl) pctEl.textContent = toAr(khPct) + "٪";
-      if (pgEl) pgEl.textContent = "ص " + toAr(khPg) + " من ٦٠٤";
+      if (pgEl) pgEl.textContent = khDone ? "تمت الختمة ✓" : ("ص " + toAr(khPg) + " من ٦٠٤");
 
       const tasbihTotal = Number((st.tasbih && st.tasbih.totalAll) || st.tasbihTotal || st.totalTasbih || 0);
       const tEl = document.getElementById("weeklyTasbihTotal");
@@ -12779,7 +12852,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     </p>
     <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:4px;">
       <button type="button" class="pill-btn active" id="consentDownloadNowBtn" style="min-height:42px; padding:8px 18px;">تنزيل الآن</button>
-      <button type="button" class="pill-btn" id="consentDownloadLaterBtn" style="min-height:42px; padding:8px 16px;">لاحقاً على Wi-Fi</button>
+      <button type="button" class="pill-btn" id="consentDownloadLaterBtn" style="min-height:42px; padding:8px 16px;">لاحقاً (تنزيل يدوي)</button>
     </div>
   </div>
 </div>
@@ -12808,7 +12881,8 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
       <strong style="color:var(--gold-light); font-size:0.82rem;">أدوات البيانات والتشخيص</strong>
       <button type="button" class="pill-btn active" id="copyDiagReportBtn" style="min-height:42px;">نسخ تقرير تشخيصي للدعم (بدون بيانات شخصية)</button>
       <button type="button" class="pill-btn" id="privacyExportBtn" style="min-height:42px;">تصدير نسخة احتياطية من بياناتي</button>
-      <button type="button" class="pill-btn" id="privacyClearDataBtn" style="min-height:42px; color:#fca5a5;">مسح بياناتي المحفوظة من هذا الجهاز</button>
+      <button type="button" class="pill-btn" id="privacyClearDataBtn" style="min-height:42px; color:#fca5a5;">مسح بياناتي الشخصية فقط (الختمة والعلامات والإعدادات)</button>
+      <button type="button" class="pill-btn" id="privacyClearDownloadsBtn" style="min-height:42px; color:#fcd34d;">مسح التنزيلات المحفوظة (صور المصحف والتفسير والصوتيات)</button>
     </div>
   </div>
 </div>
@@ -12838,9 +12912,18 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   if (dlLaterBtn) {
     dlLaterBtn.addEventListener("click", () => {
       if (consentModal) consentModal.classList.remove("open");
-      if (B && B.showToast) B.showToast("يمكنك تنزيل المصحف في أي وقت من الشاشة الرئيسية أو الإعدادات");
+      if (B && B.showToast) B.showToast("يمكنك تنزيل المصحف يدوياً في أي وقت من الشاشة الرئيسية أو الإعدادات");
     });
   }
+  // v54: Also check once on launch in standalone mode (covers iOS Home Screen & upgraded v52 users)
+  setTimeout(() => {
+    try {
+      const isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      if (isStandalone && typeof window.startMushafAutoDownloadOnInstall === "function") {
+        window.startMushafAutoDownloadOnInstall();
+      }
+    } catch (_) {}
+  }, 1800);
 
   // 2. Manual Hijri Offset selector wiring
   const hijriSel = document.getElementById("hijriOffsetSelect");
@@ -12868,7 +12951,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     diagBtn.addEventListener("click", async () => {
       const report = [
         "تقرير تشخيصي — تطبيق مِنْهاج",
-        "الإصدار: " + (window.MINHAJ_SEMVER || "1.0") + " (" + (window.MINHAJ_APP_VERSION || "v53") + ")",
+        "الإصدار: " + (window.MINHAJ_SEMVER || "1.0") + " (" + (window.MINHAJ_APP_VERSION || "v54") + ")",
         "الشاشة: " + window.innerWidth + "x" + window.innerHeight,
         "الاتصال: " + (navigator.onLine ? "متصل" : "بدون إنترنت"),
         "دعم ServiceWorker: " + ("serviceWorker" in navigator ? "نعم" : "لا"),
@@ -12890,12 +12973,30 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   });
   const privClear = document.getElementById("privacyClearDataBtn");
   if (privClear) privClear.addEventListener("click", () => {
-    if (!window.confirm("هل أنت متأكد من مسح جميع بياناتك المحفوظة محلياً؟ يُنصح بأخذ نسخة احتياطية أولاً.")) return;
+    if (!window.confirm("هل أنت متأكد من مسح بياناتك الشخصية (الختمة، العلامات، التسبيح، الإعدادات)؟ لن يتم مسح صفحات المصحف المنزّلة.")) return;
     try {
       localStorage.removeItem("minhaj_super_v2");
       localStorage.removeItem("minhaj_notif_prefs_v1");
-      if (B && B.showToast) B.showToast("تم مسح البيانات — جاري إعادة التحميل...");
+      if (B && B.showToast) B.showToast("تم مسح البيانات الشخصية — جاري إعادة التحميل...");
       setTimeout(() => location.reload(), 800);
+    } catch (_) {}
+  });
+  const privClearDl = document.getElementById("privacyClearDownloadsBtn");
+  if (privClearDl) privClearDl.addEventListener("click", async () => {
+    if (!window.confirm("هل تريد مسح التنزيلات المحفوظة (صور المصحف، التفسير، الصوتيات) لتوفير مساحة؟ لن تتأثر بياناتك الشخصية.")) return;
+    try {
+      if (typeof caches !== "undefined") {
+        await Promise.all([
+          caches.delete("minhaj-mushaf-pages-v2"),
+          caches.delete("minhaj-tafsir-v1"),
+          caches.delete("minhaj-quran-audio-v1")
+        ]);
+      }
+      if (typeof indexedDB !== "undefined") {
+        try { indexedDB.deleteDatabase("minhaj_stitched_audio_v1"); } catch (_) {}
+      }
+      if (B && B.showToast) B.showToast("تم مسح التنزيلات المحفوظة — جاري إعادة التحميل...");
+      setTimeout(() => location.reload(), 900);
     } catch (_) {}
   });
 })();

@@ -1,6 +1,9 @@
 {
+  "hijriYear": 1447,
+  "hijriMonth": 1,
+  "hijriOffset": 0,
   "active": false,
-  "id": "greeting-2026-01",
-  "title": "🌙 كل عام وأنتم بخير",
-  "message": "تقبّل الله منا ومنكم صالح الأعمال — رسالة تهنئة من أسرة تطبيق مِنْهاج."
+  "id": "default_v54",
+  "title": "",
+  "message": ""
 }
