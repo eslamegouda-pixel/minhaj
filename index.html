@@ -4295,7 +4295,7 @@
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge"><bdi>v36 • 1.0</bdi></span>
+            <span class="home-about-ver-badge"><bdi>v37 • 1.0</bdi></span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -10819,21 +10819,6 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
 </script>
 
   <!-- Live In-App Adhan / Dhikr Banner -->
-  
-  <div class="modal-backdrop" id="calendarPromptModal" role="dialog" aria-modal="true" aria-labelledby="calPromptTitle">
-    <div class="modal-sheet" style="max-width:410px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-        <h3 id="calPromptTitle" style="margin:0; font-size:0.98rem; font-weight:800; color:var(--gold-light);">🕌 فعّل تنبيهات الأذان لسنة كاملة</h3>
-        <button type="button" class="icon-btn" id="closeCalPromptBtn" aria-label="إغلاق" style="width:32px; height:32px; font-size:0.85rem;">✕</button>
-      </div>
-      <p id="calPromptBody" style="margin:0 0 14px 0; font-size:0.82rem; line-height:1.75; color:var(--text-secondary);">لتعمل تنبيهات مواقيت الصلاة حتى والتطبيق مغلق والشاشة مقفلة، أضف جدول مواقيت <bdi>٣٦٥</bdi> يوماً إلى تقويم هاتفك بضغطة واحدة — وسنذكّرك تلقائياً بتجديده قبل انتهاء السنة.</p>
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <button type="button" class="pill-btn active" id="calPromptInstallBtn" style="width:100%; justify-content:center; padding:11px 14px; font-size:0.85rem;">📅 تفعيل مواقيت السنة الآن (٣٦٥ يوماً)</button>
-        <button type="button" class="pill-btn" id="calPromptLaterBtn" style="width:100%; justify-content:center; padding:9px 12px; font-size:0.78rem;">لاحقاً</button>
-      </div>
-    </div>
-  </div>
-
   <div id="liveReminderBanner" class="live-reminder-banner" role="status" aria-live="polite">
     <div style="flex:1; min-width:0;">
       <div id="liveReminderTitle" style="font-weight:800; color:var(--gold-light); font-size:0.86rem;"></div>
@@ -10869,9 +10854,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     quietHours: true,
     lastDhikrIdx: -1,
     lastDhikrAt: 0,
-    lastAdhanFiredKey: "",
-    calendarIcsExportedAt: 0,
-    calendarPromptDismissedAt: 0
+    lastAdhanFiredKey: ""
   };
   try {
     const saved = JSON.parse(localStorage.getItem(NOTIF_PREF_KEY) || "null");
@@ -11141,7 +11124,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     if (prefs.adhanEnabled) {
       unlockAdhanAudioOnce();
       scheduleNextPrayerTimer();
-      showToastMsg("تم تفعيل الأذان ✓ (يعمل والتطبيق مفتوح؛ للشاشة المغلقة أضف جدول التقويم بالأسفل)");
+      showToastMsg("تم تفعيل الأذان التلقائي ✓");
     } else {
       showToastMsg("تم إيقاف تنبيه الأذان");
     }
@@ -11232,11 +11215,6 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         a.href = url; a.download = "minhaj-prayers-365days.ics";
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1200);
-        prefs.calendarIcsExportedAt = Date.now();
-        prefs.calendarPromptDismissedAt = 0;
-        savePrefs();
-        const calModalEl = document.getElementById("calendarPromptModal");
-        if (calModalEl) calModalEl.classList.remove("open");
         showToastMsg("تم تنزيل جدول سنة كاملة (٣٦٥ يوماً) — افتحه لإضافته لتقويم هاتفك مرة واحدة ✓");
       } catch (e) { showToastMsg("تعذّر إنشاء ملف التقويم"); }
     });
@@ -11327,60 +11305,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   checkScheduledReminders();
   scheduleNextPrayerTimer();
   setInterval(checkScheduledReminders, 15000);
-  // v36: First-launch & 350-day annual renewal prompt for 365-day Prayer Calendar (.ics)
-  function maybeShowCalendarPrompt(forceCheck) {
-    const modal = document.getElementById("calendarPromptModal");
-    if (!modal) return false;
-    const titleEl = document.getElementById("calPromptTitle");
-    const bodyEl = document.getElementById("calPromptBody");
-    const ctaBtn = document.getElementById("calPromptInstallBtn");
-    const laterBtn = document.getElementById("calPromptLaterBtn");
-    const now = Date.now();
-    const DAY_MS = 86400000;
-    const exportedAt = Number(prefs.calendarIcsExportedAt || 0);
-    const dismissedAt = Number(prefs.calendarPromptDismissedAt || 0);
-
-    // Snooze for 7 days if user tapped "لاحقاً"
-    if (!forceCheck && dismissedAt > 0 && (now - dismissedAt) < 7 * DAY_MS) return false;
-
-    const isFirstTime = exportedAt === 0;
-    const isNearExpiry = exportedAt > 0 && (now - exportedAt) >= 350 * DAY_MS;
-    if (!isFirstTime && !isNearExpiry) return false;
-
-    if (isNearExpiry) {
-      if (titleEl) titleEl.textContent = "🔄 اقترب انتهاء جدول مواقيت السنة";
-      if (bodyEl) bodyEl.innerHTML = 'مضى قرابة عام على آخر إضافة لمواقيت الصلاة في تقويم هاتفك. جدّد جدول <bdi>٣٦٥</bdi> يوماً جديداً بضغطة واحدة لتستمر التنبيهات طوال العام القادم حتى والشاشة مقفلة.';
-      if (ctaBtn) ctaBtn.textContent = "📅 تجديد مواقيت السنة الآن (٣٦٥ يوماً)";
-      if (laterBtn) laterBtn.textContent = "تذكيري لاحقاً";
-    } else {
-      if (titleEl) titleEl.textContent = "🕌 فعّل تنبيهات الأذان لسنة كاملة";
-      if (bodyEl) bodyEl.innerHTML = 'لتعمل تنبيهات مواقيت الصلاة حتى والتطبيق مغلق والشاشة مقفلة، أضف جدول مواقيت <bdi>٣٦٥</bdi> يوماً إلى تقويم هاتفك بضغطة واحدة — وسنذكّرك تلقائياً بتجديده قبل انتهاء السنة.';
-      if (ctaBtn) ctaBtn.textContent = "📅 تفعيل مواقيت السنة الآن (٣٦٥ يوماً)";
-      if (laterBtn) laterBtn.textContent = "لاحقاً";
-    }
-    modal.classList.add("open");
-    return true;
-  }
-
-  const calInstallBtn = document.getElementById("calPromptInstallBtn");
-  const calLaterBtn = document.getElementById("calPromptLaterBtn");
-  const calCloseBtn = document.getElementById("closeCalPromptBtn");
-  const calModal = document.getElementById("calendarPromptModal");
-  function dismissCalendarPrompt() {
-    prefs.calendarPromptDismissedAt = Date.now();
-    savePrefs();
-    if (calModal) calModal.classList.remove("open");
-  }
-  if (calInstallBtn && exportIcsBtn) {
-    calInstallBtn.addEventListener("click", () => exportIcsBtn.click());
-  }
-  if (calLaterBtn) calLaterBtn.addEventListener("click", dismissCalendarPrompt);
-  if (calCloseBtn) calCloseBtn.addEventListener("click", dismissCalendarPrompt);
-
-  // Show politely after splash screen finishes
-  setTimeout(() => { maybeShowCalendarPrompt(false); }, 1400);
-
-  window.__minhajAdhanDebug = { playAdhanSound, stopAdhanAudio, checkScheduledReminders, scheduleNextPrayerTimer, maybeShowCalendarPrompt, getPrefs: () => prefs, setExportedAt: (ts) => { prefs.calendarIcsExportedAt = ts; prefs.calendarPromptDismissedAt = 0; savePrefs(); } };
+  window.__minhajAdhanDebug = { playAdhanSound, stopAdhanAudio, checkScheduledReminders, scheduleNextPrayerTimer };
 })();
 </script>
 <script>
@@ -11424,7 +11349,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         return;
       }
       const fullSubject = "[مِنْهاج v32 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
-      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v36)";
+      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v37)";
       const mailUrl = "mailto:eslam.esmail.g@gmail.com?subject=" + encodeURIComponent(fullSubject) + "&body=" + encodeURIComponent(fullBody);
       window.location.href = mailUrl;
       if (typeof showToast === "function") showToast("تم فتح تطبيق البريد برسالتك الجاهزة");
@@ -11585,7 +11510,6 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
 
     // 2) Unified Back-Button Stack covering all 17 overlays/modals + #ayahTapBubble + tabs
     const OVERLAY_CLOSE_MAP = [
-      ["calendarPromptModal", "closeCalPromptBtn"],
       ["wishModal", "closeWishModalBtn"],
       ["searchModal", "closeSearchModalBtn"],
       ["settingsModal", "closeSettingsModalBtn"],
