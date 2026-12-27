@@ -4295,7 +4295,7 @@
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge"><bdi>v38 • 1.0</bdi></span>
+            <span class="home-about-ver-badge"><bdi>v39 • 1.0</bdi></span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -4489,7 +4489,7 @@
         <div class="lux-card">
           <div class="section-head" style="margin-bottom:8px;">
             <h3 class="section-title">إحصائيات التزامك (٧ أيام)</h3>
-            <div style="display:flex; gap:6px; align-items:center;"><span class="pct-pill" id="commitmentAvgText">متوسط: 0%</span><span class="pct-pill" id="streakBadge">سلسلة: 0 يوم</span></div>
+            <div style="display:flex; gap:6px; align-items:center;"><span class="pct-pill" id="commitmentAvgText">متوسط: <bdi>٠٪</bdi></span><span class="pct-pill" id="streakBadge">سلسلة: <bdi>٠</bdi> يوم</span></div>
           </div>
           <div id="prayerChartBox"></div>
         </div>
@@ -4927,7 +4927,7 @@
         <div class="app-meta-grid" aria-label="معلومات الإصدار">
           <div class="app-meta-item">
             <span class="app-meta-k">رقم الإصدار</span>
-            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v32)</span>
+            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v39)</span>
           </div>
           <div class="app-meta-item">
             <span class="app-meta-k">سنة الإصدار</span>
@@ -7620,7 +7620,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
             const qDeg = Math.round(window.adhan.Qibla(coords));
             const locSub = document.getElementById("prayerLocSub");
             if (locSub && !locSub.textContent.includes("بدون نت")) {
-              locSub.innerHTML = (state.cityName || "القاهرة، مصر") + ' — الهيئة المصرية للمساحة (<bdi>حساب محلي بدون نت</bdi> • الشروق <bdi>' + toArabicDigits(fmtHHMM(pt.sunrise)) + '</bdi>)';
+              locSub.innerHTML = (state.cityName || "القاهرة، مصر") + ' — الهيئة المصرية للمساحة • حساب محلي بدون نت • الشروق <bdi>' + toArabicDigits(fmtHHMM(pt.sunrise)) + '</bdi>';
             }
             const qLbl = document.getElementById("qiblaDegLabel");
             if (qLbl && !isNaN(qDeg)) {
@@ -7686,7 +7686,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           row.className = "prayer-row" + (k === nextInfo.key ? " next" : "");
           const lbl = st === "ontime" ? "✓ في وقتها" : st === "late" ? "◐ أُدّيت متأخرة" : "تسجيل الصلاة";
           row.innerHTML =
-            '<div><strong>' + PRAYER_NAMES_AR[k] + '</strong><span style="font-size:0.74rem; color:var(--text-secondary); margin-right:8px;"><bdi>' + toArabicDigits(prayerTimes[k]) + '</bdi></span></div>' +
+            '<div><strong>' + PRAYER_NAMES_AR[k] + '</strong><span style="font-size:0.92rem; font-weight:800; color:var(--gold-light); margin-right:10px; letter-spacing:0.02em;"><bdi>' + toArabicDigits(prayerTimes[k]) + '</bdi></span></div>' +
             '<button type="button" class="prayer-status-btn ' + (st !== "none" ? st : "") + '">' + lbl + '</button>';
           row.querySelector("button").addEventListener("click", () => {
             const nxt = st === "none" ? "ontime" : st === "ontime" ? "late" : "none";
@@ -7725,7 +7725,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           });
         }
         for (let i = days.length - 1; i >= 0; i--) { if (days[i].cnt >= 5) streak++; else break; }
-        document.getElementById("streakBadge").textContent = "سلسلة: " + streak + " يوم";
+        document.getElementById("streakBadge").innerHTML = 'سلسلة: <bdi>' + toArabicDigits(streak) + '</bdi> يوم';
         if (typeof window.__minhajUpdateCommitmentAvg === "function") window.__minhajUpdateCommitmentAvg();
 
         if (selectedChartDayIdx < 0 || selectedChartDayIdx >= days.length) selectedChartDayIdx = 6;
@@ -9390,7 +9390,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           done += dayDone;
         }
         const denom = Math.max(1, activeDays) * 5;
-        el.textContent = "متوسط: " + (done > 0 ? Math.round((done / denom) * 100) : 0) + "%";
+        el.innerHTML = 'متوسط: <bdi>' + toArabicDigits(done > 0 ? Math.round((done / denom) * 100) : 0) + '٪</bdi>';
       }
       window.__minhajUpdateCommitmentAvg = updateCommitmentAvg;
       updateCommitmentAvg();
@@ -10897,8 +10897,9 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   let sharedAudioCtx = null;
   let bannerTimer = null;
 
-  function unlockAdhanAudioOnce() {
+  function unlockAdhanAudioOnce(ev) {
     if (adhanUnlocked) return;
+    if (ev && ev.target && ev.target.closest && ev.target.closest("#testAdhanBtn")) return;
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC && !sharedAudioCtx) sharedAudioCtx = new AC();
@@ -11117,12 +11118,19 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     });
   }
 
-  if (adhanToggle) adhanToggle.addEventListener("click", () => {
+  if (adhanToggle) adhanToggle.addEventListener("click", async () => {
     prefs.adhanEnabled = !prefs.adhanEnabled; savePrefs(); syncUI();
     if (prefs.adhanEnabled) {
       unlockAdhanAudioOnce();
       scheduleNextPrayerTimer();
-      showToastMsg("تم تفعيل الأذان التلقائي ✓");
+      if (typeof Notification !== "undefined" && Notification.permission === "default") {
+        try { await Notification.requestPermission(); } catch (_) {}
+        updatePermUI();
+      }
+      const permNote = (typeof Notification !== "undefined" && Notification.permission === "denied")
+        ? " (إشعارات المتصفح مرفوضة — فعّلها من إعدادات الموقع)"
+        : "";
+      showToastMsg("تم تفعيل الأذان التلقائي ✓" + permNote);
     } else {
       showToastMsg("تم إيقاف تنبيه الأذان");
     }
@@ -11299,7 +11307,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         return;
       }
       const fullSubject = "[مِنْهاج v32 - " + topic + "] " + (subj || "ملاحظة من مستخدم");
-      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v38)";
+      const fullBody = (name ? "الاسم: " + name + "\n" : "") + "الغرض: " + topic + "\n\n" + body + "\n\n---\nمرسل من تطبيق مِنْهاج (الإصدار 1.0 - v39)";
       const mailUrl = "mailto:eslam.esmail.g@gmail.com?subject=" + encodeURIComponent(fullSubject) + "&body=" + encodeURIComponent(fullBody);
       window.location.href = mailUrl;
       if (typeof showToast === "function") showToast("تم فتح تطبيق البريد برسالتك الجاهزة");
