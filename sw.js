@@ -1,4 +1,4 @@
-const CACHE_NAME = "islamic-pwa-v48";
+const CACHE_NAME = "islamic-pwa-v50";
 const MUSHAF_IMG_CACHE = "minhaj-mushaf-pages-v2";
 const TAFSIR_CACHE = "minhaj-tafsir-v1";
 const AUDIO_CACHE = "minhaj-quran-audio-v1";

@@ -4931,7 +4931,7 @@
         <div class="app-meta-grid" aria-label="معلومات الإصدار">
           <div class="app-meta-item">
             <span class="app-meta-k">رقم الإصدار</span>
-            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v48)</span>
+            <span class="app-meta-v" dir="ltr" style="text-align:right;">1.0 (v50)</span>
           </div>
           <div class="app-meta-item">
             <span class="app-meta-k">سنة الإصدار</span>
@@ -6984,6 +6984,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           try { URL.revokeObjectURL(quranPageStream.blobUrl); } catch (_) {}
           quranPageStream = null;
         }
+        if (typeof clearPrefetchedPageStream === "function") clearPrefetchedPageStream();
 
         // Primary path (normal continuous listening): load/stitch full page MP3 from IndexedDB/EveryAyah FIRST,
         // wait for loadedmetadata, seek to exact ayah BEFORE calling play() -> zero blip, zero race, zero interruption when screen locks!
@@ -7151,9 +7152,43 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
 
       quranAudio.addEventListener("ended", () => {
         if (quranPageStream && quranAudio.src === quranPageStream.blobUrl) {
+          const curRec = state.reciter || "ar.alafasy";
+          const nextPg = currentMushafPage + 1;
           try { URL.revokeObjectURL(quranPageStream.blobUrl); } catch (_) {}
           quranPageStream = null;
-          if (currentMushafPage < 604) openMushafPage(currentMushafPage + 1, "next", null, true).then(() => playAyahAt(0));
+          // v49: SYNCHRONOUS ZERO-AWAIT handoff to pre-warmed next page Blob URL!
+          // Keeps Android Chrome audio focus alive continuously across page turns even while screen is locked.
+          if (nextPg <= 604 && typeof prefetchedPageStream !== "undefined" && prefetchedPageStream && prefetchedPageStream.page === nextPg && prefetchedPageStream.reciter === curRec && prefetchedPageStream.blobUrl) {
+            const ready = prefetchedPageStream;
+            prefetchedPageStream = null;
+            quranPageStream = ready;
+            quranAyahs = ready.ayahs || quranAyahs;
+            quranPlayIdx = 0;
+            quranIsPlaying = true;
+            quranAudio.src = ready.blobUrl;
+            quranAudio.currentTime = 0;
+            quranAudio.playbackRate = Number(state.quranSpeed) || 1;
+            quranAudio.play().catch(() => {});
+            const firstAy = quranAyahs[0];
+            if (firstAy) {
+              const statusEl = document.getElementById("mushafAudioStatus");
+              if (statusEl) statusEl.textContent = "يتلو: " + firstAy.surahName + " • آية " + toArabicDigits(firstAy.num);
+              const recSelEl = document.getElementById("reciterSelect");
+              const recName = (recSelEl && recSelEl.options && recSelEl.selectedIndex >= 0) ? recSelEl.options[recSelEl.selectedIndex].text : "مشاري راشد العفاسي";
+              updateMinhajMediaSession("quran", firstAy.surahName + " — آية " + toArabicDigits(firstAy.num), recName);
+            }
+            quranAudio.addEventListener("loadedmetadata", () => {
+              if (typeof syncMinhajPositionState === "function") syncMinhajPositionState(quranAudio);
+            }, { once: true });
+            // Update visual Mushaf page in background without interrupting quranAudio
+            openMushafPage(nextPg, "next", null, true).catch(() => {});
+            // Immediately pre-warm next+1 page in background
+            if (nextPg < 604 && typeof prebuildNextMushafPageStream === "function") {
+              prebuildNextMushafPageStream(nextPg + 1, curRec).catch(() => {});
+            }
+            return;
+          }
+          if (nextPg <= 604) openMushafPage(nextPg, "next", null, true).then(() => playAyahAt(0));
           else stopQuranAudio();
           return;
         }
@@ -7303,14 +7338,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
             updBtn.disabled = offlineJob.active || count === 0;
           }
         }
-        const clearBtn = document.document.getElementById("clearAudioCacheBtn")?.addEventListener("click", async () => {
-        if (typeof stopQuranAudio === "function") stopQuranAudio();
-        if (typeof stopRuqyahAudio === "function") stopRuqyahAudio(true);
-        if (typeof clearAllAudioCaches === "function") await clearAllAudioCaches();
-        if (typeof refreshStorageEstimateUI === "function") await refreshStorageEstimateUI();
-        showToast("تم مسح كاش الصوتيات بنجاح");
-      });
-      getElementById("clearMushafCacheBtn");
+        const clearBtn = document.getElementById("clearMushafCacheBtn");
         if (clearBtn) {
           clearBtn.disabled = offlineJob.active || count === 0;
         }
@@ -8741,9 +8769,20 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
             }
           }
           if (hasXing) {
-            let nxt = start + 4;
-            while (nxt + 4 < end && !(u8[nxt] === 0xff && (u8[nxt + 1] & 0xe0) === 0xe0)) nxt++;
-            if (nxt + 4 < end) start = nxt;
+            const brV1L3 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0];
+            const brV2L3 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0];
+            const srMap = { 3: [44100, 48000, 32000, 0], 2: [22050, 24000, 16000, 0], 0: [11025, 12000, 8000, 0] };
+            const ver = (u8[start + 1] >> 3) & 0x03;
+            const brIdx = (u8[start + 2] >> 4) & 0x0f;
+            const srIdx = (u8[start + 2] >> 2) & 0x03;
+            const pad = (u8[start + 2] >> 1) & 0x01;
+            const kbps = (ver === 3) ? brV1L3[brIdx] : brV2L3[brIdx];
+            const sr = (srMap[ver] && srMap[ver][srIdx]) || 0;
+            const samples = (ver === 3) ? 1152 : 576;
+            const fLen = (kbps && sr) ? (Math.floor(((samples / 8) * (kbps * 1000)) / sr) + pad) : 0;
+            if (fLen >= 16 && start + fLen + 4 < end && u8[start + fLen] === 0xff && (u8[start + fLen + 1] & 0xe0) === 0xe0) {
+              start += fLen;
+            }
           }
         }
         return u8.subarray(start, end);
@@ -8781,7 +8820,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           frames++;
           pos += frameLen;
         }
-        return frames > 0 ? totalSec : 0;
+        return frames > 0 ? totalSec : Math.max(0.25, u8.length / (128 * 125));
       }
 
       async function fetchRawMp3Bytes(url, cacheName) {
@@ -8881,18 +8920,34 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         return { blobUrl, offsets, totalBytes, totalDuration, fromIdb: false };
       }
 
+      let prefetchedPageStream = null; // v49: Ready-to-play next page { page, reciter, blobUrl, offsets, totalBytes, totalDuration, ayahs }
+      function clearPrefetchedPageStream() {
+        if (prefetchedPageStream && prefetchedPageStream.blobUrl) {
+          try { URL.revokeObjectURL(prefetchedPageStream.blobUrl); } catch (_) {}
+        }
+        prefetchedPageStream = null;
+      }
+
       async function prebuildNextMushafPageStream(nextPage, reciter) {
         if (!nextPage || nextPage < 1 || nextPage > 604) return;
-        const key = "quran:p" + nextPage + ":" + (reciter || "ar.alafasy");
-        const exists = await stitchedIdbGet("v48:" + key);
-        if (exists) return;
+        const rec = reciter || "ar.alafasy";
+        if (prefetchedPageStream && prefetchedPageStream.page === nextPage && prefetchedPageStream.reciter === rec && prefetchedPageStream.blobUrl) {
+          return;
+        }
+        const key = "quran:p" + nextPage + ":" + rec;
         try {
-          const pgData = await fetchMushafPageData(nextPage, reciter || "ar.alafasy");
+          const pgData = await fetchMushafPageData(nextPage, rec);
           if (!pgData || !pgData.ayahs || !pgData.ayahs.length) return;
           const urls = pgData.ayahs.map((a) => a.audio).filter(Boolean);
           if (urls.length !== pgData.ayahs.length) return;
           const built = await buildContinuousMp3Stream(urls, "minhaj-quran-audio-v1", 1, key);
-          if (built && built.blobUrl) { try { URL.revokeObjectURL(built.blobUrl); } catch (_) {} }
+          if (!built || !built.blobUrl) return;
+          if (!quranIsPlaying || currentMushafPage + 1 !== nextPage) {
+            try { URL.revokeObjectURL(built.blobUrl); } catch (_) {}
+            return;
+          }
+          clearPrefetchedPageStream();
+          prefetchedPageStream = Object.assign({ page: nextPage, reciter: rec, ayahs: pgData.ayahs }, built);
         } catch (_) {}
       }
 
@@ -10743,6 +10798,8 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   window.__minhajClearTapLineHighlight = clearTapLineHighlight;
 
   function highlightAyahLineByIdx(ayahIdx) {
+    const pgNow = (typeof B.getCurrentMushafPage === "function") ? B.getCurrentMushafPage() : (window.currentMushafPage || 0);
+    if (pgNow === 1 || pgNow === 2) { clearTapLineHighlight(); return; }
     const ayahs = B.getQuranAyahs();
     const a = ayahs && ayahs[ayahIdx];
     const img = stage ? stage.querySelector(".mushaf-img-sheet:not(.mushaf-page-under) .mushaf-page-img") : null;
@@ -12107,6 +12164,16 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         if (window.confirm("هل تريد مسح جميع صفحات المصحف المحفوظة بدون إنترنت؟ يمكنك إعادة تنزيلها في أي وقت.")) {
           clearAllMushafCache();
         }
+      });
+    }
+    const clearAudioBtn = document.getElementById("clearAudioCacheBtn");
+    if (clearAudioBtn) {
+      clearAudioBtn.addEventListener("click", async () => {
+        if (typeof stopQuranAudio === "function") stopQuranAudio();
+        if (typeof stopRuqyahAudio === "function") stopRuqyahAudio(true);
+        if (typeof clearAllAudioCaches === "function") await clearAllAudioCaches();
+        if (typeof refreshStorageEstimateUI === "function") await refreshStorageEstimateUI();
+        if (typeof showToast === "function") showToast("تم مسح كاش الصوتيات بنجاح");
       });
     }
 
