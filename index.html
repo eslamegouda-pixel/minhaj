@@ -4074,6 +4074,97 @@
     }
 
   </style>
+
+  <style id="minhajNawafilStyles">
+    #minhajNawafilHub { padding: 14px; }
+    .nw-hub-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .nw-travel-pill { display: none; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.4); cursor: pointer; }
+    .nw-travel-pill.active { display: inline-flex; }
+    .nw-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .nw-tab-btn { border: 1px solid var(--border-dim); background: var(--bg-glass); color: var(--text-secondary); border-radius: 12px; padding: 8px 4px; font-family: inherit; font-size: 0.74rem; font-weight: 800; cursor: pointer; text-align: center; transition: all 0.15s ease; }
+    .nw-tab-btn.active { background: var(--gold); color: #ffffff; border-color: var(--gold); }
+    .nw-panel { display: none; flex-direction: column; gap: 11px; }
+    .nw-panel.active { display: flex; }
+
+    .nw-radar { border-radius: 14px; padding: 12px 13px; border: 1px solid var(--border-gold); background: var(--bg-glass); }
+    .nw-radar.state-good { border-color: rgba(16, 185, 129, 0.45); background: var(--emerald-soft); }
+    .nw-radar.state-forbid { border-color: rgba(220, 38, 38, 0.45); background: rgba(220, 38, 38, 0.11); }
+    .nw-radar.state-special { border-color: var(--border-gold); background: var(--gold-soft); }
+    .nw-radar-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .nw-badge { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-light); border: 1px solid var(--border-dim); }
+    .nw-radar.state-good .nw-badge { background: rgba(16, 185, 129, 0.18); color: var(--emerald); }
+    .nw-radar.state-forbid .nw-badge { background: rgba(220, 38, 38, 0.18); color: #dc2626; }
+    .nw-select { font-family: inherit; font-size: 0.72rem; font-weight: 700; padding: 5px 8px; border-radius: 9px; border: 1px solid var(--border-dim); background: var(--bg-card-solid); color: var(--text-primary); max-width: 100%; }
+    .nw-title { font-size: 0.9rem; font-weight: 800; color: var(--text-primary); }
+    .nw-desc { font-size: 0.79rem; color: var(--text-secondary); line-height: 1.6; }
+    .nw-note { font-size: 0.73rem; color: var(--text-muted); line-height: 1.55; }
+
+    .nw-box { background: var(--bg-glass); border: 1px solid var(--border-dim); border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .nw-box.nw-verify { border-color: rgba(180, 83, 9, 0.42); }
+    .nw-row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .nw-prog-wrap { height: 6px; background: var(--bg-card-solid); border-radius: 999px; overflow: hidden; border: 1px solid var(--border-dim); }
+    .nw-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--emerald)); transition: width 0.25s ease; }
+
+    .nw-rawatib-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .nw-rawatib-btn { border: 1px solid var(--border-dim); background: var(--bg-card-solid); color: var(--text-primary); border-radius: 12px; padding: 8px 9px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px; text-align: right; font-family: inherit; }
+    .nw-rawatib-btn.done { background: var(--emerald-soft); border-color: rgba(16, 185, 129, 0.48); }
+    .nw-check { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border-gold); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.75rem; font-weight: 900; color: transparent; }
+    .nw-rawatib-btn.done .nw-check { background: var(--emerald); border-color: var(--emerald); color: #ffffff; }
+
+    .nw-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
+    .nw-chips::-webkit-scrollbar { display: none; }
+    .nw-chip { white-space: nowrap; border: 1px solid var(--border-dim); background: var(--bg-card-solid); color: var(--text-secondary); border-radius: 999px; padding: 6px 11px; font-family: inherit; font-size: 0.74rem; font-weight: 700; cursor: pointer; }
+    .nw-chip.active { background: var(--gold); color: #ffffff; border-color: var(--gold); }
+
+    .nw-meta-row { display: flex; flex-wrap: wrap; gap: 5px; font-size: 0.72rem; color: var(--text-secondary); }
+    .nw-meta { background: var(--bg-card-solid); border: 1px solid var(--border-dim); border-radius: 8px; padding: 2px 7px; }
+    .nw-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .nw-btn-out { border: 1px solid var(--border-gold); background: transparent; color: var(--gold-light); border-radius: 9px; padding: 5px 10px; font-family: inherit; font-size: 0.73rem; font-weight: 700; cursor: pointer; }
+    .nw-btn-gold { border: none; background: var(--gold); color: #ffffff; border-radius: 9px; padding: 6px 12px; font-family: inherit; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
+    .nw-btn-em { border: none; background: var(--emerald); color: #ffffff; border-radius: 10px; padding: 7px 13px; font-family: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
+    .nw-src-box { display: none; background: var(--bg-card-solid); border-right: 3px solid var(--gold); border-radius: 9px; padding: 8px 10px; font-size: 0.75rem; color: var(--text-secondary); }
+    .nw-src-box.open { display: block; }
+
+    .nw-prayer-sel { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .nw-psel-btn { border: 1px solid var(--border-dim); background: var(--bg-card-solid); color: var(--text-secondary); border-radius: 10px; padding: 7px 3px; font-family: inherit; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
+    .nw-psel-btn.active { background: var(--gold); color: #ffffff; border-color: var(--gold); }
+    .nw-tasbih-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .nw-tasbih-opt { border: 1px solid var(--border-dim); background: var(--bg-card-solid); color: var(--text-primary); border-radius: 10px; padding: 7px 8px; font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; text-align: right; }
+    .nw-tasbih-opt.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold-light); }
+    .nw-dhikr-text { font-family: var(--font-script); font-size: 1.18rem; line-height: 1.9; color: var(--text-primary); }
+    .nw-dhikr-card.done { border-color: rgba(16, 185, 129, 0.48); background: var(--emerald-soft); }
+    .nw-cnt-btn { border: none; background: var(--gold); color: #ffffff; border-radius: 10px; padding: 7px 14px; font-family: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer; min-width: 105px; }
+    .nw-dhikr-card.done .nw-cnt-btn { background: var(--emerald); }
+
+    .nw-seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .nw-seg.three { grid-template-columns: repeat(3, 1fr); }
+    .nw-seg-btn { border: 1px solid var(--border-dim); background: var(--bg-card-solid); color: var(--text-secondary); border-radius: 10px; padding: 7px 6px; font-family: inherit; font-size: 0.73rem; font-weight: 700; cursor: pointer; }
+    .nw-seg-btn.active { background: var(--gold); color: #ffffff; border-color: var(--gold); }
+    .nw-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .nw-date-in { width: 100%; padding: 7px 8px; border-radius: 9px; border: 1px solid var(--border-dim); background: var(--bg-card-solid); color: var(--text-primary); font-family: inherit; font-size: 0.78rem; }
+    .nw-verdict { border-radius: 14px; padding: 12px; border: 1px solid var(--border-gold); background: var(--gold-soft); display: flex; flex-direction: column; gap: 6px; }
+    .nw-verdict.v-qasr { background: var(--emerald-soft); border-color: rgba(16, 185, 129, 0.45); }
+    .nw-verdict.v-wait { background: rgba(180, 83, 9, 0.12); border-color: rgba(180, 83, 9, 0.42); }
+    .nw-rakaat-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 4px; }
+    .nw-rpill { background: var(--bg-card-solid); border: 1px solid var(--border-dim); border-radius: 10px; padding: 6px 3px; text-align: center; }
+    .nw-rpill.short { border-color: rgba(16, 185, 129, 0.5); background: var(--emerald-soft); }
+    .nw-rpill span { display: block; font-size: 0.68rem; color: var(--text-secondary); }
+    .nw-rpill strong { font-size: 0.95rem; color: var(--text-primary); }
+
+    .nw-sahw-btn { border: 1px solid var(--border-dim); background: var(--bg-card-solid); color: var(--text-primary); border-radius: 12px; padding: 10px 12px; text-align: right; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+    .nw-sahw-btn.active { border-color: var(--gold); background: var(--gold-soft); }
+    .nw-sahw-btn strong { font-size: 0.85rem; }
+    .nw-sahw-btn span { font-size: 0.74rem; color: var(--text-secondary); }
+
+    .nw-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; font-size: 0.77rem; color: var(--text-secondary); }
+    .nw-list li::before { content: "• "; color: var(--gold); font-weight: 900; }
+
+    #nwReadingModal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 16px; }
+    #nwReadingModal.open { display: flex; }
+    .nw-modal-box { width: 100%; max-width: 460px; max-height: 85vh; overflow-y: auto; background: var(--bg-card-solid); border: 1px solid var(--border-gold); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .nw-modal-script { font-family: var(--font-script); font-size: 1.32rem; line-height: 2.05; color: var(--text-primary); background: var(--bg-manuscript); border: 1px solid var(--border-dim); border-radius: 12px; padding: 14px; }
+  </style>
+
 </head>
 <body>
   <div class="app-frame" id="appFrame">
@@ -4317,7 +4408,7 @@
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge" id="homeAboutVerBadge"><bdi>v54 • 1.0</bdi></span>
+            <span class="home-about-ver-badge" id="homeAboutVerBadge"><bdi>v54.1 • 1.0</bdi></span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -4509,6 +4600,186 @@
           </div>
           <div id="prayerListContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
         </div>
+
+        <div class="lux-card" id="minhajNawafilHub">
+          <div class="nw-hub-head">
+            <div>
+              <h3 class="section-title" style="margin:0;">النوافل، أذكار بعد الصلاة، والمسافر</h3>
+              <p class="nw-note" style="margin:2px 0 0;">دليل فقهي وحديثي موثّق يعمل بالكامل بدون إنترنت</p>
+            </div>
+            <button type="button" id="nwTravelPill" class="nw-travel-pill">✈ وضع المسافر نشط</button>
+          </div>
+
+          <div class="nw-tabs" id="nwTabsBar">
+            <button type="button" class="nw-tab-btn active" data-nwtab="nawafil">النوافل</button>
+            <button type="button" class="nw-tab-btn" data-nwtab="adhkar">بعد الصلاة</button>
+            <button type="button" class="nw-tab-btn" data-nwtab="traveler">المسافر</button>
+            <button type="button" class="nw-tab-btn" data-nwtab="sahw">سجود السهو</button>
+          </div>
+
+          <!-- SUB-TAB 1: NAWAFIL -->
+          <div class="nw-panel active" id="nwPanel-nawafil">
+            <div id="nwRadarCard" class="nw-radar state-good">
+              <div class="nw-radar-top">
+                <span id="nwRadarBadge" class="nw-badge">● فحص الوقت الحالي</span>
+                <select id="nwRadarSelect" class="nw-select" aria-label="وضع رادار أوقات النهي">
+                  <option value="auto">الوقت الحقيقي (تلقائي من مواقيتك)</option>
+                  <option value="duha">معاينة: وقت صلاة الضحى</option>
+                  <option value="last_third">معاينة: الثلث الأخير من الليل</option>
+                  <option value="forbid_fajr">وقت نهي 1: بعد الفجر حتى الشروق</option>
+                  <option value="forbid_sunrise">وقت نهي 2: عند الشروق (~15 د)</option>
+                  <option value="forbid_zawal">وقت نهي 3: قبيل الظهر (~10 د)</option>
+                  <option value="forbid_asr">وقت نهي 4: بعد العصر</option>
+                  <option value="forbid_sunset">وقت نهي 5: اصفرار الشمس للغروب</option>
+                </select>
+              </div>
+              <div id="nwRadarTitle" class="nw-title"></div>
+              <div id="nwRadarDesc" class="nw-desc"></div>
+            </div>
+
+            <div class="nw-box">
+              <div class="nw-row-between">
+                <div>
+                  <div class="nw-title">متتبع السنن الرواتب اليومية</div>
+                  <div id="nwRawatibSub" class="nw-note">12 ركعة في اليوم والليلة + الوتر — «بُني له بيت في الجنة» (مسلم)</div>
+                </div>
+                <span id="nwRawatibBadge" class="nw-badge">0 / 13 ركعة</span>
+              </div>
+              <div class="nw-prog-wrap"><div id="nwRawatibProg" class="nw-prog-fill"></div></div>
+              <div id="nwRawatibGrid" class="nw-rawatib-grid"></div>
+            </div>
+
+            <div class="nw-chips" id="nwFilterChips">
+              <button type="button" class="nw-chip active" data-cat="all">الكل</button>
+              <button type="button" class="nw-chip" data-cat="rawatib">الرواتب المؤكدة</button>
+              <button type="button" class="nw-chip" data-cat="non_rawatib">غير الرواتب</button>
+              <button type="button" class="nw-chip" data-cat="timed">الضحى والوتر</button>
+              <button type="button" class="nw-chip" data-cat="causes">الاستخارة وذوات الأسباب</button>
+              <button type="button" class="nw-chip" data-cat="verify">تثبّت (الحاجة والشكر)</button>
+            </div>
+
+            <div id="nwPrayersList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <!-- SUB-TAB 2: POST-PRAYER ADHKAR -->
+          <div class="nw-panel" id="nwPanel-adhkar">
+            <div class="nw-box">
+              <div class="nw-row-between">
+                <div>
+                  <div class="nw-title">أذكار بعد الصلاة المفروضة</div>
+                  <div class="nw-note">تتكيّف تلقائياً حسب الصلاة (المعوذات 3× بعد الفجر والمغرب، و1× لباقي الصلوات)</div>
+                </div>
+                <button type="button" id="nwResetAdhkarBtn" class="nw-btn-out">تصفير</button>
+              </div>
+              <div id="nwPrayerSel" class="nw-prayer-sel">
+                <button type="button" class="nw-psel-btn active" data-p="fajr">الفجر</button>
+                <button type="button" class="nw-psel-btn" data-p="dhuhr">الظهر</button>
+                <button type="button" class="nw-psel-btn" data-p="asr">العصر</button>
+                <button type="button" class="nw-psel-btn" data-p="maghrib">المغرب</button>
+                <button type="button" class="nw-psel-btn" data-p="isha">العشاء</button>
+              </div>
+              <div class="nw-note" style="font-weight:700;color:var(--text-primary);margin-top:2px;">مُبدّل صيغ التسبيح الأربع الصحيحة (لإحياء السنة وحضور القلب):</div>
+              <div id="nwTasbihSel" class="nw-tasbih-grid">
+                <button type="button" class="nw-tasbih-opt active" data-m="33_1">33×3 + تمام المائة التهليل (مسلم)</button>
+                <button type="button" class="nw-tasbih-opt" data-m="33_34">33 سبحان، 33 حمد، 34 تكبير (مسلم)</button>
+                <button type="button" class="nw-tasbih-opt" data-m="25_4">25×4 مع التهليل = 100 (السنن)</button>
+                <button type="button" class="nw-tasbih-opt" data-m="10_3">10×3 للمستعجل (أبو داود والترمذي)</button>
+              </div>
+              <div class="nw-note">سنة مهجورة: يُستحب عقد التسبيح بالأنامل (أصابع اليد اليمنى)، والعداد اللمسي هنا للمساعدة فقط.</div>
+              <div class="nw-prog-wrap"><div id="nwAdhkarProg" class="nw-prog-fill"></div></div>
+            </div>
+            <div id="nwAdhkarList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <!-- SUB-TAB 3: TRAVELER MODE -->
+          <div class="nw-panel" id="nwPanel-traveler">
+            <div class="nw-box">
+              <div class="nw-row-between">
+                <div>
+                  <div class="nw-title">وضع المسافر وحاسبة القصر</div>
+                  <div class="nw-note">يعرفك متى يبدأ القصر ومتى ينتهي ويضبط الرواتب تلقائياً</div>
+                </div>
+                <button type="button" id="nwToggleTravelBtn" class="nw-btn-em">تفعيل وضع المسافر</button>
+              </div>
+
+              <div class="nw-note" style="font-weight:800;color:var(--text-primary);">1. هل مسافة سفرك 81 كم فأكثر؟</div>
+              <div class="nw-seg">
+                <button type="button" class="nw-seg-btn active" data-f="distanceOver81" data-v="true">نعم (81 كم فأكثر)</button>
+                <button type="button" class="nw-seg-btn" data-f="distanceOver81" data-v="false">لا (أقل من 81 كم)</button>
+              </div>
+
+              <div class="nw-note" style="font-weight:800;color:var(--text-primary);">2. هل غادرتَ حدود عمران بلدك الآن؟</div>
+              <div class="nw-seg">
+                <button type="button" class="nw-seg-btn active" data-f="leftCity" data-v="true">نعم، فارقتُ عامر البلد</button>
+                <button type="button" class="nw-seg-btn" data-f="leftCity" data-v="false">لا، ما زلتُ داخل البلد</button>
+              </div>
+
+              <div class="nw-note" style="font-weight:800;color:var(--text-primary);">3. ما نية إقامتك في بلد السفر؟</div>
+              <div class="nw-seg three">
+                <button type="button" class="nw-seg-btn active" data-f="stayType" data-v="fixed">إقامة محددة</button>
+                <button type="button" class="nw-seg-btn" data-f="stayType" data-v="unknown">لحاجة (غير محددة)</button>
+                <button type="button" class="nw-seg-btn" data-f="stayType" data-v="same_day">ذهاب وعودة اليوم</button>
+              </div>
+
+              <div id="nwFixedDatesWrap" style="display:flex;flex-direction:column;gap:5px;">
+                <div class="nw-note" style="font-weight:700;">يوم الوصول ويوم العودة (لا يُحسب يوما الدخول والخروج):</div>
+                <div class="nw-dates">
+                  <div><div class="nw-note">يوم الوصول</div><input id="nwArrivalDate" class="nw-date-in" type="date" /></div>
+                  <div><div class="nw-note">يوم العودة</div><input id="nwReturnDate" class="nw-date-in" type="date" /></div>
+                </div>
+              </div>
+
+              <div class="nw-note" style="font-weight:800;color:var(--text-primary);">المرجعية الفقهية لحساب مدة الإقامة:</div>
+              <div class="nw-seg">
+                <button type="button" class="nw-seg-btn active" data-f="madhhab" data-v="jumhur">الجمهور ودار الإفتاء وابن باز (4 أيام)</button>
+                <button type="button" class="nw-seg-btn" data-f="madhhab" data-v="hanafi">المذهب الحنفي (أقل من 15 يوماً)</button>
+              </div>
+            </div>
+
+            <div id="nwTravelVerdict" class="nw-verdict v-qasr">
+              <div id="nwVerdictTitle" class="nw-title"></div>
+              <div id="nwVerdictDesc" class="nw-desc"></div>
+              <div id="nwVerdictAction"></div>
+              <div id="nwRakaatStrip" class="nw-rakaat-strip"></div>
+            </div>
+
+            <div class="nw-box">
+              <div class="nw-title">أدعية وضوابط مهمة للمسافر</div>
+              <div class="nw-actions">
+                <button type="button" id="nwOpenTravelDua" class="nw-btn-gold">دعاء السفر</button>
+                <button type="button" id="nwOpenReturnDua" class="nw-btn-out">دعاء الرجوع + ركعتا القدوم</button>
+              </div>
+              <ul class="nw-list">
+                <li><strong>الاقتداء بالمقيم:</strong> إذا صليت خلف إمام مقيم وجب عليك الإتمام 4 ركعات ولو أدركت معه ركعة واحدة (إسلام ويب 458668، ابن باز).</li>
+                <li><strong>الجمع بين الصلوات:</strong> يجوز الجمع بين (الظهر والعصر) أو (المغرب والعشاء)، والأفضل للمسافر المستقر في منزله القصر بلا جمع إلا لحاجة (ابن باز 8858).</li>
+                <li><strong>الرواتب في السفر:</strong> تُترك الرواتب عدا <strong>سنة الفجر والوتر</strong> (يضبطها التطبيق تلقائياً عند تفعيل وضع المسافر).</li>
+                <li><strong>انتهاء القصر:</strong> بمجرد دخول حدود بلدك ينتهي القصر فوراً؛ ولو دخل وقت الصلاة في السفر ولم تصلّها حتى وصلت بلدك صليتها أربعاً تامة.</li>
+                <li><strong>صلاة الجمعة:</strong> لا تجب على المسافر، وإن حضرها مع المقيمين أجزأته عن الظهر.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 4: SUJUD AL-SAHW -->
+          <div class="nw-panel" id="nwPanel-sahw">
+            <div class="nw-box">
+              <div class="nw-title">مرشد «سجود السهو» في 10 ثوانٍ</div>
+              <div class="nw-note">اختر ما حدث معك في الصلاة لتعرف فوراً: تسجد قبل السلام أم بعده؟</div>
+              <div id="nwSahwBtns" style="display:flex;flex-direction:column;gap:7px;">
+                <button type="button" class="nw-sahw-btn" data-s="increase"><strong>1. زيادة في الصلاة</strong><span>زدتُ ركعة أو ركوعاً أو سجوداً سهواً، أو سلّمتُ قبل إتمام الصلاة ثم تذكرتُ قريباً.</span></button>
+                <button type="button" class="nw-sahw-btn" data-s="decrease_wajib"><strong>2. نقص واجب (مثل نسيان التشهد الأول)</strong><span>قمتُ للركعة الثالثة ونسيتُ التشهد الأول واستتممتُ قائماً.</span></button>
+                <button type="button" class="nw-sahw-btn" data-s="decrease_rukn"><strong>3. نقص ركن (مثل نسيان ركوع أو سجدة)</strong><span>تذكرتُ أثناء الصلاة أو بعد السلام بقليل أنني تركتُ ركناً.</span></button>
+                <button type="button" class="nw-sahw-btn" data-s="doubt_lean"><strong>4. شك في عدد الركعات (مع ترجيح أحد الاحتمالين)</strong><span>شككتُ هل صليتُ ثلاثاً أم أربعاً، لكن غلب على ظني أحد العددين.</span></button>
+                <button type="button" class="nw-sahw-btn" data-s="doubt_none"><strong>5. شك في عدد الركعات (بدون ترجيح)</strong><span>شككتُ هل صليتُ ثلاثاً أم أربعاً وتساوى عندي الأمران تماماً.</span></button>
+              </div>
+            </div>
+            <div id="nwSahwResult" class="nw-verdict" style="display:none;">
+              <div id="nwSahwTitle" class="nw-title"></div>
+              <div id="nwSahwSteps" class="nw-desc"></div>
+              <div id="nwSahwSrc" class="nw-note"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="lux-card">
           <div class="section-head" style="margin-bottom:8px;">
             <h3 class="section-title">إحصائيات التزامك (٧ أيام)</h3>
@@ -4971,7 +5242,7 @@
         <div class="app-meta-grid" aria-label="معلومات الإصدار">
           <div class="app-meta-item">
             <span class="app-meta-k">رقم الإصدار</span>
-            <span class="app-meta-v" id="aboutAppVerText" dir="ltr" style="text-align:right;">1.0 (v54)</span>
+            <span class="app-meta-v" id="aboutAppVerText" dir="ltr" style="text-align:right;">1.0 (v54.1)</span>
           </div>
           <div class="app-meta-item">
             <span class="app-meta-k">سنة الإصدار</span>
@@ -13022,5 +13293,552 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   });
 })();
 </script>
+
+<div id="nwReadingModal" role="dialog" aria-modal="true" aria-labelledby="nwModalTitle">
+  <div class="nw-modal-box">
+    <div class="nw-row-between">
+      <div id="nwModalTitle" class="nw-title"></div>
+      <button type="button" id="nwCloseModalBtn" class="nw-btn-out">إغلاق ✕</button>
+    </div>
+    <div id="nwModalScript" class="nw-modal-script"></div>
+    <div id="nwModalNote" class="nw-desc"></div>
+    <div id="nwModalSrc" class="nw-note"></div>
+  </div>
+</div>
+
+<script id="minhajNawafilScript">
+(function() {
+  if (!document.getElementById("minhajNawafilHub")) return;
+
+  const RADAR_INFO = {
+    duha: { cls: "state-good", badge: "● وقت نافلة فاضل الآن", title: "الآن وقت صلاة الضحى (أقلها ركعتان)", desc: "يبدأ بعد ارتفاع الشمس قيد رمح (~15 دقيقة بعد الشروق) ويستمر إلى قبيل الزوال بـ10 دقائق، وأفضله حين يشتد الحر (حين ترمض الفصال)." },
+    last_third: { cls: "state-special", badge: "✦ الثلث الأخير من الليل", title: "وقت التهجد والوتر وإجابة الدعاء", desc: "محسوب تلقائياً بتقسيم ما بين المغرب والفجر على 3. من خشي ألا يقوم آخر الليل فليوتر أوله، ومن طمع أن يقوم آخره فليوتر آخره (صحيح مسلم)." },
+    open_day: { cls: "state-good", badge: "● وقت متاح للتطوع", title: "وقت مباح لصلاة النوافل المطلقة والسنن", desc: "لا يوجد مانع من التطوع الآن. يمكنك أداء السنن الرواتب أو ركعتي الوضوء أو الاستخارة أو ما تيسر من النفل." },
+    open_night: { cls: "state-good", badge: "● وقت قيام الليل والوتر", title: "الليل متاح لقيام الليل وصلاة الوتر", desc: "وقت الوتر ممتد من بعد صلاة العشاء حتى طلوع الفجر الصادق، وصلاة الليل مثنى مثنى (صحيح البخاري 990)." },
+    forbid_fajr: { cls: "state-forbid", badge: "⛔ وقت نهي (1 من 5)", title: "بعد صلاة الفجر حتى طلوع الشمس", desc: "يُنهى عن التطوع المطلق الآن. يُستثنى على الراجح: قضاء الفوائت، وسنة الفجر لمن لم يصلّها، وذوات الأسباب كتحية المسجد وركعتي الوضوء (البخاري 588، مسلم 825، ابن باز)." },
+    forbid_sunrise: { cls: "state-forbid", badge: "⛔ وقت نهي مغلّظ (2 من 5)", title: "عند طلوع الشمس حتى ترتفع قيد رمح (~15 دقيقة)", desc: "أحد الأوقات الثلاثة المغلّظة (صحيح مسلم 831). يُمسك عن النوافل المطلقة حتى ترتفع الشمس ثم يدخل وقت الضحى." },
+    forbid_zawal: { cls: "state-forbid", badge: "⛔ وقت نهي مغلّظ (3 من 5)", title: "عند قيام الشمس قبيل الظهر (~10 دقائق قبل الأذان)", desc: "حتى تزول الشمس ويدخل وقت الظهر. يُستثنى ذوات الأسباب وقضاء الفوائت، ثم تُفتح السنة القبلية للظهر بدخول الوقت." },
+    forbid_asr: { cls: "state-forbid", badge: "⛔ وقت نهي (4 من 5)", title: "بعد صلاة العصر حتى تميل الشمس للغروب", desc: "لا يُتطوع بالنفل المطلق بعد أداء العصر. يُستثنى قضاء الفوائت وذوات الأسباب كتحية المسجد وسنة الوضوء على القول الراجح (ابن باز)." },
+    forbid_sunset: { cls: "state-forbid", badge: "⛔ وقت نهي مغلّظ (5 من 5)", title: "عند اصفرار الشمس للغروب حتى تغيب (~15 دقيقة قبل المغرب)", desc: "أحد الأوقات الثلاثة المغلّظة (صحيح مسلم 831). بمجرد غروب الشمس ودخول المغرب يُباح التطوع وركعتان خفيفتان قبل المغرب لمن شاء." }
+  };
+
+  const RAWATIB = [
+    { id: "fajr_pre", name: "سنة الفجر القبلية", rakaat: 2, travelKeep: true, meta: "ركعتان قبل الفجر" },
+    { id: "dhuhr_pre", name: "سنة الظهر القبلية", rakaat: 4, travelKeep: false, meta: "4 ركعات بسلامين" },
+    { id: "dhuhr_post", name: "سنة الظهر البعدية", rakaat: 2, travelKeep: false, meta: "ركعتان بعد الظهر" },
+    { id: "maghrib_post", name: "سنة المغرب البعدية", rakaat: 2, travelKeep: false, meta: "ركعتان بعد المغرب" },
+    { id: "isha_post", name: "سنة العشاء البعدية", rakaat: 2, travelKeep: false, meta: "ركعتان بعد العشاء" },
+    { id: "witr", name: "صلاة الوتر", rakaat: 1, travelKeep: true, meta: "أقلها ركعة (ثابتة في السفر)" }
+  ];
+
+  const PRAYERS = [
+    { id: "p_rawatib", cat: "rawatib", title: "السنن الرواتب المؤكدة (12 ركعة)", badge: "سنة مؤكدة", rakaat: "12 ركعة يومياً", time: "القبلية: من الأذان للإقامة • البعدية: بعد السلام", body: "ركعتان قبل الفجر، وأربع قبل الظهر (بسلامين)، وركعتان بعد الظهر، وركعتان بعد المغرب، وركعتان بعد العشاء. يُسن الفصل بين الفريضة والنافلة بالانتقال من الموضع أو بكلام، وتُترك في السفر عدا سنة الفجر والوتر.", source: "صحيح مسلم (728)، سنن الترمذي (415)، فتاوى اللجنة الدائمة وإسلام سؤال وجواب (33779، 21467)." },
+    { id: "p_non_rawatib", cat: "non_rawatib", title: "السنن غير الرواتب (بين الأذانين، قبل المغرب، والجمعة)", badge: "مستحبة", rakaat: "ركعتان أو أربع", time: "بين الأذان والإقامة • وبعد الجمعة", body: "قال ﷺ: «بين كل أذانين صلاة... لمن شاء» (البخاري ومسلم)، و«صلوا قبل صلاة المغرب... لمن شاء» (البخاري). وللجمعة سنة بعدية: أربع في المسجد أو ركعتان في البيت. أما الأربع قبل العصر فمن التطوع المطلق، وحديثها المخصوص أعلّه جمع من الأئمة فلا تُقضى بعد العصر.", source: "صحيح البخاري (627، 1183)، صحيح مسلم (838، 881)، إسلام سؤال وجواب (534811)." },
+    { id: "p_duha", cat: "timed", title: "صلاة الضحى (صلاة الأوابين)", badge: "سنة مؤكدة", rakaat: "من ركعتين ولا حد لأكثرها", time: "بعد الشروق بـ15 د حتى قبيل الظهر بـ10 د", body: "تجزئ عن الصدقة الواجبة على كل مفصل من مفاصل الجسم (360 مفصلاً). تُصلى مثنى مثنى، وأفضل وقتها عند اشتداد الحر.", source: "صحيح مسلم (720، 748)." },
+    { id: "p_witr", cat: "timed", title: "قيام الليل والتهجد وصلاة الوتر", badge: "لا تُترك سفراً وحضراً", rakaat: "1 أو 3 أو 5 أو 7 أو 9 أو 11", time: "من بعد صلاة العشاء حتى طلوع الفجر", body: "الوتر ثلاثاً يُصلى بسلامين (ركعتين ثم ركعة) أو ثلاثاً بسلام واحد وتشهد واحد فقط (حتى لا يشبه المغرب). وبعد السلام يُقال: «سبحان الملك القدوس» ثلاثاً.", source: "صحيح البخاري (990)، صحيح مسلم (736)، سنن النسائي (1732).", modalKey: "qunut" },
+    { id: "p_istikhara", cat: "causes", title: "صلاة الاستخارة", badge: "ثابتة في البخاري", rakaat: "ركعتان من غير الفريضة", time: "عند الهمّ بأمر مباح (بعد الاستشارة)", body: "يُصلي ركعتين من غير الفريضة ثم يقرأ دعاء الاستخارة بعد السلام ويسمي حاجته. تنبيه: لا يُشترط رؤية منام ولا انشراح فوري، بل يمضي في الأمر فإن كان خيراً يسّره الله وإن كان شراً صرفه.", source: "صحيح البخاري (1166) من حديث جابر بن عبد الله رضي الله عنهما.", modalKey: "istikhara" },
+    { id: "p_causes_other", cat: "causes", title: "تحية المسجد • ركعتا الوضوء • التوبة • القدوم من السفر", badge: "ذوات أسباب", rakaat: "ركعتان لكل منها", time: "عند وجود سببها (حتى في وقت النهي على الراجح)", body: "• تحية المسجد: ركعتان قبل الجلوس (البخاري 444). • ركعتا الوضوء: بعد إسباغ الوضوء (البخاري 1149). • صلاة التوبة: يتوضأ ويصلي ركعتين ثم يستغفر الله (أبو داود 1521 — صححه الألباني). • ركعتا القدوم من السفر: يُسن أن يبدأ بالمسجد فيصلي فيه ركعتين عند قدومه (البخاري 3088).", source: "صحيح البخاري، صحيح مسلم، سنن أبي داود، إسلام ويب (2116)." },
+    { id: "p_kusuf", cat: "causes", title: "صلاة الكسوف والخسوف • الاستسقاء • العيدين", badge: "صلوات المناسبات", rakaat: "ركعتان بصفتهما المخصوصة", time: "عند حدوث السبب أو المناسبة", body: "صلاة الكسوف ركعتان في كل ركعة قيامان وقراءتان وركوعان وسجدتان، مع الإكثار من الذكر والاستغفار والصدقة حتى ينجلي الكسوف.", source: "صحيح البخاري (1044)، صحيح مسلم (901)." },
+    { id: "p_hajah", cat: "verify", title: "صلاة الحاجة — بيان الأمانة العلمية في الخلاف", badge: "تثبّت • فيها خلاف", rakaat: "ركعتان ثم الدعاء المطلق", time: "في غير أوقات النهي", body: "حديث عبد الله بن أبي أوفى (الترمذي 479، ابن ماجه 1384) قال عنه الترمذي «غريب وفي إسناده مقال»، وضعّفه الألباني واللجنة الدائمة (8/162). في المقابل يرى جمهور من الفقهاء ودار الإفتاء المصرية (فتوى 22483) وإسلام ويب (فتوى 1390) جواز أو استحباب ركعتين ثم الدعاء لقضاء الحاجة اندراجاً تحت أصل الاستعانة بالصلاة، دون اعتقاد ثبوت دعاء مرفوع مخصوص بها.", source: "فتاوى اللجنة الدائمة (8/162)، دار الإفتاء المصرية (22483)، إسلام ويب (1390)، إسلام سؤال وجواب (70295، 10387)." },
+    { id: "p_shukr", cat: "verify", title: "سجود الشكر (تنبيه: لا توجد «صلاة شكر»)", badge: "تثبّت • تصحيح شائع", rakaat: "سجدة واحدة فقط", time: "عند تجدّد نعمة أو اندفاع نقمة", body: "لم تثبت في السنة صلاة باسم «صلاة الشكر»، وإنما الثابت عن النبي ﷺ أنه كان إذا أتاه أمر يسرّه أو بُشّر به خرّ ساجداً شكراً لله تعالى. يسبّح فيها ويحمد الله ويشكره، ولا يُشترط لها شروط الصلاة على القول الراجح عند جمع من المحققين (والوضوء واستقبال القبلة أحوط).", source: "سنن أبي داود (2774)، ابن ماجه (1394) — حسّنه الألباني، فتاوى ابن باز." },
+    { id: "p_unverified", cat: "verify", title: "صلاة التسبيح والصلوات غير الثابتة", badge: "تثبّت", rakaat: "تنبيه حديثي", time: "للمعرفة والوقاية", body: "• صلاة التسبيح: اختلف المحدثون في حديثها بين محسّنٍ ومضعّف (ضعّفها ابن تيمية واللجنة الدائمة). • صلوات لم تثبت: مثل «صلاة الرغائب» أو «صلاة ليلة النصف من شعبان بصفة مخصوصة»، فالأولى للمسلم الاشتغال بالسنن الصحيحة الثابتة.", source: "فتاوى اللجنة الدائمة، فتاوى ابن باز وابن عثيمين." }
+  ];
+
+  const MODALS = {
+    istikhara: {
+      title: "دعاء صلاة الاستخارة",
+      script: "اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ. اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ (ويسمّي حاجته) خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي — أَوْ قَالَ: عَاجِلِ أَمْرِي وَآجِلِهِ — فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي — أَوْ قَالَ: فِي عَاجِلِ أَمْرِي وَآجِلِهِ — فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ.",
+      note: "يُقال بعد السلام من ركعتين من غير الفريضة، وتُسمّي حاجتك عند قوله «هذا الأمر».",
+      source: "المصدر: صحيح البخاري (1166)."
+    },
+    qunut: {
+      title: "دعاء قنوت الوتر",
+      script: "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ.",
+      note: "يُقال في الركعة الأخيرة من الوتر بعد الرفع من الركوع، وبعد السلام يُقال: «سُبْحَانَ الْمَلِكِ الْقُدُّوسِ» ثلاثاً.",
+      source: "المصدر: سنن أبي داود (1425)، الترمذي (464) — صححه الألباني."
+    },
+    travel_dua: {
+      title: "دعاء السفر",
+      script: "اللهُ أَكْبَرُ، اللهُ أَكْبَرُ، اللهُ أَكْبَرُ، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ﴾. اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ.",
+      note: "يُقال عند ركوب الدابة أو السيارة أو الطائرة للانطلاق في السفر.",
+      source: "المصدر: صحيح مسلم (1342)."
+    },
+    return_dua: {
+      title: "دعاء الرجوع من السفر + ركعتا القدوم",
+      script: "آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ.",
+      note: "يُضاف هذا الذكر إلى دعاء السفر عند الرجوع، ومن السنة عند دخول بلدك أن تبدأ بالمسجد فتصلي فيه ركعتين قبل دخول بيتك (صحيح البخاري 3088).",
+      source: "المصدر: صحيح مسلم (1342)، صحيح البخاري (3088)."
+    }
+  };
+
+  const SAHW = {
+    increase: { cls: "v-qasr", title: "الحكم: سجدتان بَعْدَ السلام", steps: "1. إن تذكرت الزيادة أثناءها فاجلس فوراً (أو إن سلّمت قبل الإتمام فأتمّ ما بقي من صلاتك).<br>2. سلّم من الصلاة.<br>3. اسجد سجدتين للسهو ثم سلّم مرة أخرى.", src: "الدليل: صحيح البخاري (482، 1226)، صحيح مسلم (572، 573)، ابن باز وابن عثيمين." },
+    decrease_wajib: { cls: "v-wait", title: "الحكم: سجدتان قَبْلَ السلام", steps: "1. إذا استتممت قائماً للركعة الثالثة فلا ترجع للتشهد الأول، واستمر في صلاتك.<br>2. في التشهد الأخير، وقبل أن تُسلّم، اسجد سجدتين للسهو ثم سلّم.", src: "الدليل: صحيح البخاري (829)، صحيح مسلم (570)." },
+    decrease_rukn: { cls: "v-qasr", title: "الحكم: الإتيان بالركن (أو بركعة كاملة) ثم السجود بَعْدَ السلام", steps: "1. إن تذكرت قبل وصولك لموضع الركن في الركعة التالية فارجع وأتِ به وبما بعده.<br>2. إن وصلت لموضعه في الركعة التالية فقد بطلت الركعة الناقصة وتزيد ركعة في آخر صلاتك.<br>3. بعد السلام تسجد سجدتين للسهو ثم تُسلّم.", src: "الدليل: مجموع فتاوى ابن عثيمين (14/14–16)، إسلام سؤال وجواب (12527، 400889)." },
+    doubt_lean: { cls: "v-qasr", title: "الحكم: تبني على ما غلب على ظنك، وتسجد بَعْدَ السلام", steps: "1. تحرّ الصواب واعمل بالعدد الذي يغلب على ظنك أنه الصحيح.<br>2. أتمّ صلاتك وسلّم.<br>3. اسجد سجدتين للسهو بعد السلام ثم سلّم.", src: "الدليل: صحيح البخاري (401)، صحيح مسلم (572)." },
+    doubt_none: { cls: "v-wait", title: "الحكم: تبني على اليقين (الأقل)، وتسجد قَبْلَ السلام", steps: "1. إذا تساوى الشك تماماً (3 أم 4) فاجعلها الأقل (3) وأتِ بالركعة الرابعة.<br>2. قبل أن تُسلّم، اسجد سجدتين للسهو ثم سلّم.", src: "الدليل: صحيح مسلم (571)." }
+  };
+
+  function isoToday(offsetDays) {
+    const d = new Date();
+    d.setDate(d.getDate() + (offsetDays || 0));
+    const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, "0"), day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  const STORAGE_KEY = "minhaj_v54_nawafil_traveler_v1";
+  const st = {
+    radarMode: "auto",
+    filter: "all",
+    rawatibDate: isoToday(0),
+    rawatibDone: {},
+    prayer: "fajr",
+    tasbihMode: "33_1",
+    adhkarCounts: {},
+    traveler: {
+      active: false,
+      distanceOver81: true,
+      leftCity: true,
+      stayType: "fixed",
+      arrivalDate: isoToday(0),
+      returnDate: isoToday(3),
+      madhhab: "jumhur"
+    }
+  };
+
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p.traveler) Object.assign(st.traveler, p.traveler);
+      if (p.tasbihMode) st.tasbihMode = p.tasbihMode;
+      if (p.rawatibDate === isoToday(0) && p.rawatibDone) st.rawatibDone = p.rawatibDone;
+    }
+  } catch (_) {}
+
+  function persist() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        traveler: st.traveler,
+        tasbihMode: st.tasbihMode,
+        rawatibDate: st.rawatibDate,
+        rawatibDone: st.rawatibDone
+      }));
+    } catch (_) {}
+  }
+
+  function notify(msg) {
+    if (window.__MINHAJ_BRIDGE && typeof window.__MINHAJ_BRIDGE.showToast === "function") {
+      window.__MINHAJ_BRIDGE.showToast(msg);
+    }
+  }
+
+  function detectLiveRadarKey() {
+    try {
+      if (window.adhan) {
+        let lat = 30.0444, lng = 31.2357;
+        try {
+          const ms = JSON.parse(localStorage.getItem("minhaj_state_v1") || "{}");
+          if (ms && typeof ms.lat === "number" && typeof ms.lng === "number") { lat = ms.lat; lng = ms.lng; }
+        } catch (_) {}
+        const now = new Date();
+        const coords = new window.adhan.Coordinates(lat, lng);
+        const params = window.adhan.CalculationMethod.Egyptian();
+        const pt = new window.adhan.PrayerTimes(coords, now, params);
+        const tNow = now.getTime();
+        const fajr = pt.fajr.getTime(), sunrise = pt.sunrise.getTime(), dhuhr = pt.dhuhr.getTime(), asr = pt.asr.getTime(), maghrib = pt.maghrib.getTime();
+        const sun15 = sunrise + 15 * 60000;
+        const zawal10 = dhuhr - 10 * 60000;
+        const sunset15 = maghrib - 15 * 60000;
+
+        if (tNow >= fajr && tNow < sunrise) return "forbid_fajr";
+        if (tNow >= sunrise && tNow < sun15) return "forbid_sunrise";
+        if (tNow >= sun15 && tNow < zawal10) return "duha";
+        if (tNow >= zawal10 && tNow < dhuhr) return "forbid_zawal";
+        if (tNow >= dhuhr && tNow < asr) return "open_day";
+        if (tNow >= asr && tNow < sunset15) return "forbid_asr";
+        if (tNow >= sunset15 && tNow < maghrib) return "forbid_sunset";
+
+        // Night: compute last third between maghrib and next fajr
+        const nextFajr = tNow >= maghrib ? fajr + 86400000 : fajr;
+        const prevMaghrib = tNow >= maghrib ? maghrib : maghrib - 86400000;
+        const lastThirdStart = nextFajr - (nextFajr - prevMaghrib) / 3;
+        if (tNow >= lastThirdStart && tNow < nextFajr) return "last_third";
+        return "open_night";
+      }
+    } catch (_) {}
+    return "duha";
+  }
+
+  function renderRadar() {
+    const key = st.radarMode === "auto" ? detectLiveRadarKey() : st.radarMode;
+    const info = RADAR_INFO[key] || RADAR_INFO.open_day;
+    const card = document.getElementById("nwRadarCard");
+    card.className = "nw-radar " + info.cls;
+    document.getElementById("nwRadarBadge").textContent = info.badge;
+    document.getElementById("nwRadarTitle").textContent = info.title;
+    document.getElementById("nwRadarDesc").textContent = info.desc;
+  }
+
+  function renderRawatib() {
+    const isTr = st.traveler.active;
+    const items = isTr ? RAWATIB.filter(i => i.travelKeep) : RAWATIB;
+    const total = items.reduce((s, i) => s + i.rakaat, 0);
+    const done = items.reduce((s, i) => s + (st.rawatibDone[i.id] ? i.rakaat : 0), 0);
+    document.getElementById("nwRawatibSub").textContent = isTr
+      ? "وضع المسافر نشط: تُترك الرواتب في السفر عدا سنة الفجر والوتر وفق السنة"
+      : "12 ركعة في اليوم والليلة + الوتر — «بُني له بيت في الجنة» (صحيح مسلم)";
+    document.getElementById("nwRawatibBadge").textContent = `${done} / ${total} ركعة`;
+    document.getElementById("nwRawatibProg").style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+
+    const grid = document.getElementById("nwRawatibGrid");
+    grid.innerHTML = items.map(it => {
+      const ok = !!st.rawatibDone[it.id];
+      return `<button type="button" class="nw-rawatib-btn ${ok ? "done" : ""}" data-rid="${it.id}">
+        <div><div style="font-size:0.78rem;font-weight:800;">${it.name}</div><div class="nw-note">${it.meta}</div></div>
+        <span class="nw-check">${ok ? "✓" : ""}</span>
+      </button>`;
+    }).join("");
+
+    grid.querySelectorAll(".nw-rawatib-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        st.rawatibDone[b.dataset.rid] = !st.rawatibDone[b.dataset.rid];
+        persist();
+        renderRawatib();
+      });
+    });
+  }
+
+  function renderPrayers() {
+    const list = document.getElementById("nwPrayersList");
+    const items = st.filter === "all" ? PRAYERS : PRAYERS.filter(p => p.cat === st.filter);
+    list.innerHTML = items.map(p => `
+      <div class="nw-box ${p.cat === "verify" ? "nw-verify" : ""}">
+        <div class="nw-row-between">
+          <div class="nw-title">${p.title}</div>
+          <span class="nw-badge">${p.badge}</span>
+        </div>
+        <div class="nw-meta-row">
+          <span class="nw-meta">العدد: ${p.rakaat}</span>
+          <span class="nw-meta">الوقت: ${p.time}</span>
+        </div>
+        <div class="nw-desc">${p.body}</div>
+        <div class="nw-actions">
+          <button type="button" class="nw-btn-out nw-src-toggle" data-sid="nwsrc_${p.id}">الدليل والمصدر</button>
+          ${p.modalKey ? `<button type="button" class="nw-btn-gold nw-open-mod" data-mk="${p.modalKey}">قراءة الدعاء مكبّراً</button>` : ""}
+        </div>
+        <div id="nwsrc_${p.id}" class="nw-src-box">${p.source}</div>
+      </div>
+    `).join("");
+
+    list.querySelectorAll(".nw-src-toggle").forEach(b => {
+      b.addEventListener("click", () => document.getElementById(b.dataset.sid).classList.toggle("open"));
+    });
+    list.querySelectorAll(".nw-open-mod").forEach(b => {
+      b.addEventListener("click", () => openModal(b.dataset.mk));
+    });
+  }
+
+  function getAdhkar(prayer, mode) {
+    const fm = prayer === "fajr" || prayer === "maghrib";
+    const arr = [
+      { id: "istighfar", title: "1. الاستغفار والسلام", text: "أَسْتَغْفِرُ اللهَ (ثلاثاً)، اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.", target: 1, src: "صحيح مسلم (591)." },
+      { id: "tahlil", title: "2. التهليل الجامع", text: "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ.", target: 1, src: "صحيح البخاري (844)، صحيح مسلم (593، 594)." }
+    ];
+    if (mode === "33_1") {
+      arr.push(
+        { id: "s1", title: "3. التسبيح (33)", text: "سُبْحَانَ اللهِ", target: 33, src: "صحيح مسلم (597)." },
+        { id: "s2", title: "4. التحميد (33)", text: "الْحَمْدُ لِلَّهِ", target: 33, src: "صحيح مسلم (597)." },
+        { id: "s3", title: "5. التكبير (33)", text: "اللهُ أَكْبَرُ", target: 33, src: "صحيح مسلم (597)." },
+        { id: "s4", title: "6. تمام المائة", text: "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", target: 1, src: "صحيح مسلم (597)." }
+      );
+    } else if (mode === "33_34") {
+      arr.push(
+        { id: "s1", title: "3. التسبيح (33)", text: "سُبْحَانَ اللهِ", target: 33, src: "صحيح مسلم (596)." },
+        { id: "s2", title: "4. التحميد (33)", text: "الْحَمْدُ لِلَّهِ", target: 33, src: "صحيح مسلم (596)." },
+        { id: "s3", title: "5. التكبير (34)", text: "اللهُ أَكْبَرُ", target: 34, src: "صحيح مسلم (596)." }
+      );
+    } else if (mode === "25_4") {
+      arr.push({ id: "s25", title: "3. التسبيح المجموع (25×4 = 100)", text: "سُبْحَانَ اللهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللهُ، وَاللهُ أَكْبَرُ.", target: 25, src: "سنن النسائي (1350)، الترمذي (3413) — صحيح." });
+    } else {
+      arr.push(
+        { id: "s10a", title: "3. التسبيح (10)", text: "سُبْحَانَ اللهِ", target: 10, src: "سنن أبي داود (5065)، الترمذي (3410)." },
+        { id: "s10b", title: "4. التحميد (10)", text: "الْحَمْدُ لِلَّهِ", target: 10, src: "سنن أبي داود (5065)." },
+        { id: "s10c", title: "5. التكبير (10)", text: "اللهُ أَكْبَرُ", target: 10, src: "سنن أبي داود (5065)." }
+      );
+    }
+    arr.push(
+      { id: "kursi", title: "آية الكرسي", text: "﴿اللهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾.", target: 1, src: "النسائي في الكبرى (9928) — صححه الألباني." },
+      { id: "muaw", title: fm ? "المعوذات (الإخلاص، الفلق، الناس) — 3 مرات للفجر والمغرب" : "المعوذات (الإخلاص، الفلق، الناس) — مرة واحدة", text: "قراءة سورة الإخلاص، وسورة الفلق، وسورة الناس.", target: fm ? 3 : 1, src: "سنن أبي داود (1523)، فتاوى اللجنة الدائمة (2/185)." }
+    );
+    if (fm) {
+      arr.push({ id: "t10", title: "خاص بالفجر والمغرب (10 مرات)", text: "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", target: 10, src: "سنن الترمذي (3474) — حسّنه بعض أهل العلم وضعّفه آخرون." });
+    }
+    if (prayer === "fajr") {
+      arr.push({ id: "fd", title: "خاص بعد السلام من صلاة الفجر", text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً.", target: 1, src: "سنن ابن ماجه (925) — صححه الألباني." });
+    }
+    return arr;
+  }
+
+  function renderAdhkar() {
+    const items = getAdhkar(st.prayer, st.tasbihMode);
+    let doneN = 0;
+    const box = document.getElementById("nwAdhkarList");
+    box.innerHTML = items.map(it => {
+      const k = `${st.prayer}_${st.tasbihMode}_${it.id}`;
+      const c = st.adhkarCounts[k] || 0;
+      const ok = c >= it.target;
+      if (ok) doneN++;
+      return `
+        <div class="nw-box nw-dhikr-card ${ok ? "done" : ""}">
+          <div class="nw-row-between">
+            <div class="nw-title" style="font-size:0.82rem;">${it.title}</div>
+            <span class="nw-badge">${c} / ${it.target}</span>
+          </div>
+          <div class="nw-dhikr-text">${it.text}</div>
+          <div class="nw-row-between">
+            <button type="button" class="nw-cnt-btn" data-k="${k}" data-t="${it.target}">${ok ? "تم ✓" : `تسبيح (${c} / ${it.target})`}</button>
+            <button type="button" class="nw-btn-out nw-dsrc" data-id="nwd_${it.id}">الدليل والمصدر</button>
+          </div>
+          <div id="nwd_${it.id}" class="nw-src-box">${it.src}</div>
+        </div>
+      `;
+    }).join("");
+    document.getElementById("nwAdhkarProg").style.width = `${items.length ? Math.round((doneN / items.length) * 100) : 0}%`;
+
+    box.querySelectorAll(".nw-cnt-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        const k = b.dataset.k, t = Number(b.dataset.t);
+        const cur = st.adhkarCounts[k] || 0;
+        if (cur < t) { st.adhkarCounts[k] = cur + 1; renderAdhkar(); }
+      });
+    });
+    box.querySelectorAll(".nw-dsrc").forEach(b => {
+      b.addEventListener("click", () => document.getElementById(b.dataset.id).classList.toggle("open"));
+    });
+  }
+
+  function renderTraveler() {
+    const tr = st.traveler;
+    document.getElementById("nwTravelPill").classList.toggle("active", tr.active);
+    const btn = document.getElementById("nwToggleTravelBtn");
+    btn.textContent = tr.active ? "إنهاء وضع المسافر (وصلتُ بلدي)" : "تفعيل وضع المسافر";
+    btn.style.background = tr.active ? "#dc2626" : "var(--emerald)";
+
+    document.querySelectorAll("#nwPanel-traveler .nw-seg-btn").forEach(b => {
+      b.classList.toggle("active", String(tr[b.dataset.f]) === b.dataset.v);
+    });
+    document.getElementById("nwFixedDatesWrap").style.display = tr.stayType === "fixed" ? "flex" : "none";
+    document.getElementById("nwArrivalDate").value = tr.arrivalDate;
+    document.getElementById("nwReturnDate").value = tr.returnDate;
+
+    const card = document.getElementById("nwTravelVerdict");
+    const tEl = document.getElementById("nwVerdictTitle");
+    const dEl = document.getElementById("nwVerdictDesc");
+    const aEl = document.getElementById("nwVerdictAction");
+    aEl.innerHTML = "";
+
+    let qasr = false;
+    if (!tr.distanceOver81) {
+      card.className = "nw-verdict";
+      tEl.textContent = "لا يثبت القصر — المسافة أقل من مسافة السفر";
+      dEl.textContent = "يشترط عند الجمهور ودار الإفتاء المصرية (فتوى 11050) وابن باز بلوغ مسافة القصر (نحو 81–83 كم). تُصلي الصلوات تامةً مع الرواتب.";
+    } else if (!tr.leftCity) {
+      card.className = "nw-verdict v-wait";
+      tEl.textContent = "في انتظار مغادرة حدود بلدك — لا يبدأ القصر الآن";
+      dEl.textContent = "يبدأ القصر بمجرد مفارقة آخر بيوت بلدك المتصل بنيانها (إسلام ويب 72700، ابن باز).";
+      const goBtn = document.createElement("button");
+      goBtn.type = "button";
+      goBtn.className = "nw-btn-gold";
+      goBtn.textContent = "غادرتُ حدود البلد الآن ← ابدأ القصر";
+      goBtn.addEventListener("click", () => {
+        st.traveler.leftCity = true;
+        st.traveler.active = true;
+        persist();
+        renderTraveler();
+        renderRawatib();
+        notify("تم تفعيل وضع المسافر وضبط الرواتب للسفر");
+      });
+      aEl.appendChild(goBtn);
+    } else if (tr.stayType === "same_day") {
+      qasr = true;
+      card.className = "nw-verdict v-qasr";
+      tEl.textContent = "يحق لك القصر طوال الرحلة (ذهاباً وإياباً)";
+      dEl.textContent = "من سافر مسافة قصر ولو عاد في يومه وليلته فله القصر والجمع حتى يدخل حدود بلده مرة أخرى (فتاوى ابن باز).";
+    } else if (tr.stayType === "unknown") {
+      qasr = true;
+      card.className = "nw-verdict v-qasr";
+      tEl.textContent = "يحق لك القصر ما دمت منتظراً انقضاء حاجتك";
+      dEl.textContent = "المسافر المتردد الذي لا يدري متى يرجع يقصر صلاته طوال فترة انتظاره (ابن باز)، وبحد أقصى 18 يوماً عند الشافعية ودار الإفتاء (فتوى 14).";
+    } else {
+      const d1 = new Date(tr.arrivalDate + "T00:00:00");
+      const d2 = new Date(tr.returnDate + "T00:00:00");
+      const rawDays = isNaN(d1) || isNaN(d2) ? 0 : Math.round((d2 - d1) / 86400000);
+      const netDays = Math.max(0, rawDays - 1);
+      const limit = tr.madhhab === "hanafi" ? 14 : 4;
+      if (rawDays < 0) {
+        card.className = "nw-verdict v-wait";
+        tEl.textContent = "تاريخ العودة أقدم من تاريخ الوصول";
+        dEl.textContent = "يرجى ضبط تاريخ العودة ليكون مساوياً لتاريخ الوصول أو بعده.";
+      } else if (netDays <= limit) {
+        qasr = true;
+        card.className = "nw-verdict v-qasr";
+        tEl.textContent = `يحق لك القصر طوال إقامتك (${netDays} أيام صافية غير يومي الدخول والخروج)`;
+        dEl.textContent = tr.madhhab === "hanafi"
+          ? `إقامتك أقل من 15 يوماً (المذهب الحنفي)، ويستمر القصر حتى دخول حدود بلدك يوم ${tr.returnDate}.`
+          : `إقامتك ضمن حد الـ 4 أيام غير يومي الدخول والخروج (الجمهور ودار الإفتاء المصرية وابن باز)، ويستمر القصر حتى دخول بلدك يوم ${tr.returnDate}.`;
+      } else {
+        card.className = "nw-verdict";
+        tEl.textContent = `تُتمّ الصلاة في بلد الإقامة (${netDays} أيام صافية) وتقصر في الطريق فقط`;
+        dEl.textContent = tr.madhhab === "hanafi"
+          ? "لأن نية الإقامة 15 يوماً فأكثر، تُتمّ الصلاة من أول وصولك لبلد الإقامة، ولك القصر في الطريق ذهاباً وإياباً فقط."
+          : "لأن نية الإقامة تتجاوز 4 أيام (الجمهور ودار الإفتاء وابن باز)، تُتمّ الصلاة من أول وصولك لبلد الإقامة، ولك القصر في الطريق ذهاباً وإياباً فقط.";
+      }
+    }
+
+    const ps = [
+      { n: "الفجر", a: 2, q: 2, c: false },
+      { n: "الظهر", a: 4, q: 2, c: true },
+      { n: "العصر", a: 4, q: 2, c: true },
+      { n: "المغرب", a: 3, q: 3, c: false },
+      { n: "العشاء", a: 4, q: 2, c: true }
+    ];
+    document.getElementById("nwRakaatStrip").innerHTML = ps.map(p => {
+      const sh = qasr && p.c;
+      return `<div class="nw-rpill ${sh ? "short" : ""}"><span>${p.n}</span><strong>${sh ? p.q : p.a}</strong><span>${sh ? "مقصورة" : "تامة"}</span></div>`;
+    }).join("");
+  }
+
+  function openModal(key) {
+    const m = MODALS[key];
+    if (!m) return;
+    document.getElementById("nwModalTitle").textContent = m.title;
+    document.getElementById("nwModalScript").textContent = m.script;
+    document.getElementById("nwModalNote").textContent = m.note;
+    document.getElementById("nwModalSrc").textContent = m.source;
+    document.getElementById("nwReadingModal").classList.add("open");
+  }
+
+  // Event wiring
+  document.getElementById("nwTabsBar").addEventListener("click", (e) => {
+    const b = e.target.closest(".nw-tab-btn");
+    if (!b) return;
+    const t = b.dataset.nwtab;
+    document.querySelectorAll(".nw-tab-btn").forEach(x => x.classList.toggle("active", x === b));
+    document.querySelectorAll(".nw-panel").forEach(p => p.classList.toggle("active", p.id === "nwPanel-" + t));
+  });
+
+  document.getElementById("nwTravelPill").addEventListener("click", () => {
+    const trTab = document.querySelector('.nw-tab-btn[data-nwtab="traveler"]');
+    if (trTab) trTab.click();
+  });
+
+  document.getElementById("nwRadarSelect").addEventListener("change", (e) => {
+    st.radarMode = e.target.value;
+    renderRadar();
+  });
+
+  document.getElementById("nwFilterChips").addEventListener("click", (e) => {
+    const b = e.target.closest(".nw-chip");
+    if (!b) return;
+    st.filter = b.dataset.cat;
+    document.querySelectorAll("#nwFilterChips .nw-chip").forEach(x => x.classList.toggle("active", x === b));
+    renderPrayers();
+  });
+
+  document.getElementById("nwPrayerSel").addEventListener("click", (e) => {
+    const b = e.target.closest(".nw-psel-btn");
+    if (!b) return;
+    st.prayer = b.dataset.p;
+    document.querySelectorAll("#nwPrayerSel .nw-psel-btn").forEach(x => x.classList.toggle("active", x === b));
+    renderAdhkar();
+  });
+
+  document.getElementById("nwTasbihSel").addEventListener("click", (e) => {
+    const b = e.target.closest(".nw-tasbih-opt");
+    if (!b) return;
+    st.tasbihMode = b.dataset.m;
+    persist();
+    document.querySelectorAll("#nwTasbihSel .nw-tasbih-opt").forEach(x => x.classList.toggle("active", x === b));
+    renderAdhkar();
+  });
+
+  document.getElementById("nwResetAdhkarBtn").addEventListener("click", () => {
+    st.adhkarCounts = {};
+    renderAdhkar();
+    notify("تم تصفير عدّاد أذكار هذه الصلاة");
+  });
+
+  document.getElementById("nwToggleTravelBtn").addEventListener("click", () => {
+    st.traveler.active = !st.traveler.active;
+    persist();
+    renderTraveler();
+    renderRawatib();
+    if (st.traveler.active) {
+      notify("تم تفعيل وضع المسافر — تم ضبط الرواتب على الفجر والوتر فقط");
+    } else {
+      notify("الحمد لله على السلامة — تم إنهاء وضع المسافر");
+      openModal("return_dua");
+    }
+  });
+
+  document.querySelectorAll("#nwPanel-traveler .nw-seg-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      let v = b.dataset.v;
+      if (v === "true") v = true;
+      else if (v === "false") v = false;
+      st.traveler[b.dataset.f] = v;
+      persist();
+      renderTraveler();
+      renderRawatib();
+    });
+  });
+
+  document.getElementById("nwArrivalDate").addEventListener("change", (e) => {
+    st.traveler.arrivalDate = e.target.value;
+    persist();
+    renderTraveler();
+  });
+
+  document.getElementById("nwReturnDate").addEventListener("change", (e) => {
+    st.traveler.returnDate = e.target.value;
+    persist();
+    renderTraveler();
+  });
+
+  document.getElementById("nwOpenTravelDua").addEventListener("click", () => openModal("travel_dua"));
+  document.getElementById("nwOpenReturnDua").addEventListener("click", () => openModal("return_dua"));
+
+  document.getElementById("nwSahwBtns").addEventListener("click", (e) => {
+    const b = e.target.closest(".nw-sahw-btn");
+    if (!b) return;
+    document.querySelectorAll(".nw-sahw-btn").forEach(x => x.classList.toggle("active", x === b));
+    const info = SAHW[b.dataset.s];
+    const box = document.getElementById("nwSahwResult");
+    box.style.display = "flex";
+    box.className = "nw-verdict " + info.cls;
+    document.getElementById("nwSahwTitle").textContent = info.title;
+    document.getElementById("nwSahwSteps").innerHTML = info.steps;
+    document.getElementById("nwSahwSrc").textContent = info.src;
+  });
+
+  document.getElementById("nwCloseModalBtn").addEventListener("click", () => {
+    document.getElementById("nwReadingModal").classList.remove("open");
+  });
+  document.getElementById("nwReadingModal").addEventListener("click", (e) => {
+    if (e.target.id === "nwReadingModal") e.target.classList.remove("open");
+  });
+
+  // Initial render
+  document.querySelectorAll("#nwTasbihSel .nw-tasbih-opt").forEach(x => x.classList.toggle("active", x.dataset.m === st.tasbihMode));
+  renderRadar();
+  renderRawatib();
+  renderPrayers();
+  renderAdhkar();
+  renderTraveler();
+  setInterval(() => { if (st.radarMode === "auto") renderRadar(); }, 60000);
+})();
+</script>
+
 </body>
 </html>
