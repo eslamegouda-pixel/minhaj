@@ -4166,7 +4166,7 @@
     @keyframes nwPulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
     .nw-dl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); display: inline-block; flex-shrink: 0; animation: nwPulseDot 1.1s ease-in-out infinite; }
   
-    /* ===== v54.6: Qudsi Hadiths (Master-Detail) & Daily Sunan + Active Tasbih Phrase + Qada Note ===== */
+    /* ===== v54.8: Qudsi Hadiths (Master-Detail) & Daily Sunan + Active Tasbih Phrase + Qada Note ===== */
     .qs-scope { display: flex; flex-direction: column; gap: 11px; margin-top: 2px; }
     .qs-scope .qs-seg-bar {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
@@ -4438,7 +4438,7 @@
       cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
 
-    /* v54.6: Unified 3x3 Daily-Worship Home Hub + Compact Horizontal Mood Strip */
+    /* v54.8: Unified 3x3 Daily-Worship Home Hub + Compact Horizontal Mood Strip */
     .home-hub-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -4486,7 +4486,7 @@
     }
 
   
-    /* ===== v54.6: Clean Hub-and-Spoke UI for Adhkar & Sunan, Smart Prayer, Focused Home, Grouped More ===== */
+    /* ===== v54.8: Clean Hub-and-Spoke UI for Adhkar & Sunan, Smart Prayer, Focused Home, Grouped More ===== */
     #viewWird > .seg-bar.wird-sub-4 { display: none !important; }
 
     .hub-page-head { display: flex; flex-direction: column; gap: 2px; padding: 2px 2px 4px; }
@@ -4561,7 +4561,7 @@
     #viewMore #openFaqMenuBtn { display: none !important; }
 
   
-    /* v54.6: Exact Simulation Rounded Icon Boxes (Matching Canvas Preview) */
+    /* v54.8: Exact Simulation Rounded Icon Boxes (Matching Canvas Preview) */
     .sim-ic-box {
       width: 40px;
       height: 40px;
@@ -4586,6 +4586,83 @@
       font-size: 1rem;
     }
 
+  
+    /* ===== v54.8: Floating Post-Prayer Dhikr Bubble ===== */
+    #postPrayerDhikrBubble {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      max-width: 440px;
+      margin: 0 auto;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(135deg, #102a1f 0%, #0b1c15 100%);
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      border-radius: 18px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(212, 175, 55, 0.2);
+      transform: translateY(140%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      z-index: 950;
+      direction: rtl;
+    }
+    [data-theme="paper"] #postPrayerDhikrBubble,
+    [data-theme="parchment"] #postPrayerDhikrBubble,
+    body.paper-mode #postPrayerDhikrBubble {
+      background: linear-gradient(135deg, #ffffff 0%, #f1faf5 100%);
+      border-color: rgba(5, 150, 105, 0.45);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+    }
+    #postPrayerDhikrBubble.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .ppdb-ic {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      flex-shrink: 0;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+    .ppdb-body { flex: 1; min-width: 0; }
+    .ppdb-title { font-size: 0.84rem; font-weight: 800; color: var(--gold, #e6c667); line-height: 1.3; }
+    .ppdb-sub { font-size: 0.72rem; color: var(--text-2, #b8c7bf); margin-top: 2px; line-height: 1.45; }
+    [data-theme="paper"] .ppdb-sub,
+    [data-theme="parchment"] .ppdb-sub,
+    body.paper-mode .ppdb-sub { color: #374b41; }
+    .ppdb-cta {
+      border: none;
+      background: #34d399;
+      color: #052518;
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ppdb-close {
+      border: none;
+      background: transparent;
+      color: var(--muted, #82968b);
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 2px 4px;
+      align-self: flex-start;
+      line-height: 1;
+    }
   </style>
 
 </head>
@@ -4735,7 +4812,7 @@
           <button type="button" class="pill-btn active" id="resumeActionBtn">متابعة ←</button>
         </div>
 
-        <!-- v54.6: Focused 2x3 Daily-Worship Home Hub (6 Clean Tiles) -->
+        <!-- v54.8: Focused 2x3 Daily-Worship Home Hub (6 Clean Tiles) -->
         <div class="section-head" style="margin-top:2px;">
           <h2 class="section-title">وردك اليومي</h2>
           <span class="section-hint">وصول مباشر بضغطة واحدة</span>
@@ -4886,7 +4963,7 @@
 
       <!-- TAB 3: WIRD (RUQYAH, ADHKAR, TASBIH) -->
       <section class="tab-view" id="viewWird">
-        <!-- v54.6: Clean Hub Gateway for Adhkar & Sunan -->
+        <!-- v54.8: Clean Hub Gateway for Adhkar & Sunan -->
         <div id="wirdHubGateway" style="display:flex; flex-direction:column; gap:11px;">
           <div class="hub-page-head">
             <h2 class="hub-page-title">الأذكار والسنن</h2>
@@ -5078,7 +5155,7 @@
           </div>
         </div>
 
-        <!-- v54.6: تبويب مستقل للأحاديث القدسية الصحيحة -->
+        <!-- v54.8: تبويب مستقل للأحاديث القدسية الصحيحة -->
         <div id="wirdQudsiPane" class="qs-scope" style="display:none;">
           <div class="lux-card gold-border" style="display:flex; flex-direction:column; gap:10px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -5157,7 +5234,7 @@
           </div>
         </div>
 
-        <!-- v54.6: تبويب مستقل للسنن اليومية والمهجورة -->
+        <!-- v54.8: تبويب مستقل للسنن اليومية والمهجورة -->
         <div id="wirdSunanPane" class="qs-scope" style="display:none;">
           <div class="lux-card gold-border" style="display:flex; flex-direction:column; gap:10px;">
             <div class="qs-prog-card">
@@ -5198,19 +5275,30 @@
           <div id="prayerListContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
         </div>
 
-        <!-- v54.6: 3 Clean Cards Under Prayer Times (Open Full-Screen) -->
+        <!-- v54.8: 3 Clean Cards Under Prayer Times (Open Full-Screen) -->
         <div id="prayerSubGateway" style="display:flex; flex-direction:column; gap:9px;">
           <div class="section-head" style="margin-top:2px;">
             <h3 class="section-title">أقسام الصلاة</h3>
             <span class="section-hint">اضغط لفتح القسم بكامل الشاشة</span>
           </div>
           <div class="hub-clean-list">
+            <button type="button" class="hub-nav-card" data-open-prayer-sub="post_adhkar" style="border-color:rgba(52,211,153,0.42);">
+              <div class="hub-nav-main">
+                <span class="sim-ic-box em" aria-hidden="true">📿</span>
+                <div class="hub-nav-texts">
+                  <span class="hub-nav-name">أذكار وتسابيح بعد الصلاة</span>
+                  <span class="hub-nav-hint">التسبيح (٣٣)، آية الكرسي، والمعوذات بعد السلام مباشرةً</span>
+                </div>
+              </div>
+              <span class="hub-nav-arrow">‹</span>
+            </button>
+
             <button type="button" class="hub-nav-card" data-open-prayer-sub="nawafil">
               <div class="hub-nav-main">
                 <span class="sim-ic-box em" aria-hidden="true">✨</span>
                 <div class="hub-nav-texts">
                   <span class="hub-nav-name">النوافل والرواتب والسهو</span>
-                  <span class="hub-nav-hint">أوقات النوافل، الرواتب، أذكار بعد الصلاة، المسافر والسهو</span>
+                  <span class="hub-nav-hint">رادار النوافل، الرواتب (١٢ ركعة)، وضع المسافر، وسجود السهو</span>
                 </div>
               </div>
               <span class="hub-nav-arrow">‹</span>
@@ -5575,7 +5663,7 @@
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge" id="homeAboutVerBadge"><bdi>v54.6 • 1.0</bdi></span>
+            <span class="home-about-ver-badge" id="homeAboutVerBadge"><bdi>v54.8 • 1.0</bdi></span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -5909,7 +5997,7 @@
         <div class="app-meta-grid" aria-label="معلومات الإصدار">
           <div class="app-meta-item">
             <span class="app-meta-k">رقم الإصدار</span>
-            <span class="app-meta-v" id="aboutAppVerText" dir="ltr" style="text-align:right;">1.0 (v54.6)</span>
+            <span class="app-meta-v" id="aboutAppVerText" dir="ltr" style="text-align:right;">1.0 (v54.8)</span>
           </div>
           <div class="app-meta-item">
             <span class="app-meta-k">سنة الإصدار</span>
@@ -9372,6 +9460,9 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
             state.prayerLogs[tk][k] = nxt;
             saveState(); renderPrayerView();
             if (typeof window.__minhajUpdateWeeklySummary === "function") window.__minhajUpdateWeeklySummary();
+            if ((nxt === "ontime" || nxt === "late") && typeof window.__minhajShowPostPrayerBubble === "function") {
+              window.__minhajShowPostPrayerBubble(k);
+            }
           });
           box.appendChild(row);
         });
@@ -9439,7 +9530,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           '</div>';
 
         box.innerHTML = colsHtml + detailHtml;
-        // v54.6: Daily Remaining Prayer Reminder Popup (auto-hides once all 5 prayers are done)
+        // v54.8: Daily Remaining Prayer Reminder Popup (auto-hides once all 5 prayers are done)
         (function updateRemainingPrayerPopup() {
           const pop = document.getElementById("prayerRemainingPopup");
           const titleEl = document.getElementById("prayerRemTitle");
@@ -9788,7 +9879,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       document.querySelectorAll(".nav-item").forEach((b) => b.addEventListener("click", () => switchTab(b.getAttribute("data-tab"))));
       document.getElementById("goPrayersQuickBtn").addEventListener("click", () => switchTab("viewPrayer"));
       document.getElementById("qaQuranBtn").addEventListener("click", () => openMushafPage(state.bookmark.page || 1, "none"));
-      /* v54.6: qaRuqyahBtn wired by hub controller to open full Ruqyah decks */
+      /* v54.8: qaRuqyahBtn wired by hub controller to open full Ruqyah decks */
       document.getElementById("qaTasbihBtn").addEventListener("click", () => { switchTab("viewWird"); setWirdSub("tasbih"); });
       document.getElementById("qaQiblaBtn")?.addEventListener("click", () => switchTab("viewPrayer"));
       document.getElementById("resumeActionBtn").addEventListener("click", () => openDeck(state.lastDeckId || "ruqyah_main"));
@@ -12965,7 +13056,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     });
   }
 
-  // Haptic feedback on Tasbih & Ruqyah/Adhkar counters (v54.6 Arabic-Indic digit fix + completion buzz)
+  // Haptic feedback on Tasbih & Ruqyah/Adhkar counters (v54.8 Arabic-Indic digit fix + completion buzz)
   function buzz(pattern) {
     try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
   }
@@ -14288,34 +14379,40 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   function getAdhkar(prayer, mode) {
     const fm = prayer === "fajr" || prayer === "maghrib";
     const arr = [
-      { id: "istighfar", title: "1. الاستغفار والسلام", text: "أَسْتَغْفِرُ اللهَ (ثلاثاً)، اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.", target: 1, src: "صحيح مسلم (591)." },
-      { id: "tahlil", title: "2. التهليل الجامع", text: "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ.", target: 1, src: "صحيح البخاري (844)، صحيح مسلم (593، 594)." }
+      { id: "istighfar", title: "1. الاستغفار (3 مرات)", text: "أَسْتَغْفِرُ اللهَ", target: 3, src: "صحيح مسلم (591)." },
+      { id: "salam", title: "2. دعاء السلام (مرة واحدة)", text: "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.", target: 1, src: "صحيح مسلم (591)." },
+      { id: "tahlil", title: "3. التهليل الجامع", text: "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ.", target: 1, src: "صحيح البخاري (844)، صحيح مسلم (593، 594)." }
     ];
     if (mode === "33_1") {
       arr.push(
-        { id: "s1", title: "3. التسبيح (33)", text: "سُبْحَانَ اللهِ", target: 33, src: "صحيح مسلم (597)." },
-        { id: "s2", title: "4. التحميد (33)", text: "الْحَمْدُ لِلَّهِ", target: 33, src: "صحيح مسلم (597)." },
-        { id: "s3", title: "5. التكبير (33)", text: "اللهُ أَكْبَرُ", target: 33, src: "صحيح مسلم (597)." },
-        { id: "s4", title: "6. تمام المائة", text: "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", target: 1, src: "صحيح مسلم (597)." }
+        { id: "s1", title: "4. التسبيح (33)", text: "سُبْحَانَ اللهِ", target: 33, src: "صحيح مسلم (597)." },
+        { id: "s2", title: "5. التحميد (33)", text: "الْحَمْدُ لِلَّهِ", target: 33, src: "صحيح مسلم (597)." },
+        { id: "s3", title: "6. التكبير (33)", text: "اللهُ أَكْبَرُ", target: 33, src: "صحيح مسلم (597)." },
+        { id: "s4", title: "7. تمام المائة", text: "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", target: 1, src: "صحيح مسلم (597)." }
       );
     } else if (mode === "33_34") {
       arr.push(
-        { id: "s1", title: "3. التسبيح (33)", text: "سُبْحَانَ اللهِ", target: 33, src: "صحيح مسلم (596)." },
-        { id: "s2", title: "4. التحميد (33)", text: "الْحَمْدُ لِلَّهِ", target: 33, src: "صحيح مسلم (596)." },
-        { id: "s3", title: "5. التكبير (34)", text: "اللهُ أَكْبَرُ", target: 34, src: "صحيح مسلم (596)." }
+        { id: "s1", title: "4. التسبيح (33)", text: "سُبْحَانَ اللهِ", target: 33, src: "صحيح مسلم (596)." },
+        { id: "s2", title: "5. التحميد (33)", text: "الْحَمْدُ لِلَّهِ", target: 33, src: "صحيح مسلم (596)." },
+        { id: "s3", title: "6. التكبير (34)", text: "اللهُ أَكْبَرُ", target: 34, src: "صحيح مسلم (596)." }
       );
     } else if (mode === "25_4") {
-      arr.push({ id: "s25", title: "3. التسبيح المجموع (25×4 = 100)", text: "سُبْحَانَ اللهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللهُ، وَاللهُ أَكْبَرُ.", target: 25, src: "سنن النسائي (1350)، الترمذي (3413) — صحيح." });
+      arr.push({ id: "s25", title: "4. التسبيح المجموع (25×4 = 100)", text: "سُبْحَانَ اللهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللهُ، وَاللهُ أَكْبَرُ.", target: 25, src: "سنن النسائي (1350)، الترمذي (3413) — صحيح." });
     } else {
       arr.push(
-        { id: "s10a", title: "3. التسبيح (10)", text: "سُبْحَانَ اللهِ", target: 10, src: "سنن أبي داود (5065)، الترمذي (3410)." },
-        { id: "s10b", title: "4. التحميد (10)", text: "الْحَمْدُ لِلَّهِ", target: 10, src: "سنن أبي داود (5065)." },
-        { id: "s10c", title: "5. التكبير (10)", text: "اللهُ أَكْبَرُ", target: 10, src: "سنن أبي داود (5065)." }
+        { id: "s10a", title: "4. التسبيح (10)", text: "سُبْحَانَ اللهِ", target: 10, src: "سنن أبي داود (5065)، الترمذي (3410)." },
+        { id: "s10b", title: "5. التحميد (10)", text: "الْحَمْدُ لِلَّهِ", target: 10, src: "سنن أبي داود (5065)." },
+        { id: "s10c", title: "6. التكبير (10)", text: "اللهُ أَكْبَرُ", target: 10, src: "سنن أبي داود (5065)." }
       );
     }
+    const muawSrc = fm
+      ? "سنن أبي داود (1523، 5082)، الترمذي (2903، 3575)، فتاوى اللجنة الدائمة (2/185) — 3 مرات بعد الفجر والمغرب."
+      : "سنن أبي داود (1523)، النسائي (1336)، الترمذي (2903) — مرة واحدة بعد كل صلاة.";
     arr.push(
       { id: "kursi", title: "آية الكرسي", text: "﴿اللهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾.", target: 1, src: "النسائي في الكبرى (9928) — صححه الألباني." },
-      { id: "muaw", title: fm ? "المعوذات (الإخلاص، الفلق، الناس) — 3 مرات للفجر والمغرب" : "المعوذات (الإخلاص، الفلق، الناس) — مرة واحدة", text: "قراءة سورة الإخلاص، وسورة الفلق، وسورة الناس.", target: fm ? 3 : 1, src: "سنن أبي داود (1523)، فتاوى اللجنة الدائمة (2/185)." }
+      { id: "ikhlas", title: fm ? "سورة الإخلاص (3 مرات للفجر والمغرب)" : "سورة الإخلاص (مرة واحدة)", text: "﴿قُلْ هُوَ اللَّهُ أَحَدٌ (١) اللَّهُ الصَّمَدُ (٢) لَمْ يَلِدْ وَلَمْ يُولَدْ (٣) وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ (٤)﴾", target: fm ? 3 : 1, src: muawSrc },
+      { id: "falaq", title: fm ? "سورة الفلق (3 مرات للفجر والمغرب)" : "سورة الفلق (مرة واحدة)", text: "﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ (١) مِنْ شَرِّ مَا خَلَقَ (٢) وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ (٣) وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ (٤) وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ (٥)﴾", target: fm ? 3 : 1, src: muawSrc },
+      { id: "nas", title: fm ? "سورة الناس (3 مرات للفجر والمغرب)" : "سورة الناس (مرة واحدة)", text: "﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ (١) مَلِكِ النَّاسِ (٢) إِلَهِ النَّاسِ (٣) مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ (٤) الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ (٥) مِنَ الْجِنَّةِ وَالنَّاسِ (٦)﴾", target: fm ? 3 : 1, src: muawSrc }
     );
     if (fm) {
       arr.push({ id: "t10", title: "خاص بالفجر والمغرب (10 مرات)", text: "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", target: 10, src: "سنن الترمذي (3474) — حسّنه بعض أهل العلم وضعّفه آخرون." });
@@ -14899,7 +14996,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   renderQudsiIndex();
   renderSunan();
 
-  // v54.6: Wire Home 3x3 Hub buttons for Sunan, Qudsi Hadiths, and Nawafil
+  // v54.8: Wire Home 3x3 Hub buttons for Sunan, Qudsi Hadiths, and Nawafil
   const hSunan = document.getElementById("homeQuickSunanBtn");
   if (hSunan) hSunan.addEventListener("click", () => {
     const nav = document.querySelector('.nav-item[data-tab="viewWird"]');
@@ -15032,6 +15129,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
 
   // ===== 2. Smart Hybrid Prayer (#viewPrayer) Controller =====
   const PRAYER_TITLES = {
+    post_adhkar: "أذكار وتسابيح بعد الصلاة",
     nawafil: "النوافل والرواتب والسهو",
     stats: "إحصائيات الالتزام (٧ أيام)",
     qibla: "اتجاه القبلة الشريفة"
@@ -15058,13 +15156,33 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     if (pGateway) pGateway.style.display = "none";
     if (pBackBar) pBackBar.classList.add("show");
     if (pBackTitle) pBackTitle.textContent = PRAYER_TITLES[key] || "الصلاة";
-    if (pNawafil) pNawafil.style.display = key === "nawafil" ? "" : "none";
+    const isNw = key === "nawafil" || key === "post_adhkar";
+    if (pNawafil) pNawafil.style.display = isNw ? "" : "none";
     if (pStats) pStats.style.display = key === "stats" ? "" : "none";
     if (pQibla) pQibla.style.display = key === "qibla" ? "" : "none";
+    if (key === "post_adhkar") {
+      const adTab = document.querySelector('#minhajNawafilHub [data-nwt="adhkar"]');
+      if (adTab) adTab.click();
+    } else if (key === "nawafil") {
+      const rdTab = document.querySelector('#minhajNawafilHub [data-nwt="radar"]');
+      if (rdTab) rdTab.click();
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   showPrayerHome();
+  window.__minhajOpenPostPrayerAdhkar = function(prayerKey) {
+    const pNav = document.querySelector('.nav-btn[data-tab="viewPrayer"]');
+    if (pNav && !document.getElementById("viewPrayer")?.classList.contains("active")) pNav.click();
+    openPrayerSub("post_adhkar");
+    const pk = String(prayerKey || "fajr").toLowerCase();
+    setTimeout(() => {
+      const pBtn = document.querySelector('#nwPrayerSel .nw-psel-btn[data-p="' + pk + '"]');
+      if (pBtn) pBtn.click();
+      const hub = document.getElementById("minhajNawafilHub");
+      if (hub) hub.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+  };
 
   document.querySelectorAll("[data-open-prayer-sub]").forEach((btn) => {
     btn.addEventListener("click", () => openPrayerSection(btn.getAttribute("data-open-prayer-sub")));
@@ -15085,5 +15203,58 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
 })();
 </script>
 
+
+  <!-- v54.8: Floating Post-Prayer Dhikr Bubble -->
+  <div id="postPrayerDhikrBubble" role="status" aria-live="polite">
+    <div class="ppdb-ic" aria-hidden="true">📿</div>
+    <div class="ppdb-body">
+      <div class="ppdb-title" id="ppdbTitle">تقبّل الله صلاتك!</div>
+      <div class="ppdb-sub" id="ppdbSub">ابدأ أذكار وتسابيح بعد الصلاة</div>
+    </div>
+    <button type="button" class="ppdb-cta" id="ppdbOpenBtn">ابدأ ←</button>
+    <button type="button" class="ppdb-close" id="ppdbCloseBtn" aria-label="إغلاق">✕</button>
+  </div>
+  <script>
+  (function () {
+    const NAMES = { Fajr: "الفجر", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء" };
+    let activePrayer = "Fajr";
+    let hideTimer = null;
+
+    function hideBubble() {
+      clearTimeout(hideTimer);
+      const el = document.getElementById("postPrayerDhikrBubble");
+      if (el) el.classList.remove("show");
+    }
+
+    window.__minhajShowPostPrayerBubble = function (prayerKey) {
+      const el = document.getElementById("postPrayerDhikrBubble");
+      const titleEl = document.getElementById("ppdbTitle");
+      const subEl = document.getElementById("ppdbSub");
+      if (!el || !titleEl || !subEl) return;
+      activePrayer = prayerKey || "Fajr";
+      const arName = NAMES[activePrayer] || "الصلاة";
+      const isFM = activePrayer === "Fajr" || activePrayer === "Maghrib";
+      titleEl.textContent = "تقبّل الله صلاة " + arName + "!";
+      subEl.textContent = isFM
+        ? "ابدأ أذكار بعد الصلاة (الاستغفار، التهليل، التسبيح وتمام المائة، آية الكرسي، المعوذات ٣×)"
+        : "ابدأ أذكار بعد الصلاة (الاستغفار، التهليل، التسبيح وتمام المائة، آية الكرسي، المعوذات)";
+      el.classList.add("show");
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(hideBubble, 12000);
+    };
+
+    const openBtn = document.getElementById("ppdbOpenBtn");
+    const closeBtn = document.getElementById("ppdbCloseBtn");
+    if (openBtn) {
+      openBtn.addEventListener("click", () => {
+        hideBubble();
+        if (typeof window.__minhajOpenPostPrayerAdhkar === "function") {
+          window.__minhajOpenPostPrayerAdhkar(activePrayer);
+        }
+      });
+    }
+    if (closeBtn) closeBtn.addEventListener("click", hideBubble);
+  })();
+  </script>
 </body>
 </html>
