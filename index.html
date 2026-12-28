@@ -4166,7 +4166,7 @@
     @keyframes nwPulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
     .nw-dl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); display: inline-block; flex-shrink: 0; animation: nwPulseDot 1.1s ease-in-out infinite; }
   
-    /* ===== v54.3: Qudsi Hadiths (Master-Detail) & Daily Sunan + Active Tasbih Phrase + Qada Note ===== */
+    /* ===== v54.4: Qudsi Hadiths (Master-Detail) & Daily Sunan + Active Tasbih Phrase + Qada Note ===== */
     .qs-scope { display: flex; flex-direction: column; gap: 11px; margin-top: 2px; }
     .qs-scope .qs-seg-bar {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
@@ -4438,7 +4438,7 @@
       cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
 
-    /* v54.3: Unified 3x3 Daily-Worship Home Hub + Compact Horizontal Mood Strip */
+    /* v54.4: Unified 3x3 Daily-Worship Home Hub + Compact Horizontal Mood Strip */
     .home-hub-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -4484,6 +4484,81 @@
       padding: 7px 11px !important;
       border-radius: 999px !important;
     }
+
+  
+    /* ===== v54.4: Clean Hub-and-Spoke UI for Adhkar & Sunan, Smart Prayer, Focused Home, Grouped More ===== */
+    #viewWird > .seg-bar.wird-sub-4 { display: none !important; }
+
+    .hub-page-head { display: flex; flex-direction: column; gap: 2px; padding: 2px 2px 4px; }
+    .hub-page-title { margin: 0; font-size: 1.04rem; font-weight: 800; color: var(--gold); }
+    .hub-page-sub { margin: 0; font-size: 0.74rem; color: var(--text-muted); }
+
+    .hub-clean-list { display: flex; flex-direction: column; gap: 9px; }
+    .hub-nav-card {
+      width: 100%;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-dim);
+      border-radius: 16px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 11px;
+      text-align: right;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-primary);
+      transition: border-color 0.16s ease, transform 0.12s ease;
+    }
+    .hub-nav-card:active { transform: scale(0.985); }
+    .hub-nav-card:hover { border-color: rgba(212, 175, 55, 0.35); }
+    .hub-nav-main { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+    .hub-nav-texts { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .hub-nav-name { font-size: 0.88rem; font-weight: 800; color: var(--text-primary); }
+    .hub-nav-hint {
+      font-size: 0.71rem; color: var(--text-muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hub-nav-arrow { color: var(--text-muted); font-size: 1.15rem; font-weight: 700; flex-shrink: 0; }
+
+    .hub-sub-backbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      background: var(--bg-card-solid);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 14px;
+    }
+    .hub-sub-backbar.show { display: flex; }
+    .hub-back-btn {
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      background: rgba(212, 175, 55, 0.13);
+      color: var(--gold);
+      border-radius: 10px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hub-sub-title { font-size: 0.9rem; font-weight: 800; color: var(--text-primary); text-align: center; flex: 1; }
+
+    /* Grouped More Tab Headers + Hide Duplicate About/Support/FAQ Rows */
+    .more-sec-label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--gold);
+      padding: 10px 6px 5px;
+      letter-spacing: 0.01em;
+    }
+    .more-sec-label:first-child { padding-top: 2px; }
+    #viewMore #openSupportMenuBtn,
+    #viewMore #openAboutMenuBtn,
+    #viewMore #openFaqMenuBtn { display: none !important; }
 
   </style>
 
@@ -4624,19 +4699,29 @@
           </div>
         </div>
 
-        <!-- v54.3: Unified 3x3 Daily-Worship Home Hub -->
-        <div class="section-head" style="margin-top:2px;">
-          <h2 class="section-title">أقسام مِنْهاج</h2>
-          <span class="section-hint">العبادات اليومية أمامك • والموسمية في «المزيد»</span>
+        <!-- Resume Card -->
+        <div class="lux-card gold-border" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="font-size:0.71rem; color:var(--gold); font-weight:800;">متابعة من حيث توقفت</div>
+            <div style="font-size:0.88rem; font-weight:800; margin-top:2px;" id="resumeTitle">رقية التحصين والدعاء الجامع</div>
+            <div style="font-size:0.72rem; color:var(--text-secondary);" id="resumeMeta">الإنجاز الحالي: 0%</div>
+          </div>
+          <button type="button" class="pill-btn active" id="resumeActionBtn">متابعة ←</button>
         </div>
-        <div class="home-hub-grid" aria-label="أقسام التطبيق اليومية">
+
+        <!-- v54.4: Focused 2x3 Daily-Worship Home Hub (6 Clean Tiles) -->
+        <div class="section-head" style="margin-top:2px;">
+          <h2 class="section-title">وردك اليومي</h2>
+          <span class="section-hint">وصول مباشر بضغطة واحدة</span>
+        </div>
+        <div class="home-hub-grid" aria-label="وردك اليومي">
           <button type="button" class="home-hub-tile" id="qaQuranBtn">
             <span class="icon-3d sm ic-gold"><svg viewBox="0 0 24 24" fill="none"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" fill="rgba(246,226,161,0.22)" stroke="#f6e2a1" stroke-width="1.8"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" fill="rgba(246,226,161,0.14)" stroke="#f6e2a1" stroke-width="1.8"/></svg></span>
             <span class="hub-lbl">المصحف</span>
           </button>
           <button type="button" class="home-hub-tile" id="qaRuqyahBtn">
             <span class="icon-3d sm ic-emerald"><svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(52,211,153,0.22)" stroke="#a7f3d0" stroke-width="1.8"/><path d="M9 12l2 2 4-4" stroke="#f6e2a1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="hub-lbl">الرقية والأذكار</span>
+            <span class="hub-lbl">الأذكار والرقية</span>
           </button>
           <button type="button" class="home-hub-tile" id="qaTasbihBtn">
             <span class="icon-3d sm ic-amber"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="#fde68a" stroke-width="1.8"/><circle cx="12" cy="5" r="1.9" fill="#fff3c4"/><circle cx="19" cy="12" r="1.9" fill="#fde68a"/><circle cx="12" cy="19" r="1.9" fill="#fde68a"/><circle cx="5" cy="12" r="1.9" fill="#fde68a"/></svg></span>
@@ -4644,31 +4729,16 @@
           </button>
 
           <button type="button" class="home-hub-tile featured-sunan" id="homeQuickSunanBtn">
-            <span class="hub-tag">يومي</span>
             <span class="icon-3d sm ic-emerald"><svg viewBox="0 0 24 24" fill="none"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" fill="rgba(52,211,153,0.24)" stroke="#a7f3d0" stroke-width="1.8"/><path d="M9 13l2 2 4-4" stroke="#f6e2a1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <span class="hub-lbl">السنن اليومية</span>
           </button>
           <button type="button" class="home-hub-tile" id="homeQuickQudsiBtn">
-            <span class="hub-tag">جديد</span>
             <span class="icon-3d sm ic-gold"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" fill="rgba(246,226,161,0.24)" stroke="#f6e2a1" stroke-width="1.7"/></svg></span>
             <span class="hub-lbl">الأحاديث القدسية</span>
           </button>
-          <button type="button" class="home-hub-tile" id="homeQuickNawafilBtn">
-            <span class="icon-3d sm ic-sapphire"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3c-3 2.5-5 5-5 8v9h10v-9c0-3-2-5.5-5-8z" fill="rgba(147,197,253,0.2)" stroke="#bfdbfe" stroke-width="1.8"/><path d="M9.5 20v-4a2.5 2.5 0 0 1 5 0v4" stroke="#f6e2a1" stroke-width="1.8"/></svg></span>
-            <span class="hub-lbl">النوافل والرواتب</span>
-          </button>
-
           <button type="button" class="home-hub-tile" id="homeQuickKhatmahBtn">
-            <span class="icon-3d sm ic-gold"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="#f6e2a1" stroke-width="1.8"/></svg></span>
+            <span class="icon-3d sm ic-sapphire"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="#bfdbfe" stroke-width="1.8"/></svg></span>
             <span class="hub-lbl">الختمة</span>
-          </button>
-          <button type="button" class="home-hub-tile" id="homeQuickQadaBtn">
-            <span class="icon-3d sm ic-sapphire"><svg viewBox="0 0 24 24" fill="none"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke="#bfdbfe" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-            <span class="hub-lbl">قضاء الصلوات</span>
-          </button>
-          <button type="button" class="home-hub-tile" id="qaQiblaBtn">
-            <span class="icon-3d sm ic-amber"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="#fde68a" stroke-width="1.7" fill="rgba(251,191,36,0.16)"/><polygon points="16.5 7.5 14 14 7.5 16.5 10 10 16.5 7.5" fill="#f6e2a1" stroke="#fff7d6" stroke-width="1"/></svg></span>
-            <span class="hub-lbl">القبلة</span>
           </button>
         </div>
 
@@ -4683,16 +4753,6 @@
             <span style="font-size:0.67rem; color:var(--text-muted);">مصحف المدينة النبوية المعتمد</span>
             <button type="button" class="pill-btn active" id="openDailyAyahBtn" style="padding:4px 11px; font-size:0.7rem;">افتح في المصحف ←</button>
           </div>
-        </div>
-
-        <!-- Resume Card -->
-        <div class="lux-card gold-border" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-          <div>
-            <div style="font-size:0.71rem; color:var(--gold); font-weight:800;">متابعة من حيث توقفت</div>
-            <div style="font-size:0.88rem; font-weight:800; margin-top:2px;" id="resumeTitle">رقية التحصين والدعاء الجامع</div>
-            <div style="font-size:0.72rem; color:var(--text-secondary);" id="resumeMeta">الإنجاز الحالي: 0%</div>
-          </div>
-          <button type="button" class="pill-btn active" id="resumeActionBtn">متابعة ←</button>
         </div>
 
         <!-- 3D Illuminated Mood Selector -->
@@ -4800,6 +4860,87 @@
 
       <!-- TAB 3: WIRD (RUQYAH, ADHKAR, TASBIH) -->
       <section class="tab-view" id="viewWird">
+        <!-- v54.4: Clean Hub Gateway for Adhkar & Sunan -->
+        <div id="wirdHubGateway" style="display:flex; flex-direction:column; gap:11px;">
+          <div class="hub-page-head">
+            <h2 class="hub-page-title">الأذكار والسنن</h2>
+            <p class="hub-page-sub">اختر القسم للدخول مباشرةً</p>
+          </div>
+          <div class="hub-clean-list">
+            <button type="button" class="hub-nav-card" data-open-wird-hub="ruqyah">
+              <div class="hub-nav-main">
+                <span class="icon-3d sm ic-emerald"><svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(52,211,153,0.22)" stroke="#a7f3d0" stroke-width="1.8"/></svg></span>
+                <div class="hub-nav-texts">
+                  <span class="hub-nav-name">الرقية والأدعية</span>
+                  <span class="hub-nav-hint">التحصين، الشفاء، الكرب، والعين والحسد</span>
+                </div>
+              </div>
+              <span class="hub-nav-arrow">‹</span>
+            </button>
+
+            <button type="button" class="hub-nav-card" data-open-wird-hub="adhkar">
+              <div class="hub-nav-main">
+                <span class="icon-3d sm ic-gold"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="#f6e2a1" stroke-width="1.8"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1" stroke="#f6e2a1" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                <div class="hub-nav-texts">
+                  <span class="hub-nav-name">الأذكار اليومية</span>
+                  <span class="hub-nav-hint">الصباح، المساء، النوم، والاستيقاظ</span>
+                </div>
+              </div>
+              <span class="hub-nav-arrow">‹</span>
+            </button>
+
+            <button type="button" class="hub-nav-card" data-open-wird-hub="ruqyah_audio">
+              <div class="hub-nav-main">
+                <span class="icon-3d sm ic-sapphire"><svg viewBox="0 0 24 24" fill="none"><path d="M3 18v-6a9 9 0 0 1 18 0v6" stroke="#bfdbfe" stroke-width="1.8"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" stroke="#bfdbfe" stroke-width="1.8"/></svg></span>
+                <div class="hub-nav-texts">
+                  <span class="hub-nav-name">الرقية الصوتية</span>
+                  <span class="hub-nav-hint">الاستماع والتكرار بأصوات كبار القراء</span>
+                </div>
+              </div>
+              <span class="hub-nav-arrow">‹</span>
+            </button>
+
+            <button type="button" class="hub-nav-card" data-open-wird-hub="tasbih">
+              <div class="hub-nav-main">
+                <span class="icon-3d sm ic-amber"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="#fde68a" stroke-width="1.8"/><circle cx="12" cy="5" r="1.8" fill="#fff3c4"/><circle cx="19" cy="12" r="1.8" fill="#fde68a"/><circle cx="12" cy="19" r="1.8" fill="#fde68a"/><circle cx="5" cy="12" r="1.8" fill="#fde68a"/></svg></span>
+                <div class="hub-nav-texts">
+                  <span class="hub-nav-name">المسبحة الحرة</span>
+                  <span class="hub-nav-hint">التسبيح والذكر اليومي الحر</span>
+                </div>
+              </div>
+              <span class="hub-nav-arrow">‹</span>
+            </button>
+
+            <button type="button" class="hub-nav-card" data-open-wird-hub="qudsi">
+              <div class="hub-nav-main">
+                <span class="icon-3d sm ic-gold"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" fill="rgba(246,226,161,0.24)" stroke="#f6e2a1" stroke-width="1.7"/></svg></span>
+                <div class="hub-nav-texts">
+                  <span class="hub-nav-name">الأحاديث القدسية</span>
+                  <span class="hub-nav-hint">موسوعة موثّقة من الصحيحين مع البحث</span>
+                </div>
+              </div>
+              <span class="hub-nav-arrow">‹</span>
+            </button>
+
+            <button type="button" class="hub-nav-card" data-open-wird-hub="sunan">
+              <div class="hub-nav-main">
+                <span class="icon-3d sm ic-emerald"><svg viewBox="0 0 24 24" fill="none"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" fill="rgba(52,211,153,0.24)" stroke="#a7f3d0" stroke-width="1.8"/></svg></span>
+                <div class="hub-nav-texts">
+                  <span class="hub-nav-name">السنن اليومية</span>
+                  <span class="hub-nav-hint">سنن يومية ومهجورة مرتّبة بأوقات اليوم</span>
+                </div>
+              </div>
+              <span class="hub-nav-arrow">‹</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="wirdSubBackBar" class="hub-sub-backbar">
+          <button type="button" class="hub-back-btn" id="wirdHubBackBtn">→ الأذكار والسنن</button>
+          <span class="hub-sub-title" id="wirdSubBackTitle"></span>
+          <span style="width:46px;"></span>
+        </div>
+
         <div class="seg-bar wird-sub-4">
           <button type="button" class="seg-btn active" data-wird-sub="ruqyah">الرقية والأدعية</button>
           <button type="button" class="seg-btn" data-wird-sub="adhkar">الأذكار اليومية</button>
@@ -4911,7 +5052,7 @@
           </div>
         </div>
 
-        <!-- v54.3: تبويب مستقل للأحاديث القدسية الصحيحة -->
+        <!-- v54.4: تبويب مستقل للأحاديث القدسية الصحيحة -->
         <div id="wirdQudsiPane" class="qs-scope" style="display:none;">
           <div class="lux-card gold-border" style="display:flex; flex-direction:column; gap:10px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -4990,7 +5131,7 @@
           </div>
         </div>
 
-        <!-- v54.3: تبويب مستقل للسنن اليومية والمهجورة -->
+        <!-- v54.4: تبويب مستقل للسنن اليومية والمهجورة -->
         <div id="wirdSunanPane" class="qs-scope" style="display:none;">
           <div class="lux-card gold-border" style="display:flex; flex-direction:column; gap:10px;">
             <div class="qs-prog-card">
@@ -5011,7 +5152,12 @@
 
       <!-- TAB 4: PRAYER & QIBLA -->
       <section class="tab-view" id="viewPrayer">
-        <div class="lux-card gold-border" style="display:flex; flex-direction:column; gap:9px;">
+        <div id="prayerSubBackBar" class="hub-sub-backbar">
+          <button type="button" class="hub-back-btn" id="prayerHubBackBtn">→ الصلاة</button>
+          <span class="hub-sub-title" id="prayerSubBackTitle"></span>
+          <span style="width:46px;"></span>
+        </div>
+        <div class="lux-card gold-border" id="prayerTimesCard" style="display:flex; flex-direction:column; gap:9px;">
           <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; margin-bottom:12px;">
             <div style="width:100%;">
               <h3 class="section-title" style="margin:0; justify-content:center; text-align:center;">مواقيت الصلاة ومتابعة الالتزام</h3>
@@ -5026,7 +5172,49 @@
           <div id="prayerListContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
         </div>
 
-        <div class="lux-card" id="minhajNawafilHub">
+        <!-- v54.4: 3 Clean Cards Under Prayer Times (Open Full-Screen) -->
+        <div id="prayerSubGateway" style="display:flex; flex-direction:column; gap:9px;">
+          <div class="section-head" style="margin-top:2px;">
+            <h3 class="section-title">أقسام الصلاة</h3>
+            <span class="section-hint">اضغط لفتح القسم بكامل الشاشة</span>
+          </div>
+          <div class="hub-clean-list">
+            <button type="button" class="hub-nav-card" data-open-prayer-sub="nawafil">
+              <div class="hub-nav-main">
+                <span class="icon-3d sm ic-emerald"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" fill="rgba(52,211,153,0.22)" stroke="#a7f3d0" stroke-width="1.7"/></svg></span>
+                <div class="hub-nav-texts">
+                  <span class="hub-nav-name">النوافل والرواتب والسهو</span>
+                  <span class="hub-nav-hint">أوقات النوافل، الرواتب، أذكار بعد الصلاة، المسافر والسهو</span>
+                </div>
+              </div>
+              <span class="hub-nav-arrow">‹</span>
+            </button>
+
+            <button type="button" class="hub-nav-card" data-open-prayer-sub="stats">
+              <div class="hub-nav-main">
+                <span class="icon-3d sm ic-gold"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V10M10 20V4M16 20v-7M22 20v-4" stroke="#f6e2a1" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <div class="hub-nav-texts">
+                  <span class="hub-nav-name">إحصائيات الالتزام (٧ أيام)</span>
+                  <span class="hub-nav-hint">متابعة أدائك الأسبوعي وتنبيه الصلوات المتبقية</span>
+                </div>
+              </div>
+              <span class="hub-nav-arrow">‹</span>
+            </button>
+
+            <button type="button" class="hub-nav-card" data-open-prayer-sub="qibla">
+              <div class="hub-nav-main">
+                <span class="icon-3d sm ic-amber"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="#fde68a" stroke-width="1.7" fill="rgba(251,191,36,0.14)"/><polygon points="16.5 7.5 14 14 7.5 16.5 10 10 16.5 7.5" fill="#f6e2a1"/></svg></span>
+                <div class="hub-nav-texts">
+                  <span class="hub-nav-name">اتجاه القبلة الشريفة</span>
+                  <span class="hub-nav-hint">البوصلة التفاعلية وتحديد اتجاه الكعبة المشرفة</span>
+                </div>
+              </div>
+              <span class="hub-nav-arrow">‹</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lux-card" id="minhajNawafilHub" style="display:none;">
           <div class="nw-hub-head">
             <div>
               <h3 class="section-title" style="margin:0;">النوافل، أذكار بعد الصلاة، والمسافر</h3>
@@ -5205,7 +5393,7 @@
           </div>
         </div>
 
-        <div class="lux-card">
+        <div class="lux-card" id="prayerStatsCard" style="display:none;">
           <div class="section-head" style="margin-bottom:8px;">
             <h3 class="section-title">إحصائيات التزامك (٧ أيام)</h3>
             <div style="display:flex; gap:6px; align-items:center;"><span class="pct-pill" id="commitmentAvgText">متوسط: <bdi>٠٪</bdi></span><span class="pct-pill" id="streakBadge">سلسلة: <bdi>٠</bdi> يوم</span></div>
@@ -5220,7 +5408,7 @@
             <button type="button" class="prayer-rem-btn" id="prayerRemGoBtn">سجّلها الآن ↑</button>
           </div>
         </div>
-        <div class="lux-card">
+        <div class="lux-card" id="prayerQiblaCard" style="display:none;">
           <div class="section-head">
             <h3 class="section-title">اتجاه القبلة الشريفة</h3>
             <button type="button" class="pill-btn" id="enableCompassBtn">تفعيل البوصلة</button>
@@ -5242,6 +5430,7 @@
 
       <!-- TAB 5: MORE -->
       <section class="tab-view" id="viewMore">
+        <div class="more-sec-label">١. الأدوات والعبادات</div>
         <div class="menu-group">
           <button type="button" class="menu-row" id="openTahfeezMenuBtn">
             <span class="menu-row-right"><span class="icon-3d sm ic-gold"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" stroke="#f6e2a1" stroke-width="1.8"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3" stroke="#f6e2a1" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>التحفيظ الذكي وتكرار الآيات</span></span>
@@ -5271,6 +5460,9 @@
             <span class="menu-row-right"><span class="icon-3d sm ic-sapphire"><svg viewBox="0 0 24 24" fill="none"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke="#bfdbfe" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>سجل قضاء الصلوات الفائتة</span></span>
             <span style="color:var(--text-muted);">‹</span>
           </button>
+        </div>
+        <div class="more-sec-label">٢. الإعدادات والنسخ الاحتياطي</div>
+        <div class="menu-group">
           <button type="button" class="menu-row" id="exportBackupBtn">
             <span class="menu-row-right"><span class="icon-3d sm ic-emerald"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="#a7f3d0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>نسخ احتياطي لبياناتي (تصدير)</span></span>
             <span style="color:var(--text-muted);">‹</span>
@@ -5353,10 +5545,11 @@
           </button>
         </div>
 
+        <div class="more-sec-label">٣. عن التطبيق والمشاركة</div>
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge" id="homeAboutVerBadge"><bdi>v54.3 • 1.0</bdi></span>
+            <span class="home-about-ver-badge" id="homeAboutVerBadge"><bdi>v54.4 • 1.0</bdi></span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -5387,11 +5580,11 @@
       </button>
       <button type="button" class="nav-item" data-tab="viewWird">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2l2.6 5.4L20.5 8.2l-4.3 4.2 1 5.9L12 15.5l-5.2 2.8 1-5.9-4.3-4.2 5.9-.8L12 2z"/></svg>
-        <span>الرقية والورد</span>
+        <span>الأذكار والسنن</span>
       </button>
       <button type="button" class="nav-item" data-tab="viewPrayer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-        <span>الصلاة والقبلة</span>
+        <span>الصلاة</span>
       </button>
       <button type="button" class="nav-item" data-tab="viewMore">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -5690,7 +5883,7 @@
         <div class="app-meta-grid" aria-label="معلومات الإصدار">
           <div class="app-meta-item">
             <span class="app-meta-k">رقم الإصدار</span>
-            <span class="app-meta-v" id="aboutAppVerText" dir="ltr" style="text-align:right;">1.0 (v54.3)</span>
+            <span class="app-meta-v" id="aboutAppVerText" dir="ltr" style="text-align:right;">1.0 (v54.4)</span>
           </div>
           <div class="app-meta-item">
             <span class="app-meta-k">سنة الإصدار</span>
@@ -9220,7 +9413,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           '</div>';
 
         box.innerHTML = colsHtml + detailHtml;
-        // v54.3: Daily Remaining Prayer Reminder Popup (auto-hides once all 5 prayers are done)
+        // v54.4: Daily Remaining Prayer Reminder Popup (auto-hides once all 5 prayers are done)
         (function updateRemainingPrayerPopup() {
           const pop = document.getElementById("prayerRemainingPopup");
           const titleEl = document.getElementById("prayerRemTitle");
@@ -9571,7 +9764,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       document.getElementById("qaQuranBtn").addEventListener("click", () => openMushafPage(state.bookmark.page || 1, "none"));
       document.getElementById("qaRuqyahBtn").addEventListener("click", () => openDeck("ruqyah_main"));
       document.getElementById("qaTasbihBtn").addEventListener("click", () => { switchTab("viewWird"); setWirdSub("tasbih"); });
-      document.getElementById("qaQiblaBtn").addEventListener("click", () => switchTab("viewPrayer"));
+      document.getElementById("qaQiblaBtn")?.addEventListener("click", () => switchTab("viewPrayer"));
       document.getElementById("resumeActionBtn").addEventListener("click", () => openDeck(state.lastDeckId || "ruqyah_main"));
       document.querySelectorAll("[data-open-deck]").forEach((b) => b.addEventListener("click", () => openDeck(b.getAttribute("data-open-deck"))));
 
@@ -12746,7 +12939,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     });
   }
 
-  // Haptic feedback on Tasbih & Ruqyah/Adhkar counters (v54.3 Arabic-Indic digit fix + completion buzz)
+  // Haptic feedback on Tasbih & Ruqyah/Adhkar counters (v54.4 Arabic-Indic digit fix + completion buzz)
   function buzz(pattern) {
     try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
   }
@@ -14680,7 +14873,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   renderQudsiIndex();
   renderSunan();
 
-  // v54.3: Wire Home 3x3 Hub buttons for Sunan, Qudsi Hadiths, and Nawafil
+  // v54.4: Wire Home 3x3 Hub buttons for Sunan, Qudsi Hadiths, and Nawafil
   const hSunan = document.getElementById("homeQuickSunanBtn");
   if (hSunan) hSunan.addEventListener("click", () => {
     const nav = document.querySelector('.nav-item[data-tab="viewWird"]');
@@ -14706,6 +14899,148 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 80);
   });
+})();
+</script>
+
+
+<script id="minhajV54_4HubController">
+(function () {
+  "use strict";
+
+  // ===== 1. Adhkar & Sunan (#viewWird) Hub-and-Spoke Controller =====
+  const WIRD_TITLES = {
+    ruqyah: "الرقية والأدعية",
+    adhkar: "الأذكار اليومية",
+    ruqyah_audio: "الرقية الصوتية",
+    tasbih: "المسبحة الحرة",
+    qudsi: "الأحاديث القدسية",
+    sunan: "السنن اليومية"
+  };
+  const WIRD_PANES = [
+    "wirdRuqyahPane",
+    "wirdAdhkarPane",
+    "wirdRuqyahAudioPane",
+    "wirdTasbihPane",
+    "wirdQudsiPane",
+    "wirdSunanPane"
+  ];
+  const wirdGateway = document.getElementById("wirdHubGateway");
+  const wirdBackBar = document.getElementById("wirdSubBackBar");
+  const wirdBackTitle = document.getElementById("wirdSubBackTitle");
+
+  function showWirdGateway() {
+    if (wirdGateway) wirdGateway.style.display = "flex";
+    if (wirdBackBar) wirdBackBar.classList.remove("show");
+    WIRD_PANES.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = "none";
+    });
+  }
+
+  function openWirdSection(mode) {
+    if (wirdGateway) wirdGateway.style.display = "none";
+    if (wirdBackBar) wirdBackBar.classList.add("show");
+    if (wirdBackTitle) wirdBackTitle.textContent = WIRD_TITLES[mode] || "الأذكار والسنن";
+    const subBtn = document.querySelector('[data-wird-sub="' + mode + '"]');
+    if (subBtn) subBtn.click();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // Initialize #viewWird on clean gateway view
+  showWirdGateway();
+
+  document.querySelectorAll("[data-open-wird-hub]").forEach((btn) => {
+    btn.addEventListener("click", () => openWirdSection(btn.getAttribute("data-open-wird-hub")));
+  });
+  const wirdBackBtn = document.getElementById("wirdHubBackBtn");
+  if (wirdBackBtn) wirdBackBtn.addEventListener("click", () => { showWirdGateway(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  // Reset to clean gateway whenever user taps "الأذكار والسنن" on bottom nav
+  const navWirdBtn = document.querySelector('.nav-item[data-tab="viewWird"]');
+  if (navWirdBtn) {
+    navWirdBtn.addEventListener("click", () => {
+      if (!window.__minhajDirectWirdOpen) showWirdGateway();
+      window.__minhajDirectWirdOpen = false;
+    });
+  }
+
+  // Hook Home quick buttons so they jump straight into full-screen section (with back bar!)
+  const qaTasbih = document.getElementById("qaTasbihBtn");
+  if (qaTasbih) {
+    qaTasbih.addEventListener("click", () => {
+      window.__minhajDirectWirdOpen = true;
+      setTimeout(() => openWirdSection("tasbih"), 0);
+    }, true);
+  }
+  const hSunan = document.getElementById("homeQuickSunanBtn");
+  if (hSunan) {
+    hSunan.addEventListener("click", () => {
+      window.__minhajDirectWirdOpen = true;
+      setTimeout(() => openWirdSection("sunan"), 0);
+    }, true);
+  }
+  const hQudsi = document.getElementById("homeQuickQudsiBtn");
+  if (hQudsi) {
+    hQudsi.addEventListener("click", () => {
+      window.__minhajDirectWirdOpen = true;
+      setTimeout(() => openWirdSection("qudsi"), 0);
+    }, true);
+  }
+
+  // ===== 2. Smart Hybrid Prayer (#viewPrayer) Controller =====
+  const PRAYER_TITLES = {
+    nawafil: "النوافل والرواتب والسهو",
+    stats: "إحصائيات الالتزام (٧ أيام)",
+    qibla: "اتجاه القبلة الشريفة"
+  };
+  const pTimes = document.getElementById("prayerTimesCard");
+  const pGateway = document.getElementById("prayerSubGateway");
+  const pBackBar = document.getElementById("prayerSubBackBar");
+  const pBackTitle = document.getElementById("prayerSubBackTitle");
+  const pNawafil = document.getElementById("minhajNawafilHub");
+  const pStats = document.getElementById("prayerStatsCard");
+  const pQibla = document.getElementById("prayerQiblaCard");
+
+  function showPrayerHome() {
+    if (pTimes) pTimes.style.display = "flex";
+    if (pGateway) pGateway.style.display = "flex";
+    if (pBackBar) pBackBar.classList.remove("show");
+    if (pNawafil) pNawafil.style.display = "none";
+    if (pStats) pStats.style.display = "none";
+    if (pQibla) pQibla.style.display = "none";
+  }
+
+  function openPrayerSection(key) {
+    if (pTimes) pTimes.style.display = "none";
+    if (pGateway) pGateway.style.display = "none";
+    if (pBackBar) pBackBar.classList.add("show");
+    if (pBackTitle) pBackTitle.textContent = PRAYER_TITLES[key] || "الصلاة";
+    if (pNawafil) pNawafil.style.display = key === "nawafil" ? "" : "none";
+    if (pStats) pStats.style.display = key === "stats" ? "" : "none";
+    if (pQibla) pQibla.style.display = key === "qibla" ? "" : "none";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  showPrayerHome();
+
+  document.querySelectorAll("[data-open-prayer-sub]").forEach((btn) => {
+    btn.addEventListener("click", () => openPrayerSection(btn.getAttribute("data-open-prayer-sub")));
+  });
+  const pBackBtn = document.getElementById("prayerHubBackBtn");
+  if (pBackBtn) pBackBtn.addEventListener("click", () => { showPrayerHome(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  // Clicking "سجّلها الآن ↑" inside remaining prayer popup switches cleanly back to Prayer Times!
+  const remGoBtn = document.getElementById("prayerRemGoBtn");
+  if (remGoBtn) {
+    remGoBtn.addEventListener("click", () => {
+      showPrayerHome();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // Tapping "الصلاة" in bottom nav always returns to direct Prayer Times + 3 clean cards
+  const navPrayerBtn = document.querySelector('.nav-item[data-tab="viewPrayer"]');
+  if (navPrayerBtn) navPrayerBtn.addEventListener("click", showPrayerHome);
 })();
 </script>
 
