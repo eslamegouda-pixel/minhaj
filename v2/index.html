@@ -8202,15 +8202,16 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         return String(Math.max(1, Math.min(604, Number(pg) || 1))).padStart(3, "0");
       }
 
-      const MUSHAF_IMG_BASE = "./pages/";
+      const MUSHAF_IMG_BASE = "https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/kfgqpc/hafs-wasat/";
+      const MUSHAF_CDN_BASE = "https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@9661ebc/kfgqpc/hafs-wasat/";
 
       function pageImageUrl(pg) {
-        const n = Math.max(1, Math.min(604, Number(pg) || 1));
-        return MUSHAF_IMG_BASE + String(n).padStart(3, "0") + ".webp";
+        return MUSHAF_IMG_BASE + String(Math.max(1, Math.min(604, Number(pg) || 1))) + ".jpg";
       }
 
       function pageImageFetchUrls(pg) {
-        return [pageImageUrl(pg)];
+        const n = String(Math.max(1, Math.min(604, Number(pg) || 1))) + ".jpg";
+        return [MUSHAF_CDN_BASE + n, MUSHAF_IMG_BASE + n];
       }
 
       function getJuzForPage(pg) {

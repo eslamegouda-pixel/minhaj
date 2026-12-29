@@ -1598,7 +1598,7 @@
     })();
 
     // ================= NEW: word meanings + word marks =================
-    const WM_BASE = "./mushaf-qcf4/wm/";
+    const WM_BUNDLE = "./mushaf-qcf4/wm.bundle";
     const WMK_KEY = "minhaj_qcf4_wordmarks_v1";
     let wmCache = new Map();
     let wordMarks = [], wordMarkSet = new Set();
@@ -1606,15 +1606,32 @@
     wordMarkSet = new Set(wordMarks.map((m) => m.k));
     let curWord = null; // {s,a,w}
 
+    let wmBundleP = null;
+    function getWmBundle() {
+      if (wmBundleP) return wmBundleP;
+      wmBundleP = (async () => {
+        const res = await fetch(WM_BUNDLE);
+        if (!res.ok) throw new Error("wm " + res.status);
+        const buf = new Uint8Array(await res.arrayBuffer());
+        const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+        const hlen = dv.getUint32(0, true);
+        const header = JSON.parse(new TextDecoder("utf-8").decode(buf.subarray(4, 4 + hlen)));
+        return { buf, header, base: 4 + hlen };
+      })();
+      return wmBundleP;
+    }
+
     async function loadWmPage(pg) {
       if (wmCache.has(pg)) return wmCache.get(pg);
-      const name = "p" + String(pg).padStart(3, "0") + ".json.gz";
-      const res = await fetch(WM_BASE + name);
-      if (!res.ok) throw new Error("wm " + res.status);
+      const b = await getWmBundle();
+      const n = Math.max(1, Math.min(604, Number(pg) || 1));
+      const ent = b.header.pages[n - 1];
+      if (!ent) throw new Error("wm missing " + n);
+      const slice = b.buf.subarray(b.base + ent[0], b.base + ent[0] + ent[1]);
       let text;
-      if (typeof DecompressionStream === "function" && res.body) {
-        text = await new Response(res.body.pipeThrough(new DecompressionStream("gzip"))).text();
-      } else { text = new TextDecoder("utf-8").decode(await res.arrayBuffer()); }
+      if (typeof DecompressionStream === "function") {
+        text = await new Response(new Blob([slice]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+      } else { text = new TextDecoder("utf-8").decode(slice); }
       const obj = JSON.parse(text);
       wmCache.set(pg, obj);
       return obj;
