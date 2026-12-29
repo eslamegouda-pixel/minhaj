@@ -408,9 +408,9 @@
     /* ===== غريب: تظليل الكلمات التي تحتاج شرحًا ===== */
     .qcf4-page span.gh, .qcf4-reflow-flow span.gh {
       background: transparent;
-      text-decoration: underline solid #2563eb;
-      text-underline-offset: 4px;
-      text-decoration-thickness: 1.8px;
+      text-decoration: underline solid #1d4ed8;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 2.8px;
     }
     .qcf4-reflow-wrap[data-view-mode="night"] .qcf4-reflow-flow span.gh,
     html[data-paper="night"] .qcf4-page span.gh { text-decoration-color: #60a5fa; }
@@ -418,6 +418,7 @@
     .qcf4-page span.gh.selected-word, .qcf4-reflow-flow span.gh.selected-word { background: rgba(201,162,39,0.48); }
     html.gh-off .qcf4-page span.gh, html.gh-off .qcf4-reflow-flow span.gh {
       background: transparent !important; box-shadow: none !important;
+      text-decoration: none !important;
     }
     .wm-head { font-family: "Amiri", serif; font-size: 1.35rem; color: #fde68a; text-align: center; padding: 4px 0 10px; }
     .wm-body { font-size: 0.92rem; line-height: 2.05; color: #edf4f0; }
@@ -1272,7 +1273,7 @@
         const s = Number(sp.dataset.s), a = Number(sp.dataset.a);
         if (sp.classList.contains("end")) {
           hideWordBar();
-          selectAyah(s, a, sp);
+          setStopMark(s, a);
           return;
         }
         if (sp.classList.contains("w")) {
@@ -1282,7 +1283,7 @@
             if (parent) parent.querySelectorAll(`span.w[data-s="${s}"][data-a="${a}"]`).forEach((x) => x.classList.add("revealed"));
             return;
           }
-          showWordBar(sp, s, a);
+          showWordMeaning(s, a, Number(sp.dataset.w) || 1);
         }
       }
       document.getElementById("qcf4UnderPage").addEventListener("click", onTap);
@@ -1757,6 +1758,7 @@
     }
 
     async function showWordMeaning(s, a, w) {
+      selectedSurah = s; selectedAyah = a;
       const key = s + ":" + a;
       openGen("معنى الكلمة", '<div style="padding:18px;text-align:center;color:#9fbcae;">جاري التحميل…</div>');
       let obj = null;
@@ -1778,7 +1780,28 @@
         '<div class="wm-head">' + entry[1] + '</div>' +
         '<div class="wm-body">' + entry[2] + '</div>' +
         '<div class="wm-src">المصدر: معجم كلمات القرآن — سورة ' + surahName(s) + '، الآية ' + toAr(a) + '</div>' +
-        '<button class="wm-btn" data-act="tafsir" type="button">📖 تفسير الآية كاملة</button>';
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;">' +
+        '<button class="wm-btn" data-wm="play" type="button">▶ اقرأ من هنا</button>' +
+        '<button class="wm-btn" data-wm="mark" type="button">⭐ علّم الكلمة</button>' +
+        '<button class="wm-btn" data-act="tafsir" type="button">📖 تفسير الآية كاملة</button>' +
+        '<button class="wm-btn" data-wm="copy" type="button">📋 نسخ الآية</button>' +
+        '<button class="wm-btn" data-wm="bm" type="button">⭐ علامة على الآية</button>' +
+        '</div>';
+      document.getElementById("genBody").querySelectorAll("[data-wm]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const act = btn.dataset.wm;
+          closeGen();
+          if (act === "play") { startAudioFrom(s, a); return; }
+          if (act === "bm") { toggleBm(s, a); return; }
+          if (act === "copy") {
+            const rec = qIndex ? qIndex.ayahs.find((r) => r[0] === s && r[1] === a) : null;
+            const line = (rec ? rec[5] : "") + " [" + surahName(s) + ": " + toAr(a) + "]";
+            navigator.clipboard.writeText(line).then(() => toastMsg("تم نسخ الآية")).catch(() => toastMsg("مش قادر أنسخ، اختار النص بإيدك"));
+            return;
+          }
+          toggleWordMark(s, a, w);
+        });
+      });
     }
 
     function saveWordMarks() { try { localStorage.setItem(WMK_KEY, JSON.stringify(wordMarks)); } catch (e) {} }
