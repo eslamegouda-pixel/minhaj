@@ -946,6 +946,7 @@
     }
     .prayer-status-btn.ontime { background: var(--emerald-soft); border-color: rgba(16, 185, 129, 0.55); color: var(--emerald); }
     .prayer-status-btn.late { background: var(--gold-soft); border-color: var(--border-gold); color: var(--gold-light); }
+    .prayer-status-btn.locked { opacity: 0.56; border-style: dashed; border-color: var(--border-dim); background: rgba(255, 255, 255, 0.03); color: var(--text-secondary); cursor: not-allowed; }
 
     .compass-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 0; }
     .compass-dial {
@@ -7628,7 +7629,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         lastMushafPage: 1,
         bookmark: { page: 1, surahName: "سُورَةُ الْفَاتِحَةِ" },
         deckProgress: {},
-        tasbih: { phraseIdx: 0, count: 0, target: 33, totalAll: 0 },
+        tasbih: { phraseIdx: 0, count: 0, target: 33, totalAll: 0, countDate: "" },
         prayerLogs: {},
         ramadanJuz: [],
         ramadanNight: { taraweeh: false, tahajjud: false },
@@ -9661,6 +9662,50 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         return { key: "Fajr", name: "الفجر", timeStr: prayerTimes.Fajr, diffMs: ((24 * 3600 - curSec) + pSec) * 1000 };
       }
 
+      function hasPrayerTimeEntered(prayerKey) {
+        try {
+          if (!prayerTimes || !prayerTimes[prayerKey] || !prayerTimes.Fajr) {
+            return { entered: true, remainMin: 0 };
+          }
+          const now = new Date();
+          const tz = getSelectedCityTimeZone();
+          const nowCityStr = fmtHHMM(now, tz);
+          const [ch, cm] = nowCityStr.split(":").map(Number);
+          if (isNaN(ch) || isNaN(cm)) return { entered: true, remainMin: 0 };
+          const curMin = ch * 60 + cm;
+
+          const [fh, fm] = String(prayerTimes.Fajr).split(":").map(Number);
+          if (!isNaN(fh) && !isNaN(fm)) {
+            const fajrMin = fh * 60 + fm;
+            // After midnight and before Fajr: still in yesterday's Islamic prayer day -> all 5 prayers already entered
+            if (curMin < fajrMin) return { entered: true, remainMin: 0 };
+          }
+
+          const [ph, pm] = String(prayerTimes[prayerKey]).split(":").map(Number);
+          if (isNaN(ph) || isNaN(pm)) return { entered: true, remainMin: 0 };
+          const pMin = ph * 60 + pm;
+          if (curMin < pMin) {
+            return { entered: false, remainMin: pMin - curMin };
+          }
+          return { entered: true, remainMin: 0 };
+        } catch (_) {
+          return { entered: true, remainMin: 0 };
+        }
+      }
+
+      function formatRemainAr(mins) {
+        const m = Math.max(1, Math.round(mins || 0));
+        if (m === 1) return "دقيقة واحدة";
+        if (m === 2) return "دقيقتان";
+        if (m < 60) return toArabicDigits(m) + (m <= 10 ? " دقائق" : " دقيقة");
+        const h = Math.floor(m / 60);
+        const r = m % 60;
+        const hTxt = h === 1 ? "ساعة" : h === 2 ? "ساعتان" : toArabicDigits(h) + (h <= 10 ? " ساعات" : " ساعة");
+        if (r === 0) return hTxt;
+        const rTxt = r === 1 ? "دقيقة" : r === 2 ? "دقيقتان" : toArabicDigits(r) + (r <= 10 ? " دقائق" : " دقيقة");
+        return hTxt + " و" + rTxt;
+      }
+
       let __lastHeroPrayerKey = "";
       let __lastRenderedDayKey = todayKey();
       let __lastPrayerDayKey = prayerDayKey();
@@ -9675,7 +9720,17 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
             state.deckProgress = {};
             state.deckProgressDate = tk;
             state.ramadanNight = { taraweeh: false, tahajjud: false };
+            if (state.tasbih && state.tasbih.countDate !== tk) {
+              if (!state.tasbihDailyArchive || typeof state.tasbihDailyArchive !== "object") state.tasbihDailyArchive = {};
+              const prevDay = state.tasbih.countDate;
+              if (prevDay && Number(state.tasbih.count || 0) > 0) {
+                state.tasbihDailyArchive[prevDay] = Math.max(Number(state.tasbihDailyArchive[prevDay] || 0), Number(state.tasbih.count || 0));
+              }
+              state.tasbih.count = 0;
+              state.tasbih.countDate = tk;
+            }
             saveState();
+            try { renderTasbih(); } catch (_) {}
           }
           try { renderPrayerView(); } catch (_) {}
           try { renderHome(); } catch (_) {}
@@ -9711,6 +9766,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
             void heroCard.offsetWidth;
             heroCard.classList.add("prayer-glow-pulse");
           }
+          try { renderPrayerView(); } catch (_) {}
         }
         __lastHeroPrayerKey = info.key;
       }
@@ -9725,14 +9781,29 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         let countDone = 0;
         ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].forEach((k) => {
           const st = log[k] || "none";
+          const gate = hasPrayerTimeEntered(k);
+          const isLocked = !gate.entered && st === "none";
           if (st !== "none") countDone++;
           const row = document.createElement("div");
           row.className = "prayer-row" + (k === nextInfo.key ? " next" : "");
-          const lbl = st === "ontime" ? "✓ في وقتها" : st === "late" ? "◐ أُدّيت متأخرة" : "تسجيل الصلاة";
+          const lbl = st === "ontime" ? "✓ في وقتها" : st === "late" ? "◐ أُدّيت متأخرة" : (isLocked ? "لم يحن وقتها" : "تسجيل الصلاة");
+          const btnCls = st !== "none" ? st : (isLocked ? "locked" : "");
           row.innerHTML =
             '<div><strong>' + PRAYER_NAMES_AR[k] + '</strong><span style="font-size:0.92rem; font-weight:800; color:var(--gold-light); margin-right:10px; letter-spacing:0.02em;"><bdi>' + toArabicDigits(prayerTimes[k]) + '</bdi></span></div>' +
-            '<button type="button" class="prayer-status-btn ' + (st !== "none" ? st : "") + '">' + lbl + '</button>';
+            '<button type="button" class="prayer-status-btn ' + btnCls + '"' + (isLocked ? ' aria-disabled="true"' : '') + '>' + lbl + '</button>';
           row.querySelector("button").addEventListener("click", () => {
+            const liveGate = hasPrayerTimeEntered(k);
+            if (!liveGate.entered) {
+              if (st !== "none") {
+                if (!state.prayerLogs[tk]) state.prayerLogs[tk] = {};
+                state.prayerLogs[tk][k] = "none";
+                saveState(); renderPrayerView();
+                if (typeof window.__minhajUpdateWeeklySummary === "function") window.__minhajUpdateWeeklySummary();
+                return;
+              }
+              showToast("لم يحن وقت صلاة " + PRAYER_NAMES_AR[k] + " بعد — متبقّي " + formatRemainAr(liveGate.remainMin) + " (" + toArabicDigits(prayerTimes[k]) + ")");
+              return;
+            }
             const nxt = st === "none" ? "ontime" : st === "ontime" ? "late" : "none";
             if (!state.prayerLogs[tk]) state.prayerLogs[tk] = {};
             state.prayerLogs[tk][k] = nxt;
@@ -12905,8 +12976,15 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
       if (!Array.isArray(st.bookmarks)) st.bookmarks = [];
       const label = a ? (a.surahName + " — آية " + B.toArabicDigits(a.num)) : ("صفحة " + B.toArabicDigits(pg));
       st.bookmarks = st.bookmarks.filter((x) => x.page !== pg);
-      st.bookmarks.unshift({ page: pg, surahName: label });
-      st.bookmark = { page: pg, surahName: label };
+      const bmObj = {
+        page: pg,
+        surahNum: a ? Number(a.surahNum) : 0,
+        ayahNum: a ? Number(a.num) : 0,
+        surahName: label,
+        savedAt: Date.now()
+      };
+      st.bookmarks.unshift(bmObj);
+      st.bookmark = bmObj;
       B.saveState();
       B.showToast("تم حفظ «" + label + "» كعلامة توقف ★");
       bubble.classList.remove("open");
@@ -16172,7 +16250,8 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
 
   let items = DEFAULT_ITEMS.map((x) => ({ ...x }));
   let logs = []; // [{ ts, date, hour, phrase }]
-  let prefs = { activeId: "subhan", mat: "kokka", curved: true, sound: true };
+  const STORE_ARCHIVE = "minhaj_nt_daily_archive_v1";
+  let prefs = { activeId: "subhan", mat: "kokka", curved: true, sound: true, lastDayKey: "" };
   let activePeriod = "daily";
 
   try {
@@ -17066,6 +17145,39 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   }
   window.addEventListener("resize", resizeCanvas);
 
+  // v54 • 1.5: Archive previous day's Tasbih at midnight (12:00 AM) and reset daily counters for the new day
+  function rolloverTasbihDay(forceRefresh) {
+    const todayStr = localDateKey(new Date());
+    if (!prefs.lastDayKey) {
+      prefs.lastDayKey = todayStr;
+      saveAll();
+      return false;
+    }
+    if (prefs.lastDayKey !== todayStr) {
+      try {
+        const arch = JSON.parse(localStorage.getItem(STORE_ARCHIVE) || "{}");
+        const dayTotal = items.reduce((sum, it) => sum + Number(it.count || 0), 0);
+        if (dayTotal > 0) {
+          const byPhrase = {};
+          items.forEach((it) => { if (it.count > 0) byPhrase[it.phrase] = it.count; });
+          arch[prefs.lastDayKey] = { total: dayTotal, byPhrase, archivedAt: Date.now() };
+          localStorage.setItem(STORE_ARCHIVE, JSON.stringify(arch));
+        }
+      } catch (e) {}
+      items.forEach((it) => { it.count = 0; });
+      prefs.lastDayKey = todayStr;
+      saveAll();
+      if (forceRefresh) {
+        try { renderDhikrSelectAndList(); } catch (_) {}
+        try { updateCounterUI(); } catch (_) {}
+      }
+      return true;
+    }
+    return false;
+  }
+  rolloverTasbihDay(false);
+  window.addEventListener("minhaj:newday", () => { rolloverTasbihDay(true); });
+
   // Initial sync
   document.getElementById("ntOrientBtn").textContent = curvedArc ? "➰ مقوّس" : "━ أفقي";
   document.getElementById("ntSoundBtn").classList.toggle("active", soundOn);
@@ -17318,6 +17430,168 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     });
   }
   window.__minhajSyncQuranResumeCard();
+})();
+</script>
+
+
+<script id="minhajV54_1_5PersistenceScript">
+(function () {
+  "use strict";
+  const B = window.__minhajBridge;
+  if (!B) return;
+
+  const TF_STORE_KEY = "minhaj_tahfeez_progress_v1";
+  const toAr = (n) => (B.toArabicDigits ? B.toArabicDigits(n) : String(n));
+
+  // 1. Ensure core state.tasbih resets if app was opened on a new calendar day (keeps totalAll & archive)
+  (function syncCoreTasbihDayOnBoot() {
+    try {
+      const st = B.getState ? B.getState() : null;
+      if (!st || !st.tasbih) return;
+      const d = new Date();
+      const tk = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      if (!st.tasbih.countDate) {
+        st.tasbih.countDate = tk;
+        B.saveState();
+      } else if (st.tasbih.countDate !== tk) {
+        if (!st.tasbihDailyArchive || typeof st.tasbihDailyArchive !== "object") st.tasbihDailyArchive = {};
+        if (Number(st.tasbih.count || 0) > 0) {
+          st.tasbihDailyArchive[st.tasbih.countDate] = Math.max(
+            Number(st.tasbihDailyArchive[st.tasbih.countDate] || 0),
+            Number(st.tasbih.count || 0)
+          );
+        }
+        st.tasbih.count = 0;
+        st.tasbih.countDate = tk;
+        B.saveState();
+        const cntEl = document.getElementById("tasbihCountDisplay");
+        if (cntEl) cntEl.textContent = toAr(0);
+      }
+    } catch (e) {}
+  })();
+
+  // 2. Permanent Tahfeez Progress (NEVER resets at midnight — continues seamlessly day after day)
+  function loadTfProgress() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(TF_STORE_KEY) || "null");
+      return raw && typeof raw === "object" ? raw : null;
+    } catch (e) { return null; }
+  }
+
+  function saveTfProgress(extra) {
+    const surahSel = document.getElementById("tfSurah");
+    const recSel = document.getElementById("tfReciter");
+    const fromEl = document.getElementById("tfFromAyah");
+    const toEl = document.getElementById("tfToAyah");
+    const aRepEl = document.getElementById("tfAyahRepVal");
+    const rRepEl = document.getElementById("tfRangeRepVal");
+    if (!surahSel || !fromEl || !toEl) return;
+
+    const prev = loadTfProgress() || {};
+    const surahNum = Number(surahSel.value || prev.surahNum || 1);
+    const surahLabel = (surahSel.options[surahSel.selectedIndex] && surahSel.options[surahSel.selectedIndex].textContent) || prev.surahLabel || ("سورة " + toAr(surahNum));
+    const fromAyah = Math.max(1, Number(fromEl.value || prev.fromAyah || 1));
+    const toAyah = Math.max(fromAyah, Number(toEl.value || prev.toAyah || fromAyah));
+    const data = Object.assign({}, prev, {
+      surahNum,
+      surahLabel,
+      reciter: recSel ? recSel.value : (prev.reciter || "ar.alafasy"),
+      fromAyah,
+      toAyah,
+      ayahRep: aRepEl ? Math.max(1, Number(aRepEl.textContent || 3)) : (prev.ayahRep || 3),
+      rangeRep: rRepEl ? Math.max(1, Number(rRepEl.textContent || 2)) : (prev.rangeRep || 2),
+      updatedAt: Date.now()
+    }, extra || {});
+
+    try { localStorage.setItem(TF_STORE_KEY, JSON.stringify(data)); } catch (e) {}
+    renderTfResumeBanner(data);
+  }
+
+  function renderTfResumeBanner(data) {
+    const ov = document.getElementById("tahfeezOverlay");
+    if (!ov) return;
+    const scroll = ov.querySelector(".overlay-scroll");
+    if (!scroll) return;
+    let banner = document.getElementById("tfSavedProgressBanner");
+    if (!data || !data.surahNum) {
+      if (banner) banner.remove();
+      return;
+    }
+    if (!banner) {
+      banner = document.createElement("div");
+      banner.id = "tfSavedProgressBanner";
+      banner.style.cssText = "background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.42); border-radius:14px; padding:10px 12px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;";
+      scroll.insertBefore(banner, scroll.firstChild);
+    }
+    const lastStopped = data.lastAyahNum || data.toAyah;
+    banner.innerHTML = `
+      <div style="font-size:0.76rem; line-height:1.55; color:#d1fae5;">
+        <div style="font-weight:800; color:#e6c667;">📌 آخر موضع حفظ محفوظ (مستمر عبر الأيام)</div>
+        <div>${data.surahLabel} • الآيات <strong>${toAr(data.fromAyah)} – ${toAr(data.toAyah)}</strong> (آخر توقف: آية <strong>${toAr(lastStopped)}</strong>)</div>
+      </div>
+      <button type="button" id="tfContinueNextRangeBtn" class="pill-btn active" style="font-size:0.72rem; padding:5px 10px; white-space:nowrap;">متابعة من آية ${toAr(lastStopped + 1)} ←</button>
+    `;
+    const nextBtn = document.getElementById("tfContinueNextRangeBtn");
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        const fromEl = document.getElementById("tfFromAyah");
+        const toEl = document.getElementById("tfToAyah");
+        const span = Math.max(1, (data.toAyah - data.fromAyah) + 1);
+        const newFrom = lastStopped + 1;
+        const newTo = newFrom + span - 1;
+        if (fromEl) fromEl.value = String(newFrom);
+        if (toEl) toEl.value = String(newTo);
+        saveTfProgress({ fromAyah: newFrom, toAyah: newTo, lastAyahNum: newFrom });
+        if (B.showToast) B.showToast("تم تجهيز المقطع التالي: من آية " + toAr(newFrom) + " إلى " + toAr(newTo));
+      });
+    }
+  }
+
+  function restoreTfProgress() {
+    const data = loadTfProgress();
+    if (!data) return;
+    const surahSel = document.getElementById("tfSurah");
+    const recSel = document.getElementById("tfReciter");
+    const fromEl = document.getElementById("tfFromAyah");
+    const toEl = document.getElementById("tfToAyah");
+    if (surahSel && data.surahNum) surahSel.value = String(data.surahNum);
+    if (recSel && data.reciter) recSel.value = data.reciter;
+    if (fromEl && data.fromAyah) fromEl.value = String(data.fromAyah);
+    if (toEl && data.toAyah) toEl.value = String(data.toAyah);
+    renderTfResumeBanner(data);
+  }
+
+  // Hook Tahfeez inputs & start button + live ayah observer
+  ["tfSurah", "tfReciter", "tfFromAyah", "tfToAyah"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("change", () => saveTfProgress());
+  });
+  ["tfAyahMinus", "tfAyahPlus", "tfRangeMinus", "tfRangePlus", "tfStartBtn"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("click", () => setTimeout(() => saveTfProgress(), 60));
+  });
+
+  // Track exact live ayah number played inside Tahfeez so even stopping mid-session saves the exact ayah!
+  const tfLiveEl = document.getElementById("tfLiveAyahText");
+  if (tfLiveEl && typeof MutationObserver === "function") {
+    const mo = new MutationObserver(() => {
+      const txt = tfLiveEl.textContent || "";
+      const m = txt.match(/﴿([٠-٩0-9]+)﴾/);
+      if (m) {
+        const latin = m[1].replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+        const n = Number(latin);
+        if (n > 0) saveTfProgress({ lastAyahNum: n });
+      }
+    });
+    mo.observe(tfLiveEl, { childList: true, characterData: true, subtree: true });
+  }
+
+  // Restore saved Tahfeez position whenever Tahfeez overlay is opened & on boot
+  ["openTahfeezMenuBtn", "quranOpenTahfeezBtn"].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) btn.addEventListener("click", () => setTimeout(restoreTfProgress, 50));
+  });
+  setTimeout(restoreTfProgress, 250);
 })();
 </script>
 
