@@ -4969,6 +4969,17 @@
 
       <!-- TAB 2: QURAN -->
       <section class="tab-view" id="viewQuran">
+      <div class="lux-card gold-border" id="quranResumeTopCard" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; margin-bottom:2px;">
+          <div style="min-width:0;">
+            <div style="font-size:0.78rem; font-weight:800; color:var(--gold-light);" id="quranResumeTitle">📖 متابعة القراءة</div>
+            <div style="font-size:0.7rem; color:var(--text-secondary);" id="quranResumeSub">آخر موضع: صفحة ١ • الجزء الأول</div>
+          </div>
+          <div style="display:flex; gap:5px; flex-shrink:0;">
+            <button type="button" class="pill-btn active" id="quranResumeContinueBtn" style="padding:6px 10px; font-size:0.74rem;">متابعة</button>
+            <button type="button" class="pill-btn" id="quranResumeStartBtn" style="padding:6px 9px; font-size:0.72rem;">الفاتحة</button>
+          </div>
+        </div>
+
         <div class="lux-card gold-border" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <div style="min-width:0;">
             <div style="font-size:0.72rem; color:var(--gold); font-weight:800;">مصحف المدينة النبوية الرسمي (٦٠٤ صفحة)</div>
@@ -5165,6 +5176,7 @@
           </div>
         </div>
         <div id="wirdTasbihPane" style="display:none;">
+          <div style="display:none;" aria-hidden="true">
           <div class="lux-card gold-border tasbih-compact-card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
               <select class="reciter-select" id="tasbihPhraseSelect" aria-label="اختيار صيغة التسبيح" style="max-width:none; flex:1; padding:7px 10px; font-size:0.8rem;"></select>
@@ -5210,7 +5222,113 @@
             </div>
           </div>
         </div>
+          <!-- === PRO TASBIH STUDIO START === -->
+          <div id="naturalTasbihStudio" class="nt-wrap">
+            <!-- 2-TAB SWITCHER -->
+            <div class="nt-tabs" role="tablist" aria-label="أقسام المسبحة">
+              <button type="button" class="nt-tab active" id="ntTabBeads" data-nt-tab="beads" role="tab" aria-selected="true">📿 المسبحة</button>
+              <button type="button" class="nt-tab" id="ntTabStats" data-nt-tab="stats" role="tab" aria-selected="false">📊 الخصائص والمخطط</button>
+            </div>
 
+            <!-- TAB 1: NATURAL BEADED STRING TASBIH -->
+            <div id="ntPaneBeads" class="nt-pane active">
+              <div class="nt-toolbar">
+                <select id="ntDhikrSelect" class="nt-select" aria-label="اختيار الذكر"></select>
+                <button type="button" id="ntOrientBtn" class="nt-chip-btn" title="تبديل شكل الخيط">➰ مقوّس</button>
+                <button type="button" id="ntSoundBtn" class="nt-chip-btn active" title="صوت الحبات">🔊</button>
+                <button type="button" id="ntResetBtn" class="nt-chip-btn" title="تصفير الدورة الحالية">↺</button>
+              </div>
+
+              <div class="nt-counter-card">
+                <div class="nt-dhikr-title" id="ntDhikrTitle">سبحان الله</div>
+                <div class="nt-count-row">
+                  <span class="nt-cnt-now" id="ntCntNow">٠</span>
+                  <span class="nt-cnt-sep">/</span>
+                  <span class="nt-cnt-target" id="ntCntTarget">٣٣</span>
+                </div>
+                <div class="nt-prog-track"><div class="nt-prog-fill" id="ntProgFill"></div></div>
+                <div class="nt-sub-meta" id="ntCycleLbl">الدورة ١ • إجمالي اليوم: ٠</div>
+              </div>
+
+              <div class="nt-canvas-stage">
+                <canvas id="ntTasbihCanvas" class="nt-canvas" aria-label="سبحة الخيط الطبيعية — اسحب الحبة أو اضغط للتسبيح"></canvas>
+                <div class="nt-canvas-hint">اسحب الحبة على الخيط أو اضغط في أي مكان</div>
+              </div>
+
+              <div class="nt-mat-box">
+                <div class="nt-mat-head">
+                  <span class="nt-mat-lbl">خامة حبات السبحة:</span>
+                  <span class="nt-mat-badge" id="ntMatNameBadge">خشب الكوك الطبيعي</span>
+                </div>
+                <div class="nt-mat-grid" id="ntMatGrid">
+                  <button type="button" class="nt-mat-btn active" data-mat="kokka"><span class="nt-swatch sw-kokka"></span><span>خشب الكوك</span></button>
+                  <button type="button" class="nt-mat-btn" data-mat="amber"><span class="nt-swatch sw-amber"></span><span>كهرمان عسلي</span></button>
+                  <button type="button" class="nt-mat-btn" data-mat="jade"><span class="nt-swatch sw-jade"></span><span>عقيق زمردي</span></button>
+                  <button type="button" class="nt-mat-btn" data-mat="onyx"><span class="nt-swatch sw-onyx"></span><span>أونيكس ملكي</span></button>
+                  <button type="button" class="nt-mat-btn" data-mat="lapis"><span class="nt-swatch sw-lapis"></span><span>لازورد بذهب</span></button>
+                </div>
+                <div class="nt-mat-desc" id="ntMatDesc">خشب كوك طبيعي بلمعة ساتان دافئة وعروق خشب حقيقية وخيط حرير مجدول وفواصل ذهبية.</div>
+              </div>
+            </div>
+
+            <!-- TAB 2: CUSTOM DHIKR, TARGET & DETAILED CHARTS -->
+            <div id="ntPaneStats" class="nt-pane">
+              <!-- Add Custom Dhikr & Target Card -->
+              <div class="nt-card">
+                <div class="nt-card-title">✨ إضافة تسبيح وتحديد عدد المرات</div>
+                <input type="text" id="ntCustomPhraseInput" class="nt-input" maxlength="160" placeholder="اكتب الذكر هنا (مثال: سبحان الله وبحمده)..." />
+                <div class="nt-presets" id="ntTargetPresets">
+                  <button type="button" class="nt-preset-btn active" data-nt-target="33">٣٣</button>
+                  <button type="button" class="nt-preset-btn" data-nt-target="100">١٠٠</button>
+                  <button type="button" class="nt-preset-btn" data-nt-target="300">٣٠٠</button>
+                  <button type="button" class="nt-preset-btn" data-nt-target="500">٥٠٠</button>
+                  <button type="button" class="nt-preset-btn" data-nt-target="1000">١٠٠٠</button>
+                  <input type="number" id="ntCustomTargetInput" class="nt-num-input" min="1" max="100000" value="33" aria-label="عدد مخصص" />
+                </div>
+                <div class="nt-form-actions">
+                  <button type="button" id="ntSaveStartBtn" class="nt-primary-btn">＋ حفظ وبدء التسبيح</button>
+                  <button type="button" id="ntApplyCurrentTargetBtn" class="nt-secondary-btn">تطبيق العدد على الحالي</button>
+                </div>
+
+                <div class="nt-saved-head">قائمة تسابيحك المحفوظة:</div>
+                <div id="ntSavedList" class="nt-saved-list"></div>
+              </div>
+
+              <!-- Detailed Stats & Bar Charts Card -->
+              <div class="nt-card">
+                <div class="nt-card-head-row">
+                  <div class="nt-card-title" style="margin:0;">📊 مخطط التسبيح التفصيلي</div>
+                  <div class="nt-period-tabs" id="ntPeriodTabs">
+                    <button type="button" class="nt-ptab active" data-period="daily">يومي</button>
+                    <button type="button" class="nt-ptab" data-period="weekly">أسبوعي</button>
+                    <button type="button" class="nt-ptab" data-period="monthly">شهري</button>
+                  </div>
+                </div>
+
+                <div class="nt-kpis">
+                  <div class="nt-kpi">
+                    <div class="nt-kpi-val" id="ntKpiPeriod">٠</div>
+                    <div class="nt-kpi-lbl" id="ntKpiPeriodLbl">إجمالي اليوم</div>
+                  </div>
+                  <div class="nt-kpi">
+                    <div class="nt-kpi-val" id="ntKpiAllTime">٠</div>
+                    <div class="nt-kpi-lbl">الإجمالي الكلي</div>
+                  </div>
+                  <div class="nt-kpi">
+                    <div class="nt-kpi-val" id="ntKpiPeak">٠</div>
+                    <div class="nt-kpi-lbl" id="ntKpiPeakLbl">أعلى فترة</div>
+                  </div>
+                </div>
+
+                <div class="nt-chart-subtitle" id="ntChartSubtitle">توزيع التسبيح على أوقات اليوم</div>
+                <div class="nt-bar-chart" id="ntBarChart"></div>
+
+                <div class="nt-saved-head" style="margin-top:12px;">تفصيل التسبيحات بالعدد والنسبة المئوية:</div>
+                <div id="ntBreakdownList" class="nt-breakdown-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
         <!-- v54.11: تبويب مستقل للأحاديث القدسية الصحيحة -->
         <div id="wirdQudsiPane" class="qs-scope" style="display:none;">
           <div class="lux-card gold-border" style="display:flex; flex-direction:column; gap:10px;">
@@ -5381,7 +5499,28 @@
               </div>
               <span class="hub-nav-arrow">‹</span>
             </button>
-          </div>
+                      <button type="button" class="hub-nav-card" id="prayerHubQadaCard">
+              <div class="hub-nav-main">
+                <span class="sim-ic-box em" aria-hidden="true">✅</span>
+                <div class="hub-nav-texts">
+                  <span class="hub-nav-name">سجل قضاء الصلوات الفائتة</span>
+                  <span class="hub-nav-hint">حساب ومتابعة الفوائت يومياً بسهولة</span>
+                </div>
+              </div>
+              <span class="hub-nav-arrow">‹</span>
+            </button>
+
+            <button type="button" class="hub-nav-card" id="prayerHubWuduCard">
+              <div class="hub-nav-main">
+                <span class="sim-ic-box" aria-hidden="true">💧</span>
+                <div class="hub-nav-texts">
+                  <span class="hub-nav-name">دليل الوضوء الصحيح</span>
+                  <span class="hub-nav-hint">خطوات الوضوء الكاملة مرتّبة خطوة بخطوة</span>
+                </div>
+              </div>
+              <span class="hub-nav-arrow">‹</span>
+            </button>
+</div>
         </div>
 
         <div class="lux-card" id="minhajNawafilHub" style="display:none;">
@@ -6208,9 +6347,14 @@
             <select id="adhanVoiceSelect" class="reciter-select" style="max-width:none; width:100%;">
               <option value="makkah">أذان مكة المكرمة (يعمل بدون إنترنت)</option>
               <option value="madinah">أذان المسجد النبوي (صوت كامل)</option>
+              <option value="ramadan_refaat">أذان رمضان — الشيخ محمد رفعت ❤️</option>
               <option value="abdulbasit">أذان الشيخ عبد الباسط عبد الصمد</option>
               <option value="chime">نغمة تنبيه هادئة (تعمل بدون إنترنت)</option>
             </select>
+          </div>
+          <div style="border-top:1px solid rgba(201,162,39,0.22); padding-top:9px; margin-top:2px; display:flex; flex-direction:column; gap:7px;">
+            <div style="font-size:0.78rem; font-weight:800; color:var(--gold-light);">🕌 تخصيص صوت الأذان حسب كل صلاة</div>
+            <div id="perPrayerAdhanList" style="display:flex; flex-direction:column; gap:6px;"></div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="pill-btn active" id="testAdhanBtn" style="flex:1; justify-content:center;">🔊 تجربة الأذان الآن</button>
@@ -9716,7 +9860,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           WUDU_STEPS.forEach((st, idx) => {
             const c = document.createElement("div");
             c.className = "lux-card";
-            c.innerHTML = '<div style="font-size:0.84rem; font-weight:800; color:var(--gold-light);">' + toArabicDigits(idx + 1) + '. ' + st.t + '</div><p style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px; line-height:1.7;">' + st.d + '</p>';
+            const wTitle = st.title || st.t || ""; const wDesc = st.desc || st.d || ""; c.innerHTML = '<div style="font-size:0.84rem; font-weight:800; color:var(--gold-light);">' + (st.num || toArabicDigits(idx + 1)) + '. ' + wTitle + '</div><p style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px; line-height:1.7;">' + wDesc + '</p>';
             wBox.appendChild(c);
           });
         }
@@ -9770,6 +9914,14 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       function switchTab(id) {
         document.querySelectorAll(".tab-view").forEach((v) => v.classList.toggle("active", v.id === id));
         document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.getAttribute("data-tab") === id));
+        const activeView = document.getElementById(id);
+        if (activeView) activeView.scrollTop = 0;
+        const appScroll = document.querySelector(".main-scroll, .app-main, main");
+        if (appScroll) appScroll.scrollTop = 0;
+        window.scrollTo(0, 0);
+        if (id === "viewQuran" && typeof window.__minhajSyncQuranResumeCard === "function") {
+          window.__minhajSyncQuranResumeCard();
+        }
       }
 
       function applySettingsUI() {
@@ -11217,7 +11369,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       document.getElementById("closeTahfeezBtn").addEventListener("click", () => { tfState.active = false; tfAudio.pause(); document.getElementById("tahfeezOverlay").classList.remove("open"); });
       document.getElementById("openRamadanMenuBtn").addEventListener("click", () => document.getElementById("ramadanOverlay").classList.add("open"));
       document.getElementById("closeRamadanBtn").addEventListener("click", () => document.getElementById("ramadanOverlay").classList.remove("open"));
-      document.getElementById("openWuduMenuBtn").addEventListener("click", () => document.getElementById("wuduOverlay").classList.add("open"));
+      document.getElementById("openWuduMenuBtn").addEventListener("click", () => { renderRamadanAndWudu(); document.getElementById("wuduOverlay").classList.add("open"); });
       document.getElementById("closeWuduBtn").addEventListener("click", () => document.getElementById("wuduOverlay").classList.remove("open"));
       document.getElementById("taraweehToggle").addEventListener("click", () => { state.ramadanNight.taraweeh = !state.ramadanNight.taraweeh; saveState(); renderRamadanAndWudu(); });
       document.getElementById("tahajjudToggle").addEventListener("click", () => { state.ramadanNight.tahajjud = !state.ramadanNight.tahajjud; saveState(); renderRamadanAndWudu(); });
@@ -11320,17 +11472,13 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         }, true);
         showToast("تم تفعيل حسّاس البوصلة");
       });
-      document.getElementById("shareAppBtn").addEventListener("click", async () => {
-        const shareUrl = location.href.startsWith("http") ? location.href.split("#")[0].split("?")[0].replace(/index\.html$/i, "") : "https://eslamegouda-pixel.github.io/minhaj/";
-        const shareData = {
-          title: "تطبيق مِنْهاج — المصحف والأذكار ومواقيت الصلاة",
-          text: "تطبيق مِنْهاج الإسلامي (المصحف الكامل، الأذكار، الرقية، مواقيت الصلاة والقبلة — يعمل بدون إنترنت) • إهداء وصدقة جارية: إسلام جودة",
-          url: shareUrl
-        };
-        try {
-          if (navigator.share) await navigator.share(shareData);
-          else { await navigator.clipboard.writeText(shareData.text + "\n" + shareUrl); showToast("تم نسخ رسالة ورابط التطبيق للمشاركة"); }
-        } catch (e) {}
+      document.getElementById("shareAppBtn").addEventListener("click", () => {
+        if (typeof window.__minhajOpenShareCard === "function") {
+          window.__minhajOpenShareCard();
+          return;
+        }
+        const bg = document.getElementById("minhajShareCardBg");
+        if (bg) bg.classList.add("open");
       });
 
       // === V17: ONE-TAP SMART INSTALL BANNER & HOME 1-TAP OFFLINE MUSHAF BAR ===
@@ -13164,6 +13312,12 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
       "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Abdulbasit_Abdusamad_1_-_Egypt_(%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B5%D9%85%D8%AF_-_%D9%85%D8%B5%D8%B1).mp3",
       "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Abdulbasit_Abdusamad_1_-_Egypt_(%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%A8%D8%A7%D8%B3%D8%B7_%D8%B9%D8%A8%D8%AF_%D8%A7%D9%84%D8%B5%D9%85%D8%AF_-_%D9%85%D8%B5%D8%B1).mp3",
       "./adhan-makkah.mp3"
+    ],
+    ramadan_refaat: [
+      "https://cdn.jsdelivr.net/gh/Kiwifu/adhan-mp3@main/Mohammed_Rifat_-_Egypt_(%D9%85%D8%AD%D9%85%D8%AF_%D8%B1%D9%81%D8%B9%D8%AA_-_%D9%85%D8%B5%D8%B1).mp3",
+      "https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/Mohammed_Rifat_-_Egypt_(%D9%85%D8%AD%D9%85%D8%AF_%D8%B1%D9%81%D8%B9%D8%AA_-_%D9%85%D8%B5%D8%B1).mp3",
+      "https://www.islamcan.com/audio/adhan/azan3.mp3",
+      "./adhan-makkah.mp3"
     ]
   };
   const PERIODIC_DHIKR_LIST = [
@@ -13317,10 +13471,20 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     }
   }
 
-  function playAdhanSound(fromUserGesture) {
+  function resolvePrayerVoice(prayerKey) {
+    if (prayerKey && prefs.prayerVoices && prefs.prayerVoices[prayerKey] && prefs.prayerVoices[prayerKey] !== "default") {
+      return prefs.prayerVoices[prayerKey];
+    }
+    return prefs.voice || "makkah";
+  }
+
+  function playAdhanSound(fromUserGesture, prayerOrVoiceKey) {
     stopAdhanAudio();
-    if (prefs.voice === "chime") { playSoftChime(); return Promise.resolve(true); }
-    const urls = ADHAN_AUDIO_URLS[prefs.voice] || ADHAN_AUDIO_URLS.makkah;
+    const chosenVoice = (prayerOrVoiceKey && (ADHAN_AUDIO_URLS[prayerOrVoiceKey] || prayerOrVoiceKey === "chime"))
+      ? prayerOrVoiceKey
+      : resolvePrayerVoice(prayerOrVoiceKey);
+    if (chosenVoice === "chime") { playSoftChime(); return Promise.resolve(true); }
+    const urls = ADHAN_AUDIO_URLS[chosenVoice] || ADHAN_AUDIO_URLS.makkah;
     const list = Array.isArray(urls) ? urls : [urls];
     let idx = 0;
 
@@ -13468,6 +13632,62 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     }
   });
   if (voiceSelect) voiceSelect.addEventListener("change", () => { prefs.voice = voiceSelect.value; savePrefs(); });
+  const PER_PRAYER_LIST = [
+    { key: "fajr", label: "الفجر" },
+    { key: "dhuhr", label: "الظهر" },
+    { key: "asr", label: "العصر" },
+    { key: "maghrib", label: "المغرب" },
+    { key: "isha", label: "العشاء" }
+  ];
+  const VOICE_OPTS = [
+    { v: "default", t: "الصوت الافتراضي" },
+    { v: "ramadan_refaat", t: "أذان رمضان (محمد رفعت) ❤️" },
+    { v: "makkah", t: "أذان مكة المكرمة" },
+    { v: "madinah", t: "أذان المسجد النبوي" },
+    { v: "abdulbasit", t: "الشيخ عبد الباسط" },
+    { v: "chime", t: "نغمة تنبيه هادئة" }
+  ];
+  function renderPerPrayerAdhanUI() {
+    const box = document.getElementById("perPrayerAdhanList");
+    if (!box) return;
+    if (!prefs.prayerVoices || typeof prefs.prayerVoices !== "object") prefs.prayerVoices = {};
+    box.innerHTML = "";
+    PER_PRAYER_LIST.forEach((p) => {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex; align-items:center; gap:6px;";
+      const lbl = document.createElement("span");
+      lbl.textContent = p.label;
+      lbl.style.cssText = "font-size:0.75rem; font-weight:800; color:var(--text-primary); min-width:46px;";
+      const sel = document.createElement("select");
+      sel.className = "reciter-select";
+      sel.style.cssText = "flex:1; max-width:none; padding:5px 8px; font-size:0.73rem;";
+      VOICE_OPTS.forEach((o) => {
+        const op = document.createElement("option");
+        op.value = o.v; op.textContent = o.t;
+        sel.appendChild(op);
+      });
+      sel.value = prefs.prayerVoices[p.key] || "default";
+      sel.addEventListener("change", () => {
+        prefs.prayerVoices[p.key] = sel.value;
+        savePrefs();
+      });
+      const playB = document.createElement("button");
+      playB.type = "button";
+      playB.className = "pill-btn";
+      playB.style.cssText = "padding:4px 8px; font-size:0.72rem; flex-shrink:0;";
+      playB.textContent = "▶";
+      playB.title = "تجربة أذان " + p.label;
+      playB.addEventListener("click", () => {
+        const chosen = sel.value === "default" ? (prefs.voice || "makkah") : sel.value;
+        playAdhanSound(true, chosen);
+      });
+      row.appendChild(lbl);
+      row.appendChild(sel);
+      row.appendChild(playB);
+      box.appendChild(row);
+    });
+  }
+  renderPerPrayerAdhanUI();
   document.querySelectorAll(".adhan-p-chip").forEach((btn) => {
     btn.addEventListener("click", () => {
       const k = btn.dataset.prayer;
@@ -13538,7 +13758,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
               const body = "الله أكبر • حان وقت صلاة " + PRAYER_AR[key];
               showLiveBanner(title, body, true, false);
               dispatchSystemNotification(title, body, "minhaj-adhan-" + key);
-              playAdhanSound(false);
+              playAdhanSound(false, key);
             }
           }
         }
@@ -13902,7 +14122,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
       ["zakatOverlay", "closeZakatOverlayBtn"],
       ["qadaOverlay", "closeQadaOverlayBtn"],
       ["ramadanOverlay", "closeRamadanOverlayBtn"],
-      ["wuduOverlay", "closeWuduOverlayBtn"],
+      ["wuduOverlay", "closeWuduBtn"],
       ["tahfeezOverlay", "closeTahfeezBtn"],
       ["deckOverlay", "closeDeckOverlayBtn"],
       ["quranOverlay", "closeQuranOverlayBtn"]
@@ -15347,5 +15567,1627 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     if (closeBtn) closeBtn.addEventListener("click", hideBubble);
   })();
   </script>
+<style id="proTasbihStudioStyles">
+  .pts-wrap {
+    display: flex; flex-direction: column; gap: 10px;
+    background: linear-gradient(180deg, rgba(10, 26, 20, 0.96), rgba(7, 18, 13, 0.98));
+    border: 1.5px solid rgba(201, 162, 39, 0.42);
+    border-radius: 20px; padding: 12px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+  }
+  .pts-topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: nowrap;
+  }
+  .pts-ic-btn {
+    border: 1px solid rgba(201, 162, 39, 0.32); background: #122920; color: #e2eee7;
+    border-radius: 10px; padding: 6px 8px; font-family: inherit; font-size: 0.72rem; font-weight: 800;
+    cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
+  }
+  .pts-ic-btn.active { border-color: #10b981; color: #a7f3d0; background: rgba(16, 185, 129, 0.14); }
+  .pts-switcher {
+    display: flex; align-items: center; gap: 6px;
+  }
+  .pts-nav-arrow {
+    width: 30px; height: 42px; border-radius: 10px; border: 1px solid rgba(201, 162, 39, 0.3);
+    background: #122920; color: #e6c667; font-size: 1.2rem; font-weight: 800; cursor: pointer; flex-shrink: 0;
+  }
+  .pts-dhikr-box {
+    flex: 1; min-width: 0; background: rgba(18, 41, 32, 0.85);
+    border: 1.2px solid rgba(201, 162, 39, 0.4); border-radius: 13px;
+    padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .pts-dhikr-text {
+    font-family: "Amiri", "Cairo", serif; font-size: 1.02rem; font-weight: 700; color: #fef9e7;
+    line-height: 1.5; text-align: right; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+  .pts-goal-pill {
+    flex-shrink: 0; border: 1px solid rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.16);
+    color: #a7f3d0; border-radius: 999px; padding: 4px 9px; font-family: inherit;
+    font-size: 0.74rem; font-weight: 800; display: flex; align-items: center; gap: 4px; cursor: pointer;
+  }
+
+  /* CIRCULAR RING STAGE */
+  .pts-ring-stage {
+    position: relative; width: 248px; height: 248px; margin: 4px auto;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+    transition: transform 0.08s ease;
+  }
+  .pts-ring-stage:active { transform: scale(0.97); }
+  .pts-ring-stage.goal-pop { animation: ptsPop 0.45s ease; }
+  @keyframes ptsPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+  .pts-crescent-bg {
+    position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); pointer-events: none;
+  }
+  .pts-ring-svg {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  }
+  .pts-ring-track {
+    fill: rgba(13, 29, 22, 0.65); stroke: rgba(201, 162, 39, 0.2); stroke-width: 11;
+  }
+  .pts-ring-prog {
+    fill: none; stroke: url(#ptsArcGrad); stroke-width: 11; stroke-linecap: round;
+    transform: rotate(-90deg); transform-origin: 110px 110px;
+    stroke-dasharray: 552.92; stroke-dashoffset: 552.92;
+    transition: stroke-dashoffset 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pts-ring-dot {
+    fill: #e6c667; filter: drop-shadow(0 0 6px rgba(230, 198, 103, 0.85));
+  }
+  .pts-ring-center {
+    position: relative; z-index: 2; text-align: center; pointer-events: none; padding: 0 22px;
+  }
+  .pts-count-num {
+    font-size: 3.1rem; font-weight: 800; color: #ffffff; line-height: 1;
+    text-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);
+  }
+  .pts-count-sub {
+    margin-top: 8px; font-size: 0.76rem; font-weight: 700; color: #e6c667;
+  }
+  .pts-tap-hint {
+    margin-top: 6px; font-size: 0.64rem; color: #8cb29e;
+  }
+  .pts-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.74rem; font-weight: 700; color: #9ec0af;
+  }
+
+  /* MODALS */
+  .pts-modal-bg {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(5px);
+    display: none; align-items: center; justify-content: center; z-index: 9998; padding: 14px 10px;
+  }
+  .pts-modal-bg.open { display: flex; }
+  .pts-modal {
+    width: 100%; max-width: 430px; background: #0d1f17; border: 1.5px solid rgba(201, 162, 39, 0.55);
+    border-radius: 22px; padding: 14px; color: #f3f6f4;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65); display: flex; flex-direction: column; gap: 10px;
+  }
+  .pts-modal-tall { max-height: calc(100dvh - 28px); overflow: hidden; }
+  .pts-modal-head { flex-shrink: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .pts-modal-title { font-size: 0.92rem; font-weight: 800; color: #e6c667; }
+  .pts-close-x {
+    border: 1px solid rgba(255,255,255,0.16); background: #142b21; color: #e2eee7;
+    width: 30px; height: 30px; border-radius: 9px; font-weight: 800; cursor: pointer;
+  }
+  .pts-mini-pill {
+    border: 1px solid rgba(201, 162, 39, 0.4); background: #142b21; color: #e6c667;
+    border-radius: 999px; padding: 4px 10px; font-family: inherit; font-size: 0.69rem; font-weight: 800; cursor: pointer;
+  }
+  .pts-mini-pill.active { background: #10b981; color: #052518; border-color: #10b981; }
+
+  /* GOAL PICKER */
+  .pts-goal-live-row {
+    display: flex; align-items: center; justify-content: center; gap: 22px; padding: 6px 0;
+  }
+  .pts-goal-big { font-size: 2.1rem; font-weight: 800; color: #38bdf8; min-width: 90px; text-align: center; }
+  .pts-step-circle {
+    width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(230, 198, 103, 0.5);
+    background: #142b21; color: #fff; font-family: inherit; font-size: 0.85rem; font-weight: 800; cursor: pointer;
+  }
+  .pts-step-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px;
+  }
+  .pts-step-btn {
+    border: 1px solid rgba(255,255,255,0.16); background: #142b21; color: #f3f6f4;
+    border-radius: 10px; padding: 8px 4px; font-family: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+  }
+  .pts-step-btn.plus { border-color: rgba(16, 185, 129, 0.45); color: #a7f3d0; }
+  .pts-step-btn.minus { border-color: rgba(248, 113, 113, 0.4); color: #fecaca; }
+  .pts-primary-btn {
+    border: none; border-radius: 12px; padding: 10px 14px; font-family: inherit; font-size: 0.86rem; font-weight: 800;
+    background: linear-gradient(135deg, #10b981, #059669); color: #042115; cursor: pointer; width: 100%;
+  }
+
+  /* DHIKR LIST */
+  .pts-dhikr-list {
+    overflow-y: auto; display: flex; flex-direction: column; gap: 8px; max-height: 58vh; padding-left: 2px;
+  }
+  .pts-item-card {
+    background: #13281f; border: 1px solid rgba(201, 162, 39, 0.26); border-radius: 13px;
+    padding: 9px 10px; display: flex; flex-direction: column; gap: 7px; cursor: pointer;
+  }
+  .pts-item-card.selected { border-color: #e6c667; background: rgba(230, 198, 103, 0.10); }
+  .pts-item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pts-item-txt { font-family: "Amiri", "Cairo", serif; font-size: 0.94rem; font-weight: 700; color: #fef9e7; line-height: 1.45; }
+  .pts-pct-badge {
+    width: 38px; height: 38px; border-radius: 50%; border: 2px solid #10b981;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.67rem; font-weight: 800; color: #a7f3d0; flex-shrink: 0;
+  }
+  .pts-item-actions {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .pts-act-group { display: flex; align-items: center; gap: 5px; }
+  .pts-act-btn {
+    border: 1px solid rgba(255,255,255,0.14); background: #0d1d16; color: #cde2d6;
+    border-radius: 7px; padding: 3px 7px; font-family: inherit; font-size: 0.68rem; font-weight: 700; cursor: pointer;
+  }
+  .pts-textarea {
+    width: 100%; background: #142b21; border: 1.5px solid rgba(201, 162, 39, 0.4); border-radius: 12px;
+    padding: 10px; color: #fff; font-family: inherit; font-size: 0.88rem; resize: none;
+  }
+  .pts-num-input {
+    width: 78px; background: #142b21; border: 1px solid rgba(201, 162, 39, 0.45); border-radius: 8px;
+    padding: 4px 8px; color: #e6c667; font-family: inherit; font-weight: 800; text-align: center;
+  }
+
+  /* ANALYTICS DASHBOARD */
+  .pts-stats-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .pts-stab {
+    border: 1px solid rgba(201, 162, 39, 0.3); background: #142b21; color: #cfe2d7;
+    border-radius: 10px; padding: 6px 4px; font-family: inherit; font-size: 0.74rem; font-weight: 800; cursor: pointer;
+  }
+  .pts-stab.active { background: #e6c667; color: #0a1711; border-color: #e6c667; }
+  .pts-stats-scroll { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; max-height: 62vh; }
+  .pts-kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .pts-kpi-card {
+    background: #142b21; border: 1px solid rgba(201, 162, 39, 0.25); border-radius: 12px;
+    padding: 9px 6px; text-align: center;
+  }
+  .pts-kpi-val { font-size: 1.12rem; font-weight: 800; color: #e6c667; }
+  .pts-kpi-lbl { font-size: 0.66rem; color: #9ec0af; margin-top: 2px; }
+  .pts-chart-card {
+    background: #12261d; border: 1px solid rgba(201, 162, 39, 0.22); border-radius: 14px; padding: 10px;
+  }
+  .pts-chart-title { font-size: 0.78rem; font-weight: 800; color: #e6c667; margin-bottom: 8px; }
+  .pts-donut-wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pts-donut-legend { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 0.74rem; }
+  .pts-leg-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .pts-leg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-left: 5px; }
+
+  /* v54.14: Joyful Luminous Tasbih Ring + Glowing 33 Beads + Tap Ripple + Goal Celebration */
+  .pts-ring-stage {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.14) 0%, rgba(230, 198, 103, 0.06) 46%, rgba(8, 22, 16, 0.25) 100%) !important;
+    border: 1px solid rgba(230, 198, 103, 0.24);
+    border-radius: 26px;
+    box-shadow: inset 0 0 38px rgba(16, 185, 129, 0.10), 0 12px 32px rgba(0, 0, 0, 0.28);
+  }
+  .pts-ring-stage.goal-done {
+    border-color: rgba(230, 198, 103, 0.72);
+    box-shadow: inset 0 0 46px rgba(230, 198, 103, 0.22), 0 0 28px rgba(16, 185, 129, 0.34);
+  }
+  .pts-beads-svg {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2;
+  }
+  .pts-bead {
+    fill: rgba(255, 255, 255, 0.14);
+    stroke: rgba(230, 198, 103, 0.22);
+    stroke-width: 0.8;
+    transition: fill 0.18s ease, r 0.18s ease, filter 0.18s ease;
+  }
+  .pts-bead.lit {
+    fill: #e6c667;
+    stroke: #fff7d6;
+    filter: drop-shadow(0 0 4px rgba(230, 198, 103, 0.85));
+  }
+  .pts-bead.head {
+    fill: #34d399;
+    stroke: #ffffff;
+    filter: drop-shadow(0 0 7px rgba(52, 211, 153, 0.95));
+  }
+  .pts-ripple {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(230, 198, 103, 0.42) 0%, rgba(16, 185, 129, 0.22) 48%, transparent 72%);
+    transform: translate(-50%, -50%) scale(0.15);
+    animation: ptsRippleAnim 0.58s ease-out forwards;
+    z-index: 1;
+  }
+  @keyframes ptsRippleAnim {
+    to { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+  }
+  .pts-round-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: rgba(230, 198, 103, 0.15); border: 1px solid rgba(230, 198, 103, 0.42);
+    color: #f7df94; border-radius: 999px; padding: 2px 10px;
+    font-size: 0.68rem; font-weight: 800; margin-bottom: 4px;
+  }
+  .pts-complete-badge {
+    display: none;
+    margin-top: 6px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #042115;
+    border: 1px solid #a7f3d0;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+  }
+  .pts-ring-stage.goal-done .pts-complete-badge { display: inline-flex; align-items: center; gap: 4px; }
+
+</style>
+
+<!-- === v54 • 1.1 SHARE CARD MODAL & CANONICAL LINK ENGINE === -->
+
+<style id="naturalTasbihStudioStyles">
+  .nt-wrap { display: flex; flex-direction: column; gap: 10px; padding: 2px 0 10px; }
+  .nt-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: rgba(9, 25, 19, 0.85); border: 1px solid rgba(201, 162, 39, 0.34);
+    border-radius: 14px; padding: 4px;
+  }
+  .nt-tab {
+    border: none; background: transparent; color: #b9d1c4; font-family: inherit;
+    font-size: 0.8rem; font-weight: 800; padding: 8px 6px; border-radius: 10px; cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .nt-tab.active {
+    background: linear-gradient(135deg, #c9a227, #e6c667); color: #07160f;
+    box-shadow: 0 4px 12px rgba(201, 162, 39, 0.28);
+  }
+  .nt-pane { display: none; flex-direction: column; gap: 10px; }
+  .nt-pane.active { display: flex; }
+
+  .nt-toolbar { display: flex; align-items: center; gap: 6px; }
+  .nt-select {
+    flex: 1; min-width: 0; background: #0c2018; color: #f3f6f4;
+    border: 1px solid rgba(201, 162, 39, 0.4); border-radius: 11px;
+    padding: 7px 10px; font-family: inherit; font-size: 0.78rem; font-weight: 700;
+  }
+  .nt-chip-btn {
+    border: 1px solid rgba(201, 162, 39, 0.36); background: #0d2219; color: #e2eee7;
+    border-radius: 10px; padding: 7px 9px; font-family: inherit; font-size: 0.73rem; font-weight: 800;
+    cursor: pointer; white-space: nowrap;
+  }
+  .nt-chip-btn.active { border-color: #10b981; color: #a7f3d0; background: rgba(16, 185, 129, 0.14); }
+
+  .nt-counter-card {
+    background: linear-gradient(160deg, rgba(16, 40, 30, 0.92), rgba(9, 24, 18, 0.96));
+    border: 1px solid rgba(201, 162, 39, 0.38); border-radius: 16px;
+    padding: 11px 14px; text-align: center;
+  }
+  .nt-dhikr-title {
+    font-family: "Amiri", "Cairo", serif; font-size: 1.06rem; font-weight: 700;
+    color: #f6e4aa; margin-bottom: 4px; line-height: 1.45;
+  }
+  .nt-count-row { display: flex; align-items: baseline; justify-content: center; gap: 6px; }
+  .nt-cnt-now { font-size: 2.1rem; font-weight: 800; color: #ffffff; line-height: 1; }
+  .nt-cnt-sep { font-size: 1.1rem; color: rgba(230, 198, 103, 0.65); }
+  .nt-cnt-target { font-size: 1.15rem; font-weight: 800; color: #e6c667; }
+  .nt-prog-track {
+    height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 999px;
+    overflow: hidden; margin: 8px 0 6px;
+  }
+  .nt-prog-fill {
+    height: 100%; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg, #10b981, #e6c667); transition: width 0.2s ease;
+  }
+  .nt-sub-meta { font-size: 0.72rem; color: #9ec0af; font-weight: 700; }
+
+  .nt-canvas-stage {
+    position: relative;
+    background: radial-gradient(circle at 50% 35%, #163326 0%, #091711 82%);
+    border: 1.5px solid rgba(201, 162, 39, 0.42); border-radius: 18px;
+    overflow: hidden; box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.45);
+  }
+  .nt-canvas {
+    display: block; width: 100%; height: 270px; cursor: pointer; touch-action: none;
+  }
+  .nt-canvas-hint {
+    position: absolute; bottom: 7px; left: 0; right: 0; text-align: center;
+    font-size: 0.66rem; color: rgba(230, 198, 103, 0.75); pointer-events: none;
+  }
+
+  .nt-mat-box {
+    background: rgba(11, 28, 21, 0.9); border: 1px solid rgba(201, 162, 39, 0.28);
+    border-radius: 15px; padding: 10px 11px;
+  }
+  .nt-mat-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .nt-mat-lbl { font-size: 0.72rem; color: #a7c4b5; font-weight: 700; }
+  .nt-mat-badge { font-size: 0.72rem; color: #e6c667; font-weight: 800; }
+  .nt-mat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+  .nt-mat-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    background: #10261d; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px;
+    padding: 6px 3px; color: #d6e6dd; font-family: inherit; font-size: 0.61rem; font-weight: 700;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .nt-mat-btn.active { border-color: #e6c667; background: rgba(201, 162, 39, 0.16); color: #fff; }
+  .nt-swatch { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); }
+  .sw-kokka { background: radial-gradient(circle at 35% 30%, #b4733e, #6c3918 60%, #241005); }
+  .sw-amber { background: radial-gradient(circle at 35% 30%, #ffe68a, #d47914 60%, #5a2003); }
+  .sw-jade { background: radial-gradient(circle at 35% 30%, #6ce6b3, #0d694b 60%, #032218); }
+  .sw-onyx { background: radial-gradient(circle at 35% 30%, #767f8c, #1e2228 60%, #050608); }
+  .sw-lapis { background: radial-gradient(circle at 35% 30%, #6ba4f8, #1b4087 60%, #081533); }
+  .nt-mat-desc { font-size: 0.68rem; color: #9ec0af; margin-top: 7px; line-height: 1.5; }
+
+  /* TAB 2: CUSTOM & CHARTS */
+  .nt-card {
+    background: rgba(11, 28, 21, 0.92); border: 1px solid rgba(201, 162, 39, 0.34);
+    border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .nt-card-title { font-size: 0.84rem; font-weight: 800; color: #e6c667; }
+  .nt-card-head-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .nt-input {
+    width: 100%; background: #07150f; color: #fff; border: 1px solid rgba(201, 162, 39, 0.36);
+    border-radius: 10px; padding: 9px 11px; font-family: inherit; font-size: 0.8rem;
+  }
+  .nt-presets { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .nt-preset-btn {
+    border: 1px solid rgba(201, 162, 39, 0.35); background: #10261d; color: #d6e6dd;
+    border-radius: 9px; padding: 5px 10px; font-family: inherit; font-size: 0.74rem; font-weight: 800; cursor: pointer;
+  }
+  .nt-preset-btn.active { background: #e6c667; color: #07160f; border-color: #e6c667; }
+  .nt-num-input {
+    width: 72px; background: #07150f; color: #e6c667; border: 1px solid rgba(201, 162, 39, 0.45);
+    border-radius: 9px; padding: 5px 8px; font-family: inherit; font-size: 0.78rem; font-weight: 800; text-align: center;
+  }
+  .nt-form-actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 6px; }
+  .nt-primary-btn {
+    border: none; background: linear-gradient(135deg, #10b981, #059669); color: #041d14;
+    border-radius: 10px; padding: 9px 10px; font-family: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+  }
+  .nt-secondary-btn {
+    border: 1px solid rgba(201, 162, 39, 0.5); background: rgba(201, 162, 39, 0.12); color: #f6e4aa;
+    border-radius: 10px; padding: 9px 8px; font-family: inherit; font-size: 0.74rem; font-weight: 800; cursor: pointer;
+  }
+  .nt-saved-head { font-size: 0.74rem; font-weight: 800; color: #b8d3c5; margin-top: 4px; }
+  .nt-saved-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+  .nt-saved-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: #0c2018; border: 1px solid rgba(255,255,255,0.08); border-radius: 11px; padding: 7px 9px;
+  }
+  .nt-saved-item.active { border-color: rgba(230, 198, 103, 0.65); background: rgba(201, 162, 39, 0.1); }
+  .nt-saved-txt { font-size: 0.76rem; font-weight: 700; color: #f1f7f4; flex: 1; min-width: 0; }
+  .nt-saved-meta { font-size: 0.66rem; color: #e6c667; margin-top: 2px; }
+  .nt-mini-btn {
+    border: 1px solid rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.14); color: #a7f3d0;
+    border-radius: 8px; padding: 4px 8px; font-family: inherit; font-size: 0.68rem; font-weight: 800; cursor: pointer;
+  }
+  .nt-mini-del {
+    border: 1px solid rgba(248, 113, 113, 0.4); background: rgba(248, 113, 113, 0.1); color: #fca5a5;
+    border-radius: 8px; padding: 4px 7px; font-family: inherit; font-size: 0.68rem; font-weight: 800; cursor: pointer;
+  }
+
+  .nt-period-tabs { display: flex; gap: 4px; background: #07150f; padding: 3px; border-radius: 9px; }
+  .nt-ptab {
+    border: none; background: transparent; color: #9ec0af; font-family: inherit;
+    font-size: 0.7rem; font-weight: 800; padding: 4px 9px; border-radius: 7px; cursor: pointer;
+  }
+  .nt-ptab.active { background: #e6c667; color: #07160f; }
+
+  .nt-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .nt-kpi {
+    background: #0c2018; border: 1px solid rgba(201, 162, 39, 0.25); border-radius: 12px;
+    padding: 8px 6px; text-align: center;
+  }
+  .nt-kpi-val { font-size: 1.05rem; font-weight: 800; color: #e6c667; }
+  .nt-kpi-lbl { font-size: 0.64rem; color: #9ec0af; margin-top: 2px; }
+
+  .nt-chart-subtitle { font-size: 0.72rem; color: #a7f3d0; font-weight: 700; text-align: center; }
+  .nt-bar-chart {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 5px;
+    height: 152px; padding: 18px 6px 6px; background: #07150f;
+    border: 1px solid rgba(255,255,255,0.07); border-radius: 12px;
+  }
+  .nt-bar-col {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px;
+  }
+  .nt-bar-val { font-size: 0.62rem; font-weight: 800; color: #e6c667; min-height: 14px; }
+  .nt-bar-track {
+    width: 100%; max-width: 28px; flex: 1; display: flex; align-items: flex-end;
+    background: rgba(255,255,255,0.04); border-radius: 6px 6px 2px 2px; overflow: hidden;
+  }
+  .nt-bar-fill {
+    width: 100%; border-radius: 6px 6px 2px 2px;
+    background: linear-gradient(180deg, #e6c667 0%, #10b981 100%); transition: height 0.25s ease;
+  }
+  .nt-bar-lbl { font-size: 0.6rem; color: #b7d2c4; white-space: nowrap; }
+
+  .nt-breakdown-list { display: flex; flex-direction: column; gap: 7px; }
+  .nt-bd-item {
+    background: #0c2018; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 7px 10px;
+  }
+  .nt-bd-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 700; }
+  .nt-bd-pct { color: #e6c667; font-weight: 800; white-space: nowrap; }
+  .nt-bd-bar { height: 5px; background: rgba(255,255,255,0.07); border-radius: 999px; overflow: hidden; margin-top: 5px; }
+  .nt-bd-fill { height: 100%; background: linear-gradient(90deg, #10b981, #e6c667); border-radius: 999px; }
+</style>
+
+<script id="naturalTasbihStudioScript">
+(function () {
+  const B = window.__minhajBridge;
+  const toAr = (n) => (B && B.toArabicDigits) ? B.toArabicDigits(n) : String(n).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+
+  const STORE_ITEMS = "minhaj_nt_items_v1";
+  const STORE_LOGS = "minhaj_nt_logs_v1";
+  const STORE_PREFS = "minhaj_nt_prefs_v1";
+
+  const DEFAULT_ITEMS = [
+    { id: "subhan", phrase: "سبحان الله", target: 33, count: 0, custom: false },
+    { id: "hamd", phrase: "الحمد لله", target: 33, count: 0, custom: false },
+    { id: "akbar", phrase: "الله أكبر", target: 33, count: 0, custom: false },
+    { id: "tahlil", phrase: "لا إله إلا الله", target: 100, count: 0, custom: false },
+    { id: "istighfar", phrase: "أستغفر الله العظيم", target: 100, count: 0, custom: false },
+    { id: "subhan_azim", phrase: "سبحان الله وبحمده، سبحان الله العظيم", target: 100, count: 0, custom: false },
+    { id: "hawqala", phrase: "لا حول ولا قوة إلا بالله", target: 100, count: 0, custom: false },
+    { id: "salawat", phrase: "اللهم صلِّ وسلّم على نبينا محمد", target: 100, count: 0, custom: false }
+  ];
+
+  let items = DEFAULT_ITEMS.map((x) => ({ ...x }));
+  let logs = []; // [{ ts, date, hour, phrase }]
+  let prefs = { activeId: "subhan", mat: "kokka", curved: true, sound: true };
+  let activePeriod = "daily";
+
+  try {
+    const sItems = JSON.parse(localStorage.getItem(STORE_ITEMS) || "null");
+    if (Array.isArray(sItems) && sItems.length) items = sItems;
+    const sLogs = JSON.parse(localStorage.getItem(STORE_LOGS) || "null");
+    if (Array.isArray(sLogs)) logs = sLogs;
+    const sPrefs = JSON.parse(localStorage.getItem(STORE_PREFS) || "null");
+    if (sPrefs && typeof sPrefs === "object") prefs = { ...prefs, ...sPrefs };
+  } catch (e) {}
+
+  function saveAll() {
+    try {
+      localStorage.setItem(STORE_ITEMS, JSON.stringify(items));
+      // Keep up to 15,000 log entries safely within localStorage quota
+      if (logs.length > 15000) logs = logs.slice(-15000);
+      localStorage.setItem(STORE_LOGS, JSON.stringify(logs));
+      localStorage.setItem(STORE_PREFS, JSON.stringify(prefs));
+    } catch (e) {}
+  }
+
+  function getActiveItem() {
+    return items.find((x) => x.id === prefs.activeId) || items[0];
+  }
+
+  function localDateKey(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  // === VERIFIED NATURAL BEADED STRING ENGINE (5 MATERIALS + PHYSICS + ACOUSTIC CLICK) ===
+  const MATERIALS = {
+      kokka: {
+        name: "خشب الكوك الطبيعي",
+        desc: "خشب كوك طبيعي بلمعة ساتان دافئة وعروق خشب حقيقية وخيط حرير مجدول وفواصل ذهبية.",
+        cordA: "#7b5835", cordB: "#422b15",
+        baseLight: "#b4733e", baseMid: "#6c3918", baseDark: "#241005",
+        subsurface: "rgba(195, 112, 48, 0.34)",
+        specColor: "rgba(255, 232, 200, 0.48)",
+        specSharpness: 0.24,
+        grainType: "wood",
+        soundFreq: 680, soundQ: 5.5, soundDecay: 0.055
+      },
+      amber: {
+        name: "كهرمان عسلي طبيعي",
+        desc: "كهرمان طبيعي شبه شفاف بوهج عسلي داخلي وشوائب طبيعية دقيقة ولمعة زجاجية دافئة.",
+        cordA: "#9b7230", cordB: "#543a12",
+        baseLight: "#ffe68a", baseMid: "#d47914", baseDark: "#5a2003",
+        subsurface: "rgba(255, 188, 52, 0.62)",
+        specColor: "rgba(255, 250, 230, 0.85)",
+        specSharpness: 0.14,
+        grainType: "amber",
+        soundFreq: 1120, soundQ: 9.0, soundDecay: 0.042
+      },
+      jade: {
+        name: "عقيق زمردي طبيعي",
+        desc: "حجر عقيق أخضر زمردي متناسق مع هوية مِنْهاج، بتعريق معدني هادئ ولمعة أحجار مصقولة.",
+        cordA: "#9b8347", cordB: "#4e401d",
+        baseLight: "#6ce6b3", baseMid: "#0d694b", baseDark: "#032218",
+        subsurface: "rgba(45, 212, 152, 0.42)",
+        specColor: "rgba(235, 255, 246, 0.78)",
+        specSharpness: 0.13,
+        grainType: "stone",
+        soundFreq: 1480, soundQ: 12.0, soundDecay: 0.038
+      },
+      onyx: {
+        name: "أونيكس أسود ملكي",
+        desc: "حجر أونيكس أسود مصقول بانعكاس ناعم وإضاءة حواف فضية وفواصل ذهبية عتيقة.",
+        cordA: "#8a7545", cordB: "#3e331c",
+        baseLight: "#767f8c", baseMid: "#1e2228", baseDark: "#050608",
+        subsurface: "rgba(130, 155, 190, 0.18)",
+        specColor: "rgba(255, 255, 255, 0.82)",
+        specSharpness: 0.11,
+        grainType: "onyx",
+        soundFreq: 1620, soundQ: 13.5, soundDecay: 0.035
+      },
+      lapis: {
+        name: "لازورد طبيعي بالذهب",
+        desc: "حجر لازورد أزرق ملكي بنقاط بايريت ذهبية طبيعية ولمعة حجرية ناعمة.",
+        cordA: "#9e8242", cordB: "#4f3e19",
+        baseLight: "#6ba4f8", baseMid: "#1b4087", baseDark: "#081533",
+        subsurface: "rgba(70, 130, 235, 0.34)",
+        specColor: "rgba(235, 245, 255, 0.76)",
+        specSharpness: 0.14,
+        grainType: "lapis",
+        soundFreq: 1420, soundQ: 11.0, soundDecay: 0.04
+      }
+    };
+
+    let activeMatKey = "kokka";
+    let curvedArc = true;
+    let soundOn = true;
+    let count = 0;
+    let totalCount = 0;
+    let target = 33;
+    let audioCtx = null;
+
+    // Pre-generate deterministic organic texture seeds for 40 beads
+    const BEAD_SEEDS = Array.from({ length: 48 }, (_, i) => ({
+      phase: (i * 1.6180339) % 1,
+      tilt: (((i * 37) % 11) - 5) * 0.06,
+      flecks: Array.from({ length: 5 }, (__, j) => ({
+        x: (((i * 29 + j * 43) % 100) / 100 - 0.5) * 1.2,
+        y: (((i * 53 + j * 19) % 100) / 100 - 0.5) * 1.1,
+        r: 0.8 + ((i + j * 7) % 4) * 0.45
+      }))
+    }));
+
+    // Bead slide physics along normalized cord parameter u in [0, 1]
+    // Top/Right stack waits near u = 0.04..0.38; Bottom/Left counted stack rests near u = 0.68..0.96
+    // Active sliding bead moves from u = 0.36 -> u = 0.68!
+    let slidingBead = null; // { u, vel, dragging, beadIndex, targetU }
+    let stackBounce = 0;    // Impact micro-recoil on receiving stack
+    let stackBounceVel = 0;
+    let dragInfo = null;    // { pointerId, startX, startY, startU, moved }
+
+    const canvas = document.getElementById("ntTasbihCanvas");
+    const ctx = canvas.getContext("2d");
+    let cw = 380, ch = 310, dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      cw = rect.width || 380;
+      ch = rect.height || 310;
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    // Natural bead click sound tailored to the selected natural material!
+    function playBeadClick(strength = 1) {
+      if (!soundOn) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const m = MATERIALS[activeMatKey];
+        const now = audioCtx.currentTime;
+
+        // Primary resonant body click
+        const osc = audioCtx.createOscillator();
+        osc.type = m.grainType === "wood" ? "triangle" : "sine";
+        const pitchJitter = 0.94 + Math.random() * 0.12;
+        osc.frequency.setValueAtTime(m.soundFreq * pitchJitter * 1.45, now);
+        osc.frequency.exponentialRampToValueAtTime(m.soundFreq * pitchJitter * 0.72, now + m.soundDecay);
+
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.32 * strength, now + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.001, now + m.soundDecay);
+
+        // Short crisp contact transient
+        const noiseLen = Math.floor(audioCtx.sampleRate * 0.018);
+        const nBuf = audioCtx.createBuffer(1, noiseLen, audioCtx.sampleRate);
+        const nd = nBuf.getChannelData(0);
+        for (let i = 0; i < noiseLen; i++) {
+          nd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / noiseLen, 2.4);
+        }
+        const nSrc = audioCtx.createBufferSource();
+        nSrc.buffer = nBuf;
+        const bp = audioCtx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.value = m.soundFreq * 2.1;
+        bp.Q.value = m.soundQ * 0.4;
+        const ng = audioCtx.createGain();
+        ng.gain.value = 0.25 * strength;
+
+        osc.connect(g); g.connect(audioCtx.destination);
+        nSrc.connect(bp); bp.connect(ng); ng.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + m.soundDecay + 0.01);
+        nSrc.start(now);
+      } catch (e) {}
+      if (navigator.vibrate) {
+        try { navigator.vibrate(12); } catch (e) {}
+      }
+    }
+
+    // Cord parametric curve P(u) for u in [-0.1, 1.1]
+    // Flows diagonally / gently arched from TOP-RIGHT (u=0) to BOTTOM-LEFT (u=1), natural for RTL right-hand thumb!
+    function cordPoint(u) {
+      if (curvedArc) {
+        const p0 = { x: cw * 0.94, y: ch * 0.14 };
+        const p1 = { x: cw * 0.56, y: ch * 0.62 };
+        const p2 = { x: cw * 0.06, y: ch * 0.84 };
+        const inv = 1 - u;
+        const x = inv * inv * p0.x + 2 * inv * u * p1.x + u * u * p2.x;
+        const y = inv * inv * p0.y + 2 * inv * u * p1.y + u * u * p2.y;
+        const dx = 2 * inv * (p1.x - p0.x) + 2 * u * (p2.x - p1.x);
+        const dy = 2 * inv * (p1.y - p0.y) + 2 * u * (p2.y - p1.y);
+        return { x, y, angle: Math.atan2(dy, dx) };
+      } else {
+        const p0 = { x: cw * 0.96, y: ch * 0.52 };
+        const p1 = { x: cw * 0.50, y: ch * 0.58 };
+        const p2 = { x: cw * 0.04, y: ch * 0.52 };
+        const inv = 1 - u;
+        const x = inv * inv * p0.x + 2 * inv * u * p1.x + u * u * p2.x;
+        const y = inv * inv * p0.y + 2 * inv * u * p1.y + u * u * p2.y;
+        const dx = 2 * inv * (p1.x - p0.x) + 2 * u * (p2.x - p1.x);
+        const dy = 2 * inv * (p1.y - p0.y) + 2 * u * (p2.y - p1.y);
+        return { x, y, angle: Math.atan2(dy, dx) };
+      }
+    }
+
+    function drawBraidedCord(mat) {
+      // Soft shadow beneath the silk cord
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i <= 50; i++) {
+        const pt = cordPoint(-0.04 + (i / 50) * 1.08);
+        if (i === 0) ctx.moveTo(pt.x, pt.y + 16);
+        else ctx.lineTo(pt.x, pt.y + 16);
+      }
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.42)";
+      ctx.lineWidth = 8;
+      ctx.lineCap = "round";
+      ctx.filter = "blur(4px)";
+      ctx.stroke();
+      ctx.restore();
+
+      // Core silk cord
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const pt = cordPoint(-0.04 + (i / 60) * 1.08);
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.strokeStyle = mat.cordB;
+      ctx.lineWidth = 5.4;
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      // Braided diagonal highlight strands
+      ctx.strokeStyle = mat.cordA;
+      ctx.lineWidth = 3.2;
+      ctx.setLineDash([4, 3]);
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(255, 236, 195, 0.25)";
+      ctx.lineWidth = 1.1;
+      ctx.setLineDash([2, 5]);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Antique gold divider spacer every 11th bead!
+    function drawGoldSpacer(u) {
+      const pt = cordPoint(u);
+      ctx.save();
+      ctx.translate(pt.x, pt.y);
+      ctx.rotate(pt.angle);
+      // Cast shadow
+      ctx.fillStyle = "rgba(0,0,0,0.4)";
+      ctx.beginPath();
+      ctx.ellipse(2, 12, 6, 11, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Gold ribbed ring
+      const g = ctx.createLinearGradient(0, -13, 0, 13);
+      g.addColorStop(0, "#fff2b3");
+      g.addColorStop(0.28, "#d4a73b");
+      g.addColorStop(0.62, "#876015");
+      g.addColorStop(0.85, "#e8c460");
+      g.addColorStop(1, "#4c3208");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.roundRect(-5.5, -13, 11, 26, 4);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 245, 200, 0.45)";
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Ultra-realistic natural 3D bead renderer
+    function drawNaturalBead(u, seedIdx, mat, isActiveHighlight) {
+      const pt = cordPoint(u);
+      const seed = BEAD_SEEDS[seedIdx % BEAD_SEEDS.length];
+      // Slight oblate handcrafted Misbaha bead proportions (rx along cord, ry perpendicular)
+      const rx = 21.5;
+      const ry = 23.2;
+
+      ctx.save();
+      ctx.translate(pt.x, pt.y);
+
+      // 1. Soft floor shadow beneath bead (unrotated light direction)
+      ctx.save();
+      ctx.fillStyle = "rgba(0, 0, 0, 0.48)";
+      ctx.beginPath();
+      ctx.ellipse(4, 17, rx * 0.96, ry * 0.52, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.rotate(pt.angle);
+
+      // 2. Clip to organic oblate bead silhouette
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      ctx.save();
+      ctx.clip();
+
+      // 3. Base 3D sphere shading gradient (upper-left studio key light)
+      const gx = -rx * 0.34, gy = -ry * 0.38;
+      const baseGrad = ctx.createRadialGradient(gx, gy, rx * 0.08, 2, 3, ry * 1.28);
+      baseGrad.addColorStop(0, mat.baseLight);
+      baseGrad.addColorStop(0.46, mat.baseMid);
+      baseGrad.addColorStop(0.88, mat.baseDark);
+      baseGrad.addColorStop(1, "#050403");
+      ctx.fillStyle = baseGrad;
+      ctx.fillRect(-rx - 2, -ry - 2, (rx + 2) * 2, (ry + 2) * 2);
+
+      // 4. Organic material-specific grain / veins / inclusions
+      if (mat.grainType === "wood") {
+        // Subtle organic Kokka/Oud wood rings & warm pores
+        ctx.strokeStyle = "rgba(32, 14, 4, 0.22)";
+        ctx.lineWidth = 1.2;
+        for (let k = -3; k <= 3; k++) {
+          ctx.beginPath();
+          const off = k * 5.2 + seed.phase * 3;
+          ctx.ellipse(off * 0.4, off * 0.7, rx * 1.15, ry * 0.48, seed.tilt, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.fillStyle = "rgba(255, 200, 140, 0.07)";
+        seed.flecks.forEach((fl) => {
+          ctx.beginPath();
+          ctx.ellipse(fl.x * rx * 0.6, fl.y * ry * 0.6, fl.r * 2.2, fl.r * 0.7, seed.tilt, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (mat.grainType === "amber") {
+        // Translucent honey internal glow + natural tiny resin inclusions
+        const inner = ctx.createRadialGradient(rx * 0.22, ry * 0.28, 2, rx * 0.1, ry * 0.15, ry * 0.9);
+        inner.addColorStop(0, "rgba(255, 224, 110, 0.72)");
+        inner.addColorStop(0.55, "rgba(225, 118, 18, 0.18)");
+        inner.addColorStop(1, "transparent");
+        ctx.fillStyle = inner;
+        ctx.fillRect(-rx, -ry, rx * 2, ry * 2);
+
+        // Faint cord silhouette visible inside translucent amber!
+        ctx.strokeStyle = "rgba(95, 42, 6, 0.22)";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-rx, 0);
+        ctx.lineTo(rx, 0);
+        ctx.stroke();
+
+        // Tiny organic amber flakes
+        ctx.fillStyle = "rgba(110, 38, 4, 0.34)";
+        seed.flecks.forEach((fl) => {
+          ctx.beginPath();
+          ctx.arc(fl.x * rx * 0.55, fl.y * ry * 0.55, fl.r * 0.85, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (mat.grainType === "stone") {
+        // Soft emerald agate mineral bands
+        ctx.strokeStyle = "rgba(167, 243, 208, 0.14)";
+        ctx.lineWidth = 2.6;
+        for (let k = -2; k <= 2; k++) {
+          ctx.beginPath();
+          ctx.moveTo(-rx, k * 7 + seed.phase * 5);
+          ctx.quadraticCurveTo(0, k * 7 - 5 + seed.tilt * 18, rx, k * 7 + 3);
+          ctx.stroke();
+        }
+      } else if (mat.grainType === "lapis") {
+        // Royal lapis gold pyrite flecks
+        ctx.fillStyle = "rgba(245, 210, 105, 0.62)";
+        seed.flecks.forEach((fl) => {
+          ctx.beginPath();
+          ctx.arc(fl.x * rx * 0.65, fl.y * ry * 0.65, fl.r * 0.8, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // 5. Subsurface warm bounce rim light at bottom-right
+      const bounce = ctx.createRadialGradient(rx * 0.38, ry * 0.42, 2, rx * 0.3, ry * 0.3, ry * 0.72);
+      bounce.addColorStop(0, mat.subsurface);
+      bounce.addColorStop(1, "transparent");
+      ctx.fillStyle = bounce;
+      ctx.fillRect(-rx, -ry, rx * 2, ry * 2);
+
+      // 6. Realistic drilled cord bore holes (left & right poles where string enters)
+      [-rx + 1.5, rx - 1.5].forEach((bx) => {
+        const bg = ctx.createRadialGradient(bx, 0, 0.5, bx, 0, 5.5);
+        bg.addColorStop(0, "rgba(0, 0, 0, 0.85)");
+        bg.addColorStop(0.55, "rgba(0, 0, 0, 0.35)");
+        bg.addColorStop(1, "transparent");
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.arc(bx, 0, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 7. Primary specular studio highlight (crisp for stone/amber, soft satin for wood)
+      const spec = ctx.createRadialGradient(-rx * 0.34, -ry * 0.38, 0.5, -rx * 0.32, -ry * 0.36, rx * (0.28 + mat.specSharpness));
+      spec.addColorStop(0, mat.specColor);
+      spec.addColorStop(0.45, mat.specColor.replace(/[\d.]+\)$/, "0.18)"));
+      spec.addColorStop(1, "transparent");
+      ctx.fillStyle = spec;
+      ctx.beginPath();
+      ctx.ellipse(-rx * 0.32, -ry * 0.36, rx * 0.42, ry * 0.28, -0.45, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle rim ambient darkening for true 3D roundness
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.42)";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      if (isActiveHighlight) {
+        ctx.strokeStyle = "rgba(230, 198, 103, 0.55)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx - 1, ry - 1, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.restore(); // unclip
+      ctx.restore();
+    }
+
+    
+
+  // Sync engine variables with saved prefs and active item
+  activeMatKey = MATERIALS[prefs.mat] ? prefs.mat : "kokka";
+  curvedArc = prefs.curved !== false;
+  soundOn = prefs.sound !== false;
+
+  function syncActiveCountersFromItem() {
+    const it = getActiveItem();
+    count = Number(it.count) || 0;
+    target = Math.max(1, Number(it.target) || 33);
+    totalCount = logs.length;
+  }
+
+  function updateCounterUI() {
+    const it = getActiveItem();
+    syncActiveCountersFromItem();
+    const todayKey = localDateKey(new Date());
+    let todayTotal = 0;
+    for (let i = logs.length - 1; i >= 0; i--) {
+      if (logs[i].date === todayKey) todayTotal++;
+    }
+    const cycle = Math.floor(count / target) + 1;
+    const inCycle = count === 0 ? 0 : ((count % target) === 0 ? target : (count % target));
+    const pct = Math.min(100, (inCycle / Math.max(1, target)) * 100);
+
+    document.getElementById("ntDhikrTitle").textContent = it.phrase;
+    document.getElementById("ntCntNow").textContent = toAr(inCycle);
+    document.getElementById("ntCntTarget").textContent = toAr(target);
+    document.getElementById("ntProgFill").style.width = pct.toFixed(1) + "%";
+    document.getElementById("ntCycleLbl").textContent = `الدورة ${toAr(cycle)} • إجمالي اليوم: ${toAr(todayTotal)}`;
+  }
+
+  function commitBeadCount() {
+    const it = getActiveItem();
+    it.count = (Number(it.count) || 0) + 1;
+    count = it.count;
+    const now = new Date();
+    logs.push({ ts: now.getTime(), date: localDateKey(now), hour: now.getHours(), phrase: it.phrase });
+    totalCount = logs.length;
+    saveAll();
+
+    // Also keep Minhaj core tasbihTotal in sync
+    if (B && B.getState) {
+      const st = B.getState();
+      if (typeof st.tasbihTotal === "number") {
+        st.tasbihTotal += 1;
+        B.saveState && B.saveState();
+      }
+    }
+
+    stackBounceVel = 0.042;
+    const hitTarget = (it.count % Math.max(1, it.target)) === 0;
+    playBeadClick(hitTarget ? 1.3 : 1.0);
+    try { if (navigator.vibrate) navigator.vibrate(hitTarget ? [24, 38, 24] : 10); } catch (e) {}
+    if (hitTarget && B && B.showToast) {
+      B.showToast(`ما شاء الله! أتممت ${toAr(it.target)} من «${it.phrase}»`);
+    }
+    updateCounterUI();
+  }
+
+  function triggerQuickSlide() {
+    if (slidingBead && !slidingBead.dragging) {
+      commitBeadCount();
+    }
+    slidingBead = {
+      u: 0.36,
+      vel: 0.055,
+      dragging: false,
+      beadIndex: (totalCount + 1) % 33,
+      targetU: 0.68
+    };
+  }
+
+  function projectPointerToCordU(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      let bestU = 0.34;
+      let bestD = Infinity;
+      for (let i = 0; i <= 50; i++) {
+        const u = 0.28 + (i / 50) * 0.44;
+        const pt = cordPoint(u);
+        const d = Math.hypot(px - pt.x, py - pt.y);
+        if (d < bestD) { bestD = d; bestU = u; }
+      }
+      return bestU;
+    }
+
+    
+
+  canvas.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    resizeCanvas();
+    const u = projectPointerToCordU(e.clientX, e.clientY);
+    dragInfo = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, startU: u, moved: false };
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    if (u >= 0.22 && u <= 0.56) {
+      slidingBead = { u: 0.36, vel: 0, dragging: true, beadIndex: (totalCount + 1) % 33, targetU: 0.68 };
+    }
+  });
+
+  canvas.addEventListener("pointermove", (e) => {
+    if (!dragInfo || e.pointerId !== dragInfo.pointerId) return;
+    const dist = Math.hypot(e.clientX - dragInfo.startX, e.clientY - dragInfo.startY);
+    if (dist > 8) dragInfo.moved = true;
+    if (slidingBead && slidingBead.dragging) {
+      const u = projectPointerToCordU(e.clientX, e.clientY);
+      slidingBead.u = Math.max(0.34, Math.min(0.70, u));
+    }
+  });
+
+  function endDrag(e) {
+    if (!dragInfo || e.pointerId !== dragInfo.pointerId) return;
+    const wasMoved = dragInfo.moved;
+    dragInfo = null;
+    if (slidingBead && slidingBead.dragging) {
+      slidingBead.dragging = false;
+      if (!wasMoved || slidingBead.u > 0.49) {
+        slidingBead.vel = 0.055;
+        slidingBead.targetU = 0.68;
+      } else {
+        slidingBead.vel = -0.05;
+        slidingBead.targetU = 0.36;
+      }
+    } else if (!wasMoved) {
+      triggerQuickSlide();
+    }
+  }
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
+
+  function renderLoop() {
+      ctx.clearRect(0, 0, cw, ch);
+      const mat = MATERIALS[activeMatKey];
+
+      // Physics update for sliding bead
+      if (slidingBead && !slidingBead.dragging) {
+        if (slidingBead.targetU > 0.5) {
+          slidingBead.vel += 0.008; // smooth gravity/pull acceleration
+          slidingBead.u += slidingBead.vel;
+          if (slidingBead.u >= slidingBead.targetU) {
+            slidingBead = null;
+            commitBeadCount();
+          }
+        } else {
+          slidingBead.u += slidingBead.vel;
+          if (slidingBead.u <= 0.34) {
+            slidingBead = null;
+          }
+        }
+      }
+
+      // Micro spring bounce for receiving stack on bead impact
+      stackBounce += stackBounceVel;
+      stackBounceVel += -stackBounce * 0.38;
+      stackBounceVel *= 0.68;
+
+      // 1. Draw braided silk cord
+      drawBraidedCord(mat);
+
+      // 2. Draw waiting beads stack (top-right: 4 visible beads leading up to u = 0.34)
+      const waitSpacing = 0.098;
+      const waitCount = slidingBead ? 3 : 4;
+      for (let i = waitCount - 1; i >= 0; i--) {
+        const u = 0.34 - (slidingBead ? (i + 1) : i) * waitSpacing;
+        if (u > -0.06) {
+          const bIdx = totalCount + (slidingBead ? i + 1 : i);
+          if (bIdx > 0 && bIdx % 11 === 0) drawGoldSpacer(u + waitSpacing * 0.48);
+          drawNaturalBead(u, bIdx, mat, !slidingBead && i === 0);
+        }
+      }
+
+      // 3. Draw counted beads stack (bottom-left: resting from u = 0.67 onward with impact micro-bounce)
+      const recSpacing = 0.098;
+      const shownCounted = Math.min(4, Math.max(2, totalCount + 2));
+      for (let i = shownCounted - 1; i >= 0; i--) {
+        const u = 0.67 + i * recSpacing + stackBounce * Math.pow(0.75, i);
+        if (u < 1.06) {
+          const bIdx = Math.max(0, totalCount - 1 - i);
+          if (bIdx > 0 && bIdx % 11 === 0) drawGoldSpacer(u - recSpacing * 0.48);
+          drawNaturalBead(u, bIdx, mat, false);
+        }
+      }
+
+      // 4. Draw active sliding bead on top!
+      if (slidingBead) {
+        drawNaturalBead(slidingBead.u, slidingBead.beadIndex, mat, true);
+      }
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    // UI Controls
+    
+
+  // === DHIKR SELECTOR & SAVED LIST ===
+  function renderDhikrSelectAndList() {
+    const sel = document.getElementById("ntDhikrSelect");
+    const active = getActiveItem();
+    sel.innerHTML = items.map((it) =>
+      `<option value="${it.id}" ${it.id === active.id ? "selected" : ""}>${it.phrase} (${toAr(it.target)})</option>`
+    ).join("");
+
+    const listEl = document.getElementById("ntSavedList");
+    listEl.innerHTML = items.map((it) => `
+      <div class="nt-saved-item ${it.id === active.id ? "active" : ""}">
+        <div class="nt-saved-txt">
+          <div>${it.phrase}</div>
+          <div class="nt-saved-meta">الهدف: ${toAr(it.target)} • العداد الحالي: ${toAr(it.count || 0)}</div>
+        </div>
+        <button type="button" class="nt-mini-btn" data-nt-start="${it.id}">ابدأ</button>
+        ${it.custom ? `<button type="button" class="nt-mini-del" data-nt-del="${it.id}">حذف</button>` : ""}
+      </div>
+    `).join("");
+  }
+
+  // === DETAILED CHARTS & PER-DHIKR BREAKDOWN (DAILY / WEEKLY / MONTHLY) ===
+  function renderStatsView() {
+    const now = new Date();
+    const todayKey = localDateKey(now);
+    let filtered = [];
+    let bars = [];
+    let periodLbl = "إجمالي اليوم";
+    let peakLbl = "أعلى وقت";
+    let subtitle = "توزيع التسبيح على أوقات اليوم";
+
+    if (activePeriod === "daily") {
+      filtered = logs.filter((l) => l.date === todayKey);
+      const slots = [
+        { lbl: "الفجر", min: 0, max: 6, v: 0 },
+        { lbl: "الضحى", min: 7, max: 11, v: 0 },
+        { lbl: "الظهر", min: 12, max: 14, v: 0 },
+        { lbl: "العصر", min: 15, max: 17, v: 0 },
+        { lbl: "المغرب", min: 18, max: 19, v: 0 },
+        { lbl: "الليل", min: 20, max: 23, v: 0 }
+      ];
+      filtered.forEach((l) => {
+        const h = Number(l.hour) || 0;
+        const s = slots.find((x) => h >= x.min && h <= x.max) || slots[5];
+        s.v++;
+      });
+      bars = slots.map((s) => ({ lbl: s.lbl, v: s.v }));
+    } else if (activePeriod === "weekly") {
+      periodLbl = "إجمالي الأسبوع";
+      peakLbl = "أعلى يوم";
+      subtitle = "مخطط آخر ٧ أيام";
+      const dayNames = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
+      const map = new Map();
+      const keys = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+        const k = localDateKey(d);
+        keys.push({ k, lbl: dayNames[d.getDay()] });
+        map.set(k, 0);
+      }
+      logs.forEach((l) => {
+        if (map.has(l.date)) {
+          map.set(l.date, map.get(l.date) + 1);
+          filtered.push(l);
+        }
+      });
+      bars = keys.map((x) => ({ lbl: x.lbl, v: map.get(x.k) || 0 }));
+    } else {
+      periodLbl = "إجمالي الشهر";
+      peakLbl = "أعلى أسبوع";
+      subtitle = "مخطط آخر ٤ أسابيع";
+      const weekCounts = [0, 0, 0, 0];
+      const msPerDay = 86400000;
+      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      logs.forEach((l) => {
+        const diffDays = Math.floor((startOfToday - new Date(l.date + "T00:00:00").getTime()) / msPerDay);
+        if (diffDays >= 0 && diffDays < 28) {
+          const wIdx = 3 - Math.floor(diffDays / 7); // 0 = oldest week .. 3 = current week
+          weekCounts[wIdx]++;
+          filtered.push(l);
+        }
+      });
+      bars = [
+        { lbl: "أسبوع ١", v: weekCounts[0] },
+        { lbl: "أسبوع ٢", v: weekCounts[1] },
+        { lbl: "أسبوع ٣", v: weekCounts[2] },
+        { lbl: "الحالي", v: weekCounts[3] }
+      ];
+    }
+
+    const maxV = Math.max(1, ...bars.map((b) => b.v));
+    const peakV = Math.max(0, ...bars.map((b) => b.v));
+
+    document.getElementById("ntKpiPeriod").textContent = toAr(filtered.length);
+    document.getElementById("ntKpiPeriodLbl").textContent = periodLbl;
+    document.getElementById("ntKpiAllTime").textContent = toAr(logs.length);
+    document.getElementById("ntKpiPeak").textContent = toAr(peakV);
+    document.getElementById("ntKpiPeakLbl").textContent = peakLbl;
+    document.getElementById("ntChartSubtitle").textContent = subtitle;
+
+    document.getElementById("ntBarChart").innerHTML = bars.map((b) => {
+      const hPct = b.v === 0 ? 3 : Math.max(8, Math.round((b.v / maxV) * 100));
+      return `
+        <div class="nt-bar-col">
+          <div class="nt-bar-val">${b.v > 0 ? toAr(b.v) : ""}</div>
+          <div class="nt-bar-track"><div class="nt-bar-fill" style="height:${hPct}%;"></div></div>
+          <div class="nt-bar-lbl">${b.lbl}</div>
+        </div>`;
+    }).join("");
+
+    // Per-dhikr breakdown with exact count and percentage
+    const bdEl = document.getElementById("ntBreakdownList");
+    if (!filtered.length) {
+      bdEl.innerHTML = '<div style="text-align:center; font-size:0.75rem; color:#9ec0af; padding:12px 6px;">لا توجد تسبيحات مسجّلة في هذه الفترة بعد — ابدأ التسبيح لتظهر إحصائياتك التفصيلية هنا.</div>';
+      return;
+    }
+    const countsByPhrase = new Map();
+    filtered.forEach((l) => countsByPhrase.set(l.phrase, (countsByPhrase.get(l.phrase) || 0) + 1));
+    const sorted = [...countsByPhrase.entries()].sort((a, b) => b[1] - a[1]);
+    bdEl.innerHTML = sorted.map(([phrase, cnt]) => {
+      const pct = Math.round((cnt / filtered.length) * 100);
+      return `
+        <div class="nt-bd-item">
+          <div class="nt-bd-top">
+            <span>${phrase}</span>
+            <span class="nt-bd-pct">${toAr(cnt)} (${toAr(pct)}٪)</span>
+          </div>
+          <div class="nt-bd-bar"><div class="nt-bd-fill" style="width:${pct}%;"></div></div>
+        </div>`;
+    }).join("");
+  }
+
+  // === TAB SWITCHING & CONTROLS ===
+  function switchTab(tabName) {
+    const isBeads = tabName === "beads";
+    document.getElementById("ntTabBeads").classList.toggle("active", isBeads);
+    document.getElementById("ntTabStats").classList.toggle("active", !isBeads);
+    document.getElementById("ntTabBeads").setAttribute("aria-selected", String(isBeads));
+    document.getElementById("ntTabStats").setAttribute("aria-selected", String(!isBeads));
+    document.getElementById("ntPaneBeads").classList.toggle("active", isBeads);
+    document.getElementById("ntPaneStats").classList.toggle("active", !isBeads);
+    if (isBeads) {
+      setTimeout(resizeCanvas, 20);
+      updateCounterUI();
+    } else {
+      renderDhikrSelectAndList();
+      renderStatsView();
+    }
+  }
+
+  document.getElementById("ntTabBeads").addEventListener("click", () => switchTab("beads"));
+  document.getElementById("ntTabStats").addEventListener("click", () => switchTab("stats"));
+
+  document.getElementById("ntDhikrSelect").addEventListener("change", (e) => {
+    prefs.activeId = e.target.value;
+    saveAll();
+    updateCounterUI();
+    renderDhikrSelectAndList();
+  });
+
+  document.getElementById("ntOrientBtn").addEventListener("click", (e) => {
+    curvedArc = !curvedArc;
+    prefs.curved = curvedArc;
+    saveAll();
+    e.currentTarget.textContent = curvedArc ? "➰ مقوّس" : "━ أفقي";
+  });
+
+  document.getElementById("ntSoundBtn").addEventListener("click", (e) => {
+    soundOn = !soundOn;
+    prefs.sound = soundOn;
+    saveAll();
+    e.currentTarget.classList.toggle("active", soundOn);
+    e.currentTarget.textContent = soundOn ? "🔊" : "🔇";
+    if (soundOn) playBeadClick(0.9);
+  });
+
+  document.getElementById("ntResetBtn").addEventListener("click", () => {
+    const it = getActiveItem();
+    it.count = 0;
+    count = 0;
+    saveAll();
+    updateCounterUI();
+    if (B && B.showToast) B.showToast("تم تصفير الدورة الحالية (سجل الإحصائيات محفوظ)");
+  });
+
+  document.getElementById("ntMatGrid").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-mat]");
+    if (!btn) return;
+    const key = btn.dataset.mat;
+    if (!MATERIALS[key]) return;
+    activeMatKey = key;
+    prefs.mat = key;
+    saveAll();
+    document.querySelectorAll("#ntMatGrid .nt-mat-btn").forEach((b) => b.classList.toggle("active", b.dataset.mat === key));
+    document.getElementById("ntMatNameBadge").textContent = MATERIALS[key].name;
+    document.getElementById("ntMatDesc").textContent = MATERIALS[key].desc;
+    playBeadClick(0.95);
+  });
+
+  // Target presets in Tab 2
+  document.getElementById("ntTargetPresets").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-nt-target]");
+    if (!btn) return;
+    const val = Number(btn.dataset.ntTarget) || 33;
+    document.getElementById("ntCustomTargetInput").value = val;
+    document.querySelectorAll("#ntTargetPresets .nt-preset-btn").forEach((b) => b.classList.toggle("active", Number(b.dataset.ntTarget) === val));
+  });
+
+  document.getElementById("ntSaveStartBtn").addEventListener("click", () => {
+    const phrase = document.getElementById("ntCustomPhraseInput").value.trim();
+    const tgt = Math.max(1, Math.min(100000, Number(document.getElementById("ntCustomTargetInput").value) || 33));
+    if (!phrase) {
+      if (B && B.showToast) B.showToast("اكتب نص التسبيح أولاً");
+      return;
+    }
+    const id = "nt_c_" + Date.now();
+    items.unshift({ id, phrase, target: tgt, count: 0, custom: true });
+    prefs.activeId = id;
+    document.getElementById("ntCustomPhraseInput").value = "";
+    saveAll();
+    renderDhikrSelectAndList();
+    updateCounterUI();
+    switchTab("beads");
+    if (B && B.showToast) B.showToast(`تم حفظ «${phrase}» (${toAr(tgt)}) وبدء التسبيح`);
+  });
+
+  document.getElementById("ntApplyCurrentTargetBtn").addEventListener("click", () => {
+    const tgt = Math.max(1, Math.min(100000, Number(document.getElementById("ntCustomTargetInput").value) || 33));
+    const it = getActiveItem();
+    it.target = tgt;
+    saveAll();
+    renderDhikrSelectAndList();
+    updateCounterUI();
+    if (B && B.showToast) B.showToast(`تم تحديث هدف «${it.phrase}» إلى ${toAr(tgt)}`);
+  });
+
+  document.getElementById("ntSavedList").addEventListener("click", (e) => {
+    const startBtn = e.target.closest("[data-nt-start]");
+    if (startBtn) {
+      prefs.activeId = startBtn.dataset.ntStart;
+      saveAll();
+      renderDhikrSelectAndList();
+      updateCounterUI();
+      switchTab("beads");
+      return;
+    }
+    const delBtn = e.target.closest("[data-nt-del]");
+    if (delBtn) {
+      const id = delBtn.dataset.ntDel;
+      items = items.filter((x) => x.id !== id);
+      if (!items.length) items = DEFAULT_ITEMS.map((x) => ({ ...x }));
+      if (prefs.activeId === id) prefs.activeId = items[0].id;
+      saveAll();
+      renderDhikrSelectAndList();
+      updateCounterUI();
+    }
+  });
+
+  document.getElementById("ntPeriodTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-period]");
+    if (!btn) return;
+    activePeriod = btn.dataset.period;
+    document.querySelectorAll("#ntPeriodTabs .nt-ptab").forEach((b) => b.classList.toggle("active", b.dataset.period === activePeriod));
+    renderStatsView();
+  });
+
+  // Keep canvas crisp whenever #wirdTasbihPane becomes visible
+  if (typeof ResizeObserver === "function") {
+    const ro = new ResizeObserver(() => {
+      if (canvas.offsetWidth > 0) resizeCanvas();
+    });
+    ro.observe(canvas);
+  }
+  window.addEventListener("resize", resizeCanvas);
+
+  // Initial sync
+  document.getElementById("ntOrientBtn").textContent = curvedArc ? "➰ مقوّس" : "━ أفقي";
+  document.getElementById("ntSoundBtn").classList.toggle("active", soundOn);
+  document.getElementById("ntSoundBtn").textContent = soundOn ? "🔊" : "🔇";
+  document.querySelectorAll("#ntMatGrid .nt-mat-btn").forEach((b) => b.classList.toggle("active", b.dataset.mat === activeMatKey));
+  document.getElementById("ntMatNameBadge").textContent = MATERIALS[activeMatKey].name;
+  document.getElementById("ntMatDesc").textContent = MATERIALS[activeMatKey].desc;
+  renderDhikrSelectAndList();
+  updateCounterUI();
+  resizeCanvas();
+  requestAnimationFrame(renderLoop);
+})();
+</script>
+
+<style id="minhajShareCardStyles">
+  .msh-bg {
+    position: fixed; inset: 0; background: rgba(2, 10, 8, 0.78); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; z-index: 9999; padding: 14px;
+  }
+  .msh-bg.open { display: flex; }
+  .msh-modal {
+    width: 100%; max-width: 390px; background: linear-gradient(165deg, #0d2119 0%, #07140f 100%);
+    border: 1.5px solid rgba(230, 198, 103, 0.55); border-radius: 22px; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); color: #f3f6f4;
+  }
+  .msh-head {
+    padding: 12px 15px; border-bottom: 1px solid rgba(230, 198, 103, 0.22);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .msh-head-title { font-size: 0.92rem; font-weight: 800; color: #e6c667; }
+  .msh-close {
+    width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(230, 198, 103, 0.35);
+    background: rgba(255,255,255,0.06); color: #f3f6f4; font-size: 0.9rem; cursor: pointer;
+  }
+  .msh-body { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  /* Visual Social/WhatsApp Preview Card */
+  .msh-preview-card {
+    background: #0a1812; border: 1px solid rgba(230, 198, 103, 0.36); border-radius: 16px;
+    overflow: hidden; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+  .msh-card-banner {
+    background: radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.26), transparent 60%),
+                linear-gradient(135deg, #0c2b20 0%, #071913 100%);
+    padding: 14px; display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid rgba(230, 198, 103, 0.2);
+  }
+  .msh-card-logo {
+    width: 54px; height: 54px; border-radius: 14px; flex-shrink: 0;
+    background: linear-gradient(135deg, #10b981, #047857);
+    border: 1.5px solid #e6c667; display: flex; align-items: center; justify-content: center;
+    font-family: "Amiri", serif; font-size: 1.5rem; font-weight: 700; color: #fef3c7;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.35); overflow: hidden;
+  }
+  .msh-card-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .msh-card-info { min-width: 0; flex: 1; }
+  .msh-card-name { font-size: 0.92rem; font-weight: 800; color: #fef3c7; margin-bottom: 3px; }
+  .msh-card-desc { font-size: 0.72rem; line-height: 1.55; color: #c7dcd1; }
+  .msh-card-url {
+    padding: 8px 12px; background: rgba(0, 0, 0, 0.28); display: flex; align-items: center;
+    justify-content: space-between; gap: 8px; font-size: 0.72rem;
+  }
+  .msh-url-text {
+    direction: ltr; unicode-bidi: embed; color: #7dd3fc; font-weight: 700;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none;
+  }
+  .msh-valid-badge {
+    font-size: 0.65rem; font-weight: 800; color: #a7f3d0; background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 999px; padding: 2px 7px; white-space: nowrap;
+  }
+  .msh-actions { display: flex; flex-direction: column; gap: 8px; }
+  .msh-btn {
+    width: 100%; border-radius: 12px; padding: 10px 12px; font-family: inherit;
+    font-size: 0.82rem; font-weight: 800; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent;
+    text-decoration: none;
+  }
+  .msh-btn-wa { background: #10b981; color: #042317; }
+  .msh-btn-copy { background: rgba(230, 198, 103, 0.16); border-color: rgba(230, 198, 103, 0.55); color: #f6df96; }
+  .msh-btn-sys { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.18); color: #e2e8f0; }
+  .msh-note { font-size: 0.68rem; text-align: center; color: #9ec0af; line-height: 1.5; }
+</style>
+
+<div id="minhajShareCardBg" class="msh-bg" role="dialog" aria-modal="true" aria-label="مشاركة تطبيق مِنْهاج">
+  <div class="msh-modal">
+    <div class="msh-head">
+      <div class="msh-head-title">💚 مشاركة تطبيق مِنْهاج كصدقة جارية</div>
+      <button id="mshCloseBtn" class="msh-close" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="msh-body">
+      <div class="msh-preview-card">
+        <div class="msh-card-banner">
+          <div class="msh-card-logo" id="mshCardLogo">
+            <img src="https://eslamegouda-pixel.github.io/minhaj/icon-512.png" alt="مِنْهاج" onerror="this.remove(); this.parentNode.textContent='م';" />
+          </div>
+          <div class="msh-card-info">
+            <div class="msh-card-name">مِنْهاج — المرجع الإسلامي الشامل</div>
+            <div class="msh-card-desc">مصحف المدينة النبوية الكامل، التفسير الميسّر، الرقية، الأذكار، المسبحة، مواقيت الصلاة والقبلة — يعمل بدون إنترنت • إهداء وصدقة جارية: إسلام جودة.</div>
+          </div>
+        </div>
+        <div class="msh-card-url">
+          <a id="mshUrlLink" class="msh-url-text" href="https://eslamegouda-pixel.github.io/minhaj/" target="_blank" rel="noopener">https://eslamegouda-pixel.github.io/minhaj/</a>
+          <span class="msh-valid-badge">✓ رابط سليم</span>
+        </div>
+      </div>
+
+      <div class="msh-actions">
+        <a id="mshWaBtn" class="msh-btn msh-btn-wa" href="#" target="_blank" rel="noopener">📲 مشاركة مباشرة عبر واتساب</a>
+        <button id="mshCopyBtn" class="msh-btn msh-btn-copy" type="button">📋 نسخ الرسالة والرابط</button>
+        <button id="mshNativeBtn" class="msh-btn msh-btn-sys" type="button">📤 مشاركة عبر تطبيقات الجهاز</button>
+      </div>
+      <div class="msh-note">عند إرسال الرابط على واتساب أو تيليجرام سيظهر الكارت تلقائيًا بصورة التطبيق والوصف الكامل.</div>
+    </div>
+  </div>
+</div>
+
+<script id="minhajShareCardScript">
+(function () {
+  const SHARE_URL = "https://eslamegouda-pixel.github.io/minhaj/";
+  const SHARE_TITLE = "تطبيق مِنْهاج — المرجع الإسلامي الشامل";
+  const SHARE_TEXT = "تطبيق مِنْهاج الإسلامي (المصحف الكامل، التفسير الميسّر، الأذكار، الرقية، المسبحة، مواقيت الصلاة والقبلة — يعمل بدون إنترنت) • إهداء وصدقة جارية: إسلام جودة";
+  const FULL_MSG = SHARE_TEXT + "\n" + SHARE_URL;
+
+  const bg = document.getElementById("minhajShareCardBg");
+  const closeBtn = document.getElementById("mshCloseBtn");
+  const waBtn = document.getElementById("mshWaBtn");
+  const copyBtn = document.getElementById("mshCopyBtn");
+  const nativeBtn = document.getElementById("mshNativeBtn");
+
+  if (!bg) return;
+
+  if (waBtn) {
+    waBtn.href = "https://wa.me/?text=" + encodeURIComponent(FULL_MSG);
+  }
+
+  function toast(msg) {
+    if (window.__minhajBridge && typeof window.__minhajBridge.showToast === "function") {
+      window.__minhajBridge.showToast(msg);
+    }
+  }
+
+  async function copyMessage() {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(FULL_MSG);
+        toast("✓ تم نسخ رسالة ورابط تطبيق مِنْهاج");
+        return true;
+      }
+    } catch (e) {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = FULL_MSG;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      if (ok) {
+        toast("✓ تم نسخ رسالة ورابط تطبيق مِنْهاج");
+        return true;
+      }
+    } catch (e) {}
+    toast("تعذّر النسخ التلقائي — يمكنك نسخ الرابط من الكارت أعلاه");
+    return false;
+  }
+
+  window.__minhajOpenShareCard = function () {
+    bg.classList.add("open");
+  };
+
+  function closeShareCard() {
+    bg.classList.remove("open");
+  }
+
+  if (closeBtn) closeBtn.addEventListener("click", closeShareCard);
+  bg.addEventListener("click", (e) => { if (e.target === bg) closeShareCard(); });
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const ok = await copyMessage();
+      if (ok) {
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = "✓ تم النسخ بنجاح!";
+        setTimeout(() => { copyBtn.textContent = orig; }, 1600);
+      }
+    });
+  }
+
+  if (nativeBtn) {
+    nativeBtn.addEventListener("click", async () => {
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL });
+          closeShareCard();
+          return;
+        }
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+      await copyMessage();
+    });
+  }
+})();
+</script>
+
+
+
+<script id="minhajV54_1_1FollowerFixes">
+(function () {
+  const B = window.__minhajBridge;
+  const toAr = (n) => (B && B.toArabicDigits) ? B.toArabicDigits(n) : String(n).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+
+  // 1. Wire Prayer Hub Qada & Wudu quick cards
+  const qadaCard = document.getElementById("prayerHubQadaCard");
+  if (qadaCard) {
+    qadaCard.addEventListener("click", () => {
+      const btn = document.getElementById("openQadaMenuBtn");
+      if (btn) btn.click();
+    });
+  }
+  const wuduCard = document.getElementById("prayerHubWuduCard");
+  if (wuduCard) {
+    wuduCard.addEventListener("click", () => {
+      const btn = document.getElementById("openWuduMenuBtn");
+      if (btn) btn.click();
+    });
+  }
+
+  // 2. Wire Quran Top Resume Card (scroll top + continue last page/juz)
+  window.__minhajSyncQuranResumeCard = function () {
+    const st = B && B.getState ? B.getState() : {};
+    const pg = Math.max(1, Math.min(604, Number(st.lastMushafPage) || 1));
+    const juz = Math.max(1, Math.min(30, Math.ceil(pg / 20.13)));
+    const sub = document.getElementById("quranResumeSub");
+    if (sub) sub.textContent = `آخر موضع: صفحة ${toAr(pg)} • الجزء ${toAr(juz)}`;
+  };
+  const contBtn = document.getElementById("quranResumeContinueBtn");
+  if (contBtn) {
+    contBtn.addEventListener("click", () => {
+      const st = B && B.getState ? B.getState() : {};
+      const pg = Math.max(1, Math.min(604, Number(st.lastMushafPage) || 1));
+      if (B && B.openMushafPage) B.openMushafPage(pg, "none");
+    });
+  }
+  const startBtn = document.getElementById("quranResumeStartBtn");
+  if (startBtn) {
+    startBtn.addEventListener("click", () => {
+      if (B && B.openMushafPage) B.openMushafPage(1, "none");
+    });
+  }
+  window.__minhajSyncQuranResumeCard();
+})();
+</script>
+
 </body>
 </html>
