@@ -1,17 +1,7 @@
 const CACHE_NAME = "minhaj-v2-cache-2.0.0-beta";
 const MUSHAF_QCF4_V2_CACHE = "minhaj-v2-qcf4-cache";
-const MUSHAF_IMG_CACHE = "minhaj-v2-mushaf-pages-cache";
 const TAFSIR_CACHE = "minhaj-v2-tafsir-cache";
 const AUDIO_CACHE = "minhaj-v2-audio-cache";
-
-function isLocalMushafPage(urlStr) {
-  try {
-    const u = new URL(urlStr);
-    return u.origin === self.location.origin && /\/pages\/\d{3}\.webp$/i.test(u.pathname);
-  } catch (_) {
-    return /\/pages\/\d{3}\.webp$/i.test(urlStr);
-  }
-}
 
 const CORE_SHELL = [
   "./",
@@ -74,7 +64,7 @@ self.addEventListener("message", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  const keep = new Set([CACHE_NAME, MUSHAF_IMG_CACHE, TAFSIR_CACHE, AUDIO_CACHE, "minhaj-v2-adhkar-audio-v1", "minhaj-v2-ruqyah-audio-v1", MUSHAF_QCF4_V2_CACHE]);
+  const keep = new Set([CACHE_NAME, TAFSIR_CACHE, AUDIO_CACHE, "minhaj-v2-adhkar-audio-v1", "minhaj-v2-ruqyah-audio-v1", MUSHAF_QCF4_V2_CACHE]);
   event.waitUntil(
     Promise.all([
       caches.keys().then((keys) =>
@@ -125,32 +115,6 @@ self.addEventListener("fetch", (event) => {
               ).catch(() => {});
             }
             return r;
-          })
-        )
-      )
-    );
-    return;
-  }
-
-  if (isLocalMushafPage(url)) {
-    if (req.cache === "reload") {
-      event.respondWith(
-        fetch(new Request(req, { cache: "reload" })).then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(MUSHAF_IMG_CACHE).then((c) => c.put(req, copy)).catch(() => {});
-          }
-          return res;
-        }).catch(() => caches.open(MUSHAF_IMG_CACHE).then((c) => c.match(req)))
-      );
-      return;
-    }
-    event.respondWith(
-      caches.open(MUSHAF_IMG_CACHE).then((cache) =>
-        cache.match(req).then((cached) =>
-          cached || fetch(req).then((res) => {
-            if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
-            return res;
           })
         )
       )

@@ -3933,6 +3933,98 @@
     [data-theme="parchment"] .home-tool-pill span {
       color: #4a3512 !important;
     }
+
+    /* === v26: LIGHT THEME (PARCHMENT) CONTRAST FIXES — INSTALL BANNER + OFFLINE PANELS === */
+    [data-theme="parchment"] .smart-install-banner {
+      background-color: #fbf4e4 !important;
+      background-image: linear-gradient(155deg, #fffdf8, #f3e7cd) !important;
+      border-color: rgba(140, 96, 18, 0.45) !important;
+      box-shadow: 0 8px 20px rgba(96, 66, 14, 0.16) !important;
+    }
+    [data-theme="parchment"] .smart-install-title { color: #5f3f06 !important; }
+    [data-theme="parchment"] .smart-install-sub { color: #453518 !important; }
+    [data-theme="parchment"] .smart-install-btn { color: #2b1c02 !important; }
+    [data-theme="parchment"] .smart-install-close {
+      background: rgba(140, 96, 18, 0.14) !important;
+      color: #3a2c12 !important;
+      border-color: rgba(140, 96, 18, 0.38) !important;
+    }
+    [data-theme="parchment"] .home-offline-bar {
+      background-color: #fbf4e4 !important;
+      background-image: linear-gradient(155deg, #fffdf8, #f6eed9) !important;
+      border-color: rgba(140, 96, 18, 0.4) !important;
+    }
+    [data-theme="parchment"] .home-offline-bar #homeOfflineTitle { color: #5f3f06 !important; }
+    [data-theme="parchment"] .home-offline-bar #homeOfflineSub { color: #453518 !important; }
+    [data-theme="parchment"] .home-offline-bar #homeOfflineBtn { color: #5f3f06 !important; }
+    [data-theme="parchment"] .offline-panel {
+      background-color: #fbf4e4 !important;
+      background-image: linear-gradient(150deg, #fffdf8, #f5ead4) !important;
+      border-color: rgba(140, 96, 18, 0.4) !important;
+    }
+    [data-theme="parchment"] .offline-panel > .offline-panel-head > div { color: #1b160e !important; }
+    [data-theme="parchment"] .offline-meta-note { color: #453518 !important; }
+    [data-theme="parchment"] #mushafStorageEstimateLine { color: #5f3f06 !important; }
+    [data-theme="parchment"] .offline-status-pill {
+      background: rgba(140, 96, 18, 0.13) !important;
+      color: #5f3f06 !important;
+      border-color: rgba(140, 96, 18, 0.42) !important;
+    }
+    [data-theme="parchment"] .offline-status-pill.complete {
+      background: rgba(15, 92, 62, 0.12) !important;
+      color: #0b4d32 !important;
+      border-color: rgba(15, 92, 62, 0.4) !important;
+    }
+    [data-theme="parchment"] .offline-actions .pill-btn { color: #453518 !important; }
+    [data-theme="parchment"] .offline-actions .pill-btn.active { color: #5f3f06 !important; }
+    [data-theme="parchment"] #clearMushafCacheBtn,
+    [data-theme="parchment"] #clearAudioCacheBtn {
+      color: #9a1616 !important;
+      border-color: rgba(154, 22, 22, 0.45) !important;
+      background: rgba(154, 22, 22, 0.06) !important;
+    }
+    [data-theme="parchment"] .juz-offline-card {
+      background-color: #fbf4e4 !important;
+      background-image: none !important;
+      border-color: rgba(140, 96, 18, 0.32) !important;
+    }
+    [data-theme="parchment"] .juz-offline-card .pill-btn { color: #453518 !important; border-color: rgba(140, 96, 18, 0.4) !important; }
+    [data-theme="parchment"] .juz-offline-card span { color: #55432a !important; }
+    [data-theme="parchment"] .juz-dl-btn {
+      color: #5f3f06 !important;
+      background: rgba(140, 96, 18, 0.12) !important;
+      border-color: rgba(140, 96, 18, 0.45) !important;
+    }
+    [data-theme="parchment"] .juz-dl-btn.cached {
+      color: #0b4d32 !important;
+      background: rgba(15, 92, 62, 0.12) !important;
+      border-color: rgba(15, 92, 62, 0.4) !important;
+    }
+    [data-theme="parchment"] .offline-progress-track { background: rgba(120, 88, 26, 0.18) !important; }
+    [data-theme="parchment"] .offline-progress-fill { background: linear-gradient(90deg, #8a5f10, #c99a25) !important; }
+
+    /* === v26: OFFLINE / ONLINE NETWORK STATUS BAR === */
+    .net-status-bar {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+      padding: 7px 12px;
+      background: #8a1c1c;
+      color: #fff6ec;
+      font-size: 0.73rem;
+      font-weight: 800;
+      line-height: 1.4;
+      text-align: center;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+      position: relative;
+      z-index: 40;
+      animation: netBarIn 0.22s ease;
+    }
+    .net-status-bar.show { display: flex; }
+    @keyframes netBarIn { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    [data-theme="parchment"] .net-status-bar { background: #7c1616; color: #fff8ef; }
     [data-theme="parchment"] .home-tool-pill svg path,
     [data-theme="parchment"] .home-tool-pill svg rect,
     [data-theme="parchment"] .home-tool-pill svg circle {
@@ -4855,6 +4947,7 @@
 </head>
 <body>
   <div class="app-frame" id="appFrame">
+    <div class="net-status-bar" id="netStatusBar" role="status" aria-live="polite">أنت غير متصل — بعض المزايا مش متاحة</div>
     <canvas id="ambientMotesCanvas" aria-hidden="true"></canvas>
 
     <!-- Stage 2: 3D Islamic Gate Opening Splash Screen -->
@@ -5140,19 +5233,19 @@
         <div class="deck-list" id="surahListContainer"></div>
         <div class="offline-panel" id="mushafOfflinePanel">
           <div class="offline-panel-head">
-            <div style="font-size:0.8rem; font-weight:800; color:var(--text-primary);">تنزيل المصحف للعمل بدون إنترنت</div>
+            <div style="font-size:0.8rem; font-weight:800; color:var(--text-primary);">تحميل المصحف للعمل بدون إنترنت</div>
             <span class="offline-status-pill" id="mushafOfflineStatusPill">جاري فحص المحفوظ...</span>
           </div>
-          <div class="offline-meta-note" id="mushafOfflineStorageHint">الحجم التقديري للمصحف كاملاً: نحو <bdi>٩١</bdi> ميجابايت (<bdi>٦٠٤</bdi> صفحة مضغوطة بصيغة WebP). يُحفظ في Cache Storage مع طلب التخزين الدائم، ويستكمل من حيث توقف تلقائياً.</div>
+          <div class="offline-meta-note" id="mushafOfflineStorageHint">يُحمّل مرة واحدة كل ملفات المصحف التي يحتاجها القارئ فعلياً (صفحة المصحف + خطوط QCF4 + فهرس القرآن + فواصل الصفحات) بحجم حقيقي نحو <bdi id="mushafOfflineSizeHint">٣٩</bdi> ميجابايت. تُحفظ في Cache Storage مع طلب التخزين الدائم، ويُستكمل من حيث توقف تلقائياً.</div>
           <div class="offline-meta-note" id="mushafStorageEstimateLine" style="color:var(--gold-light); font-weight:700;">المساحة المستخدمة: جاري الفحص...</div>
           <div class="offline-progress-wrap" id="mushafOfflineProgressWrap">
             <div class="offline-progress-track"><div class="offline-progress-fill" id="mushafOfflineProgressFill"></div></div>
-            <div class="offline-meta-note" id="mushafOfflineProgressText"><bdi>٠ / ٦٠٤</bdi> صفحة</div>
+            <div class="offline-meta-note" id="mushafOfflineProgressText"><bdi>٠ / ٠</bdi> ملف</div>
           </div>
           <div class="offline-actions">
-            <button type="button" class="pill-btn active" id="downloadFullMushafBtn">تنزيل المصحف كاملاً (~٩١ ميجا)</button>
-            <button type="button" class="pill-btn" id="updateCachedPagesBtn">تحديث الصفحات المحفوظة</button>
-            <button type="button" class="pill-btn" id="clearMushafCacheBtn" style="border-color:rgba(248,113,113,0.45); color:#fca5a5;">مسح صفحات المصحف المحفوظة</button>
+            <button type="button" class="pill-btn active" id="downloadFullMushafBtn">تحميل المصحف للعمل بدون نت (~٣٩ ميجا)</button>
+            <button type="button" class="pill-btn" id="updateCachedPagesBtn">تحديث الملفات المحفوظة</button>
+            <button type="button" class="pill-btn" id="clearMushafCacheBtn" style="border-color:rgba(248,113,113,0.45); color:#fca5a5;">مسح ملفات المصحف المحفوظة</button>
             <button type="button" class="pill-btn" id="clearAudioCacheBtn" style="border-color:rgba(248,113,113,0.45); color:#fca5a5;">مسح كاش الصوتيات</button>
           </div>
         </div>
@@ -6457,6 +6550,13 @@
             <button type="button" class="pill-btn active" id="reqNotifPermBtn" style="white-space:nowrap;">تفعيل الإشعارات</button>
           </div>
           <div class="notif-clarification-note" style="font-size:0.72rem; color:var(--text-secondary); line-height:1.55;">التنبيهات تعمل والتطبيق مفتوح؛ الإشعارات في الخلفية تحتاج إذن دائم</div>
+          <div id="notifBlockedHint" style="display:none; font-size:0.73rem; line-height:1.7; color:#fcd34d; background:rgba(248,113,113,0.10); border:1px solid rgba(248,113,113,0.4); border-radius:10px; padding:9px 11px;">
+            <strong style="display:block; margin-bottom:4px;">إشعارات النظام مقفولة لهذا الموقع</strong>
+            المتصفح مش هيسمح بإشعارات النظام غير لو فتحتها بنفسك من إعداداته:<br/>
+            • من علامة القفل 🔒 (أو أيقونة الإعدادات) جنب عنوان الموقع ← «الإشعارات» ← «السماح»<br/>
+            • على أندرويد: إعدادات Chrome ← إعدادات المواقع ← الإشعارات ← اسم الموقع ← «السماح»<br/>
+            وبعدها ارجع هنا واضغط «تجربة إشعار» تاني. التنبيهات داخل التطبيق شغالة عادي.
+          </div>
           <div style="font-size:0.73rem; color:var(--text-secondary); line-height:1.65; background:rgba(212,175,55,0.07); border:1px solid rgba(212,175,55,0.2); border-radius:10px; padding:8px 10px;">
             تعمل الإشعارات وصوت الأذان تلقائياً أثناء فتح التطبيق أو بقائه في تبويب نشط.
           </div>
@@ -6491,6 +6591,13 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="pill-btn active" id="testAdhanBtn" style="flex:1; justify-content:center;">🔊 تجربة الأذان الآن</button>
             <button type="button" class="pill-btn" id="stopAdhanBtn" style="display:none;">⏹ إيقاف</button>
+          </div>
+          <div style="border-top:1px solid rgba(201,162,39,0.22); padding-top:9px; margin-top:2px; display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span id="adhanNotifStatusLine" style="font-size:0.75rem; font-weight:800; color:var(--text-primary); line-height:1.5;">إشعارات الأذان: جاري الفحص...</span>
+              <button type="button" class="pill-btn" id="adhanNotifStatusBtn" style="white-space:nowrap; padding:5px 10px; font-size:0.72rem;">السماح</button>
+            </div>
+            <div style="font-size:0.68rem; color:var(--text-secondary); line-height:1.6;">الإشعارات الكاملة (أذان والتطبيق مقفول أو الشاشة مطفية) بتشتغل في نسخة الـAPK. في المتصفح تفضل التنبيهات داخل التطبيق مضمونة، وإشعارات النظام بتظهر طول ما المتصفح شغّال.</div>
           </div>
         </div>
 
@@ -8987,33 +9094,102 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       if (!Array.isArray(state.downloadedJuzs)) state.downloadedJuzs = [];
       if (!Array.isArray(state.bookmarks)) state.bookmarks = [];
 
-      const verifiedCachedPages = new Set();
+      // ===== v26: MUSHAF OFFLINE ENGINE (REAL QCF4 ASSETS) =====
+      // المصحف يُعرض عبر mushaf.html المبني على خطوط QCF4، وليس على صور صفحات.
+      // لذلك التحميل للعمل بدون نت يخزّن الأصول الحقيقية التي يطلبها mushaf.html فعلياً،
+      // مع عدّاد ملفات/ميجابايت صادق مبني على أحجام الملفات الحقيقية على السيرفر.
+      const MUSHAF_OFFLINE_CACHE = "minhaj-v2-qcf4-cache";
+      const verifiedCachedAssets = new Set();
       let offlineJob = { active: false, abort: false, mode: "" };
-      const AVG_PAGE_BYTES = 155 * 1024;
+      let offlineProgressState = { doneFiles: 0, totalFiles: 0, doneBytes: 0, totalBytes: 0 };
 
-      function extractPageNumFromUrl(url) {
-        if (!url || !url.startsWith(MUSHAF_IMG_BASE)) return 0;
-        const m = url.match(/\/(\d{1,3})\.jpg(?:\?.*)?$/);
-        if (!m) return 0;
-        const n = parseInt(m[1], 10);
-        return (n >= 1 && n <= 604) ? n : 0;
-      }
+      const MUSHAF_QCF4_CORE = [
+        { u: "./mushaf.html", b: 107676 },
+        { u: "./mushaf-qcf4/pages604.json.gz", b: 450199 },
+        { u: "./mushaf-qcf4/frame_hi.webp", b: 410408 },
+        { u: "./mushaf-qcf4/frame.svg", b: 11182 },
+        { u: "./mushaf-qcf4/quran-index.json.gz", b: 302834 },
+        { u: "./mushaf-qcf4/wm.bundle", b: 2574876 },
+        { u: "./mushaf-qcf4/fonts/QCF4_QBSML.woff2", b: 616164 }
+      ];
+      // خريطة: خط كل صفحة (من mushaf-qcf4/pages604.json) + حجم الخط الحقيقي بالبايت
+      const MUSHAF_FONT_PAGES = [
+        { f: "QCF4_Hafs_01_W.woff2", b: 946364, pages: [[1,15]] },
+        { f: "QCF4_Hafs_02_W.woff2", b: 870632, pages: [[16,28]] },
+        { f: "QCF4_Hafs_03_W.woff2", b: 911296, pages: [[29,41]] },
+        { f: "QCF4_Hafs_04_W.woff2", b: 826668, pages: [[42,54]] },
+        { f: "QCF4_Hafs_05_W.woff2", b: 793164, pages: [[55,67]] },
+        { f: "QCF4_Hafs_06_W.woff2", b: 804068, pages: [[68,81]] },
+        { f: "QCF4_Hafs_07_W.woff2", b: 798192, pages: [[82,94]] },
+        { f: "QCF4_Hafs_08_W.woff2", b: 787316, pages: [[95,107]] },
+        { f: "QCF4_Hafs_09_W.woff2", b: 795196, pages: [[108,120]] },
+        { f: "QCF4_Hafs_10_W.woff2", b: 816868, pages: [[121,133]] },
+        { f: "QCF4_Hafs_11_W.woff2", b: 827896, pages: [[134,146]] },
+        { f: "QCF4_Hafs_12_W.woff2", b: 922028, pages: [[147,159]] },
+        { f: "QCF4_Hafs_13_W.woff2", b: 881732, pages: [[160,173]] },
+        { f: "QCF4_Hafs_14_W.woff2", b: 803736, pages: [[174,186]] },
+        { f: "QCF4_Hafs_15_W.woff2", b: 864008, pages: [[187,201]] },
+        { f: "QCF4_Hafs_16_W.woff2", b: 779132, pages: [[202,214]] },
+        { f: "QCF4_Hafs_17_W.woff2", b: 818116, pages: [[215,227]] },
+        { f: "QCF4_Hafs_18_W.woff2", b: 785844, pages: [[228,240]] },
+        { f: "QCF4_Hafs_19_W.woff2", b: 796344, pages: [[241,252]] },
+        { f: "QCF4_Hafs_20_W.woff2", b: 823244, pages: [[253,265]] },
+        { f: "QCF4_Hafs_21_W.woff2", b: 762832, pages: [[266,278]] },
+        { f: "QCF4_Hafs_22_W.woff2", b: 785196, pages: [[279,291]] },
+        { f: "QCF4_Hafs_23_W.woff2", b: 748988, pages: [[292,303]] },
+        { f: "QCF4_Hafs_24_W.woff2", b: 726080, pages: [[304,315]] },
+        { f: "QCF4_Hafs_25_W.woff2", b: 777040, pages: [[316,328]] },
+        { f: "QCF4_Hafs_26_W.woff2", b: 771956, pages: [[329,342]] },
+        { f: "QCF4_Hafs_27_W.woff2", b: 751056, pages: [[343,354]] },
+        { f: "QCF4_Hafs_28_W.woff2", b: 763772, pages: [[355,367]] },
+        { f: "QCF4_Hafs_29_W.woff2", b: 765632, pages: [[368,379]] },
+        { f: "QCF4_Hafs_30_W.woff2", b: 771956, pages: [[380,392]] },
+        { f: "QCF4_Hafs_31_W.woff2", b: 807568, pages: [[393,406]] },
+        { f: "QCF4_Hafs_32_W.woff2", b: 750052, pages: [[407,419]] },
+        { f: "QCF4_Hafs_33_W.woff2", b: 791648, pages: [[420,432]] },
+        { f: "QCF4_Hafs_34_W.woff2", b: 800712, pages: [[433,445]] },
+        { f: "QCF4_Hafs_35_W.woff2", b: 757092, pages: [[446,457]] },
+        { f: "QCF4_Hafs_36_W.woff2", b: 762188, pages: [[458,470]] },
+        { f: "QCF4_Hafs_37_W.woff2", b: 762560, pages: [[471,483]] },
+        { f: "QCF4_Hafs_38_W.woff2", b: 783152, pages: [[484,496]] },
+        { f: "QCF4_Hafs_39_W.woff2", b: 767184, pages: [[497,508]] },
+        { f: "QCF4_Hafs_40_W.woff2", b: 768404, pages: [[509,521]] },
+        { f: "QCF4_Hafs_41_W.woff2", b: 773840, pages: [[522,534]] },
+        { f: "QCF4_Hafs_42_W.woff2", b: 808164, pages: [[535,547]] },
+        { f: "QCF4_Hafs_43_W.woff2", b: 765260, pages: [[548,560]] },
+        { f: "QCF4_Hafs_44_W.woff2", b: 727128, pages: [[561,572]] },
+        { f: "QCF4_Hafs_45_W.woff2", b: 708856, pages: [[573,584]] },
+        { f: "QCF4_Hafs_46_W.woff2", b: 368848, pages: [[585,590]] },
+        { f: "QCF4_Hafs_47_W.woff2", b: 588316, pages: [[591,604]] }
+      ];
+      const MUSHAF_QCF4_FONTS = MUSHAF_FONT_PAGES.map((x) => ({ u: "./mushaf-qcf4/fonts/" + x.f, b: x.b }));
 
-      function isJuzFullyVerified(juzNum) {
-        const { start, end } = getJuzPageRange(juzNum);
-        for (let p = start; p <= end; p++) {
-          if (!verifiedCachedPages.has(p)) return false;
-        }
-        return true;
+      function fmtMb(bytes) { return toArabicDigits((Math.max(0, Number(bytes) || 0) / (1024 * 1024)).toFixed(1)); }
+      function fmtMbRound(bytes) { return toArabicDigits(Math.round((Math.max(0, Number(bytes) || 0)) / (1024 * 1024))); }
+      function offlineAssetKey(u) { try { return new URL(u, location.href).href; } catch (_) { return u; } }
+      function allOfflineAssets() { return MUSHAF_QCF4_CORE.concat(MUSHAF_QCF4_FONTS); }
+      function offlineTotalBytes() { return allOfflineAssets().reduce((s, a) => s + a.b, 0); }
+      function offlineAssetsCount() { return MUSHAF_QCF4_CORE.length + MUSHAF_QCF4_FONTS.length; }
+      function fontAssetsForPages(start, end) {
+        const out = [];
+        MUSHAF_FONT_PAGES.forEach((fp) => {
+          const hit = fp.pages.some((r) => r[1] >= start && r[0] <= end);
+          if (hit) out.push({ u: "./mushaf-qcf4/fonts/" + fp.f, b: fp.b });
+        });
+        return out;
       }
-
-      function countVerifiedInRange(start, end) {
-        let c = 0;
-        for (let p = start; p <= end; p++) {
-          if (verifiedCachedPages.has(p)) c++;
-        }
-        return c;
+      function juzAssetList(juzNum) {
+        const range = getJuzPageRange(juzNum);
+        return MUSHAF_QCF4_CORE.concat(fontAssetsForPages(range.start, range.end));
       }
+      function assetsMissing(list) { return list.filter((a) => !verifiedCachedAssets.has(offlineAssetKey(a.u))); }
+      function isJuzFullyVerified(juzNum) { return assetsMissing(juzAssetList(juzNum)).length === 0; }
+      function juzProgress(juzNum) {
+        const list = juzAssetList(juzNum);
+        const have = list.length - assetsMissing(list).length;
+        return { have, total: list.length, bytes: list.reduce((s, a) => s + a.b, 0) };
+      }
+      function isMushafFullyCached() { return assetsMissing(allOfflineAssets()).length === 0; }
 
       function isQuotaError(err) {
         if (!err) return false;
@@ -9029,28 +9205,32 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         return false;
       }
 
-      async function checkStorageSpaceForPages(pagesCount) {
+      async function checkStorageSpaceForBytes(neededBytes) {
         if (!navigator.storage || typeof navigator.storage.estimate !== "function") return { ok: true, freeMB: null };
         try {
           const est = await navigator.storage.estimate();
           if (typeof est.quota === "number" && typeof est.usage === "number") {
             const freeBytes = Math.max(0, est.quota - est.usage);
-            const neededBytes = pagesCount * AVG_PAGE_BYTES;
-            return { ok: freeBytes >= neededBytes, freeMB: Math.round(freeBytes / (1024 * 1024)), neededMB: Math.ceil(neededBytes / (1024 * 1024)) };
+            return {
+              ok: freeBytes >= neededBytes,
+              freeMB: Math.round(freeBytes / (1024 * 1024)),
+              neededMB: Math.ceil(neededBytes / (1024 * 1024))
+            };
           }
         } catch (_) {}
         return { ok: true, freeMB: null };
       }
 
       async function syncVerifiedCacheState() {
-        verifiedCachedPages.clear();
+        verifiedCachedAssets.clear();
         if ("caches" in window) {
           try {
-            const cache = await caches.open(MUSHAF_IMG_CACHE);
+            const cache = await caches.open(MUSHAF_OFFLINE_CACHE);
             const keys = await cache.keys();
-            for (const req of keys) {
-              const p = extractPageNumFromUrl(req.url);
-              if (p) verifiedCachedPages.add(p);
+            const have = new Set(keys.map((r) => String(r.url || "").split("#")[0]));
+            for (const a of allOfflineAssets()) {
+              const key = offlineAssetKey(a.u);
+              if (have.has(key)) verifiedCachedAssets.add(key);
             }
           } catch (_) {}
         }
@@ -9072,23 +9252,32 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         wrap.classList.toggle("active", !!visible);
         const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
         fill.style.width = pct + "%";
-        txt.textContent = labelText || (toArabicDigits(done) + " / " + toArabicDigits(total) + " صفحة (" + toArabicDigits(pct) + "٪)");
+        txt.textContent = labelText || (toArabicDigits(done) + " / " + toArabicDigits(total) + " ملف (" + toArabicDigits(pct) + "٪)");
         if (typeof updateHomeOfflineBar === "function") updateHomeOfflineBar();
       }
 
+      function offlineStatusText() {
+        const count = verifiedCachedAssets.size;
+        const total = offlineAssetsCount();
+        const totalBytes = offlineTotalBytes();
+        const cachedBytes = allOfflineAssets().reduce((s, a) => s + (verifiedCachedAssets.has(offlineAssetKey(a.u)) ? a.b : 0), 0);
+        return { count, total, totalBytes, cachedBytes, allDone: count >= total, pct: total ? Math.round((count / total) * 100) : 0 };
+      }
+
       function updateOfflineSummaryUI() {
-        if (typeof updateHomeOfflineBar === 'function') updateHomeOfflineBar();
+        if (typeof updateHomeOfflineBar === "function") updateHomeOfflineBar();
         const pill = document.getElementById("mushafOfflineStatusPill");
         const fullBtn = document.getElementById("downloadFullMushafBtn");
         const updBtn = document.getElementById("updateCachedPagesBtn");
-        const count = verifiedCachedPages.size;
-        const allDone = count === 604;
+        const st = offlineStatusText();
+        const count = st.count;
+        const allDone = st.allDone;
 
         if (pill) {
           pill.classList.toggle("complete", allDone);
-          if (allDone) pill.textContent = "المصحف كاملاً محفوظ بدون نت ✓";
-          else if (count > 0) pill.textContent = "محفوظ " + toArabicDigits(count) + " / ٦٠٤ صفحة";
-          else pill.textContent = "غير محفوظ بعد (٠ / ٦٠٤)";
+          if (allDone) pill.textContent = "المصحف جاهز للعمل بدون نت ✓";
+          else if (count > 0) pill.textContent = "محفوظ " + toArabicDigits(count) + " / " + toArabicDigits(st.total) + " ملف (" + toArabicDigits(st.pct) + "٪)";
+          else pill.textContent = "غير محفوظ بعد (٠ / " + toArabicDigits(st.total) + " ملف)";
         }
         if (fullBtn) {
           if (offlineJob.active && offlineJob.mode === "full") {
@@ -9097,13 +9286,13 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           } else if (offlineJob.active) {
             fullBtn.disabled = true;
           } else if (allDone) {
-            fullBtn.textContent = "المصحف كاملاً محفوظ بدون نت ✓";
+            fullBtn.textContent = "المصحف جاهز للعمل بدون نت ✓";
             fullBtn.disabled = true;
           } else if (count > 0) {
-            fullBtn.textContent = "استكمال تنزيل المصحف (" + toArabicDigits(604 - count) + " متبقية)";
+            fullBtn.textContent = "استكمال تحميل المصحف (" + toArabicDigits(st.total - count) + " ملف متبقٍ)";
             fullBtn.disabled = false;
           } else {
-            fullBtn.textContent = "تنزيل المصحف كاملاً (~٩١ ميجا)";
+            fullBtn.textContent = "تحميل المصحف للعمل بدون نت (~" + fmtMbRound(st.totalBytes) + " ميجا)";
             fullBtn.disabled = false;
           }
         }
@@ -9112,7 +9301,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
             updBtn.textContent = "إيقاف التحديث";
             updBtn.disabled = false;
           } else {
-            updBtn.textContent = count > 0 ? ("تحديث الصفحات المحفوظة (" + toArabicDigits(count) + ")") : "تحديث الصفحات المحفوظة";
+            updBtn.textContent = count > 0 ? ("تحديث الملفات المحفوظة (" + toArabicDigits(count) + ")") : "تحديث الملفات المحفوظة";
             updBtn.disabled = offlineJob.active || count === 0;
           }
         }
@@ -9126,7 +9315,8 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       async function refreshStorageEstimateUI(cachedCount) {
         const el = document.getElementById("mushafStorageEstimateLine");
         if (!el) return;
-        const cnt = typeof cachedCount === "number" ? cachedCount : verifiedCachedPages.size;
+        const st = offlineStatusText();
+        const cnt = typeof cachedCount === "number" ? cachedCount : st.count;
         if (navigator.storage && typeof navigator.storage.estimate === "function") {
           try {
             const est = await navigator.storage.estimate();
@@ -9134,41 +9324,14 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
             const quotaMB = est.quota ? Math.round(est.quota / (1024 * 1024)) : null;
             const audioBytes = (typeof stitchedIdbTotalBytes === "function") ? await stitchedIdbTotalBytes() : 0;
             const audioMB = (audioBytes / (1024 * 1024)).toFixed(1);
-            el.innerHTML = 'المحفوظ: <bdi>' + toArabicDigits(cnt) + ' / ٦٠٤</bdi> صفحة • المساحة المستخدمة: <bdi>' + toArabicDigits(usedMB) + ' ميجا</bdi>' +
+            el.innerHTML = 'المحفوظ: <bdi>' + toArabicDigits(cnt) + ' / ' + toArabicDigits(st.total) + '</bdi> ملف (<bdi>' + fmtMb(st.cachedBytes) + ' / ' + fmtMb(st.totalBytes) + ' ميجا</bdi>)' +
+              ' • المساحة المستخدمة: <bdi>' + toArabicDigits(usedMB) + ' ميجا</bdi>' +
               (quotaMB ? ' (المتاح نحو <bdi>' + toArabicDigits(quotaMB) + ' ميجا</bdi>)' : '') +
               ' • كاش الصوت المدمج: <bdi>' + toArabicDigits(audioMB) + ' / ٥٠ ميجا</bdi>';
             return;
           } catch (_) {}
         }
-        el.innerHTML = 'المحفوظ: <bdi>' + toArabicDigits(cnt) + ' / ٦٠٤</bdi> صفحة';
-      }
-
-      async function convertResponseToWebP760(res) {
-        try {
-          const origBlob = await res.clone().blob();
-          if (typeof createImageBitmap !== "function" || typeof document === "undefined") return res;
-          const bmp = await createImageBitmap(origBlob);
-          const targetW = Math.min(760, bmp.width || 760);
-          const scale = bmp.width ? (targetW / bmp.width) : 1;
-          const targetH = Math.max(1, Math.round((bmp.height || 1080) * scale));
-          const canvas = document.createElement("canvas");
-          canvas.width = targetW;
-          canvas.height = targetH;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) { if (bmp.close) bmp.close(); return res; }
-          ctx.drawImage(bmp, 0, 0, targetW, targetH);
-          if (bmp.close) bmp.close();
-          const webpBlob = await new Promise((resolve) => canvas.toBlob((b) => resolve(b), "image/webp", 0.82));
-          if (webpBlob && webpBlob.type === "image/webp" && webpBlob.size > 0 && webpBlob.size < origBlob.size) {
-            return new Response(webpBlob, {
-              status: 200,
-              headers: { "Content-Type": "image/webp", "Cache-Control": "public, max-age=31536000" }
-            });
-          }
-          return res;
-        } catch (_) {
-          return res;
-        }
+        el.innerHTML = 'المحفوظ: <bdi>' + toArabicDigits(cnt) + ' / ' + toArabicDigits(st.total) + '</bdi> ملف (<bdi>' + fmtMb(st.cachedBytes) + ' / ' + fmtMb(st.totalBytes) + ' ميجا</bdi>)';
       }
 
       async function clearAllMushafCache() {
@@ -9178,36 +9341,32 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         }
         if (!("caches" in window)) return;
         try {
-          await caches.delete(MUSHAF_IMG_CACHE);
-          verifiedCachedPages.clear();
+          await caches.delete(MUSHAF_OFFLINE_CACHE);
+          verifiedCachedAssets.clear();
           state.downloadedJuzs = [];
           saveState();
           await syncVerifiedCacheState();
           renderSurahList();
-          showToast("تم مسح جميع صفحات المصحف المحفوظة وتفريغ المساحة ✓");
+          showToast("تم مسح ملفات المصحف المحفوظة وتفريغ المساحة ✓");
         } catch (_) {
-          showToast("تعذّر مسح الصفحات المحفوظة — حاول مجدداً");
+          showToast("تعذّر مسح ملفات المصحف المحفوظة — حاول مجدداً");
         }
       }
 
-      async function fetchPageWithRetry(url, fetchOpts, maxAttempts) {
+      async function fetchAssetWithRetry(url, fetchOpts, maxAttempts) {
         let lastErr = null;
-        const candidates = [url];
         for (let attempt = 1; attempt <= maxAttempts; attempt++) {
           if (offlineJob.abort) return { aborted: true };
-          for (const candidateUrl of candidates) {
-            if (offlineJob.abort) return { aborted: true };
-            try {
-              const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-              const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
-              const opts = ctrl ? Object.assign({}, fetchOpts, { signal: ctrl.signal }) : fetchOpts;
-              let res;
-              try { res = await fetch(candidateUrl, opts); } finally { if (timer) clearTimeout(timer); }
-              if (res && res.ok) return { ok: true, res };
-              lastErr = new Error("HTTP " + (res ? res.status : 0));
-            } catch (e) {
-              lastErr = e;
-            }
+          try {
+            const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+            const timer = ctrl ? setTimeout(() => ctrl.abort(), 20000) : null;
+            const opts = ctrl ? Object.assign({}, fetchOpts, { signal: ctrl.signal }) : fetchOpts;
+            let res;
+            try { res = await fetch(url, opts); } finally { if (timer) clearTimeout(timer); }
+            if (res && res.ok) return { ok: true, res };
+            lastErr = new Error("HTTP " + (res ? res.status : 0));
+          } catch (e) {
+            lastErr = e;
           }
           if (attempt < maxAttempts) {
             await new Promise((r) => setTimeout(r, 450 * attempt));
@@ -9216,90 +9375,97 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         return { ok: false, error: lastErr };
       }
 
-      async function runPageCacheBatch(pages, opts) {
+      async function runAssetCacheBatch(assets, opts) {
         if (!("caches" in window)) {
           showToast("التخزين دون اتصال غير مدعوم في هذا المتصفح");
-          return { completed: 0, failed: pages.length, aborted: false, quotaExceeded: false };
+          return { completed: 0, failed: assets.length, aborted: false, quotaExceeded: false };
         }
         const forceRefresh = !!(opts && opts.forceRefresh);
         const mode = (opts && opts.mode) || "batch";
         const onStep = opts && opts.onStep;
+        const labelPrefix = (opts && opts.label) || "تنزيل: ";
 
         offlineJob = { active: true, abort: false, mode };
         updateOfflineSummaryUI();
         await requestPersistentStorage();
 
-        const cache = await caches.open(MUSHAF_IMG_CACHE);
+        const cache = await caches.open(MUSHAF_OFFLINE_CACHE);
         const toFetch = [];
-        let alreadyHave = 0;
+        let doneFiles = 0;
+        let doneBytes = 0;
+        let failedBytes = 0;
+        const totalFiles = assets.length;
+        const totalBytes = assets.reduce((s, a) => s + a.b, 0);
 
-        for (const p of pages) {
-          const url = pageImageUrl(p);
+        for (const a of assets) {
+          const key = offlineAssetKey(a.u);
           if (!forceRefresh) {
-            const hit = await cache.match(url);
+            const hit = verifiedCachedAssets.has(key) ? true : await cache.match(key);
             if (hit) {
-              verifiedCachedPages.add(p);
-              alreadyHave++;
+              verifiedCachedAssets.add(key);
+              doneFiles++;
+              doneBytes += a.b;
               continue;
             }
           }
-          toFetch.push(p);
+          toFetch.push(a);
         }
 
         if (!forceRefresh && toFetch.length > 0) {
-          const space = await checkStorageSpaceForPages(toFetch.length);
+          const needed = toFetch.reduce((s, a) => s + a.b, 0);
+          const space = await checkStorageSpaceForBytes(needed);
           if (!space.ok) {
             offlineJob = { active: false, abort: false, mode: "" };
             updateOfflineSummaryUI();
             setOfflineProgress(false, 0, 0);
-            showToast("المساحة المتاحة (~" + toArabicDigits(space.freeMB) + " ميجا) قد لا تكفي للتنزيل (~" + toArabicDigits(space.neededMB) + " ميجا). فرّغ مساحة وحاول مجدداً.");
-            return { completed: alreadyHave, failed: toFetch.length, aborted: true, quotaExceeded: true };
+            showToast("المساحة المتاحة (~" + toArabicDigits(space.freeMB) + " ميجا) قد لا تكفي للتحميل (~" + toArabicDigits(space.neededMB) + " ميجا). فرّغ مساحة وحاول مجدداً.");
+            return { completed: doneFiles, failed: toFetch.length, aborted: true, quotaExceeded: true };
           }
         }
 
-        let doneCount = forceRefresh ? 0 : alreadyHave;
-        const totalCount = pages.length;
-        let failedPages = [];
+        let failedFiles = 0;
         let quotaExceeded = false;
         let cursor = 0;
 
-        setOfflineProgress(true, doneCount, totalCount);
-        if (onStep) onStep(doneCount, totalCount);
+        const renderProgress = () => {
+          const pct = totalBytes > 0 ? Math.min(100, Math.round((doneBytes / totalBytes) * 100)) : 0;
+          offlineProgressState = { doneFiles, totalFiles, doneBytes, totalBytes };
+          const label = labelPrefix + toArabicDigits(doneFiles) + " / " + toArabicDigits(totalFiles) + " ملف • " +
+            fmtMb(doneBytes) + " / " + fmtMb(totalBytes) + " ميجا (" + toArabicDigits(pct) + "٪)" +
+            (failedFiles ? (" — تعذّر " + toArabicDigits(failedFiles)) : "");
+          setOfflineProgress(true, doneFiles, totalFiles, label);
+          if (onStep) onStep(doneFiles, totalFiles, doneBytes, totalBytes);
+        };
+
+        renderProgress();
 
         const concurrency = 3;
         async function worker() {
           while (cursor < toFetch.length && !offlineJob.abort && !quotaExceeded) {
-            const p = toFetch[cursor++];
-            const url = pageImageUrl(p);
+            const a = toFetch[cursor++];
             const fetchOpts = forceRefresh ? { cache: "reload" } : { cache: "no-cache" };
-            const r = await fetchPageWithRetry(url, fetchOpts, 3);
+            const r = await fetchAssetWithRetry(a.u, fetchOpts, 3);
             if (r.aborted) break;
             if (r.ok && r.res) {
               try {
-                // v33: تحويل الصفحة إلى WebP 760px (0.82) مع الحفاظ على canonicalKey
-                const optimizedRes = await convertResponseToWebP760(r.res);
-                await cache.put(url, optimizedRes);
-                verifiedCachedPages.add(p);
-                doneCount++;
+                await cache.put(offlineAssetKey(a.u), r.res.clone());
+                verifiedCachedAssets.add(offlineAssetKey(a.u));
+                doneFiles++;
+                doneBytes += a.b;
               } catch (putErr) {
                 if (isQuotaError(putErr)) {
                   quotaExceeded = true;
                   offlineJob.abort = true;
                   break;
                 }
-                failedPages.push(p);
+                failedFiles++;
+                failedBytes += a.b;
               }
             } else {
-              failedPages.push(p);
+              failedFiles++;
+              failedBytes += a.b;
             }
-            setOfflineProgress(
-              true,
-              doneCount,
-              totalCount,
-              (forceRefresh ? "تحديث: " : "تنزيل: ") + toArabicDigits(doneCount) + " / " + toArabicDigits(totalCount) + " صفحة" +
-                (failedPages.length ? (" (تعذّر " + toArabicDigits(failedPages.length) + ")") : "")
-            );
-            if (onStep) onStep(doneCount, totalCount);
+            renderProgress();
           }
         }
 
@@ -9309,10 +9475,10 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         offlineJob = { active: false, abort: false, mode: "" };
         await syncVerifiedCacheState();
         renderSurahList();
-        if (!quotaExceeded && failedPages.length === 0 && !wasAborted) {
-          setOfflineProgress(false, totalCount, totalCount);
+        if (!quotaExceeded && failedFiles === 0 && !wasAborted) {
+          setOfflineProgress(false, totalFiles, totalFiles);
         }
-        return { completed: doneCount, failed: failedPages.length, aborted: wasAborted, quotaExceeded };
+        return { completed: doneFiles, failed: failedFiles, aborted: wasAborted, quotaExceeded };
       }
 
       async function downloadJuzOffline(juzNum, btnEl) {
@@ -9320,15 +9486,14 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           showToast("هناك عملية تنزيل جارية حالياً — انتظر انتهاءها أو أوقفها مؤقتاً");
           return;
         }
-        const { start, end } = getJuzPageRange(juzNum);
-        const pages = [];
-        for (let p = start; p <= end; p++) pages.push(p);
-        const total = pages.length;
+        const assets = juzAssetList(juzNum);
+        const total = assets.length;
         if (btnEl) { btnEl.disabled = true; btnEl.textContent = "جاري الفحص..."; }
 
-        const res = await runPageCacheBatch(pages, {
+        const res = await runAssetCacheBatch(assets, {
           mode: "juz-" + juzNum,
           forceRefresh: false,
+          label: "الجزء " + toArabicDigits(juzNum) + ": ",
           onStep: (done) => {
             if (btnEl) btnEl.textContent = toArabicDigits(done) + " / " + toArabicDigits(total);
           }
@@ -9339,38 +9504,36 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         } else if (isJuzFullyVerified(juzNum)) {
           showToast("تم التحقق وحفظ الجزء " + toArabicDigits(juzNum) + " كاملاً بدون إنترنت ✓");
         } else if (res.failed > 0) {
-          showToast("تعذّر تنزيل " + toArabicDigits(res.failed) + " صفحة من الجزء " + toArabicDigits(juzNum) + " — اضغط مجدداً للاستكمال");
+          showToast("تعذّر تنزيل " + toArabicDigits(res.failed) + " ملف من الجزء " + toArabicDigits(juzNum) + " — اضغط مجدداً للاستكمال");
         }
       }
 
       async function downloadFullMushafOffline() {
         if (offlineJob.active && offlineJob.mode === "full") {
           offlineJob.abort = true;
-          showToast("تم إيقاف التنزيل مؤقتاً — يمكنك الاستكمال من حيث توقفت");
+          showToast("تم إيقاف التحميل مؤقتاً — يمكنك الاستكمال من حيث توقفت");
           return;
         }
         if (offlineJob.active) {
           showToast("هناك عملية أخرى جارية حالياً");
           return;
         }
-        const allPages = [];
-        for (let p = 1; p <= 604; p++) allPages.push(p);
-        const res = await runPageCacheBatch(allPages, { mode: "full", forceRefresh: false });
+        const res = await runAssetCacheBatch(allOfflineAssets(), { mode: "full", forceRefresh: false });
         if (res.quotaExceeded) {
-          showToast("المساحة على الجهاز لا تكفي لإكمال المصحف. تم حفظ الصفحات المكتملة ويمكنك الاستكمال بعد تفريغ مساحة.");
-        } else if (verifiedCachedPages.size === 604) {
-          showToast("تم التحقق وحفظ المصحف كاملاً (٦٠٤ صفحة) للعمل بدون إنترنت ✓");
+          showToast("المساحة على الجهاز لا تكفي لإكمال المصحف. تم حفظ الملفات المكتملة ويمكنك الاستكمال بعد تفريغ مساحة.");
+        } else if (isMushafFullyCached()) {
+          showToast("المصحف جاهز للعمل بدون نت ✓ (" + toArabicDigits(offlineAssetsCount()) + " ملف)");
         } else if (res.aborted) {
-          showToast("تم الإيقاف المؤقت عند " + toArabicDigits(verifiedCachedPages.size) + " / ٦٠٤ صفحة");
+          showToast("تم الإيقاف المؤقت عند " + toArabicDigits(res.completed) + " / " + toArabicDigits(offlineAssetsCount()) + " ملف");
         } else if (res.failed > 0) {
-          showToast("اكتمل " + toArabicDigits(verifiedCachedPages.size) + " صفحة وتعذّر " + toArabicDigits(res.failed) + " — اضغط استكمال لإعادة المحاولة");
+          showToast("اكتمل " + toArabicDigits(res.completed) + " ملف وتعذّر " + toArabicDigits(res.failed) + " — اضغط استكمال لإعادة المحاولة");
         }
       }
 
       async function updateCachedMushafPages() {
         if (offlineJob.active && offlineJob.mode === "update") {
           offlineJob.abort = true;
-          showToast("تم إيقاف التحديث مؤقتاً مع الاحتفاظ بالصفحات المحفوظة");
+          showToast("تم إيقاف التحديث مؤقتاً مع الاحتفاظ بالملفات المحفوظة");
           return;
         }
         if (offlineJob.active) {
@@ -9378,26 +9541,37 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           return;
         }
         await syncVerifiedCacheState();
-        const cachedList = Array.from(verifiedCachedPages).sort((a, b) => a - b);
-        if (!cachedList.length) {
-          showToast("لا توجد صفحات محفوظة لتحديثها بعد");
+        const cached = allOfflineAssets().filter((a) => verifiedCachedAssets.has(offlineAssetKey(a.u)));
+        if (!cached.length) {
+          showToast("لا توجد ملفات محفوظة لتحديثها بعد");
           return;
         }
-        const res = await runPageCacheBatch(cachedList, { mode: "update", forceRefresh: true });
+        const res = await runAssetCacheBatch(cached, { mode: "update", forceRefresh: true, label: "تحديث: " });
         if (res.quotaExceeded) {
-          showToast("المساحة غير كافية أثناء التحديث — بقيت الصفحات القديمة محفوظة بأمان");
+          showToast("المساحة غير كافية أثناء التحديث — بقيت النسخ القديمة محفوظة بأمان");
         } else if (res.failed === 0 && !res.aborted) {
-          showToast("تم تحديث جميع الصفحات المحفوظة (" + toArabicDigits(res.completed) + " صفحة) بأمان ✓");
+          showToast("تم تحديث جميع الملفات المحفوظة (" + toArabicDigits(res.completed) + " ملف) بأمان ✓");
         } else {
-          showToast("تم تحديث " + toArabicDigits(res.completed) + " صفحة، واحتُفظ بالنسخة القديمة لـ " + toArabicDigits(res.failed) + " صفحة تعذّر جلبها");
+          showToast("تم تحديث " + toArabicDigits(res.completed) + " ملف، واحتُفظ بالنسخة القديمة لـ " + toArabicDigits(res.failed) + " ملف تعذّر جلبها");
         }
       }
 
       async function removeJuzOffline(juzNum) {
         if (!("caches" in window)) return;
-        const { start, end } = getJuzPageRange(juzNum);
-        const cache = await caches.open(MUSHAF_IMG_CACHE);
-        for (let p = start; p <= end; p++) await cache.delete(pageImageUrl(p));
+        const range = getJuzPageRange(juzNum);
+        const fonts = fontAssetsForPages(range.start, range.end);
+        // لا تحذف خطاً ما زال جزء آخر محفوظاً يحتاجه (الخطوط مشتركة بين الأجزاء)
+        const stillNeeded = new Set();
+        for (let j = 1; j <= 30; j++) {
+          if (j === juzNum || !isJuzFullyVerified(j)) continue;
+          const r = getJuzPageRange(j);
+          fontAssetsForPages(r.start, r.end).forEach((a) => stillNeeded.add(offlineAssetKey(a.u)));
+        }
+        const cache = await caches.open(MUSHAF_OFFLINE_CACHE);
+        for (const a of fonts) {
+          if (stillNeeded.has(offlineAssetKey(a.u))) continue;
+          await cache.delete(offlineAssetKey(a.u));
+        }
         await syncVerifiedCacheState();
         renderSurahList();
         showToast("تم حذف ملفات الجزء " + toArabicDigits(juzNum) + " من الجهاز");
@@ -9407,15 +9581,13 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         const btn = document.getElementById("mushafDownloadCurJuzBtn");
         if (!btn) return;
         const j = getJuzForPage(currentMushafPage);
-        const range = getJuzPageRange(j);
-        const total = range.end - range.start + 1;
-        const have = countVerifiedInRange(range.start, range.end);
-        if (have === total) {
+        const prog = juzProgress(j);
+        if (prog.have === prog.total) {
           btn.textContent = "الجزء " + toArabicDigits(j) + " محفوظ ✓";
-        } else if (have > 0) {
-          btn.textContent = "استكمال الجزء " + toArabicDigits(j) + " (" + toArabicDigits(have) + "/" + toArabicDigits(total) + ")";
+        } else if (prog.have > 0) {
+          btn.textContent = "استكمال الجزء " + toArabicDigits(j) + " (" + toArabicDigits(prog.have) + "/" + toArabicDigits(prog.total) + ")";
         } else {
-          btn.textContent = "حفظ الجزء " + toArabicDigits(j);
+          btn.textContent = "حفظ الجزء " + toArabicDigits(j) + " بدون نت";
         }
       }
 
@@ -10095,8 +10267,9 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         JUZ_START_PAGES.forEach((pg, idx) => {
           const juzNum = idx + 1;
           const range = getJuzPageRange(juzNum);
-          const totalInJuz = range.end - range.start + 1;
-          const haveInJuz = countVerifiedInRange(range.start, range.end);
+          const jp = juzProgress(juzNum);
+          const totalInJuz = jp.total;
+          const haveInJuz = jp.have;
           const isCached = haveInJuz === totalInJuz;
           let btnLabel = "تنزيل للعمل بدون نت";
           if (isCached) btnLabel = "محفوظ بدون نت ✓ (حذف)";
@@ -11877,9 +12050,10 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       function promptMushafDownloadOnce() {
         try {
           if (localStorage.getItem(MUSHAF_CONSENT_KEY) === "1") return;
-          const count = (typeof verifiedCachedPages !== "undefined" && verifiedCachedPages) ? verifiedCachedPages.size : 0;
-          const running = typeof offlineJob !== "undefined" && offlineJob && offlineJob.running;
-          if (count >= 604 || running) return;
+          const count = (typeof offlineStatusText === "function") ? offlineStatusText().count : 0;
+          const allDone = (typeof isMushafFullyCached === "function") ? isMushafFullyCached() : false;
+          const running = typeof offlineJob !== "undefined" && offlineJob && !!offlineJob.active;
+          if (allDone || running) return;
           localStorage.setItem(MUSHAF_CONSENT_KEY, "1");
           const modal = document.getElementById("mushafDownloadConsentModal");
           if (modal) modal.classList.add("open");
@@ -11915,13 +12089,14 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         const progWrap = document.getElementById("homeOfflineProgWrap");
         const progFill = document.getElementById("homeOfflineProgFill");
         if (!bar || !btnEl) return;
-        const count = (typeof verifiedCachedPages !== "undefined" && verifiedCachedPages) ? verifiedCachedPages.size : 0;
-        if (count >= 604) {
+        const st = (typeof offlineStatusText === "function") ? offlineStatusText() : { count: 0, total: 0, pct: 0, allDone: false, totalBytes: 0, cachedBytes: 0 };
+        const count = st.count;
+        if (st.allDone) {
           bar.classList.remove("show");
           return;
         }
         bar.classList.add("show");
-        const pct = Math.min(100, Math.round((count / 604) * 100));
+        const pct = st.pct || 0;
         const running = typeof offlineJob !== "undefined" && offlineJob && !!offlineJob.active;
         if (progWrap && progFill) {
           progWrap.style.display = (running || count > 0) ? "block" : "none";
@@ -11929,15 +12104,15 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         }
         if (running) {
           titleEl.innerHTML = '<span class="nw-dl-dot"></span><span>جاري تحميل المصحف الآن... (' + toArabicDigits(pct) + '٪)</span>';
-          subEl.textContent = "تم تحميل " + toArabicDigits(count) + " من ٦٠٤ صفحة — متبقّي " + toArabicDigits(604 - count) + " صفحة";
+          subEl.textContent = "تم تحميل " + toArabicDigits(count) + " من " + toArabicDigits(st.total) + " ملف — متبقّي " + toArabicDigits(Math.max(0, st.total - count)) + " ملف";
           btnEl.textContent = "إيقاف مؤقت";
         } else if (count > 0) {
           titleEl.textContent = "استكمال تحميل المصحف (" + toArabicDigits(pct) + "٪)";
-          subEl.textContent = "محفوظ " + toArabicDigits(count) + " من ٦٠٤ صفحة — متبقّي " + toArabicDigits(604 - count) + " صفحة";
+          subEl.textContent = "محفوظ " + toArabicDigits(count) + " من " + toArabicDigits(st.total) + " ملف — متبقّي " + toArabicDigits(Math.max(0, st.total - count)) + " ملف";
           btnEl.textContent = "استكمال";
         } else {
           titleEl.textContent = "تجهيز المصحف للعمل بدون إنترنت";
-          subEl.textContent = "بضغطة واحدة — يُحمّل مرة واحدة ويعمل دائماً بدون باقة";
+          subEl.textContent = "بضغطة واحدة — يُحمّل مرة واحدة ويعمل دائماً بدون باقة (~" + fmtMbRound(st.totalBytes) + " ميجا)";
           btnEl.textContent = "تحميل الآن";
         }
       }
@@ -12076,6 +12251,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           saveState(); renderHome(); renderPrayerView(); fetchPrayerTimes(state.lat, state.lng);
           updateQiblaVisual(0, false);
           showToast("تم تحديث المواقيت والقبلة: " + c.name);
+          try { if (window.__minhajSyncNativeNotifications) window.__minhajSyncNativeNotifications(true); } catch (_) {}
         });
       }
 
@@ -13852,6 +14028,49 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     return tryIndex(idx);
   }
 
+  // v26: إذن الإشعارات — يُطلب مرة واحدة فقط (لو لسه default)، ولو مرفوض نوضّح إزاي يفتحه
+  const NOTIF_BLOCKED_HINT_KEY = "minhaj_notif_blocked_hint_v1";
+  function showNotifBlockedHint() {
+    const box = document.getElementById("notifBlockedHint");
+    if (box) box.style.display = "block";
+    updatePermUI();
+  }
+  function hideNotifBlockedHint() {
+    const box = document.getElementById("notifBlockedHint");
+    if (box) box.style.display = "none";
+  }
+  async function ensureNotificationPermission(reasonLabel) {
+    if (typeof Notification === "undefined") {
+      showToastMsg("المتصفح لا يدعم إشعارات النظام — التنبيه يظهر داخل التطبيق فقط");
+      return false;
+    }
+    if (Notification.permission === "granted") {
+      hideNotifBlockedHint();
+      return true;
+    }
+    if (Notification.permission === "default") {
+      let res = "default";
+      try { res = await Notification.requestPermission(); } catch (_) { res = "default"; }
+      updatePermUI();
+      if (res === "granted") {
+        hideNotifBlockedHint();
+        showToastMsg("تم تفعيل إشعارات «مِنْهاج» بنجاح ✓");
+        return true;
+      }
+      if (res === "denied") {
+        showNotifBlockedHint();
+        showToastMsg("الإشعارات مقفولة لهذا الموقع — افتحها من إعدادات المتصفح (الخطوات في نافذة التنبيهات)");
+        return false;
+      }
+      return false;
+    }
+    // denied: لا نعيد الطلب (المتصفح يمنعه) — نشرح فقط
+    showNotifBlockedHint();
+    showToastMsg("الإشعارات مقفولة لهذا الموقع — فعّلها من إعدادات المتصفح (الخطوات في نافذة التنبيهات)");
+    return false;
+  }
+  window.__minhajEnsureNotificationPermission = ensureNotificationPermission;
+
   async function dispatchSystemNotification(title, body, tag) {
     if (typeof Notification === "undefined" || Notification.permission !== "granted") return false;
     const opts = {
@@ -13886,7 +14105,9 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     } else if (Notification.permission === "denied") {
       permStatusEl.textContent = inFrame
         ? "نافذة المعاينة تحجب إشعارات النظام — افتح التطبيق على رابطه المباشر"
-        : "الإشعارات محظورة من إعدادات المتصفح — فعّلها من شريط العنوان";
+        : "الإشعارات مقفولة لهذا الموقع — افتحها من إعدادات المتصفح";
+      const box = document.getElementById("notifBlockedHint");
+      if (box) box.style.display = "block";
     } else {
       permStatusEl.textContent = inFrame
         ? "اضغط لتفعيل الإشعارات بعد فتح التطبيق على رابطه المباشر"
@@ -13944,6 +14165,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         ? " (إشعارات المتصفح مرفوضة — فعّلها من إعدادات الموقع)"
         : "";
       showToastMsg("تم تفعيل الأذان التلقائي ✓" + permNote);
+      try { if (typeof syncNativeNotifications === "function") syncNativeNotifications(true); } catch (_) {}
     } else {
       showToastMsg("تم إيقاف تنبيه الأذان");
     }
@@ -14010,14 +14232,19 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
       const k = btn.dataset.prayer;
       prefs.prayers[k] = !prefs.prayers[k];
       savePrefs(); syncUI();
+      try { if (typeof syncNativeNotifications === "function") syncNativeNotifications(true); } catch (_) {}
     });
   });
 
-  if (testAdhanBtn) testAdhanBtn.addEventListener("click", () => {
+  if (testAdhanBtn) testAdhanBtn.addEventListener("click", async () => {
     showLiveBanner("🕌 حان الآن موعد الصلاة (تجربة الأذان)", "حيّ على الصلاة • حيّ على الفلاح", true, false);
     // v34: Call playAdhanSound(true) synchronously BEFORE async notification to preserve mobile user-gesture activation
     playAdhanSound(true);
-    dispatchSystemNotification("مِنْهاج — تجربة تنبيه الأذان", "حان الآن موعد الصلاة • بارك الله في وقتك", "minhaj-adhan-test");
+    // v26: اطلب إذن الإشعارات لو لسه مش محسوم (مرة واحدة) قبل إرسال إشعار النظام
+    const canNotify = await ensureNotificationPermission("testAdhan");
+    if (canNotify) {
+      dispatchSystemNotification("مِنْهاج — تجربة تنبيه الأذان", "حان الآن موعد الصلاة • بارك الله في وقتك", "minhaj-adhan-test");
+    }
   });
   if (stopAdhanBtn) stopAdhanBtn.addEventListener("click", stopAdhanAudio);
 
@@ -14026,12 +14253,15 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     if (prefs.dhikrEnabled && !prefs.lastDhikrAt) prefs.lastDhikrAt = Date.now();
     savePrefs(); syncUI();
     showToastMsg(prefs.dhikrEnabled ? "تم تفعيل التذكير الدوري بذكر الله" : "تم إيقاف التذكير الدوري");
+    try { if (typeof syncNativeNotifications === "function") syncNativeNotifications(true); } catch (_) {}
   });
   if (dhikrSelect) dhikrSelect.addEventListener("change", () => {
     prefs.dhikrIntervalMin = Number(dhikrSelect.value) || 60; savePrefs();
+    try { if (typeof syncNativeNotifications === "function") syncNativeNotifications(true); } catch (_) {}
   });
   if (dhikrQuiet) dhikrQuiet.addEventListener("click", () => {
     prefs.quietHours = !prefs.quietHours; savePrefs(); syncUI();
+    try { if (typeof syncNativeNotifications === "function") syncNativeNotifications(true); } catch (_) {}
   });
 
   function pickNextDhikr() {
@@ -14040,14 +14270,339 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     return PERIODIC_DHIKR_LIST[prefs.lastDhikrIdx];
   }
 
+  setTimeout(() => {
+    try { refreshNotificationStatusUI(); } catch (_) {}
+    try { syncNativeNotifications(true); } catch (_) {}
+  }, 1800);
+  if (document.getElementById("adhanNotifStatusBtn")) {
+    document.getElementById("adhanNotifStatusBtn").addEventListener("click", handleNotifStatusBtn);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    try { refreshNotificationStatusUI(); } catch (_) {}
+    try { syncNativeNotifications(false); } catch (_) {}
+    try { flushBrowserNotificationQueue(); } catch (_) {}
+  });
+  try {
+    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App && window.Capacitor.Plugins.App.addListener) {
+      window.Capacitor.Plugins.App.addListener("resume", () => { syncNativeNotifications(false); refreshNotificationStatusUI(); });
+    }
+  } catch (_) {}
+
   if (testDhikrBtn) testDhikrBtn.addEventListener("click", async () => {
     const txt = pickNextDhikr();
     showLiveBanner("✨ تذكير بذكر الله", txt, false);
     playSoftChime();
-    await dispatchSystemNotification("مِنْهاج — ألا بذكر الله تطمئن القلوب", txt, "minhaj-dhikr");
+    const canNotify = await ensureNotificationPermission("testDhikr");
+    if (canNotify) {
+      await dispatchSystemNotification("مِنْهاج — ألا بذكر الله تطمئن القلوب", txt, "minhaj-dhikr");
+    }
   });
 
+  // ============================================================================
+  // v27: UNIFIED LOCAL NOTIFICATION LAYER  (notifyLocal)
+  // ============================================================================
+  // ⬇⬇⬇ مكان إعداد Capacitor عند بناء الـAPK — كل ما يلزم موجود هنا فقط ⬇⬇⬇
+  //
+  //  1) appId المقترح:  com.eslam.minhaj
+  //     appName:        مِنْهاج
+  //     webDir:         "."   (نفس ملفات الويب تُنسخ كما هي، لا تعديل في هذا الملف)
+  //
+  //  2) capacitor.config.json:
+  //     {
+  //       "appId": "com.eslam.minhaj",
+  //       "appName": "مِنْهاج",
+  //       "webDir": ".",
+  //       "plugins": {
+  //         "LocalNotifications": { "smallIcon": "ic_stat_icon", "iconColor": "#d9b44a" }
+  //       }
+  //     }
+  //
+  //  3) البلجن المطلوب (npm):  @capacitor/local-notifications   (واختياري: @capacitor/app)
+  //     الأندرويد: أضف في AndroidManifest.xml الأذونات
+  //       POST_NOTIFICATIONS (أندرويد 13+)، SCHEDULE_EXACT_ALARM / USE_EXACT_ALARM، RECEIVE_BOOT_COMPLETED
+  //     iOS: فعّل Background Modes + Notifications في Xcode.
+  //
+  //  4) الكود لا يستورد شيئًا من npm: يقرأ window.Capacitor.Plugins.LocalNotifications
+  //     (وهو موجود تلقائيًا داخل تطبيق Capacitor بعد تثبيت البلجن). لو مش موجود ← يشتغل على المتصفح.
+  //
+  //  5) الجدولة: notifyLocal(title, body, whenTs, id) + syncNativeNotifications()
+  //     تُلغي الجدولة القديمة وتُعيد بناء ٧ أيام عند تغيير المدينة/طريقة الحساب/أوقات الصلاة.
+  // ⬆⬆⬆ نهاية منطقة إعداد Capacitor ⬆⬆⬆
+
+  const NATIVE_SCHEDULE_KEY = "minhaj_native_sched_sig_v1";
+  const NATIVE_SCHEDULED_IDS_KEY = "minhaj_native_sched_ids_v1";
+  const BROWSER_QUEUE_KEY = "minhaj_notif_queue_v1";
+  const NATIVE_DAYS_AHEAD = 7;
+  const PRE_ADHAN_MINUTES = 10;
+  const ADHKAR_OFFSET_MIN = 30;
+  const PRAYER_MAP = [["Fajr", "fajr"], ["Dhuhr", "dhuhr"], ["Asr", "asr"], ["Maghrib", "maghrib"], ["Isha", "isha"]];
+  const toArLocal = (n) => String(n).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+
+  function nativeLocalNotifications() {
+    try {
+      const C = window.Capacitor;
+      if (C && C.Plugins && C.Plugins.LocalNotifications) return C.Plugins.LocalNotifications;
+    } catch (_) {}
+    return null;
+  }
+  function isNativeShell() {
+    try { return !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()); } catch (_) { return false; }
+  }
+  function readAppState() {
+    try { return JSON.parse(localStorage.getItem("minhaj_super_v2") || "{}") || {}; } catch (_) { return {}; }
+  }
+  function adhanParamsFor(methodId) {
+    const CM = window.adhan && window.adhan.CalculationMethod;
+    if (!CM) return null;
+    const m = Number(methodId) || 5;
+    if (m === 4 && CM.UmmAlQura) return CM.UmmAlQura();
+    if (m === 8 && CM.Dubai) return CM.Dubai();
+    if (m === 9 && CM.Kuwait) return CM.Kuwait();
+    if (m === 10 && CM.Qatar) return CM.Qatar();
+    if (m === 3 && CM.MuslimWorldLeague) return CM.MuslimWorldLeague();
+    return CM.Egyptian();
+  }
+
+  async function nativePermissionState() {
+    const LN = nativeLocalNotifications();
+    if (!LN) return "unavailable";
+    try {
+      const r = await LN.checkPermissions();
+      const v = r && (r.display || r.receive);
+      if (v === "granted") return "granted";
+      if (v === "denied") return "denied";
+      return "default";
+    } catch (_) { return "default"; }
+  }
+
+  async function requestNativePermission() {
+    const LN = nativeLocalNotifications();
+    if (!LN) return "unavailable";
+    try {
+      const r = await LN.requestPermissions();
+      const v = r && (r.display || r.receive);
+      return v === "granted" ? "granted" : (v === "denied" ? "denied" : "default");
+    } catch (_) { return "default"; }
+  }
+
+  // جدول ٧ أيام: أذان كل صلاة + تنبيه قبل الأذان + أذكار الصباح والمساء + تذكير الذكر الدوري
+  function buildNativeSchedule(now, appState) {
+    const out = [];
+    if (!window.adhan || typeof window.adhan.PrayerTimes !== "function") return out;
+    const lat = typeof appState.lat === "number" ? appState.lat : 30.0444;
+    const lng = typeof appState.lng === "number" ? appState.lng : 31.2357;
+    const params = adhanParamsFor(appState.calcMethod);
+    const floor = now.getTime() + 60000;
+    const morningText = (PERIODIC_DHIKR_LIST && PERIODIC_DHIKR_LIST.length) ? "أذكار الصباح — ابدأ يومك بالتحصين والذكر" : "أذكار الصباح";
+
+    for (let d = 0; d < NATIVE_DAYS_AHEAD; d++) {
+      const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d, 12, 0, 0);
+      let pt = null;
+      try { pt = new window.adhan.PrayerTimes(new window.adhan.Coordinates(lat, lng), day, params); } catch (_) { pt = null; }
+      if (!pt) continue;
+      PRAYER_MAP.forEach(([key, prop], idx) => {
+        const t = pt[prop];
+        if (!t || t.getTime() <= floor) return;
+        if (prefs.prayers && prefs.prayers[key]) {
+          out.push({
+            id: 1000 + d * 10 + idx,
+            title: "🕌 حان الآن موعد صلاة " + PRAYER_AR[key],
+            body: "الله أكبر • حان وقت صلاة " + PRAYER_AR[key],
+            at: t
+          });
+          if (PRE_ADHAN_MINUTES > 0) {
+            const pre = new Date(t.getTime() - PRE_ADHAN_MINUTES * 60000);
+            if (pre.getTime() > floor) {
+              out.push({
+                id: 1100 + d * 10 + idx,
+                title: "⏰ قبل الأذان " + toArLocal(PRE_ADHAN_MINUTES) + " دقائق",
+                body: "صلاة " + PRAYER_AR[key] + " بعد " + toArLocal(PRE_ADHAN_MINUTES) + " دقائق — استعد",
+                at: pre
+              });
+            }
+          }
+        }
+      });
+      // أذكار الصباح (بعد الفجر بنصف ساعة) وأذكار المساء (بعد العصر بنصف ساعة)
+      const adhkar = [
+        { id: 1200 + d * 2, base: pt.fajr, title: "🌅 أذكار الصباح", body: morningText },
+        { id: 1201 + d * 2, base: pt.asr, title: "🌇 أذكار المساء", body: "أذكار المساء — حصّن نفسك قبل الليل" }
+      ];
+      adhkar.forEach((a) => {
+        if (!a.base) return;
+        const at = new Date(a.base.getTime() + ADHKAR_OFFSET_MIN * 60000);
+        if (at.getTime() <= floor) return;
+        out.push({ id: a.id, title: a.title, body: a.body, at: at });
+      });
+    }
+
+    // تذكير الذكر الدوري (نفس إعدادات التطبيق)
+    if (prefs.dhikrEnabled) {
+      const every = Math.max(15, Number(prefs.dhikrIntervalMin) || 60) * 60000;
+      const end = now.getTime() + NATIVE_DAYS_AHEAD * 24 * 3600 * 1000;
+      let t = now.getTime() + every;
+      let id = 2000;
+      let i = 0;
+      while (t < end && id < 2090) {
+        const dt = new Date(t);
+        const hh = dt.getHours();
+        const quiet = prefs.quietHours && (hh >= 23 || hh < 5);
+        if (!quiet) {
+          const item = PERIODIC_DHIKR_LIST[(Number(prefs.lastDhikrIdx) || 0 + i) % PERIODIC_DHIKR_LIST.length] || "سبحان الله وبحمده";
+          out.push({ id: id++, title: "✨ تذكير بذكر الله", body: item, at: new Date(t) });
+        }
+        t += every;
+        i++;
+      }
+    }
+    return out;
+  }
+
+  async function syncNativeNotifications(force) {
+    const LN = nativeLocalNotifications();
+    if (!LN) { refreshNotificationStatusUI(); return { native: false }; }
+    const perm = await nativePermissionState();
+    if (perm !== "granted") { refreshNotificationStatusUI(); return { native: true, perm, count: 0 }; }
+    const now = new Date();
+    const appState = readAppState();
+    const list = buildNativeSchedule(now, appState);
+    const sig = JSON.stringify([appState.city, appState.calcMethod, appState.lat, appState.lng, prefs.prayers, prefs.dhikrEnabled, prefs.dhikrIntervalMin, prefs.quietHours, list.map((n) => [n.id, n.at.getTime()])]);
+    if (!force && localStorage.getItem(NATIVE_SCHEDULE_KEY) === sig) { refreshNotificationStatusUI(); return { native: true, count: list.length, skipped: true }; }
+    try {
+      let oldIds = [];
+      try { oldIds = JSON.parse(localStorage.getItem(NATIVE_SCHEDULED_IDS_KEY) || "[]") || []; } catch (_) { oldIds = []; }
+      if (oldIds.length) await LN.cancel({ notifications: oldIds.map((id) => ({ id })) }).catch(() => {});
+      if (list.length) {
+        await LN.schedule({
+          notifications: list.map((n) => ({
+            id: n.id,
+            title: n.title,
+            body: n.body,
+            schedule: { at: n.at, allowWhileIdle: true },
+            smallIcon: "ic_stat_icon",
+            iconColor: "#d9b44a",
+            channelId: "minhaj_adhan"
+          }))
+        });
+      }
+      localStorage.setItem(NATIVE_SCHEDULED_IDS_KEY, JSON.stringify(list.map((n) => n.id)));
+      localStorage.setItem(NATIVE_SCHEDULE_KEY, sig);
+    } catch (e) {
+      try { localStorage.removeItem(NATIVE_SCHEDULE_KEY); } catch (_) {}
+    }
+    refreshNotificationStatusUI();
+    return { native: true, count: list.length };
+  }
+
+  // الدالة الموحّدة: تعمل في Capacitor بجدولة حقيقية، وفي المتصفح ترجع لـNotification API
+  async function notifyLocal(title, body, whenTs, id) {
+    const at = (whenTs instanceof Date) ? whenTs : (typeof whenTs === "number" ? new Date(whenTs) : null);
+    const LN = nativeLocalNotifications();
+    if (LN) {
+      let perm = await nativePermissionState();
+      if (perm !== "granted") perm = await requestNativePermission();
+      if (perm !== "granted") { refreshNotificationStatusUI(); return false; }
+      const notifId = (typeof id === "number" ? id : (100000 + (Math.floor(Date.now() / 1000) % 100000)));
+      const scheduleAt = (at && at.getTime() > Date.now() + 1500) ? at : new Date(Date.now() + 1500);
+      try {
+        await LN.schedule({ notifications: [{ id: notifId, title: title, body: body, schedule: { at: scheduleAt, allowWhileIdle: true }, smallIcon: "ic_stat_icon", iconColor: "#d9b44a", channelId: "minhaj_adhan" }] });
+        return true;
+      } catch (_) { return false; }
+    }
+    if (typeof Notification === "undefined") return false;
+    if (Notification.permission !== "granted") {
+      const ok = await ensureNotificationPermission("notifyLocal");
+      if (!ok) return false;
+    }
+    if (at && at.getTime() > Date.now() + 1500) {
+      // المتصفح لا يضمن جدولة إشعارات وقت إغلاق التبويب — نخزّنها ويُطلقها الفحص الدوري داخل التطبيق
+      try {
+        const q = JSON.parse(localStorage.getItem(BROWSER_QUEUE_KEY) || "[]") || [];
+        q.push({ title: title, body: body, at: at.getTime(), id: id || "" });
+        localStorage.setItem(BROWSER_QUEUE_KEY, JSON.stringify(q.slice(-40)));
+      } catch (_) {}
+      return false;
+    }
+    return await dispatchSystemNotification(title, body, typeof id === "string" ? id : "minhaj-local");
+  }
+
+  function flushBrowserNotificationQueue() {
+    if (nativeLocalNotifications()) return;
+    if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
+    let q = [];
+    try { q = JSON.parse(localStorage.getItem(BROWSER_QUEUE_KEY) || "[]") || []; } catch (_) { q = []; }
+    if (!q.length) return;
+    const now = Date.now();
+    const due = q.filter((x) => x && x.at && x.at <= now);
+    if (!due.length) return;
+    try { localStorage.setItem(BROWSER_QUEUE_KEY, JSON.stringify(q.filter((x) => x && x.at && x.at > now))); } catch (_) {}
+    due.slice(0, 3).forEach((x) => { dispatchSystemNotification(x.title, x.body, "minhaj-queued"); });
+  }
+
+  // سطر حالة الإشعارات في الإعدادات
+  async function refreshNotificationStatusUI() {
+    const line = document.getElementById("adhanNotifStatusLine");
+    const btn = document.getElementById("adhanNotifStatusBtn");
+    if (!line) return;
+    const LN = nativeLocalNotifications();
+    let key = "";
+    if (LN) {
+      const perm = await nativePermissionState();
+      if (perm === "granted") { line.textContent = "إشعارات الأذان: مفعّلة ✓ (تعمل والتطبيق مقفول)"; key = "granted"; }
+      else if (perm === "denied") { line.textContent = "إشعارات الأذان: مقفولة من إعدادات النظام"; key = "denied"; }
+      else { line.textContent = "إشعارات الأذان: محتاجة إذن"; key = "default"; }
+    } else if (typeof Notification === "undefined") {
+      line.textContent = "إشعارات الأذان: مش متاحة في المتصفح";
+      key = "unsupported";
+    } else if (Notification.permission === "granted") {
+      line.textContent = "إشعارات الأذان: مفعّلة داخل التطبيق — وقت إغلاق المتصفح مش مضمونة";
+      key = "granted";
+    } else if (Notification.permission === "denied") {
+      line.textContent = "إشعارات الأذان: مقفولة من إعدادات المتصفح";
+      key = "denied";
+    } else {
+      line.textContent = "إشعارات الأذان: محتاجة إذن";
+      key = "default";
+    }
+    if (btn) {
+      btn.style.display = (key === "granted" || key === "unsupported") ? "none" : "inline-flex";
+      btn.textContent = (key === "denied") ? "فتح الإعدادات" : "السماح";
+    }
+  }
+  window.__minhajRefreshNotifStatus = refreshNotificationStatusUI;
+
+  async function handleNotifStatusBtn() {
+    const LN = nativeLocalNotifications();
+    if (LN) {
+      const perm = await requestNativePermission();
+      if (perm === "granted") {
+        showToastMsg("تم تفعيل إشعارات الأذان ✓");
+        await syncNativeNotifications(true);
+      } else {
+        try {
+          if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.NativeSettings) {
+            await window.Capacitor.Plugins.NativeSettings.openAndroid({ option: "app_notification_settings" });
+          } else {
+            showToastMsg("افتح إعدادات النظام ← التطبيقات ← مِنْهاج ← الإشعارات ← السماح");
+          }
+        } catch (_) {
+          showToastMsg("افتح إعدادات النظام ← التطبيقات ← مِنْهاج ← الإشعارات ← السماح");
+        }
+      }
+      refreshNotificationStatusUI();
+      return;
+    }
+    const ok = await ensureNotificationPermission("statusBtn");
+    if (!ok) showNotifBlockedHint();
+    refreshNotificationStatusUI();
+  }
+
+  window.__minhajNotifyLocal = notifyLocal;
+  window.__minhajSyncNativeNotifications = syncNativeNotifications;
+
   function checkScheduledReminders() {
+    try { flushBrowserNotificationQueue(); } catch (_) {}
     const now = new Date();
     const hh = now.getHours();
     const mm = now.getMinutes();
@@ -14402,6 +14957,21 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   })();
 
 
+  // === v26: OFFLINE / ONLINE NETWORK STATUS BAR ===
+  (function initNetworkStatusBar() {
+    const bar = document.getElementById("netStatusBar");
+    if (!bar) return;
+    const sync = () => {
+      const offline = (typeof navigator.onLine === "boolean") ? !navigator.onLine : false;
+      bar.classList.toggle("show", offline);
+      bar.setAttribute("aria-hidden", offline ? "false" : "true");
+    };
+    window.addEventListener("online", sync);
+    window.addEventListener("offline", sync);
+    sync();
+    window.__minhajSyncNetworkBar = sync;
+  })();
+
   // === V33: UNIFIED ANDROID BACK BUTTON STACK (17 OVERLAYS/MODALS + BUBBLE + TABS) & CACHE CLEAR ===
   (function initV33NavigationAndCache() {
     // 1) Bind Clear Mushaf Cache button
@@ -14563,7 +15133,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   <div class="lux-card" style="max-width:380px; width:100%; padding:20px; text-align:center; display:flex; flex-direction:column; gap:12px;">
     <h3 class="section-title" style="justify-content:center; margin:0;">تنزيل المصحف للعمل بدون إنترنت</h3>
     <p style="margin:0; font-size:0.82rem; line-height:1.7; color:var(--text-secondary);">
-      نص القرآن والأذكار والمواقيت جاهزة بدون نت الآن. هل تريد تنزيل صور صفحات المصحف المدني كاملةً (٦٠٤ صفحة ≈ ٩١ ميجا) لتصفحها بدون إنترنت؟
+      نص القرآن والأذكار والمواقيت جاهزة بدون نت الآن. هل تريد تحميل ملفات المصحف كاملةً (خطوط QCF4 وفهرس القرآن ≈ ٣٩ ميجا) لتصفح المصحف كاملاً بدون إنترنت؟
     </p>
     <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:4px;">
       <button type="button" class="pill-btn active" id="consentDownloadNowBtn" style="min-height:42px; padding:8px 18px;">تنزيل الآن</button>
@@ -14587,7 +15157,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     <div class="lux-card" style="padding:14px; font-size:0.8rem; line-height:1.75; color:var(--text-secondary);">
       <strong style="color:var(--gold-light); display:block; margin-bottom:6px;">الخدمات الخارجية التي تُطلب عند الاتصال بالإنترنت فقط:</strong>
       <ul style="margin:6px 0 0; padding-right:18px;">
-        <li>صور صفحات المصحف المدني: محفوظة محلياً داخل التطبيق في <code>pages/</code> بصيغة WebP</li>
+        <li>ملفات المصحف (صفحة القارئ وخطوط QCF4 وفهرس القرآن): تُحمّل من نفس موقع التطبيق وتُحفظ محلياً عند تنزيلها</li>
         <li>تلاوات القراء الصوتية: <code>everyayah.com</code></li>
         <li>التفسير الميسّر (عند الطلب): <code>api.alquran.cloud</code></li>
       </ul>
@@ -14597,7 +15167,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
       <button type="button" class="pill-btn active" id="copyDiagReportBtn" style="min-height:42px;">نسخ تقرير تشخيصي للدعم (بدون بيانات شخصية)</button>
       <button type="button" class="pill-btn" id="privacyExportBtn" style="min-height:42px;">تصدير نسخة احتياطية من بياناتي</button>
       <button type="button" class="pill-btn" id="privacyClearDataBtn" style="min-height:42px; color:#fca5a5;">مسح بياناتي الشخصية فقط (الختمة والعلامات والإعدادات)</button>
-      <button type="button" class="pill-btn" id="privacyClearDownloadsBtn" style="min-height:42px; color:#fcd34d;">مسح التنزيلات المحفوظة (صور المصحف والتفسير والصوتيات)</button>
+      <button type="button" class="pill-btn" id="privacyClearDownloadsBtn" style="min-height:42px; color:#fcd34d;">مسح التنزيلات المحفوظة (ملفات المصحف والتفسير والصوتيات)</button>
     </div>
   </div>
 </div>
@@ -14702,6 +15272,9 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     try {
       if (typeof caches !== "undefined") {
         await Promise.all([
+          caches.delete("minhaj-v2-qcf4-cache"),
+          caches.delete("minhaj-v2-tafsir-cache"),
+          caches.delete("minhaj-v2-audio-cache"),
           caches.delete("minhaj-mushaf-pages-v2"),
           caches.delete("minhaj-tafsir-v1"),
           caches.delete("minhaj-quran-audio-v1")
