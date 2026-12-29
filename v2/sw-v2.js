@@ -1,4 +1,4 @@
-const CACHE_NAME = "minhaj-v2-cache-2.9.0";
+const CACHE_NAME = "minhaj-v2-cache-2.9.3";
 const MUSHAF_QCF4_V2_CACHE = "minhaj-v2-qcf4-cache";
 const TAFSIR_CACHE = "minhaj-v2-tafsir-cache";
 const AUDIO_CACHE = "minhaj-v2-audio-cache";
@@ -29,7 +29,8 @@ const OPTIONAL_SHELL = [
   "./cairo-latin-800-normal.woff2",
   "./amiri-latin-400-normal.woff2",
   "./splash-plate.jpg",
-  "./amiri-latin-700-normal.woff2"
+  "./amiri-latin-700-normal.woff2",
+  "./fonts/kfgqpc-hafs-v30.woff2"
 ];
 
 self.addEventListener("install", (event) => {
@@ -65,7 +66,7 @@ self.addEventListener("message", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  const keep = new Set([CACHE_NAME, TAFSIR_CACHE, AUDIO_CACHE, "minhaj-v2-adhkar-audio-v1", "minhaj-v2-ruqyah-audio-v1", MUSHAF_QCF4_V2_CACHE]);
+  const keep = new Set(["minhaj-quran-v1", "minhaj-quran-audio-v1", CACHE_NAME, TAFSIR_CACHE, AUDIO_CACHE, "minhaj-v2-adhkar-audio-v1", "minhaj-v2-ruqyah-audio-v1", MUSHAF_QCF4_V2_CACHE]);
   event.waitUntil(
     Promise.all([
       caches.keys().then((keys) =>
@@ -101,6 +102,31 @@ self.addEventListener("fetch", (event) => {
 
 
   if (url.includes("everyayah.com/data/") || url.includes("cdn.islamic.network/quran/audio/")) {
+    event.respondWith(
+      caches.open("minhaj-quran-audio-v1").then((dl) =>
+        dl.match(req, { ignoreSearch: true }).then((hit) => {
+          if (hit) return hit;
+          return caches.open(AUDIO_CACHE).then((c) =>
+            c.match(req).then((h2) =>
+              h2 || fetch(req).then((r) => {
+                if (r && r.ok && r.type !== "opaque") {
+                  c.put(req, r.clone()).then(() => c.keys().then((keys) => {
+                    if (keys.length > 180) {
+                      const excess = keys.slice(0, keys.length - 180);
+                      return Promise.all(excess.map((k) => c.delete(k)));
+                    }
+                  })).catch(() => {});
+                }
+                return r;
+              })
+            )
+          );
+        })
+      )
+    );
+    return;
+  }
+  if (false) {
     event.respondWith(
       caches.open(AUDIO_CACHE).then((c) =>
         c.match(req).then((hit) =>
