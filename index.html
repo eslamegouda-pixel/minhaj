@@ -5444,6 +5444,7 @@
               <select class="reciter-select" id="citySelect" aria-label="اختيار المدينة" style="max-width:140px; padding:6px 10px; font-size:0.75rem;"></select>
               <button type="button" class="pill-btn" id="openNotifFromPrayerBtn" aria-label="إعدادات الأذان والإشعارات">الأذان والإشعارات</button>
               <button type="button" class="pill-btn active" id="updateGpsBtn">GPS</button>
+              <button type="button" class="pill-btn" id="resetTodayPrayersBtn" title="تصفير سجل صلوات اليوم">↺ تصفير اليوم</button>
             </div>
           </div>
           <div id="prayerListContainer" style="display:flex; flex-direction:column; gap:7px;"></div>
@@ -7657,15 +7658,60 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       let embeddedQuranPromise = null;
       const mushafPageCache = new Map();
 
-      function todayKey() {
-        const d = new Date();
+      function formatLocalDayKey(d) {
         return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+      function todayKey() {
+        return formatLocalDayKey(new Date());
+      }
+      function prayerDayKey() {
+        const now = new Date();
+        try {
+          if (typeof prayerTimes === "object" && prayerTimes && prayerTimes.Fajr) {
+            const parts = String(prayerTimes.Fajr).split(":").map(Number);
+            if (parts.length >= 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+              const fajrMin = parts[0] * 60 + parts[1];
+              const nowMin = now.getHours() * 60 + now.getMinutes();
+              if (nowMin < fajrMin) {
+                const prev = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+                return formatLocalDayKey(prev);
+              }
+            }
+          }
+        } catch (_) {}
+        return formatLocalDayKey(now);
+      }
+      function sanitizeImpossibleFuturePrayersOnce() {
+        try {
+          const FLAG = "minhaj_v54_1_3_future_clean_v1";
+          if (localStorage.getItem(FLAG)) return;
+          if (typeof prayerTimes !== "object" || !prayerTimes || !prayerTimes.Fajr) return;
+          const tk = prayerDayKey();
+          const log = state && state.prayerLogs && state.prayerLogs[tk];
+          if (!log) { localStorage.setItem(FLAG, "1"); return; }
+          const now = new Date();
+          const nowMin = now.getHours() * 60 + now.getMinutes();
+          let changed = false;
+          ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"].forEach((k) => {
+            if (!log[k] || log[k] === "none") return;
+            const pts = String(prayerTimes[k] || "").split(":").map(Number);
+            if (pts.length >= 2 && !isNaN(pts[0]) && !isNaN(pts[1])) {
+              const pMin = pts[0] * 60 + pts[1];
+              if (nowMin < pMin) {
+                log[k] = "none";
+                changed = true;
+              }
+            }
+          });
+          if (changed) saveState();
+          localStorage.setItem(FLAG, "1");
+        } catch (_) {}
       }
       function toArabicDigits(num) { return String(num).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]); }
       function cleanQuranText(t) { return String(t || "").replace(/^\uFEFF/, "").trim(); }
 
       window.MINHAJ_APP_VERSION = "v54";
-      window.MINHAJ_SEMVER = "1.2";
+      window.MINHAJ_SEMVER = "1.3";
       const STATE_SCHEMA_VERSION = 2;
       let stateLoaded = false;
       let stateReadOnly = false;
@@ -9617,9 +9663,13 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
 
       let __lastHeroPrayerKey = "";
       let __lastRenderedDayKey = todayKey();
+      let __lastPrayerDayKey = prayerDayKey();
       function checkDailyRollover(forcePrayerRefresh) {
         const tk = todayKey();
-        if (tk !== __lastRenderedDayKey) {
+        const ptk = prayerDayKey();
+        const prayerRolled = ptk !== __lastPrayerDayKey;
+        if (prayerRolled) __lastPrayerDayKey = ptk;
+        if (tk !== __lastRenderedDayKey || prayerRolled) {
           __lastRenderedDayKey = tk;
           if (state.deckProgressDate !== tk) {
             state.deckProgress = {};
@@ -9666,7 +9716,8 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       }
 
       function renderPrayerView() {
-        const tk = todayKey();
+        sanitizeImpossibleFuturePrayersOnce();
+        const tk = prayerDayKey();
         const log = state.prayerLogs[tk] || {};
         const nextInfo = getNextPrayerInfo();
         const box = document.getElementById("prayerListContainer");
@@ -11490,6 +11541,19 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         document.getElementById("wishModal").classList.remove("open");
       });
 
+      const _rstPrayersBtn = document.getElementById("resetTodayPrayersBtn");
+      if (_rstPrayersBtn) {
+        _rstPrayersBtn.addEventListener("click", () => {
+          const tk = prayerDayKey();
+          if (!confirm("هل تريد تصفير تسجيل صلوات اليوم الحالي للبدء من جديد؟")) return;
+          state.prayerLogs[tk] = { Fajr: "none", Dhuhr: "none", Asr: "none", Maghrib: "none", Isha: "none" };
+          saveState();
+          renderPrayerView();
+          try { renderHome(); } catch (_) {}
+          try { if (typeof window.__minhajUpdateWeeklySummary === "function") window.__minhajUpdateWeeklySummary(); } catch (_) {}
+          showToast("تم تصفير صلوات اليوم بنجاح");
+        });
+      }
       document.getElementById("updateGpsBtn").addEventListener("click", () => {
         if (!navigator.geolocation) { showToast("الموقع غير مدعوم في هذا المتصفح"); return; }
         navigator.geolocation.getCurrentPosition((pos) => {
