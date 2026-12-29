@@ -1,0 +1,22 @@
+{
+  "name": "مِنْهاج — نسخة تجريبية v2",
+  "short_name": "مِنْهاج v2",
+  "description": "القرآن الكريم المعتمد، الرقية الشرعية، الأدعية الجامعه، المسبحة، مواقيت الصلاة، القبلة وختمة رمضان — إهداء وصدقة جارية: إسلام جودة.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071210",
+  "theme_color": "#071210",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "scope": "./",
+  "id": "./"
+}
