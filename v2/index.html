@@ -5311,6 +5311,7 @@
         <footer class="signature-footer">
           <div class="signature-line">إهداء وصدقة جارية • إسلام جودة</div>
           <div class="signature-sub">نسألكم الدعاء بظهر الغيب</div>
+          <div class="minhaj-copy-block" style="text-align:center; font-size:0.64rem; color:var(--text-muted); line-height:1.75; padding:6px 6px 0; opacity:0.85;"><div>© ٢٠٢٦ إسلام جودة — جميع الحقوق محفوظة.</div><div style="margin-top:2px; opacity:0.9;">يُسمح بمشاركة التطبيق كما هو مع ذكر المصدر. يُمنع التعديل أو النشر بصيغة معدّلة بدون إذن.</div><button type="button" data-open-license="1" style="background:none; border:0; cursor:pointer; margin-top:5px; padding:2px 6px; font-family:inherit; font-size:0.64rem; color:var(--gold-light); opacity:0.85; text-decoration:underline; text-underline-offset:3px;">تفاصيل الترخيص</button></div>
         </footer>
       </section>
 
@@ -6347,6 +6348,45 @@
       </button>
     </nav>
 
+    <!-- LICENSE OVERLAY (v55) -->
+    <div class="overlay-screen" id="licenseOverlay" role="dialog" aria-modal="true" aria-label="تفاصيل الترخيص" style="position:fixed; inset:0; margin:auto; max-width:440px; max-height:940px;">
+      <div class="overlay-top">
+        <button type="button" class="icon-btn" id="closeLicenseOverlayBtn" aria-label="رجوع">→</button>
+        <h2 class="overlay-title">تفاصيل الترخيص</h2>
+        <span style="width:36px;"></span>
+      </div>
+      <div class="overlay-scroll" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="lux-card about-story-card" style="line-height:1.9;">
+          <p style="margin:0; font-weight:800; color:var(--gold-light);">حقوق النشر © ٢٠٢٦ إسلام جودة. جميع الحقوق محفوظة.</p>
+          <p style="margin:0;">يُسمح بمشاركة التطبيق ونشره كما هو — رابط الموقع أو ملف الـAPK — مع ذكر المصدر، صدقةً ونفعًا للناس.</p>
+          <p style="margin:0;">يُمنع تعديل التطبيق أو محتواه أو إعادة نشره بصيغة معدّلة دون إذن كتابي مسبق.</p>
+          <p style="margin:0;">المحتوى الديني (القرآن الكريم والأذكار والأحاديث) نصوصه من مصادرها الأصلية ولا يجوز التعديل فيها.</p>
+        </div>
+      </div>
+    </div>
+
+    <script id="minhajLicenseScript">
+    (function () {
+      function closeLicense() {
+        var o = document.getElementById("licenseOverlay");
+        if (o) o.classList.remove("open");
+      }
+      var cb = document.getElementById("closeLicenseOverlayBtn");
+      if (cb) cb.addEventListener("click", closeLicense);
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        var btn = t && t.closest ? t.closest("[data-open-license]") : null;
+        if (!btn) return;
+        e.preventDefault();
+        var o = document.getElementById("licenseOverlay");
+        if (!o) return;
+        o.classList.add("open");
+        var sc = o.querySelector(".overlay-scroll");
+        if (sc) sc.scrollTop = 0;
+      }, true);
+    })();
+    </script>
+
     <!-- OVERLAY 1: RUQYAH / DUA / ADHKAR DECK READER -->
     <div class="overlay-screen" id="deckOverlay">
       <div class="overlay-top" style="flex-shrink:0;">
@@ -6665,6 +6705,7 @@
           </div>
         </div>
 
+        <div style="text-align:center; font-size:0.7rem; color:var(--text-muted); padding:2px 0 2px;">للتواصل والاقتراحات: <a href="https://t.me/IslamEGouda" target="_blank" rel="noopener noreferrer" dir="ltr" style="display:inline-block; unicode-bidi:isolate; color:var(--gold-light); text-decoration:underline; text-underline-offset:3px;">t.me/IslamEGouda</a></div>
         <div class="lux-card about-story-card" style="padding:13px 14px !important; font-size:0.76rem;">
           <details>
             <summary style="cursor:pointer; color:var(--gold-light); font-weight:700; outline:none;">المصادر التقنية والتراخيص</summary>
@@ -6677,6 +6718,7 @@
             </div>
           </details>
         </div>
+      <div class="minhaj-copy-block" style="text-align:center; font-size:0.7rem; color:var(--text-muted); line-height:1.75; padding:4px 6px 10px; opacity:0.85;"><div>© ٢٠٢٦ إسلام جودة — جميع الحقوق محفوظة.</div><div style="margin-top:2px; opacity:0.9;">يُسمح بمشاركة التطبيق كما هو مع ذكر المصدر. يُمنع التعديل أو النشر بصيغة معدّلة بدون إذن.</div><button type="button" data-open-license="1" style="background:none; border:0; cursor:pointer; margin-top:5px; padding:2px 6px; font-family:inherit; font-size:0.64rem; color:var(--gold-light); opacity:0.85; text-decoration:underline; text-underline-offset:3px;">تفاصيل الترخيص</button></div>
       </div>
     </div>
 
@@ -8178,7 +8220,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       function cleanQuranText(t) { return String(t || "").replace(/^\uFEFF/, "").trim(); }
 
       window.MINHAJ_APP_VERSION = "v2";
-      window.MINHAJ_SEMVER = "2.5.0-beta";
+      window.MINHAJ_SEMVER = "2.7.2-beta";
       const STATE_SCHEMA_VERSION = 2;
       let stateLoaded = false;
       let stateReadOnly = false;
@@ -12074,8 +12116,17 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       document.getElementById("tasbihTapBtn").addEventListener("pointerdown", (e) => triggerRipple(e.currentTarget, e));
       document.getElementById("tasbihTapBtn").addEventListener("click", () => {
         state.tasbih.count += 1; state.tasbih.totalAll += 1;
-        playTone(state.tasbih.count === state.tasbih.target ? "done" : "tap");
-        if (state.tasbih.count === state.tasbih.target) { celebrateGoldBurst(document.getElementById("tasbihTapBtn")); showToast("أتممت دورة التسبيح — تقبّل الله!"); }
+        const reached = state.tasbih.count >= state.tasbih.target;
+        playTone(reached ? "done" : "tap");
+        if (reached) {
+          // لما يوصل الهدف: ينقل أوتوماتيك للذكر اللي بعده ويبدأ من صفر، وبيلف على القايمة كلها
+          celebrateGoldBurst(document.getElementById("tasbihTapBtn"));
+          const allPh = [...TASBIH_PHRASES, ...(state.customTasbih || [])];
+          const nextIdx = allPh.length ? (Number(state.tasbih.phraseIdx || 0) + 1) % allPh.length : 0;
+          state.tasbih.phraseIdx = nextIdx;
+          state.tasbih.count = 0;
+          showToast("خلصت — الذكر الجديد: «" + (allPh[nextIdx] || "") + "» • الهدف " + toArabicDigits(state.tasbih.target));
+        }
         saveState(); renderTasbih();
       });
       document.getElementById("tasbihResetBtn").addEventListener("click", () => { state.tasbih.count = 0; saveState(); renderTasbih(); });
@@ -15252,6 +15303,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
       ["settingsModal", "closeSettingsModalBtn"],
       ["tafsirBackdrop", "closeTafsirBtn"],
       ["aboutOverlay", "closeAboutOverlayBtn"],
+      ["licenseOverlay", "closeLicenseOverlayBtn"],
       ["supportOverlay", "closeSupportOverlayBtn"],
       ["faqOverlay", "closeFaqOverlayBtn"],
       ["notifOverlay", "closeNotifOverlayBtn"],
@@ -17688,8 +17740,21 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     const hitTarget = (it.count % Math.max(1, it.target)) === 0;
     playBeadClick(hitTarget ? 1.3 : 1.0);
     try { if (navigator.vibrate) navigator.vibrate(hitTarget ? [24, 38, 24] : 10); } catch (e) {}
-    if (hitTarget && B && B.showToast) {
-      B.showToast(`ما شاء الله! أتممت ${toAr(it.target)} من «${it.phrase}»`);
+    if (hitTarget) {
+      // خلص الهدف: ننقل أوتوماتيك للذكر اللي بعده في نفس القايمة، ونصفّر العدّاد، وبعد آخر واحد نرجع للأول
+      const idx = items.findIndex((x) => x.id === it.id);
+      const nextIt = items.length ? items[(idx + 1) % items.length] : null;
+      it.count = 0;
+      if (nextIt) {
+        prefs.activeId = nextIt.id;
+        nextIt.count = 0;
+        if (B && B.showToast) B.showToast(`خلصت «${it.phrase}» — يلا «${nextIt.phrase}» (${toAr(nextIt.target)})`);
+      } else if (B && B.showToast) {
+        B.showToast(`ما شاء الله! أتممت ${toAr(it.target)} من «${it.phrase}»`);
+      }
+      saveAll();
+      try { renderDhikrSelectAndList(); } catch (e) {}
+      syncActiveCountersFromItem();
     }
     updateCounterUI();
   }
@@ -18775,9 +18840,17 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     var mo = deckStats(st, "adhkar_morning", MORNING_T), ev = deckStats(st, "adhkar_evening", EVENING_T);
     if (mo.done) { if (!m.morning) m.morning = Date.now(); } else { m.morning = 0; }
     if (ev.done) { if (!m.evening) m.evening = Date.now(); } else { m.evening = 0; }
-    var tb = (st.tasbih && st.tasbih.countDate === today) ? (Number(st.tasbih.count) || 0) : 0;
-    if (tb > (Number(m.tasbihCount) || 0)) m.tasbih = Date.now();
-    m.tasbihCount = tb;
+    var ta = Number(st.tasbih && st.tasbih.totalAll) || 0;
+    if (m.tasbihBase === undefined || m.tasbihBase === null) m.tasbihBase = ta;
+    if (ta < Number(m.tasbihBase)) m.tasbihBase = ta;
+    var classicDaily = Math.max(0, ta - Number(m.tasbihBase));
+    var freeDaily = 0;
+    try {
+      var lg = JSON.parse(localStorage.getItem("minhaj_nt_logs_v1") || "[]");
+      if (Array.isArray(lg)) for (var li = 0; li < lg.length; li++) { if (lg[li] && lg[li].date === today) freeDaily++; }
+    } catch (e) {}
+    var daily = freeDaily + classicDaily;
+    if (daily > (Number(m.tasbihTotal) || 0)) { m.tasbihTotal = daily; m.tasbih = Date.now(); }
     writeJSON(K_MARKS, m);
     return m;
   }
@@ -18860,9 +18933,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     var pages = rd.map(function (x) { return Number(x.p); });
     var lastRead = rd.length ? rd[rd.length - 1] : null;
     var lastPage = Math.max(1, Math.min(604, Math.max(Number(st.lastMushafPage) || 1, pages.length ? pages[pages.length - 1] : 0)));
-    var tbRaw = Number(st.tasbih && st.tasbih.count) || 0;
-    var tbDate = st.tasbih && st.tasbih.countDate;
-    var tb = (tbDate === today || !tbDate) ? tbRaw : 0;
+    var tb = Number(marks.tasbihTotal) || 0;
     var arch = (st.tasbihDailyArchive && Number(st.tasbihDailyArchive[today])) || 0;
     return {
       v: 3,
