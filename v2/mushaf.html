@@ -368,9 +368,9 @@
     .gen-snip { display:block; font-size:0.8rem; color:#cfe2d8; font-family:"Amiri",serif; line-height:1.95; margin-top:3px; }
     .search-inp { width:100%; box-sizing:border-box; background:#142b21; color:#fff; border:1px solid rgba(201,162,39,0.4); border-radius:10px; padding:9px 12px; font-family:inherit; font-size:0.9rem; outline:none; }
     .search-inp:focus { border-color: var(--gold); }
-    .ayah-bar { position:fixed; z-index:120; display:none; gap:4px; padding:5px; background:#0f2119; border:1px solid var(--gold); border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.55); }
+    .ayah-bar { position:fixed; z-index:120; display:none; gap:4px; padding:5px; max-width:calc(100vw - 12px); flex-wrap:wrap; justify-content:center; background:#0f2119; border:1px solid var(--gold); border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.55); }
     .ayah-bar.show { display:flex; }
-    .ayah-bar button { border:none; background:#1b3a2c; color:#eaf3ee; border-radius:8px; padding:7px 9px; font-family:inherit; font-size:0.72rem; font-weight:800; cursor:pointer; white-space:nowrap; }
+    .ayah-bar button { border:none; background:#1b3a2c; color:#eaf3ee; border-radius:8px; padding:6px 8px; font-family:inherit; font-size:0.68rem; font-weight:800; cursor:pointer; white-space:nowrap; }
     .ayah-bar button.on { background: rgba(16,185,129,0.30); color:#a7f3d0; }
     .title-box { cursor:pointer; }
     /* ===== bottom nav + auto flip ===== */
@@ -966,6 +966,7 @@
         if (!suppressHistory) { pageHistory.push(prev); if (pageHistory.length > 30) pageHistory.shift(); }
       }
       updateNavUI();
+      try { const _ab = document.getElementById("ayahBar"); if (_ab) _ab.classList.remove("show"); } catch (e) {}
       hideWordBar();
       const fam = await ensurePageFonts(target);
       updateHeaderUI(target);
@@ -1801,7 +1802,7 @@
 
     function updateNavUI() {
       const p = document.getElementById("navPage");
-      if (p) p.textContent = toAr(curPage) + " / " + toAr(604);
+      if (p) p.textContent = "صفحة " + toAr(curPage) + " من " + toAr(604);
       const pv = document.getElementById("navPrev"), nx = document.getElementById("navNext");
       if (pv) pv.disabled = curPage <= 1;
       if (nx) nx.disabled = curPage >= 604;

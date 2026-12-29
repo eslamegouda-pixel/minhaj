@@ -12455,7 +12455,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         const pg = returnTargetPage;
         returnTargetPage = null;
         returnPill.classList.remove("show");
-        B.openMushafPage(pg, "none");
+        location.href = "mushaf.html?p=" + pg;
       }
     });
   }
@@ -12463,7 +12463,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   document.querySelectorAll("[data-quick-page]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const pg = parseInt(btn.getAttribute("data-quick-page"), 10);
-      if (pg >= 1 && pg <= 604) openWithReturnOption(pg);
+      if (pg >= 1 && pg <= 604) location.href = "mushaf.html?p=" + pg;
     });
   });
 
@@ -12542,7 +12542,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
               '<div class="qsearch-meta"><span>' + h.sName + ' • آية ' + B.toArabicDigits(h.aNum) + '</span><span>صفحة ' + B.toArabicDigits(h.pg) + ' ‹</span></div>' +
               '<div class="qsearch-text"></div>';
             item.querySelector(".qsearch-text").textContent = h.text;
-            item.addEventListener("click", () => openWithReturnOption(h.pg));
+            item.addEventListener("click", () => { location.href = "mushaf.html?p=" + h.pg; });
             searchBox.appendChild(item);
           });
         } catch (_) {}
@@ -13224,7 +13224,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     khOpenPg.addEventListener("click", () => {
       const k = ensureKhatmahState();
       khOv.classList.remove("open");
-      B.openMushafPage(k.currentPage || 1, "none");
+      location.href = "mushaf.html?p=" + (k.currentPage || 1);
     });
   }
   const khMarkDone = document.getElementById("khatmahMarkDoneBtn");
