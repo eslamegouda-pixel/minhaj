@@ -5058,6 +5058,13 @@
   .fam-chip.on .fam-chip-t { color: #a7f3d0; }
   .fam-chip.late .fam-chip-t { color: var(--gold-light); }
   .fam-disclaim { font-size: 0.63rem; color: var(--text-muted); line-height: 1.7; background: rgba(0,0,0,.18); border: 1px solid var(--border-dim); border-radius: 10px; padding: 7px 9px; }
+  .fam-sync { font-size: 0.68rem; font-weight: 800; color: var(--text-muted); text-align: center; padding: 7px 9px; border: 1px solid var(--border-dim); border-radius: 10px; background: var(--bg-glass); }
+  .fam-sync.ok { color: #6ee7b7; border-color: rgba(16,185,129,.35); background: var(--emerald-soft); }
+  .fam-sync.warn { color: #fcd34d; border-color: rgba(217,180,74,.4); background: var(--gold-soft); }
+  .fam-kindrow { display: flex; gap: 6px; }
+  .fam-kind { flex: 1; appearance: none; border: 1px solid var(--border-dim); border-radius: 10px; background: rgba(0,0,0,.18); color: var(--text-secondary); font-family: var(--font-ui); font-weight: 800; font-size: 0.74rem; padding: 8px 6px; cursor: pointer; }
+  .fam-kind.on { border-color: var(--border-bright); background: var(--gold-soft); color: var(--gold-light); }
+  .fam-kind-tag { font-size: 0.6rem; font-weight: 800; color: var(--text-muted); border: 1px solid var(--border-dim); border-radius: 7px; padding: 1px 5px; margin-right: 5px; }
   </style>
 </head>
 
@@ -6239,7 +6246,7 @@
             <p class="fam-hero-s">الأب يكتب أسماء أولاده بنفسه، والابن يختار اسمه من القايمة. بعد كده كل حاجة بتوصل لوحدها: الصلوات الخمس، أذكار بعد الصلاة، أذكار الصباح والمساء، ورد القرآن، والتسبيح.</p>
           </div>
           <button type="button" class="fam-btn primary" id="famCreateBtn">أنا الأب — أعمل كود عيلة</button>
-          <button type="button" class="fam-btn" id="famJoinBtn">أنا الابن — أدخل كود العيلة</button>
+          <button type="button" class="fam-btn" id="famJoinBtn">أنا من العيلة — أدخل كود العيلة</button>
           <div class="fam-note">الكود بيفضل ثابت، والأب يبعته لأولاده يختاروا أسماءهم مرة واحدة.</div>
         </div>
 
@@ -6255,27 +6262,36 @@
           </div>
           <div class="fam-sec-row">
             <div class="fam-sec-t">المتابعة اليومية</div>
-            <button type="button" class="fam-btn sm primary" id="famAddChildBtn">+ أضف ابن</button>
+            <button type="button" class="fam-btn sm primary" id="famAddChildBtn">+ أضف عضو</button>
           </div>
           <div class="fam-legend">✓ في وقتها • ◐ متأخرة • · لسه ما سجّلهاش</div>
-          <div class="fam-disclaim">ده تسجيل الابن لنفسه، مش إثبات. الصلاة بتتحسب «في وقتها» لو اتسجلت بين الأذان ووقت الصلاة اللي بعدها، والقرآن بيتحسب من صفحات المصحف اللي اتقعد عليها ٢٠ ثانية على الأقل.</div>
+          <div class="fam-disclaim">ده تسجيل كل واحد لنفسه، مش إثبات. الصلاة بتتحسب «في وقتها» لو اتسجلت بين الأذان ووقت الصلاة اللي بعدها، والقرآن بيتحسب من صفحات المصحف اللي اتقعد عليها ٢٠ ثانية على الأقل.</div>
           <div class="fam-addbox" id="famAddBox">
-            <input class="fam-input" id="famNewNameInput" placeholder="اسم الابن (زي ما تحب يظهر)" maxlength="24" autocomplete="off" />
+            <div class="fam-kindrow" id="famKindRow">
+              <button type="button" class="fam-kind on" data-kind="son">ابن</button>
+              <button type="button" class="fam-kind" data-kind="daughter">ابنة</button>
+              <button type="button" class="fam-kind" data-kind="wife">زوجة</button>
+            </div>
+            <input class="fam-input" id="famNewNameInput" placeholder="الاسم زي ما تحب يظهر" maxlength="24" autocomplete="off" />
             <div class="fam-addbox-actions">
               <button type="button" class="fam-btn primary sm" id="famAddSave">حفظ الاسم</button>
               <button type="button" class="fam-btn ghost sm" id="famAddCancel">إلغاء</button>
             </div>
           </div>
+          <div class="fam-sec-t" style="margin-top:2px;">الزوجة</div>
+          <div class="fam-panel on" id="famWifeList" style="gap:10px;"></div>
+          <div class="fam-empty" id="famWifeEmpty" style="display:none;">مفيش زوجة مضافة. اضغط «أضف عضو» واختار «زوجة».</div>
+          <div class="fam-sec-t" style="margin-top:8px;">الأولاد</div>
           <div class="fam-panel on" id="famKidsList" style="gap:10px;"></div>
-          <div class="fam-empty" id="famKidsEmpty">لسه مفيش أسماء. اضغط «أضف ابن» واكتب اسم ابنك، وبعدها ابعتله الكود يختار اسمه.</div>
+          <div class="fam-empty" id="famKidsEmpty">لسه مفيش أسماء. اضغط «أضف عضو» واكتب الاسم، وبعدها ابعتله الكود يختار اسمه.</div>
           <div class="fam-note">التحديث بيوصل أوتوماتيك. الشاشة بتسحب آخر البيانات كل ٢٠ ثانية وهي مفتوحة.</div>
         </div>
 
         <!-- دخول الابن -->
         <div class="fam-panel" id="famJoinForm">
           <div class="lux-card gold-border fam-hero">
-            <div class="fam-hero-t">دخول الابن</div>
-            <p class="fam-hero-s">اكتب كود العيلة اللي بعتهولك أبوك، وبعدها اختار اسمك من القايمة اللي هو كتبها. مرة واحدة بس، وبعدها متابعتك بتوصل لوحدها.</p>
+            <div class="fam-hero-t">دخول عضو العيلة</div>
+            <p class="fam-hero-s">اكتب كود العيلة اللي بعتهولك، وبعدها اختار اسمك من القايمة. مرة واحدة بس، وبعدها متابعتك بتوصل لوحدها.</p>
           </div>
           <label class="fam-lbl" for="famCodeInput">كود العيلة</label>
           <input class="fam-input" id="famCodeInput" placeholder="مثال: K7M2QX9" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" />
@@ -6283,7 +6299,7 @@
           <div class="fam-panel" id="famNamesWrap">
             <div class="fam-sec-t">اختار اسمك</div>
             <div class="fam-panel on" id="famNamesList" style="gap:8px;"></div>
-            <div class="fam-empty" id="famNamesEmpty" style="display:none;">مفيش أسماء على الكود ده. اطلب من أبوك يضيف اسمك من تطبيقه الأول.</div>
+            <div class="fam-empty" id="famNamesEmpty" style="display:none;">مفيش أسماء على الكود ده. اطلب من صاحب العيلة يضيف اسمك من تطبيقه الأول.</div>
           </div>
           <div class="fam-note" id="famJoinNote">مفيش أي زر إرسال بعد كده — كل حاجة بتمشي لوحدها.</div>
           <button type="button" class="fam-btn ghost" id="famJoinBack">رجوع</button>
@@ -6300,6 +6316,8 @@
           <div class="fam-chips" id="famChildChips"></div>
           <div id="famChildRows"></div>
           <div class="fam-pages" id="famChildPages" style="display:none;"></div>
+          <div class="fam-sync" id="famChildSync">جاري أول إرسال…</div>
+          <button type="button" class="fam-btn primary" id="famRelinkBtn" style="display:none;">اربط اسمي تاني</button>
           <button type="button" class="fam-btn ghost" id="famUnlinkBtn">فك الربط من الجهاز</button>
         </div>
       </div>
@@ -6345,6 +6363,7 @@
 
       <div class="deck-top-controls">
         <div class="bar-track" style="margin:0;"><div class="bar-fill" id="deckBarFill"></div></div>
+        <div id="deckDoneBadge" style="display:none; font-size:0.7rem; font-weight:800; color:#6ee7b7; text-align:center; padding:4px 0;">خلصت ✓</div>
         <div class="deck-mode-bar" id="deckModeBar">
           <button type="button" class="deck-mode-btn active" id="deckModeFullBtn">الأذكار الكاملة</button>
           <button type="button" class="deck-mode-btn" id="deckModeShortBtn">الأذكار المختصرة</button>
@@ -8159,11 +8178,12 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       function cleanQuranText(t) { return String(t || "").replace(/^\uFEFF/, "").trim(); }
 
       window.MINHAJ_APP_VERSION = "v2";
-      window.MINHAJ_SEMVER = "2.3.0-beta";
+      window.MINHAJ_SEMVER = "2.5.0-beta";
       const STATE_SCHEMA_VERSION = 2;
       let stateLoaded = false;
       let stateReadOnly = false;
       let stateReadOnlyReason = "";
+      let stateKeepSchema = 0;
       let lastStorageErrToastAt = 0;
       window.__minhajIsStateReadOnly = () => stateReadOnly;
 
@@ -8182,9 +8202,9 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         if (!parsed || typeof parsed !== "object") return parsed;
         const prevSchema = Number(parsed.schemaVersion || 1);
         if (prevSchema > STATE_SCHEMA_VERSION) {
-          // Newer schema from a future version: never downgrade or overwrite!
-          stateReadOnly = true;
-          stateReadOnlyReason = "future_schema";
+          // نسخة أحدث: بنحتفظ بكل حقولها زي ما هي، ومنقفلش الحفظ.
+          // القفل القديم كان بيوقف حفظ كل حاجة بصمت: الصلوات والأذكار والتسبيح وورد القرآن.
+          stateKeepSchema = prevSchema;
           return parsed;
         }
         if (prevSchema < STATE_SCHEMA_VERSION) {
@@ -8228,13 +8248,13 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
               throw new Error("invalid_state_object");
             }
           } catch (parseErr) {
-            // Preserve raw corrupt data untouched and lock saves so default state never overwrites it
+            // بنحفظ نسخة أمان خام من البيانات التالفة ونكمل بالافتراضي،
+            // بدل ما نقفل الحفظ خالص (القفل ده كان بيوقف كل التسجيل في التطبيق).
             try { localStorage.setItem(STORAGE_KEY + "_corrupt_backup_" + Date.now(), raw); } catch (_) {}
-            stateReadOnly = true;
-            stateReadOnlyReason = "corrupt_json";
+            state.schemaVersion = STATE_SCHEMA_VERSION;
             stateLoaded = true;
             setTimeout(() => {
-              try { if (typeof showToast === "function") showToast("تنبيه: تعذّر قراءة بياناتك المحفوظة — تم حفظ نسخة أمان خام ولن يتم الكتابة فوقها"); } catch (_) {}
+              try { if (typeof showToast === "function") showToast("تعذّر قراءة بياناتك المحفوظة — اتحفظت نسخة أمان وبدأنا من جديد"); } catch (_) {}
             }, 900);
             return;
           }
@@ -8262,6 +8282,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       function saveState() {
         if (!stateLoaded || stateReadOnly) return;
         try {
+          if (stateKeepSchema) state.schemaVersion = stateKeepSchema;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {
           const now = Date.now();
@@ -9915,12 +9936,21 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         const map = state.deckProgress[activeDeckId] || {};
         const cur = map[origIdx] || 0;
         const tgt = it.target || 1;
-        const doneCount = view.filter((x) => (map[x.origIdx] || 0) >= (x.it.target || 1)).length;
-        const pct = view.length ? Math.round((doneCount / view.length) * 100) : 0;
+        // النسبة بتتحسب على كل أذكار الورد (الكامل والمختصر بيحسبوا إتمام)،
+        // مش على القايمة المعروضة بس، عشان الشريط ما يتصفّرش عند تبديل الوضع.
+        let allDoneCount = 0;
+        d.items.forEach((x, i) => { if ((map[i] || 0) >= (x.target || 1)) allDoneCount++; });
+        const pct = d.items.length ? Math.round((allDoneCount / d.items.length) * 100) : 0;
+        const deckAllDone = d.items.length > 0 && allDoneCount === d.items.length;
 
         document.getElementById("deckReaderTitle").textContent = d.title;
         document.getElementById("deckReaderMeta").textContent = (activeDeckIdx + 1) + " / " + view.length + " • " + pct + "%";
         document.getElementById("deckBarFill").style.width = pct + "%";
+        const deckDoneBadge = document.getElementById("deckDoneBadge");
+        if (deckDoneBadge) {
+          deckDoneBadge.style.display = deckAllDone ? "" : "none";
+          deckDoneBadge.textContent = "خلصت ✓ — اضغط العدّاد لذكر جديد";
+        }
         document.getElementById("deckItemTitle").textContent = it.title || "";
         const txt = String(it.text || "").replace(/\{\{WISH\}\}/g, state.wish || "قضاء حاجتي");
         document.getElementById("deckItemText").textContent = txt;
@@ -9933,7 +9963,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         const statTgt = document.getElementById("deckStatTarget");
         const statTot = document.getElementById("deckStatTotal");
         if (statTgt) statTgt.textContent = String(tgt);
-        if (statTot) statTot.textContent = (activeDeckIdx + 1) + " / " + view.length;
+        if (statTot) statTot.textContent = allDoneCount + " / " + d.items.length;
         const refWrap = document.getElementById("deckRefWrap");
         const refBtn = document.getElementById("deckRefToggleBtn");
         const refBox = document.getElementById("deckItemRefBox");
@@ -10012,6 +10042,16 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         if (!view.length) return;
         if (!state.deckProgress[activeDeckId]) state.deckProgress[activeDeckId] = {};
         const map = state.deckProgress[activeDeckId];
+        // لو الورد خلص خلاص: الضغطة الجديدة بتبدأ ورد جديد والشريط يتصفّر
+        const alreadyAll = d.items.every((x, i) => (map[i] || 0) >= (x.target || 1));
+        if (alreadyAll) {
+          state.deckProgress[activeDeckId] = {};
+          activeDeckIdx = 0;
+          saveState();
+          renderDeckReader();
+          showToast("ذكر جديد — تقبّل الله");
+          return;
+        }
         const prevDone = view.filter((x) => (map[x.origIdx] || 0) >= (x.it.target || 1)).length;
         const entry = view[Math.max(0, Math.min(view.length - 1, activeDeckIdx))];
         const tgt = entry.it.target || 1;
@@ -10027,10 +10067,11 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         }
         saveState();
         renderDeckReader(); renderHome(); renderDecksList();
-        const nowDone = view.filter((x) => (map[x.origIdx] || 0) >= (x.it.target || 1)).length;
-        if (prevDone < view.length && nowDone === view.length) {
+        let allNow = 0;
+        d.items.forEach((x, i) => { if ((map[i] || 0) >= (x.target || 1)) allNow++; });
+        if (prevDone < view.length && allNow === d.items.length) {
           celebrateGoldBurst(document.getElementById("deckTapBtn"));
-          showToast("تقبّل الله منك — أتممت الورد بنجاح!");
+          showToast("خلصت " + d.title + " — تقبّل الله منك!");
         }
       }
 
@@ -18534,6 +18575,11 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   var MORNING_T = [1, 3, 3, 3, 1, 1, 1, 3, 1, 1, 3, 7, 1, 1, 1, 3, 100, 10, 10];
   var EVENING_T = [1, 3, 3, 3, 1, 1, 1, 3, 1, 1, 3, 3, 7, 1, 1, 100, 10];
   var MIN_DWELL = 20;
+  var APP_VER = "2.4.1";
+  var MEMBER_ROLES = ["child", "son", "daughter", "wife"];
+  var KIND_LABEL = { child: "ابن", son: "ابن", daughter: "ابنة", wife: "زوجة" };
+  var newMemberKind = "son";
+  function isMember(r) { return !!r && MEMBER_ROLES.indexOf(r.role) !== -1; }
   var SURAH_NAMES = ["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
   var SURAH_START = [1, 2, 50, 77, 106, 128, 151, 177, 187, 208, 221, 235, 249, 255, 262, 267, 282, 293, 305, 312, 322, 332, 342, 350, 359, 367, 377, 385, 396, 404, 411, 415, 418, 428, 434, 440, 446, 453, 458, 467, 477, 483, 489, 496, 499, 502, 507, 511, 515, 518, 520, 523, 526, 528, 531, 534, 537, 542, 545, 549, 551, 553, 554, 556, 558, 560, 562, 564, 566, 568, 570, 572, 574, 575, 577, 578, 580, 582, 583, 585, 586, 587, 587, 589, 590, 591, 591, 592, 593, 594, 595, 595, 596, 596, 597, 597, 598, 598, 599, 599, 600, 600, 601, 601, 601, 602, 602, 602, 603, 603, 603, 604, 604, 604];
 
@@ -18641,13 +18687,20 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   }
   function deckStats(st, id, targets) {
     var map = (st.deckProgress && st.deckProgress[id]) || {};
-    var total = 0, done = 0;
+    var total = 0, done = 0, itemsDone = 0;
     for (var i = 0; i < targets.length; i++) {
       var t = targets[i] || 1;
+      var c = Math.min(t, Number(map[i]) || 0);
       total += t;
-      done += Math.min(t, Number(map[i]) || 0);
+      done += c;
+      if (c >= t) itemsDone++;
     }
-    return { pct: total ? Math.round((done / total) * 100) : 0, done: total > 0 && done >= total };
+    return {
+      pct: total ? Math.round((done / total) * 100) : 0,
+      itemsDone: itemsDone,
+      itemsTotal: targets.length,
+      done: targets.length > 0 && itemsDone >= targets.length
+    };
   }
 
   /* ---------- prayer windows (same engine the app uses) ---------- */
@@ -18807,7 +18860,9 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     var pages = rd.map(function (x) { return Number(x.p); });
     var lastRead = rd.length ? rd[rd.length - 1] : null;
     var lastPage = Math.max(1, Math.min(604, Math.max(Number(st.lastMushafPage) || 1, pages.length ? pages[pages.length - 1] : 0)));
-    var tb = (st.tasbih && st.tasbih.countDate === today) ? (Number(st.tasbih.count) || 0) : 0;
+    var tbRaw = Number(st.tasbih && st.tasbih.count) || 0;
+    var tbDate = st.tasbih && st.tasbih.countDate;
+    var tb = (tbDate === today || !tbDate) ? tbRaw : 0;
     var arch = (st.tasbihDailyArchive && Number(st.tasbihDailyArchive[today])) || 0;
     return {
       v: 3,
@@ -18816,8 +18871,8 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
       prayersDone: cls.done,
       prayersOntime: cls.ontime,
       post: { done: post.done, total: 5, at: marks.post },
-      morning: { pct: mo.pct, done: mo.done, at: marks.morning || 0 },
-      evening: { pct: ev.pct, done: ev.done, at: marks.evening || 0 },
+      morning: { pct: mo.pct, done: mo.done, itemsDone: mo.itemsDone, itemsTotal: mo.itemsTotal, at: marks.morning || 0 },
+      evening: { pct: ev.pct, done: ev.done, itemsDone: ev.itemsDone, itemsTotal: ev.itemsTotal, at: marks.evening || 0 },
       quran: {
         read: pages.length > 0,
         count: pages.length,
@@ -18827,6 +18882,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         at: lastRead ? Number(lastRead.at) : 0
       },
       tasbih: { count: Math.max(tb, arch), at: marks.tasbih || 0 },
+      appVer: APP_VER,
       ts: Date.now()
     };
   }
@@ -18854,32 +18910,76 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   }
   function cloudLabel() { return CLOUD ? "مزامنة سحابية" : "وضع محلي — المفاتيح فاضية"; }
 
+  /* ---------- child: binding check ---------- */
+  var bindingState = { checked: false, ok: false, code: "" };
+  function verifyBinding() {
+    var me = getMe();
+    if (!me || me.role !== "child") return Promise.resolve(false);
+    return dbGet(me.code).then(function (rows) {
+      var hasFather = (rows || []).some(function (r) { return r && r.role === "father"; });
+      var mineRow = (rows || []).filter(function (r) { return r && r.member_id === me.memberId && isMember(r); })[0];
+      var mine = !!mineRow;
+      if (mineRow && mineRow.role && me.memberRole !== mineRow.role) {
+        var mm = getMe() || me;
+        mm.memberRole = mineRow.role;
+        writeJSON(K_ME, mm);
+      }
+      bindingState = { checked: true, ok: !!(hasFather && mine), code: me.code };
+      var m2 = getMe() || me;
+      if (!bindingState.ok) {
+        m2.broken = true;
+        writeJSON(K_ME, m2);
+        setStatus("الربط اتقطع: اسمك مش في قايمة أبوك. اضغط «اربط اسمي تاني».", "warn");
+      } else if (m2.broken) {
+        m2.broken = false;
+        writeJSON(K_ME, m2);
+      }
+      renderChildHome();
+      return bindingState.ok;
+    }).catch(function () {
+      bindingState = { checked: false, ok: false, code: me.code };
+      return false;
+    });
+  }
+
   /* ---------- child: push ---------- */
   var lastSig = "", pushing = false;
   function pushNow(force) {
     var me = getMe();
     if (!me || me.role !== "child") return Promise.resolve();
+    if (!(bindingState.checked && bindingState.ok && bindingState.code === me.code)) {
+      return verifyBinding().then(function (ok) { return ok ? pushNow(force) : null; });
+    }
     if (pushing) return Promise.resolve();
     var payload = collectProgress();
     var sig = signature(payload);
     if (!force && sig === lastSig && me.lastPushAt && (Date.now() - me.lastPushAt < 45000)) return Promise.resolve();
     lastSig = sig;
     pushing = true;
-    var row = { code: me.code, member_id: me.memberId, name: me.name, role: "child", payload: payload, updated_at: new Date().toISOString() };
+    var row = { code: me.code, member_id: me.memberId, name: me.name, role: me.memberRole || "child", payload: payload, updated_at: new Date().toISOString() };
     return dbPut(row).then(function () {
       pushing = false;
       me.lastPushAt = Date.now();
       writeJSON(K_ME, me);
       var ob = readJSON(K_OUT, null);
       if (ob && ob.rows && ob.rows.length) { ob.rows = []; writeJSON(K_OUT, ob); }
+      me.broken = false;
+      me.lastError = "";
+      writeJSON(K_ME, me);
       setStatus(CLOUD ? "متصل بكود العيلة — متابعتك اليومية بتوصل لأبوك لوحدها." : "محفوظ على الجهاز (وضع محلي).", "ok");
       renderChildHome();
     }).catch(function (e) {
       pushing = false;
       var msg = String((e && e.message) || e || "");
       writeJSON(K_OUT, { rows: [row], at: Date.now() });
-      if (msg.indexOf("family_not_found") !== -1) setStatus("اسمك اتشال من قايمة أبوك، أو الكود اتغير. اطلب منه يضيفك تاني.", "warn");
-      else setStatus("تعذّر الإرسال دلوقتي — هيتبعت لوحده أول ما النت يرجع.", "warn");
+      if (msg.indexOf("family_not_found") !== -1) {
+        me.broken = true;
+        setStatus("الربط اتقطع: اسمك مش موجود في قايمة أبوك (اتشال أو الكود اتغير). اضغط «اربط اسمي تاني».", "warn");
+      } else {
+        setStatus("تعذّر الإرسال دلوقتي — هيتبعت لوحده أول ما النت يرجع.", "warn");
+      }
+      me.lastError = msg.slice(0, 120);
+      writeJSON(K_ME, me);
       renderChildHome();
     });
   }
@@ -18896,10 +18996,19 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     if (h.indexOf(id) === -1) h.push(id);
     writeJSON(K_HIDDEN, { ids: h });
   }
+  var fatherRowHealed = false;
+  function healFatherRow() {
+    if (fatherRowHealed) return;
+    var me = getMe();
+    if (!me || me.role !== "father") return;
+    fatherRowHealed = true;
+    dbPut({ code: me.code, member_id: me.memberId, name: me.name, role: "father", payload: { v: 3, created: Date.now() }, updated_at: new Date().toISOString() }).catch(function () {});
+  }
   function pullNow() {
     var me = getMe();
     if (!me || me.role !== "father") return Promise.resolve();
     if (pulling) return Promise.resolve();
+    healFatherRow();
     pulling = true;
     return dbGet(me.code).then(function (rows) {
       pulling = false;
@@ -18935,6 +19044,12 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   }
 
   /* ---------- render helpers ---------- */
+  function adhkarText(o) {
+    if (!o) return "لسه";
+    if (o.done) return "تمّت ✓";
+    if (o.itemsDone) return toAr(o.itemsDone) + " / " + toAr(o.itemsTotal || 0);
+    return "لسه";
+  }
   function rowHtml(label, value, state, at) {
     var time = at ? '<span class="fam-time">' + clock(at) + '</span>' : "";
     return '<div class="fam-item"><span class="fam-item-k">' + label + '</span>' +
@@ -18956,10 +19071,11 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     var fresh = connected && p.day === today;
     var head = '<div class="fam-kid-top"><span class="fam-kid-name">' + esc(row.name) + '</span>' +
       '<span class="fam-kid-seen">' + (connected ? ("آخر ظهور: " + relTime(row.updated_at)) : "لسه ما اتصلش") + '</span></div>';
-    var foot = '<div class="fam-kid-foot"><button type="button" class="fam-del" data-del="' + esc(row.member_id) + '">حذف الابن من القايمة</button></div>';
+    var foot = '<div class="fam-kid-foot"><button type="button" class="fam-del" data-del="' + esc(row.member_id) + '">حذف من القايمة</button></div>';
     if (!connected) {
       return '<div class="lux-card fam-kid" data-kid="' + esc(row.member_id) + '">' + head +
-        '<div class="fam-waiting">لسه ما دخلش بالكود. ابعتله الكود: <bdi>' + esc(getMe() ? getMe().code : "") + '</bdi></div>' + foot + '</div>';
+        '<div class="fam-waiting">لسه ما دخلش بالكود. ابعتله الكود: <bdi>' + esc(getMe() ? getMe().code : "") + '</bdi></div>' +
+        '<div class="fam-waiting" style="color:#fcd34d;">لو دخل بالكود وما ظهرش: خليه يفتح التطبيق ويحدّثه لآخر نسخة، وبعدها يختار اسمه من جديد.</div>' + foot + '</div>';
     }
     var doneN = summaryCount(p);
     var postDone = (p.post && p.post.done) || 0;
@@ -18978,38 +19094,42 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
       : "";
     return '<div class="lux-card fam-kid" data-kid="' + esc(row.member_id) + '">' + head +
       '<div class="fam-summary' + (doneN >= 6 ? " full" : "") + '">' + toAr(doneN) + ' من ٦ بنود النهارده</div>' +
+      (p.appVer && p.appVer !== APP_VER ? '<div class="fam-stale">التطبيق عند الابن نسخة ' + esc(p.appVer) + ' — لازم يحدّثه لأحدث نسخة.</div>' : '') +
       '<div class="fam-chips">' + prayerChips(p.prayers, fresh) + '</div>' +
       rowHtml('١. الصلوات الخمس', toAr(p.prayersDone || 0) + ' / ٥', (p.prayersDone || 0) >= 5 ? "ok" : "") +
       rowHtml('٢. أذكار بعد الصلاة', toAr(postDone) + ' / ٥', postDone >= 5 ? "ok" : "", postAt) +
-      rowHtml('٣. أذكار الصباح', mPct >= 100 ? 'تمّت ✓' : (mPct > 0 ? toAr(mPct) + '٪' : 'لسه'), mPct >= 100 ? "ok" : (mPct > 0 ? "part" : ""), mPct >= 100 ? p.morning.at : 0) +
-      rowHtml('٤. أذكار المساء', ePct >= 100 ? 'تمّت ✓' : (ePct > 0 ? toAr(ePct) + '٪' : 'لسه'), ePct >= 100 ? "ok" : (ePct > 0 ? "part" : ""), ePct >= 100 ? p.evening.at : 0) +
+      rowHtml('٣. أذكار الصباح', adhkarText(p.morning), (p.morning && p.morning.done) ? "ok" : ((p.morning && p.morning.itemsDone) ? "part" : ""), (p.morning && p.morning.done) ? p.morning.at : 0) +
+      rowHtml('٤. أذكار المساء', adhkarText(p.evening), (p.evening && p.evening.done) ? "ok" : ((p.evening && p.evening.itemsDone) ? "part" : ""), (p.evening && p.evening.done) ? p.evening.at : 0) +
       rowHtml('٥. ورد القرآن', qText, fresh && q.read ? "ok" : "", fresh && q.read ? q.at : 0) +
       pagesHtml +
       rowHtml('٦. التسبيح', tb > 0 ? (toAr(tb) + ' تسبيحة') : 'لسه', tb > 0 ? "ok" : "", tb > 0 ? p.tasbih.at : 0) +
       stale + foot + '</div>';
   }
-  function renderKids(rows) {
-    var box = $("famKidsList");
+  function fillSection(boxId, emptyId, list, today) {
+    var box = $(boxId), empty = $(emptyId);
     if (!box) return;
-    var hidden = hiddenList();
-    var kids = (rows || []).filter(function (r) {
-      return r && r.role === "child" && hidden.indexOf(r.member_id) === -1 && !(r.payload && r.payload.deleted);
-    });
-    kids.sort(function (a, b) { return String(a.name || "").localeCompare(String(b.name || ""), "ar"); });
-    var empty = $("famKidsEmpty");
-    if (!kids.length) { box.innerHTML = ""; if (empty) empty.style.display = ""; return; }
+    list.sort(function (a, b) { return String(a.name || "").localeCompare(String(b.name || ""), "ar"); });
+    if (!list.length) { box.innerHTML = ""; if (empty) empty.style.display = ""; return; }
     if (empty) empty.style.display = "none";
-    var today = dayKey();
-    box.innerHTML = kids.map(function (k) { return kidCard(k, today); }).join("");
+    box.innerHTML = list.map(function (k) { return kidCard(k, today); }).join("");
     box.querySelectorAll("[data-del]").forEach(function (btn) {
       btn.addEventListener("click", function () { askDelete(btn); });
     });
+  }
+  function renderKids(rows) {
+    var hidden = hiddenList();
+    var members = (rows || []).filter(function (r) {
+      return isMember(r) && hidden.indexOf(r.member_id) === -1 && !(r.payload && r.payload.deleted);
+    });
+    var today = dayKey();
+    fillSection("famWifeList", "famWifeEmpty", members.filter(function (r) { return r.role === "wife"; }), today);
+    fillSection("famKidsList", "famKidsEmpty", members.filter(function (r) { return r.role !== "wife"; }), today);
   }
   function askDelete(btn) {
     if (btn.dataset.armed !== "1") {
       btn.dataset.armed = "1";
       btn.textContent = "متأكد؟ اضغط تاني";
-      setTimeout(function () { if (btn) { btn.dataset.armed = ""; btn.textContent = "حذف الابن من القايمة"; } }, 4000);
+      setTimeout(function () { if (btn) { btn.dataset.armed = ""; btn.textContent = "حذف من القايمة"; } }, 4000);
       return;
     }
     var id = btn.getAttribute("data-del");
@@ -19036,11 +19156,30 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
       rows.innerHTML =
         rowHtml('١. الصلوات الخمس', toAr(p.prayersDone) + ' / ٥', p.prayersDone >= 5 ? "ok" : "") +
         rowHtml('٢. أذكار بعد الصلاة', toAr(p.post.done) + ' / ٥', p.post.done >= 5 ? "ok" : "", postAt) +
-        rowHtml('٣. أذكار الصباح', p.morning.pct >= 100 ? 'تمّت ✓' : (p.morning.pct > 0 ? toAr(p.morning.pct) + '٪' : 'لسه'), p.morning.pct >= 100 ? "ok" : (p.morning.pct > 0 ? "part" : ""), p.morning.done ? p.morning.at : 0) +
-        rowHtml('٤. أذكار المساء', p.evening.pct >= 100 ? 'تمّت ✓' : (p.evening.pct > 0 ? toAr(p.evening.pct) + '٪' : 'لسه'), p.evening.pct >= 100 ? "ok" : (p.evening.pct > 0 ? "part" : ""), p.evening.done ? p.evening.at : 0) +
+        rowHtml('٣. أذكار الصباح', adhkarText(p.morning), p.morning.done ? "ok" : (p.morning.itemsDone ? "part" : ""), p.morning.done ? p.morning.at : 0) +
+        rowHtml('٤. أذكار المساء', adhkarText(p.evening), p.evening.done ? "ok" : (p.evening.itemsDone ? "part" : ""), p.evening.done ? p.evening.at : 0) +
         rowHtml('٥. ورد القرآن', p.quran.read ? (surahLabel(p.quran.surahs) + ' — ' + toAr(p.quran.count) + (p.quran.count === 1 ? ' صفحة' : ' صفحات')) : 'لسه', p.quran.read ? "ok" : "", p.quran.read ? p.quran.at : 0) +
         rowHtml('٦. التسبيح', p.tasbih.count > 0 ? (toAr(p.tasbih.count) + ' تسبيحة') : 'لسه', p.tasbih.count > 0 ? "ok" : "", p.tasbih.count > 0 ? p.tasbih.at : 0);
     }
+    var syncEl = $("famChildSync");
+    if (syncEl) {
+      var last = me.lastPushAt ? clock(me.lastPushAt) : "";
+      if (me.broken) {
+        syncEl.className = "fam-sync warn";
+        syncEl.textContent = "الربط اتقطع — اسمك مش في قايمة أبوك. اطلب منه يضيفك، أو اربط اسمك تاني.";
+      } else if (me.lastError && !last) {
+        syncEl.className = "fam-sync warn";
+        syncEl.textContent = "لسه ما اتبعتش — اتأكد من النت.";
+      } else if (last) {
+        syncEl.className = "fam-sync ok";
+        syncEl.textContent = "آخر إرسال لأبوك: " + last + " ✓";
+      } else {
+        syncEl.className = "fam-sync";
+        syncEl.textContent = "جاري أول إرسال…";
+      }
+    }
+    var relinkBtn = $("famRelinkBtn");
+    if (relinkBtn) relinkBtn.style.display = me.broken ? "" : "none";
     var pgEl = $("famChildPages");
     if (pgEl) {
       if (p.quran.read && p.quran.pages.length) {
@@ -19074,7 +19213,8 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     } else {
       showPanel("famChildHome");
       renderChildHome();
-      setStatus(CLOUD ? "متصل بكود العيلة — متابعتك اليومية بتوصل لأبوك لوحدها." : "محفوظ على الجهاز (وضع محلي).", "ok");
+      if (me.broken) setStatus("الربط اتقطع: اسمك مش في قايمة أبوك. اضغط «اربط اسمي تاني».", "warn");
+      else setStatus(CLOUD ? "متصل بكود العيلة — متابعتك اليومية بتوصل لأبوك لوحدها." : "محفوظ على الجهاز (وضع محلي).", "ok");
     }
   }
 
@@ -19135,10 +19275,10 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     if (name.length < 2) { toast("اكتب اسم الابن"); if (inp) inp.focus(); return; }
     var btn = $("famAddSave");
     if (btn) { btn.disabled = true; btn.textContent = "بيحفظ…"; }
-    dbPut({ code: me.code, member_id: newId(), name: name, role: "child", payload: {}, updated_at: new Date().toISOString() }).then(function () {
+    dbPut({ code: me.code, member_id: newId(), name: name, role: newMemberKind, payload: {}, updated_at: new Date().toISOString() }).then(function () {
       if (btn) { btn.disabled = false; btn.textContent = "حفظ الاسم"; }
       closeAddBox();
-      toast("اتضاف " + name + " — ابعتله الكود");
+      toast("اتضاف " + name + " (" + (KIND_LABEL[newMemberKind] || "عضو") + ") — ابعتله الكود");
       pullNow();
     }).catch(function () {
       if (btn) { btn.disabled = false; btn.textContent = "حفظ الاسم"; }
@@ -19157,7 +19297,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     if (btn) { btn.disabled = true; btn.textContent = "بيجيب الأسماء…"; }
     dbGet(code).then(function (rows) {
       if (btn) { btn.disabled = false; btn.textContent = "اعرض الأسماء"; }
-      var list = (rows || []).filter(function (r) { return r && r.role === "child" && !(r.payload && r.payload.deleted); });
+      var list = (rows || []).filter(function (r) { return isMember(r) && !(r.payload && r.payload.deleted); });
       list.sort(function (a, b) { return String(a.name || "").localeCompare(String(b.name || ""), "ar"); });
       var box = $("famNamesList"), empty = $("famNamesEmpty");
       if (!list.length) { if (box) box.innerHTML = ""; if (empty) empty.style.display = ""; }
@@ -19166,12 +19306,12 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         if (box) {
           box.innerHTML = list.map(function (r) {
             var connected = !!(r.payload && r.payload.day);
-            return '<button type="button" class="fam-name-btn" data-pick="' + esc(r.member_id) + '" data-name="' + esc(r.name) + '">' +
-              '<span>' + esc(r.name) + '</span>' +
+            return '<button type="button" class="fam-name-btn" data-pick="' + esc(r.member_id) + '" data-name="' + esc(r.name) + '" data-role="' + esc(r.role) + '">' +
+              '<span>' + esc(r.name) + ' <span class="fam-kind-tag">' + (KIND_LABEL[r.role] || "عضو") + '</span></span>' +
               '<span class="fam-name-tag' + (connected ? " on" : "") + '">' + (connected ? "متصل" : "جديد") + '</span></button>';
           }).join("");
           box.querySelectorAll("[data-pick]").forEach(function (b) {
-            b.addEventListener("click", function () { pickName(b.getAttribute("data-pick"), b.getAttribute("data-name")); });
+            b.addEventListener("click", function () { pickName(b.getAttribute("data-pick"), b.getAttribute("data-name"), b.getAttribute("data-role")); });
           });
         }
       }
@@ -19181,14 +19321,26 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
       setStatus("تعذّر جلب الأسماء — اتأكد من النت والكود.", "warn");
     });
   }
-  function pickName(memberId, name) {
+  function pickName(memberId, name, memberRole) {
     if (!pendingCode || !memberId) return;
-    writeJSON(K_ME, { role: "child", code: pendingCode, memberId: memberId, name: name, joinedAt: Date.now() });
+    writeJSON(K_ME, { role: "child", memberRole: memberRole || "child", code: pendingCode, memberId: memberId, name: name, joinedAt: Date.now() });
+    bindingState = { checked: true, ok: true, code: pendingCode };
     var pg0 = Math.max(1, Math.min(604, Number(appState().lastMushafPage) || 1));
     lastSeenPage = pg0;
     renderAll();
     pushNow(true);
     toast("اتربطت باسم " + name);
+  }
+  function relink() {
+    var me = getMe();
+    if (!me) return;
+    try { localStorage.removeItem(K_ME); } catch (e) {}
+    bindingState = { checked: false, ok: false, code: "" };
+    renderAll();
+    showPanel("famJoinForm");
+    var w = $("famNamesWrap"); if (w) w.classList.remove("on");
+    var i = $("famCodeInput"); if (i) { i.value = me.code || ""; i.focus(); }
+    toast("اكتب الكود واختار اسمك من جديد");
   }
   function unlink() {
     var me = getMe();
@@ -19233,7 +19385,13 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
         var st = appState();
         var pg = Math.max(1, Math.min(604, Number(st.lastMushafPage) || 0));
         if (pg) dwellEnter(pg);
-        pushNow();
+        var ob = readJSON(K_OUT, null);
+        var queued = !!(ob && ob.rows && ob.rows.length);
+        if (queued && Date.now() - (me.lastTryAt || 0) > 15000) {
+          me.lastTryAt = Date.now();
+          writeJSON(K_ME, me);
+          pushNow(true);
+        } else pushNow();
       }
     }, 3000);
     var me0 = getMe();
@@ -19241,7 +19399,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
       fatherTimer = setInterval(function () {
         var ov = $("familyOverlay");
         if (ov && ov.classList.contains("open")) pullNow();
-      }, 20000);
+      }, 30000);
     }
   }
 
@@ -19281,7 +19439,14 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     on("famCopyBtn", "click", copyCode);
     on("famNewCodeBtn", "click", rotateCode);
     on("famUnlinkBtn", "click", unlink);
+    on("famRelinkBtn", "click", relink);
     on("famAddChildBtn", "click", openAddBox);
+    document.querySelectorAll("#famKindRow [data-kind]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        newMemberKind = b.getAttribute("data-kind");
+        document.querySelectorAll("#famKindRow [data-kind]").forEach(function (x) { x.classList.toggle("on", x === b); });
+      });
+    });
     on("famAddSave", "click", saveChild);
     on("famAddCancel", "click", closeAddBox);
     var nameEl = $("famNewNameInput");
