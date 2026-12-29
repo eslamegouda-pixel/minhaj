@@ -377,6 +377,16 @@
       background: rgba(201,162,39,0.30) !important; border-radius: 5px;
       box-shadow: inset 0 -2px 0 rgba(201,162,39,0.75);
     }
+    /* ===== غريب: تظليل الكلمات التي تحتاج شرحًا ===== */
+    .qcf4-page span.gh, .qcf4-reflow-flow span.gh {
+      background: rgba(201,162,39,0.22); border-radius: 5px;
+      box-shadow: inset 0 -2px 0 rgba(201,162,39,0.55);
+    }
+    .qcf4-reflow-wrap[data-view-mode="night"] .qcf4-reflow-flow span.gh { background: rgba(216,181,82,0.26); }
+    .qcf4-page span.gh.selected-word, .qcf4-reflow-flow span.gh.selected-word { background: rgba(201,162,39,0.48); }
+    html.gh-off .qcf4-page span.gh, html.gh-off .qcf4-reflow-flow span.gh {
+      background: transparent !important; box-shadow: none !important;
+    }
     .wm-head { font-family: "Amiri", serif; font-size: 1.35rem; color: #fde68a; text-align: center; padding: 4px 0 10px; }
     .wm-body { font-size: 0.92rem; line-height: 2.05; color: #edf4f0; }
     .wm-src { font-size: 0.68rem; color: #9fbcae; margin-top: 10px; }
@@ -393,6 +403,7 @@
       <div class="top-actions">
         <button id="paperModeBtn" class="pill" type="button">ورق المدينة</button>
         <button id="tahfeezBtn" class="pill" type="button" title="وضع الحفظ (إخفاء الكلمات)">🧠 الحفظ</button>
+        <button id="gharibBtn" class="pill active" type="button" title="تظليل الكلمات التي تحتاج شرحًا">✏️ غريب</button>
         <button id="goStopBtn" class="pill" type="button" title="الانتقال لعلامة التوقف">🔖 الوقف</button>
         <button id="bmBtn" class="pill" type="button" title="العلامات المحفوظة">⭐ العلامات</button>
       </div>
@@ -521,6 +532,10 @@
     let pagesData = null;
     const loadedFonts = new Map();
     let curPage = Math.max(1, Math.min(604, Number(localStorage.getItem(LAST_PAGE_KEY) || "1")));
+    try {
+      const _qp = parseInt(new URLSearchParams(location.search).get("p") || "", 10);
+      if (_qp >= 1 && _qp <= 604) curPage = _qp;
+    } catch (e) {}
     let zoomPct = 100;
     let paperModeIdx = 0;
     let paperSoundOn = true;
@@ -742,6 +757,7 @@
       }
       fitRowsForPage(pageEl, pgNum);
       decorateRoot(pageEl);
+      applyGharib(pgNum, pageEl);
     }
 
     function renderReflow(pgNum, fontFam) {
@@ -765,6 +781,7 @@
       });
       flow.innerHTML = out.join("");
       decorateRoot(flow);
+      applyGharib(pgNum, flow);
     }
 
     function extractPageAyahKeys(pgNum) {
@@ -1621,6 +1638,25 @@
       return wmBundleP;
     }
 
+    const GH_MIN = 90;
+    async function applyGharib(pg, root) {
+      if (!root) return;
+      let obj = null;
+      try { obj = await loadWmPage(pg); } catch (e) { return; }
+      if (!obj) return;
+      const set = new Set();
+      for (const k in obj) {
+        const arr = obj[k];
+        if (!Array.isArray(arr)) continue;
+        for (const w of arr) {
+          if (Array.isArray(w) && String(w[2] || "").length >= GH_MIN) set.add(k + ":" + w[0]);
+        }
+      }
+      root.querySelectorAll("span[data-s][data-a][data-w]").forEach((sp) => {
+        sp.classList.toggle("gh", set.has(sp.dataset.s + ":" + sp.dataset.a + ":" + sp.dataset.w));
+      });
+    }
+
     async function loadWmPage(pg) {
       if (wmCache.has(pg)) return wmCache.get(pg);
       const b = await getWmBundle();
@@ -1700,6 +1736,18 @@
       document.getElementById("loadingMsg").textContent = "تعذر تشغيل المصحف: افتح الملف عبر خادم محلي (HTTP) مع وجود مجلد mushaf-qcf4/ بجانبه. (" + err.message + ")";
     });
   })();
-  </script>
+      (function () {
+      function bind() {
+        const b = document.getElementById("gharibBtn");
+        if (!b) return;
+        b.addEventListener("click", function () {
+          const off = document.documentElement.classList.toggle("gh-off");
+          b.classList.toggle("active", !off);
+        });
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+      else bind();
+    })();
+</script>
 </body>
 </html>

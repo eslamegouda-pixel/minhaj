@@ -8202,16 +8202,15 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         return String(Math.max(1, Math.min(604, Number(pg) || 1))).padStart(3, "0");
       }
 
-      const MUSHAF_IMG_BASE = "https://raw.githubusercontent.com/QuranHub/quran-pages-images/main/kfgqpc/hafs-wasat/";
-      const MUSHAF_CDN_BASE = "https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@9661ebc/kfgqpc/hafs-wasat/";
+      const MUSHAF_IMG_BASE = "./pages/";
 
       function pageImageUrl(pg) {
-        return MUSHAF_IMG_BASE + String(Math.max(1, Math.min(604, Number(pg) || 1))) + ".jpg";
+        const n = Math.max(1, Math.min(604, Number(pg) || 1));
+        return MUSHAF_IMG_BASE + String(n).padStart(3, "0") + ".webp";
       }
 
       function pageImageFetchUrls(pg) {
-        const n = String(Math.max(1, Math.min(604, Number(pg) || 1))) + ".jpg";
-        return [MUSHAF_CDN_BASE + n, MUSHAF_IMG_BASE + n];
+        return [pageImageUrl(pg)];
       }
 
       function getJuzForPage(pg) {
@@ -8297,6 +8296,13 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         zoomLayer.appendChild(img);
         sheet.appendChild(zoomLayer);
         return sheet;
+      }
+
+      function goMushaf(pg, surahNum) {
+        const p = Math.max(1, Math.min(604, Number(pg) || 1));
+        let u = "mushaf.html?p=" + p;
+        if (surahNum) u += "&s=" + surahNum;
+        location.href = u;
       }
 
       async function openMushafPage(pageNum, animDir, targetSurahNum, keepAudioSession) {
@@ -9426,7 +9432,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           chip.className = "bookmark-chip";
           const go = document.createElement("span");
           go.textContent = "★ " + bm.surahName + " (ص " + toArabicDigits(bm.page) + ")";
-          go.addEventListener("click", () => openMushafPage(bm.page, "none"));
+          go.addEventListener("click", () => goMushaf(bm.page));
           const del = document.createElement("button");
           del.type = "button"; del.className = "bookmark-chip-del"; del.textContent = "×";
           del.addEventListener("click", (ev) => {
@@ -10079,7 +10085,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
               '<div><div style="font-family:var(--font-quran); font-size:1.05rem; font-weight:700;">' + cleanSurahDisplayName(s.name) + '</div><div style="font-size:0.68rem; color:var(--text-secondary);">' + (s.revelationType === "Meccan" ? "مكية" : "مدنية") + ' • ' + toArabicDigits(s.numberOfAyahs) + ' آية</div></div>' +
             '</div>' +
             '<span class="pct-pill">ص ' + toArabicDigits(startPg) + '</span>';
-          row.addEventListener("click", () => openMushafPage(startPg, "none", s.number));
+          row.addEventListener("click", () => goMushaf(startPg, s.number));
           box.appendChild(row);
         });
 
@@ -10105,7 +10111,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
             '<button type="button" class="juz-dl-btn' + (isCached ? ' cached' : '') + '" data-dl-juz="' + juzNum + '">' +
               btnLabel +
             '</button>';
-          card.querySelector("[data-open-juz]").addEventListener("click", () => openMushafPage(pg, "none"));
+          card.querySelector("[data-open-juz]").addEventListener("click", () => goMushaf(pg));
           const dlBtn = card.querySelector("[data-dl-juz]");
           dlBtn.addEventListener("click", () => {
             if (isJuzFullyVerified(juzNum)) removeJuzOffline(juzNum);
@@ -10365,7 +10371,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       // Event Wiring
       document.querySelectorAll(".nav-item").forEach((b) => b.addEventListener("click", () => switchTab(b.getAttribute("data-tab"))));
       document.getElementById("goPrayersQuickBtn").addEventListener("click", () => switchTab("viewPrayer"));
-      document.getElementById("qaQuranBtn").addEventListener("click", () => openMushafPage(state.bookmark.page || 1, "none"));
+      document.getElementById("qaQuranBtn").addEventListener("click", () => goMushaf(state.bookmark.page || 1));
       /* v54.11: qaRuqyahBtn wired by hub controller to open full Ruqyah decks */
       document.getElementById("qaTasbihBtn").addEventListener("click", () => { switchTab("viewWird"); setWirdSub("tasbih"); });
       document.getElementById("qaQiblaBtn")?.addEventListener("click", () => switchTab("viewPrayer"));
@@ -10402,7 +10408,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       document.getElementById("updateCachedPagesBtn").addEventListener("click", updateCachedMushafPages);
       syncVerifiedCacheState().then(() => renderSurahList());
       document.getElementById("surahSearchInput").addEventListener("input", renderSurahList);
-      document.getElementById("openBookmarkBtn").addEventListener("click", () => openMushafPage(state.lastMushafPage || state.bookmark.page || 1, "none"));
+      document.getElementById("openBookmarkBtn").addEventListener("click", () => goMushaf(state.lastMushafPage || state.bookmark.page || 1));
 
       // Mushaf Overlay Controls
       document.getElementById("closeQuranBtn").addEventListener("click", () => { stopQuranAudio(); document.getElementById("quranOverlay").classList.remove("open", "zen-mode"); });
@@ -11723,7 +11729,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         surahs.filter((s) => normAr(cleanSurahDisplayName(s.name)).includes(nq) || String(s.number) === q).slice(0, 5).forEach((s) => {
           const b = document.createElement("button"); b.type = "button"; b.className = "surah-row";
           b.innerHTML = '<span>' + cleanSurahDisplayName(s.name) + '</span><span class="pct-pill">سورة</span>';
-          b.addEventListener("click", () => { document.getElementById("searchModal").classList.remove("open"); openMushafPage(SURAH_START_PAGES[s.number - 1] || 1, "none", s.number); });
+          b.addEventListener("click", () => { document.getElementById("searchModal").classList.remove("open"); goMushaf(SURAH_START_PAGES[s.number - 1] || 1, s.number); });
           box.appendChild(b);
         });
         DECKS.filter((d) => normAr(d.title).includes(nq)).slice(0, 5).forEach((d) => {
@@ -12235,7 +12241,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         const v = DAILY_VERSES[Math.floor(Date.now() / 86400000) % DAILY_VERSES.length];
         document.getElementById("dailyAyahText").textContent = v.text;
         document.getElementById("dailyAyahRef").textContent = v.ref;
-        document.getElementById("openDailyAyahBtn").addEventListener("click", () => openMushafPage(v.page, "none"));
+        document.getElementById("openDailyAyahBtn").addEventListener("click", () => goMushaf(v.page));
       })();
 
       (function initAmbientMotes() {
@@ -12288,7 +12294,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       const hMatch = location.hash.match(/^#mushaf=(\d+)$/);
       if (hMatch) {
         document.getElementById("splashScreen").classList.add("gone");
-        openMushafPage(parseInt(hMatch[1], 10), "none");
+        goMushaf(parseInt(hMatch[1], 10));
       } else {
         const spEl = document.getElementById("splashScreen");
         if (spEl) {
