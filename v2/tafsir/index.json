@@ -1,0 +1,39 @@
+{
+  "editions": [
+    {
+      "id": "quran-uthmani",
+      "name": "النص العثماني",
+      "bytes": 268598
+    },
+    {
+      "id": "ar.muyassar",
+      "name": "التفسير الميسر",
+      "bytes": 537234
+    },
+    {
+      "id": "ar.jalalayn",
+      "name": "تفسير الجلالين",
+      "bytes": 539227
+    },
+    {
+      "id": "ar.baghawi",
+      "name": "تفسير البغوي",
+      "bytes": 1928210
+    },
+    {
+      "id": "ar.qurtubi",
+      "name": "تفسير القرطبي",
+      "bytes": 5001944
+    },
+    {
+      "id": "ar.waseet",
+      "name": "التفسير الوسيط",
+      "bytes": 4523978
+    },
+    {
+      "id": "ar.miqbas",
+      "name": "تنوير المقباس",
+      "bytes": 7689650
+    }
+  ]
+}
