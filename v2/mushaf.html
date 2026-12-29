@@ -413,7 +413,29 @@
     .wm-row .wm-word { font-family: "Amiri", serif; font-size: 1.15rem; color: #fde68a; margin-inline-end: 6px; }
     .wm-row .wm-mean { color: #edf4f0; }
     .wm-btn { display:inline-block; margin-top:14px; border:1px solid rgba(230,198,103,0.6); background:rgba(230,198,103,0.14); color:#e6c667; border-radius:10px; padding:8px 14px; font-family:inherit; font-size:0.78rem; font-weight:800; cursor:pointer; }
-  </style>
+  
+    /* ===== full-app theme follows paper mode ===== */
+    html[data-paper="day"] { --ui-bg:#f7f2e6; --ui-bg2:#efe7d5; --ui-fg:#20342a; --ui-gold:#8b6914; --ui-border:rgba(139,105,20,0.35); --ui-stage1:#efe7d5; --ui-stage2:#e6dcc6; }
+    html[data-paper="sepia"] { --ui-bg:#f2e5c9; --ui-bg2:#e9dabb; --ui-fg:#2b2114; --ui-gold:#7a5a12; --ui-border:rgba(122,90,18,0.35); --ui-stage1:#eee0c0; --ui-stage2:#e4d4b0; }
+    html[data-paper="night"] { --ui-bg:#0d1d16; --ui-bg2:#12241c; --ui-fg:#f3f6f4; --ui-gold:#e6c667; --ui-border:rgba(201,162,39,0.34); --ui-stage1:#272119; --ui-stage2:#1d1812; }
+    html[data-paper] body { background: var(--ui-bg); color: var(--ui-fg); }
+    html[data-paper] .app-shell { background: var(--ui-bg); border-left-color: var(--ui-border); border-right-color: var(--ui-border); }
+    html[data-paper] .topbar { background: var(--ui-bg); border-bottom-color: var(--ui-border); }
+    html[data-paper] .tools-strip { background: var(--ui-bg2); border-bottom-color: var(--ui-border); }
+    html[data-paper] .mushaf-nav { background: var(--ui-bg); border-top-color: var(--ui-border); }
+    html[data-paper] .mushaf-stage { background: linear-gradient(180deg, var(--ui-stage1) 0%, var(--ui-stage2) 100%); }
+    html[data-paper] .title-main { color: var(--ui-gold); }
+    html[data-paper] .title-sub { color: var(--ui-fg); opacity: .72; }
+    html[data-paper] .pill { background: var(--ui-bg2); color: var(--ui-fg); border-color: var(--ui-border); }
+    html[data-paper] .pill.active { background: rgba(16,185,129,0.22); color: var(--ui-fg); }
+    html[data-paper] .mushaf-nav button { background: var(--ui-bg2); color: var(--ui-fg); border-color: var(--ui-border); }
+    html[data-paper] .mushaf-nav .pg-ind { color: var(--ui-gold); }
+    html[data-paper] .zoom-ctrl { background: var(--ui-bg2); border-color: var(--ui-border); }
+    html[data-paper] .z-btn { color: var(--ui-fg); }
+    html[data-paper] .z-val { color: var(--ui-gold); }
+    html[data-paper] .reciter-sel { background: var(--ui-bg2); color: var(--ui-fg); border-color: var(--ui-border); }
+    html[data-paper] .loading-msg { color: var(--ui-gold); }
+</style>
 </head>
 <body>
   <div class="app-shell" id="appShell">
@@ -569,7 +591,11 @@
       if (_qp >= 1 && _qp <= 604) curPage = _qp;
     } catch (e) {}
     let zoomPct = 100;
-    let paperModeIdx = 0;
+    let paperModeIdx = (() => { try { const v = parseInt(localStorage.getItem("minhaj_qcf4_paper_v1") || "0", 10); return (v >= 0 && v < 3) ? v : 0; } catch (e) { return 0; } })();
+    function applyPaperTheme() {
+      try { document.documentElement.setAttribute("data-paper", PAPER_MODES[paperModeIdx].id); } catch (e) {}
+      try { localStorage.setItem("minhaj_qcf4_paper_v1", String(paperModeIdx)); } catch (e) {}
+    }
     let paperSoundOn = true;
     let tahfeezMode = false;
     let stopMark = null;
@@ -1353,6 +1379,7 @@
     document.getElementById("paperModeBtn").addEventListener("click", (e) => {
       paperModeIdx = (paperModeIdx + 1) % PAPER_MODES.length;
       e.currentTarget.textContent = PAPER_MODES[paperModeIdx].label;
+      applyPaperTheme();
       layoutBookShell();
     });
     document.getElementById("tahfeezBtn").addEventListener("click", (e) => {
@@ -1819,6 +1846,9 @@
       const am = document.getElementById("allMeanBtn");
       if (am) am.addEventListener("click", openAllMeanings);
       updateNavUI();
+      applyPaperTheme();
+      const pmb = document.getElementById("paperModeBtn");
+      if (pmb) pmb.textContent = PAPER_MODES[paperModeIdx].label;
     })();
 
     // ===== all word meanings of the current page =====
