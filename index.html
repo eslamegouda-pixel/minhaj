@@ -7665,7 +7665,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       function cleanQuranText(t) { return String(t || "").replace(/^\uFEFF/, "").trim(); }
 
       window.MINHAJ_APP_VERSION = "v54";
-      window.MINHAJ_SEMVER = "1.0";
+      window.MINHAJ_SEMVER = "1.2";
       const STATE_SCHEMA_VERSION = 2;
       let stateLoaded = false;
       let stateReadOnly = false;
@@ -7756,6 +7756,12 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
           state = { ...state, ...migrated };
         } else {
           state.schemaVersion = STATE_SCHEMA_VERSION;
+        }
+        const _initTk = todayKey();
+        if (state.deckProgressDate !== _initTk) {
+          state.deckProgress = {};
+          state.deckProgressDate = _initTk;
+          state.ramadanNight = { taraweeh: false, tahajjud: false };
         }
         stateLoaded = true;
       }
@@ -9610,7 +9616,35 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       }
 
       let __lastHeroPrayerKey = "";
+      let __lastRenderedDayKey = todayKey();
+      function checkDailyRollover(forcePrayerRefresh) {
+        const tk = todayKey();
+        if (tk !== __lastRenderedDayKey) {
+          __lastRenderedDayKey = tk;
+          if (state.deckProgressDate !== tk) {
+            state.deckProgress = {};
+            state.deckProgressDate = tk;
+            state.ramadanNight = { taraweeh: false, tahajjud: false };
+            saveState();
+          }
+          try { renderPrayerView(); } catch (_) {}
+          try { renderHome(); } catch (_) {}
+          try { renderDecksList(); } catch (_) {}
+          try { renderRamadanAndWudu(); } catch (_) {}
+          try { fetchPrayerTimes(state.lat, state.lng); } catch (_) {}
+          try { if (typeof window.__minhajUpdateWeeklySummary === "function") window.__minhajUpdateWeeklySummary(); } catch (_) {}
+          try { window.dispatchEvent(new CustomEvent("minhaj:newday", { detail: { dayKey: tk } })); } catch (_) {}
+          return true;
+        }
+        if (forcePrayerRefresh) {
+          try { renderPrayerView(); } catch (_) {}
+        }
+        return false;
+      }
+      window.__minhajCheckDailyRollover = checkDailyRollover;
+
       function updateHeroCountdown() {
+        checkDailyRollover(false);
         const info = getNextPrayerInfo();
         document.getElementById("heroNextPrayer").textContent = info.name;
         document.getElementById("heroNextTime").innerHTML = 'الموعد: <bdi>' + toArabicDigits(info.timeStr) + '</bdi>';
@@ -9919,6 +9953,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
         const appScroll = document.querySelector(".main-scroll, .app-main, main");
         if (appScroll) appScroll.scrollTop = 0;
         window.scrollTo(0, 0);
+        checkDailyRollover(id === "viewPrayer");
         if (id === "viewQuran" && typeof window.__minhajSyncQuranResumeCard === "function") {
           window.__minhajSyncQuranResumeCard();
         }
@@ -11977,6 +12012,11 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       renderRamadanAndWudu();
       updateHeroCountdown();
       setInterval(updateHeroCountdown, 1000);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") checkDailyRollover(true);
+      });
+      window.addEventListener("pageshow", () => checkDailyRollover(true));
+      window.addEventListener("focus", () => checkDailyRollover(false));
       initSurahIndex();
       fetchPrayerTimes(state.lat, state.lng);
 
@@ -14620,6 +14660,11 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   }
 
   function renderPrayers() {
+    if (st.rawatibDate !== isoToday(0)) {
+      st.rawatibDate = isoToday(0);
+      st.rawatibDone = {};
+      persist();
+    }
     const list = document.getElementById("nwPrayersList");
     const items = st.filter === "all" ? PRAYERS : PRAYERS.filter(p => p.cat === st.filter);
     list.innerHTML = items.map(p => `
@@ -14994,6 +15039,16 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
   renderPrayers();
   renderAdhkar();
   renderTraveler();
+  window.addEventListener("minhaj:newday", () => {
+    st.rawatibDate = isoToday(0);
+    st.rawatibDone = {};
+    st.adhkarDate = isoToday(0);
+    st.adhkarCounts = {};
+    persist();
+    renderPrayers();
+    renderAdhkar();
+    renderRadar();
+  });
   setInterval(() => { if (st.radarMode === "auto") renderRadar(); }, 60000);
 })();
 </script>
@@ -15065,15 +15120,28 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     ];
 
   const STORAGE_KEY = "minhaj_qudsi_sunan_v54_3";
-  const todayKey = new Date().toISOString().slice(0, 10);
+  function getLocalSunanDay() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  let todayKey = getLocalSunanDay();
   let st = { favs: [], sunanDate: todayKey, sunanDone: {}, readerFs: 1.18 };
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    if (saved) {
+    if (saved && typeof saved === "object") {
       st = Object.assign(st, saved);
       if (st.sunanDate !== todayKey) { st.sunanDate = todayKey; st.sunanDone = {}; }
     }
   } catch (e) {}
+  window.addEventListener("minhaj:newday", () => {
+    todayKey = getLocalSunanDay();
+    if (st.sunanDate !== todayKey) {
+      st.sunanDate = todayKey;
+      st.sunanDone = {};
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (_) {}
+      try { if (typeof renderSunan === "function") renderSunan(); } catch (_) {}
+    }
+  });
   function saveSt() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {} }
 
   function normAr(str) {
