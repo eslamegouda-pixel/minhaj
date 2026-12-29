@@ -1126,17 +1126,48 @@
     try { const _r = Number(localStorage.getItem("minhaj_rate_v1")); if (_r >= 0.5 && _r <= 2) playRate = _r; } catch (e) {}
     let sleepTimer = null, sleepUntil = 0;
     let preloadEl = null;
+    let curItem = null;
+
+    // عنصر صوت واحد ثابت: لو عملنا عنصر جديد لكل آية، iOS بيوقف التشغيل لما الشاشة تقفل
+    function ensureAudioEl() {
+      if (audioEl) return audioEl;
+      const el = document.createElement("audio");
+      el.preload = "auto";
+      el.setAttribute("playsinline", "");
+      el.style.display = "none";
+      document.body.appendChild(el);
+      el.addEventListener("ended", () => {
+        const item = curItem;
+        if (!item || queueIdx < 0) return;
+        const nxt = pageAyahQueue[queueIdx + 1];
+        if (repeatSurah && (!nxt || nxt.s !== item.s)) {
+          const firstIdx = pageAyahQueue.findIndex((x) => x.s === item.s);
+          playQueueAt(firstIdx >= 0 ? firstIdx : 0);
+          return;
+        }
+        playQueueAt(queueIdx + 1);
+      });
+      el.addEventListener("error", () => {
+        const lb = document.getElementById("audioLbl");
+        if (lb) lb.textContent = "تعذر تشغيل الصوت (تأكد من الاتصال)";
+      });
+      el.addEventListener("playing", () => {
+        if (!curItem) return;
+        const lb = document.getElementById("audioLbl");
+        if (lb) lb.textContent = audioLabelFor(curItem);
+      });
+      audioEl = el;
+      return el;
+    }
 
     function preloadNext(item) {
-      if (!item) { preloadEl = null; return; }
+      if (!item) return;
       const reciter = document.getElementById("reciterSelect").value;
       const url = `https://everyayah.com/data/${reciter}/${pad3(item.s)}${pad3(item.a)}.mp3`;
-      const a = new Audio();
-      a.preload = "auto";
-      a.dataset.key = item.s + ":" + item.a;
-      a.src = url;
-      try { a.load(); } catch (e) {}
-      preloadEl = a;
+      if (!preloadEl) { preloadEl = new Audio(); preloadEl.preload = "auto"; preloadEl.setAttribute("playsinline", ""); }
+      preloadEl.dataset.key = item.s + ":" + item.a;
+      preloadEl.src = url;
+      try { preloadEl.load(); } catch (e) {}
     }
 
     function setupMediaSession(item) {
@@ -1244,11 +1275,14 @@
     }
 
     function stopAudio() {
-      if (audioEl) { try { audioEl.pause(); } catch (e) {} audioEl = null; }
+      curItem = null;
+      if (audioEl) {
+        try { audioEl.pause(); } catch (e) {}
+        try { audioEl.removeAttribute("src"); audioEl.load(); } catch (e) {}
+      }
       playingKey = null;
       pageAyahQueue = [];
       queueIdx = -1;
-      preloadEl = null;
       if ("mediaSession" in navigator) { try { navigator.mediaSession.playbackState = "paused"; } catch (e) {} }
       const _ab = document.getElementById("audioBar");
       if (_ab) { _ab.classList.remove("show"); _ab.classList.remove("ab-collapsed"); }
@@ -1307,33 +1341,18 @@
 
       const reciter = document.getElementById("reciterSelect").value;
       const url = `https://everyayah.com/data/${reciter}/${pad3(item.s)}${pad3(item.a)}.mp3`;
-      const pre = preloadEl;
-      if (pre && pre.dataset.key === item.s + ":" + item.a) {
-        audioEl = pre;
-        preloadEl = null;
-      } else {
-        if (audioEl) { try { audioEl.pause(); } catch (e) {} }
-        audioEl = new Audio(url);
-        audioEl.preload = "auto";
-      }
+      const el = ensureAudioEl();
+      audioEl = el;
+      curItem = item;
+      try { el.pause(); } catch (e) {}
+      el.src = url;
+      try { el.load(); } catch (e) {}
       try { audioEl.playbackRate = playRate; } catch (e) {}
       document.getElementById("audioLbl").textContent = audioLabelFor(item);
       document.getElementById("audioPauseBtn").textContent = "❚❚";
       hideWordBar();
       document.getElementById("audioBar").classList.add("show");
       schedulePlayerCollapse();
-      audioEl.onended = () => {
-        const nxt = pageAyahQueue[queueIdx + 1];
-        if (repeatSurah && (!nxt || nxt.s !== item.s)) {
-          const firstIdx = pageAyahQueue.findIndex((x) => x.s === item.s);
-          playQueueAt(firstIdx >= 0 ? firstIdx : 0);
-          return;
-        }
-        playQueueAt(queueIdx + 1);
-      };
-      audioEl.onerror = () => { document.getElementById("audioLbl").textContent = "تعذر تشغيل الصوت (تأكد من الاتصال)"; };
-      audioEl.onplaying = () => { document.getElementById("audioLbl").textContent = audioLabelFor(item); };
-      audioEl.onwaiting = () => { /* buffering */ };
       audioEl.play().catch(() => {});
       preloadNext(pageAyahQueue[queueIdx + 1]);
       setupMediaSession(item);
@@ -1818,7 +1837,7 @@
       });
     document.getElementById("audioPauseBtn").addEventListener("click", (e) => {
       if (!audioEl) return;
-      if (audioEl.paused) { audioEl.play(); e.currentTarget.textContent = "❚❚"; }
+      if (audioEl.paused) { audioEl.play().catch(() => {}); e.currentTarget.textContent = "❚❚"; }
       else { audioEl.pause(); e.currentTarget.textContent = "▶"; }
     });
     document.getElementById("qcf4UndoStopBtn").addEventListener("click", () => {
