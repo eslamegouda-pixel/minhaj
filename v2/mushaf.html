@@ -41,7 +41,13 @@
     }
     .title-box { min-width: 0; }
     .title-main { font-size: 0.84rem; font-weight: 800; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .title-sub { font-size: 0.65rem; color: #b7cfc2; }
+    .title-sub { font-size: 0.65rem; color: #b7cfc2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 560px) {
+      .topbar { flex-wrap: wrap; row-gap: 6px; }
+      .title-box { flex: 1 1 100%; min-width: 0; }
+      .top-actions { flex: 1 1 100%; justify-content: space-between; gap: 3px; }
+      .top-actions .pill { padding: 4px 5px; font-size: 0.62rem; }
+    }
     .top-actions { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
     .pill {
       border: 1px solid rgba(201,162,39,0.35); background: #142b21; color: #f3f6f4;
@@ -367,6 +373,19 @@
     .ayah-bar button { border:none; background:#1b3a2c; color:#eaf3ee; border-radius:8px; padding:7px 9px; font-family:inherit; font-size:0.72rem; font-weight:800; cursor:pointer; white-space:nowrap; }
     .ayah-bar button.on { background: rgba(16,185,129,0.30); color:#a7f3d0; }
     .title-box { cursor:pointer; }
+    /* ===== bottom nav + auto flip ===== */
+    .mushaf-nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: var(--bg-ui); border-top: 1px solid rgba(201,162,39,0.34);
+      padding: 6px 10px; flex-shrink: 0; z-index: 30;
+    }
+    .mushaf-nav button {
+      border: 1px solid rgba(201,162,39,0.35); background: #142b21; color: #f3f6f4;
+      border-radius: 9px; padding: 6px 9px; font-family: inherit; font-size: 0.7rem; font-weight: 800; cursor: pointer;
+    }
+    .mushaf-nav button:disabled { opacity: .35; }
+    .mushaf-nav .pg-ind { font-size: 0.74rem; font-weight: 800; color: var(--gold); white-space: nowrap; }
+    .pill.auto-on { background: rgba(16,185,129,0.28); border-color: var(--emerald); color: #a7f3d0; }
 
     /* ===== word meaning + word marks ===== */
     .qcf4-word-bar { flex-wrap: wrap; max-width: calc(100vw - 14px); justify-content: center; }
@@ -390,6 +409,9 @@
     .wm-head { font-family: "Amiri", serif; font-size: 1.35rem; color: #fde68a; text-align: center; padding: 4px 0 10px; }
     .wm-body { font-size: 0.92rem; line-height: 2.05; color: #edf4f0; }
     .wm-src { font-size: 0.68rem; color: #9fbcae; margin-top: 10px; }
+    .wm-row { padding: 7px 4px; border-bottom: 1px solid rgba(201,162,39,0.14); font-size: 0.9rem; line-height: 1.9; }
+    .wm-row .wm-word { font-family: "Amiri", serif; font-size: 1.15rem; color: #fde68a; margin-inline-end: 6px; }
+    .wm-row .wm-mean { color: #edf4f0; }
     .wm-btn { display:inline-block; margin-top:14px; border:1px solid rgba(230,198,103,0.6); background:rgba(230,198,103,0.14); color:#e6c667; border-radius:10px; padding:8px 14px; font-family:inherit; font-size:0.78rem; font-weight:800; cursor:pointer; }
   </style>
 </head>
@@ -416,6 +438,9 @@
         <button id="zInBtn" class="z-btn" type="button" aria-label="تكبير">＋</button>
       </div>
       <button id="searchBtn" class="pill" type="button">🔍 بحث</button>
+      <button id="juzBtn" class="pill" type="button">📚 الأجزاء</button>
+      <button id="navAuto" class="pill" type="button" title="تصفح تلقائي">▶ تلقائي</button>
+      <button id="allMeanBtn" class="pill" type="button" title="كل معاني كلمات الصفحة">💡 جميع المعاني</button>
       <button id="soundToggleBtn" class="pill active" type="button">🔊 ورق</button>
       <select id="reciterSelect" class="reciter-sel" aria-label="اختيار القارئ">
         <option value="Alafasy_128kbps">مشاري العفاسي</option>
@@ -427,7 +452,14 @@
 
     <main id="quranAyahsContainer" class="mushaf-stage">
       <div class="loading-msg" id="loadingMsg">جاري تحميل المصحف الشريف (٦٠٤ صفحة)...</div>
-    </main>
+        </main>
+
+    <nav class="mushaf-nav" id="mushafNav" aria-label="تقليب الصفحات">
+      <button id="navPrev" type="button">‹ السابقة</button>
+      <button id="navBack" type="button" title="رجوع لآخر موضع">↩ رجوع</button>
+      <span class="pg-ind" id="navPage">١ / ٦٠٤</span>
+      <button id="navNext" type="button">التالية ›</button>
+    </nav>
 
     <!-- FLOATING WORD ACTION BAR -->
     <div id="qcf4WordBar" class="qcf4-word-bar" role="dialog" aria-label="خيارات الكلمة">
@@ -904,6 +936,10 @@
       const target = Math.max(1, Math.min(604, Number(pageNum) || 1));
       const prev = curPage;
       curPage = target;
+      if (prev !== target) {
+        if (!suppressHistory) { pageHistory.push(prev); if (pageHistory.length > 30) pageHistory.shift(); }
+      }
+      updateNavUI();
       hideWordBar();
       const fam = await ensurePageFonts(target);
       updateHeaderUI(target);
@@ -1173,6 +1209,7 @@
       stopMark = { page: curPage, key: s + ":" + a };
       try { localStorage.setItem(STOP_KEY, JSON.stringify(stopMark)); } catch (e) {}
       decorateRoot(document.getElementById("qcf4UnderPage"));
+      decorateRoot(document.getElementById("qcf4TopPage"));
       decorateRoot(document.getElementById("qcf4ReflowFlow"));
       document.getElementById("qcf4StopToastTxt").textContent = `تم اختيار الآية (${toAr(a)}) كعلامة توقف`;
       const st = document.getElementById("qcf4StopToast");
@@ -1331,7 +1368,8 @@
       if (paperSoundOn) playPaperSound();
     });
     document.getElementById("goStopBtn").addEventListener("click", () => {
-      if (stopMark && stopMark.page) goToPage(stopMark.page, "none");
+      if (stopMark && stopMark.page) { goToPage(stopMark.page, "none"); return; }
+      toastMsg("مفيش علامة وقف لسه — اضغط على رقم الآية وبعدين اختار «🔖 وقف»");
     });
     document.getElementById("openPageTafsirBtn").addEventListener("click", openTafsirSheet);
     document.getElementById("qcf4WbPlayBtn").addEventListener("click", () => { hideWordBar(); startAudioFrom(selectedSurah, selectedAyah); });
@@ -1348,6 +1386,7 @@
         stopMark = prevStopMark; prevStopMark = null;
         try { localStorage.setItem(STOP_KEY, JSON.stringify(stopMark)); } catch (e) {}
         decorateRoot(document.getElementById("qcf4UnderPage"));
+        decorateRoot(document.getElementById("qcf4TopPage"));
         decorateRoot(document.getElementById("qcf4ReflowFlow"));
       }
       document.getElementById("qcf4StopToast").classList.remove("show");
@@ -1726,6 +1765,81 @@
         toggleWordMark(curWord.s, curWord.a, curWord.w);
       });
     })();
+
+    // ===== bottom nav / juz index / auto flip =====
+    const JUZ_START = [1,22,42,63,82,102,122,142,162,182,202,222,242,262,282,302,322,342,362,382,402,422,442,462,482,503,522,542,562,582];
+    let pageHistory = [];
+    let suppressHistory = false;
+    let autoTimer = null;
+
+    function updateNavUI() {
+      const p = document.getElementById("navPage");
+      if (p) p.textContent = toAr(curPage) + " / " + toAr(604);
+      const pv = document.getElementById("navPrev"), nx = document.getElementById("navNext");
+      if (pv) pv.disabled = curPage <= 1;
+      if (nx) nx.disabled = curPage >= 604;
+    }
+
+    function openJuzIndex() {
+      const rows = JUZ_START.map((pg, i) =>
+        `<div class="gen-row" data-goto="${pg}"><div class="gen-num">${toAr(i + 1)}</div><div class="gen-main"><div class="gen-name">الجزء ${toAr(i + 1)}</div><div class="gen-page">صفحة ${toAr(pg)}</div></div></div>`
+      ).join("");
+      openGen("فهرس الأجزاء", rows);
+    }
+
+    function toggleAutoFlip() {
+      const b = document.getElementById("navAuto");
+      if (autoTimer) {
+        clearInterval(autoTimer); autoTimer = null;
+        if (b) { b.classList.remove("auto-on"); b.textContent = "▶ تلقائي"; }
+        return;
+      }
+      if (b) { b.classList.add("auto-on"); b.textContent = "⏸ إيقاف"; }
+      autoTimer = setInterval(() => {
+        if (curPage < 604) goToPage(curPage + 1, "next");
+        else toggleAutoFlip();
+      }, 30000);
+    }
+
+    (function bindNav() {
+      const pv = document.getElementById("navPrev"), nx = document.getElementById("navNext");
+      if (pv) pv.addEventListener("click", () => { if (curPage > 1) goToPage(curPage - 1, "prev"); });
+      if (nx) nx.addEventListener("click", () => { if (curPage < 604) goToPage(curPage + 1, "next"); });
+      const bk = document.getElementById("navBack");
+      if (bk) bk.addEventListener("click", () => {
+        const p = pageHistory.pop();
+        if (!p) { toastMsg("مفيش موضع سابق — دي أول صفحة فتحتها"); return; }
+        suppressHistory = true;
+        goToPage(p, "none").finally(() => { suppressHistory = false; });
+      });
+      const jb = document.getElementById("juzBtn");
+      if (jb) jb.addEventListener("click", openJuzIndex);
+      const ab = document.getElementById("navAuto");
+      if (ab) ab.addEventListener("click", toggleAutoFlip);
+      const am = document.getElementById("allMeanBtn");
+      if (am) am.addEventListener("click", openAllMeanings);
+      updateNavUI();
+    })();
+
+    // ===== all word meanings of the current page =====
+    async function openAllMeanings() {
+      openGen("جميع المعاني", '<div style="padding:16px;text-align:center;color:#9fbcae;">جاري التحميل…</div>');
+      let obj = null;
+      try { obj = await loadWmPage(curPage); } catch (e) {}
+      const body = document.getElementById("genBody");
+      if (!body) return;
+      if (!obj) { body.innerHTML = '<div style="padding:16px;text-align:center;color:#9fbcae;">تعذر تحميل معاني الصفحة.</div>'; return; }
+      let html = "";
+      for (const k of Object.keys(obj)) {
+        const a = String(k).split(":")[1];
+        html += `<div style="margin:12px 0 4px;font-weight:800;color:#e6c667;font-size:0.85rem;">الآية ${toAr(a)}</div>`;
+        for (const w of obj[k]) {
+          if (!Array.isArray(w)) continue;
+          html += `<div class="wm-row"><span class="wm-word">${w[1]}</span> <span class="wm-mean">${w[2]}</span></div>`;
+        }
+      }
+      body.innerHTML = html || '<div style="padding:16px;text-align:center;color:#9fbcae;">لا معاني محفوظة لهذه الصفحة.</div>';
+    }
 
     // Boot standalone Mushaf
     loadAll604Data().then(() => {
