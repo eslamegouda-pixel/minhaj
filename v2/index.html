@@ -19,6 +19,51 @@
   <meta name="twitter:image" content="https://eslamegouda-pixel.github.io/minhaj/icon-512.png" />
   <meta name="theme-color" content="#040c0a" />
   <title>مِنْهاج — المرجع الإسلامي الشامل</title>
+  <!-- ===== v55 «أهلي» — إعدادات المزامنة (Supabase) =====
+       الجدول مقفول: مفيش قراءة ولا كتابة مباشرة من anon.
+       الوصول كله عن طريق دالتين، والاتنين محتاجين كود العيلة:
+
+       create table if not exists public.family_members (
+         code text not null, member_id text not null, name text not null,
+         role text not null default 'child', payload jsonb not null default '{}'::jsonb,
+         updated_at timestamptz not null default now(), primary key (code, member_id)
+       );
+       alter table public.family_members enable row level security;
+       revoke all on public.family_members from anon, authenticated;
+       create or replace function public.family_put(p_code text, p_member text, p_name text, p_role text, p_payload jsonb)
+       returns jsonb language plpgsql security definer set search_path = public as $$
+       begin
+         if p_code is null or length(p_code) < 4 or length(p_code) > 12 then raise exception 'bad_code'; end if;
+         if p_member is null or length(p_member) < 3 then raise exception 'bad_member'; end if;
+         if length(coalesce(p_payload, '{}'::jsonb)::text) > 4000 then raise exception 'payload_too_big'; end if;
+         if coalesce(p_role, 'child') = 'child'
+            and not exists (select 1 from public.family_members f where f.code = p_code and f.role = 'father') then
+           raise exception 'family_not_found';
+         end if;
+         insert into public.family_members (code, member_id, name, role, payload, updated_at)
+         values (p_code, p_member, left(coalesce(nullif(p_name, ''), '-'), 40), coalesce(nullif(p_role, ''), 'child'), coalesce(p_payload, '{}'::jsonb), now())
+         on conflict (code, member_id) do update
+           set name = excluded.name, role = excluded.role, payload = excluded.payload, updated_at = now();
+         return jsonb_build_object('ok', true);
+       end; $$;
+       create or replace function public.family_get(p_code text)
+       returns table (code text, member_id text, name text, role text, payload jsonb, updated_at timestamptz)
+       language sql security definer set search_path = public as $$
+         select f.code, f.member_id, f.name, f.role, f.payload, f.updated_at
+         from public.family_members f where f.code = p_code and length(coalesce(p_code, '')) >= 4;
+       $$;
+       revoke all on function public.family_put(text, text, text, text, jsonb) from public;
+       revoke all on function public.family_get(text) from public;
+       grant execute on function public.family_put(text, text, text, text, jsonb) to anon, authenticated;
+       grant execute on function public.family_get(text) to anon, authenticated;
+  -->
+  <script id="minhajFamilyConfig">
+    window.MINHAJ_FAMILY_CONFIG = {
+      SUPABASE_URL: "https://innvudszbvhhfyxiqsta.supabase.co",
+      SUPABASE_ANON_KEY: "sb_publishable_4VrapU0Q77VhU4ou1u5Vyw_15qB6Wn5"
+    };
+  </script>
+
   <style id="localFonts">
     @font-face {
       font-family: "Cairo";
@@ -4944,7 +4989,78 @@
   }
 </style>
 
+  <style id="minhajFamilyStyles">
+  /* ===== v55 «أهلي» — المتابعة اليومية ===== */
+  #familyOverlay .overlay-scroll { gap: 10px; }
+  .fam-top-sub { font-size: 0.64rem; color: var(--text-muted); font-weight: 700; margin-top: 2px; }
+  .fam-panel { display: none; flex-direction: column; gap: 10px; }
+  .fam-panel.on { display: flex; }
+  .fam-status { font-size: 0.69rem; font-weight: 700; color: var(--text-muted); background: var(--bg-glass); border: 1px solid var(--border-dim); border-radius: 10px; padding: 7px 10px; text-align: center; line-height: 1.6; }
+  .fam-status.ok { color: #a7f3d0; border-color: rgba(16,185,129,.35); background: var(--emerald-soft); }
+  .fam-status.warn { color: #fcd34d; border-color: rgba(217,180,74,.4); background: var(--gold-soft); }
+  .fam-hero { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .fam-hero-t { font-size: 1rem; font-weight: 800; color: var(--gold-light); }
+  .fam-hero-s { margin: 0; font-size: 0.78rem; line-height: 1.8; color: var(--text-secondary); }
+  .fam-btn { appearance: none; border: 1px solid var(--border-dim); border-radius: 14px; background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(0,0,0,.16)); color: var(--text-primary); font-family: var(--font-ui); font-weight: 800; font-size: 0.85rem; padding: 12px 14px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; width: 100%; }
+  .fam-btn:active { transform: scale(.97); }
+  .fam-btn:disabled { opacity: .6; }
+  .fam-btn.primary { background: linear-gradient(145deg, var(--gold-light), var(--gold)); color: #10241d; border-color: var(--border-bright); box-shadow: 0 6px 18px rgba(217,180,74,.22); }
+  .fam-btn.ghost { background: transparent; color: var(--text-secondary); }
+  .fam-btn.sm { padding: 8px 12px; font-size: 0.76rem; border-radius: 11px; width: auto; }
+  .fam-note { font-size: 0.68rem; color: var(--text-muted); line-height: 1.65; text-align: center; }
+  .fam-lbl { font-size: 0.74rem; font-weight: 800; color: var(--gold); }
+  .fam-input { width: 100%; box-sizing: border-box; background: rgba(0,0,0,.28); border: 1px solid var(--border-dim); border-radius: 12px; color: var(--text-primary); font-family: var(--font-ui); font-weight: 700; font-size: 1rem; padding: 12px 14px; }
+  .fam-input::placeholder { color: var(--text-muted); font-weight: 600; }
+  .fam-input:focus { outline: none; border-color: var(--border-gold); box-shadow: 0 0 0 3px rgba(217,180,74,.12); }
+  #famCodeInput { letter-spacing: .18em; text-align: center; text-transform: uppercase; direction: ltr; }
+  .fam-codecard { padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 9px; }
+  .fam-code-lbl { font-size: 0.72rem; color: var(--text-secondary); font-weight: 700; }
+  .fam-code { font-size: 1.9rem; font-weight: 900; letter-spacing: .22em; color: var(--gold-light); direction: ltr; text-shadow: 0 0 18px rgba(246,226,161,.35); font-family: var(--font-ui); }
+  .fam-code.sm { font-size: 1.25rem; }
+  .fam-code-actions { display: flex; gap: 8px; }
+  .fam-sec-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+  .fam-sec-t { font-size: 0.8rem; font-weight: 800; color: var(--gold); }
+  .fam-legend { font-size: 0.63rem; color: var(--text-muted); font-weight: 700; margin-top: -6px; }
+  .fam-addbox { display: none; flex-direction: column; gap: 8px; padding: 10px; border: 1px dashed var(--border-gold); border-radius: 14px; background: var(--gold-soft); }
+  .fam-addbox.on { display: flex; }
+  .fam-addbox-actions { display: flex; gap: 8px; }
+  .fam-kid { padding: 12px 13px; display: flex; flex-direction: column; gap: 8px; position: relative; }
+  .fam-kid-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .fam-kid-name { font-size: 0.98rem; font-weight: 900; color: var(--text-primary); }
+  .fam-kid-seen { font-size: 0.66rem; color: var(--text-muted); font-weight: 700; }
+  .fam-kid-foot { display: flex; justify-content: flex-start; margin-top: 2px; border-top: 1px dashed rgba(217,180,74,.16); padding-top: 7px; }
+  .fam-del { appearance: none; border: 1px solid rgba(248,113,113,.3); background: rgba(248,113,113,.08); color: #fca5a5; font-family: var(--font-ui); font-weight: 800; font-size: 0.63rem; border-radius: 9px; padding: 4px 9px; cursor: pointer; }
+  .fam-del:active { transform: scale(.96); }
+  .fam-summary { font-size: 0.7rem; font-weight: 900; color: var(--gold-light); background: var(--gold-soft); border: 1px solid var(--border-dim); border-radius: 9px; padding: 5px 9px; align-self: flex-start; }
+  .fam-summary.full { color: #d1fae5; background: var(--emerald-soft); border-color: rgba(16,185,129,.45); }
+  .fam-chips { display: flex; gap: 5px; }
+  .fam-chip { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 10px; border: 1px solid var(--border-dim); background: rgba(255,255,255,.03); font-size: 0.6rem; font-weight: 800; color: var(--text-muted); }
+  .fam-chip-m { font-size: 0.8rem; line-height: 1; }
+  .fam-chip.on { border-color: rgba(16,185,129,.5); background: var(--emerald-soft); color: #d1fae5; }
+  .fam-chip.late { border-color: var(--border-gold); background: var(--gold-soft); color: var(--gold-light); }
+  .fam-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.75rem; padding: 5px 0; border-bottom: 1px solid rgba(217,180,74,.1); }
+  .fam-item:last-of-type { border-bottom: none; }
+  .fam-item-k { color: var(--text-secondary); font-weight: 700; }
+  .fam-item-v { color: var(--text-muted); font-weight: 800; }
+  .fam-item-v.ok { color: #6ee7b7; }
+  .fam-item-v.part { color: var(--gold-light); }
+  .fam-pages { font-size: 0.7rem; color: var(--gold-light); font-weight: 700; background: var(--gold-soft); border: 1px solid var(--border-dim); border-radius: 9px; padding: 6px 8px; line-height: 1.6; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .fam-last { color: var(--text-secondary); }
+  .fam-stale { font-size: 0.66rem; font-weight: 800; color: #fcd34d; }
+  .fam-waiting { font-size: 0.72rem; color: var(--text-muted); line-height: 1.7; }
+  .fam-empty { padding: 14px; text-align: center; font-size: 0.75rem; color: var(--text-muted); line-height: 1.8; border: 1px dashed var(--border-dim); border-radius: 12px; }
+  .fam-name-btn { appearance: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; border: 1px solid var(--border-dim); border-radius: 12px; background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(0,0,0,.14)); color: var(--text-primary); font-family: var(--font-ui); font-weight: 800; font-size: 0.9rem; padding: 13px 14px; cursor: pointer; }
+  .fam-name-btn:active { transform: scale(.98); }
+  .fam-name-tag { font-size: 0.62rem; font-weight: 800; color: var(--text-muted); border: 1px solid var(--border-dim); border-radius: 8px; padding: 2px 7px; }
+  .fam-name-tag.on { color: #6ee7b7; border-color: rgba(16,185,129,.45); background: var(--emerald-soft); }
+  .fam-time { font-size: 0.62rem; font-weight: 700; color: var(--text-muted); margin-right: 6px; }
+  .fam-chip-t { font-size: 0.52rem; font-weight: 700; color: var(--text-muted); line-height: 1; }
+  .fam-chip.on .fam-chip-t { color: #a7f3d0; }
+  .fam-chip.late .fam-chip-t { color: var(--gold-light); }
+  .fam-disclaim { font-size: 0.63rem; color: var(--text-muted); line-height: 1.7; background: rgba(0,0,0,.18); border: 1px solid var(--border-dim); border-radius: 10px; padding: 7px 9px; }
+  </style>
 </head>
+
 <body>
   <div class="app-frame" id="appFrame">
     <div class="net-status-bar" id="netStatusBar" role="status" aria-live="polite">أنت غير متصل — بعض المزايا مش متاحة</div>
@@ -5957,6 +6073,14 @@
 
       <!-- TAB 5: MORE -->
       <section class="tab-view" id="viewMore">
+        <div class="more-sec-label">أهلي — المتابعة اليومية</div>
+        <div class="menu-group">
+          <button type="button" class="menu-row" id="openFamilyBtn">
+            <span class="menu-row-right"><span class="sim-ic-box sm em" aria-hidden="true">👨‍👩‍👦</span><span>أهلي — صلوات وأذكار وقرآن أولادي</span></span>
+            <span style="color:var(--text-muted);">‹</span>
+          </button>
+        </div>
+
         <div class="more-sec-label">١. الأدوات والعبادات</div>
         <div class="menu-group">
           <button type="button" class="menu-row" id="openTahfeezMenuBtn">
@@ -6094,6 +6218,92 @@
         </footer>
       </section>
     </main>
+
+    <!-- ===== v55 «أهلي» — المتابعة اليومية ===== -->
+    <div class="overlay-screen" id="familyOverlay">
+      <div class="overlay-top">
+        <button type="button" class="icon-btn" id="closeFamilyBtn" aria-label="رجوع">→</button>
+        <div style="text-align:center; min-width:0;">
+          <h2 class="overlay-title">أهلي</h2>
+          <p class="fam-top-sub">المتابعة اليومية</p>
+        </div>
+        <button type="button" class="icon-btn" id="famRefreshBtn" aria-label="تحديث" title="تحديث">⟳</button>
+      </div>
+      <div class="overlay-scroll">
+        <div class="fam-status" id="famStatusBar"></div>
+
+        <!-- اختيار الدور -->
+        <div class="fam-panel" id="famChoose">
+          <div class="lux-card gold-border fam-hero">
+            <div class="fam-hero-t">المتابعة اليومية</div>
+            <p class="fam-hero-s">الأب يكتب أسماء أولاده بنفسه، والابن يختار اسمه من القايمة. بعد كده كل حاجة بتوصل لوحدها: الصلوات الخمس، أذكار بعد الصلاة، أذكار الصباح والمساء، ورد القرآن، والتسبيح.</p>
+          </div>
+          <button type="button" class="fam-btn primary" id="famCreateBtn">أنا الأب — أعمل كود عيلة</button>
+          <button type="button" class="fam-btn" id="famJoinBtn">أنا الابن — أدخل كود العيلة</button>
+          <div class="fam-note">الكود بيفضل ثابت، والأب يبعته لأولاده يختاروا أسماءهم مرة واحدة.</div>
+        </div>
+
+        <!-- لوحة الأب -->
+        <div class="fam-panel" id="famFather">
+          <div class="lux-card gold-border fam-codecard">
+            <div class="fam-code-lbl">كود العيلة — ابعت الرقم ده لأولادك</div>
+            <div class="fam-code" id="famCodeText">-------</div>
+            <div class="fam-code-actions">
+              <button type="button" class="fam-btn sm" id="famCopyBtn">نسخ الكود</button>
+              <button type="button" class="fam-btn sm ghost" id="famNewCodeBtn">كود جديد</button>
+            </div>
+          </div>
+          <div class="fam-sec-row">
+            <div class="fam-sec-t">المتابعة اليومية</div>
+            <button type="button" class="fam-btn sm primary" id="famAddChildBtn">+ أضف ابن</button>
+          </div>
+          <div class="fam-legend">✓ في وقتها • ◐ متأخرة • · لسه ما سجّلهاش</div>
+          <div class="fam-disclaim">ده تسجيل الابن لنفسه، مش إثبات. الصلاة بتتحسب «في وقتها» لو اتسجلت بين الأذان ووقت الصلاة اللي بعدها، والقرآن بيتحسب من صفحات المصحف اللي اتقعد عليها ٢٠ ثانية على الأقل.</div>
+          <div class="fam-addbox" id="famAddBox">
+            <input class="fam-input" id="famNewNameInput" placeholder="اسم الابن (زي ما تحب يظهر)" maxlength="24" autocomplete="off" />
+            <div class="fam-addbox-actions">
+              <button type="button" class="fam-btn primary sm" id="famAddSave">حفظ الاسم</button>
+              <button type="button" class="fam-btn ghost sm" id="famAddCancel">إلغاء</button>
+            </div>
+          </div>
+          <div class="fam-panel on" id="famKidsList" style="gap:10px;"></div>
+          <div class="fam-empty" id="famKidsEmpty">لسه مفيش أسماء. اضغط «أضف ابن» واكتب اسم ابنك، وبعدها ابعتله الكود يختار اسمه.</div>
+          <div class="fam-note">التحديث بيوصل أوتوماتيك. الشاشة بتسحب آخر البيانات كل ٢٠ ثانية وهي مفتوحة.</div>
+        </div>
+
+        <!-- دخول الابن -->
+        <div class="fam-panel" id="famJoinForm">
+          <div class="lux-card gold-border fam-hero">
+            <div class="fam-hero-t">دخول الابن</div>
+            <p class="fam-hero-s">اكتب كود العيلة اللي بعتهولك أبوك، وبعدها اختار اسمك من القايمة اللي هو كتبها. مرة واحدة بس، وبعدها متابعتك بتوصل لوحدها.</p>
+          </div>
+          <label class="fam-lbl" for="famCodeInput">كود العيلة</label>
+          <input class="fam-input" id="famCodeInput" placeholder="مثال: K7M2QX9" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+          <button type="button" class="fam-btn primary" id="famLoadNames">اعرض الأسماء</button>
+          <div class="fam-panel" id="famNamesWrap">
+            <div class="fam-sec-t">اختار اسمك</div>
+            <div class="fam-panel on" id="famNamesList" style="gap:8px;"></div>
+            <div class="fam-empty" id="famNamesEmpty" style="display:none;">مفيش أسماء على الكود ده. اطلب من أبوك يضيف اسمك من تطبيقه الأول.</div>
+          </div>
+          <div class="fam-note" id="famJoinNote">مفيش أي زر إرسال بعد كده — كل حاجة بتمشي لوحدها.</div>
+          <button type="button" class="fam-btn ghost" id="famJoinBack">رجوع</button>
+        </div>
+
+        <!-- الابن متصل -->
+        <div class="fam-panel" id="famChildHome">
+          <div class="lux-card gold-border fam-hero">
+            <div class="fam-hero-t" id="famChildTitle">اسمك</div>
+            <div class="fam-code sm" id="famChildCode">-------</div>
+            <p class="fam-hero-s">دي متابعتك النهارده، وبتوصل لأبوك لوحدها من غير أي زر إرسال. اللي بيتسجل هو اللي انت بتعمله في التطبيق: تسجيلك للصلاة، وأذكارك، وصفحات المصحف اللي بتقعد عليها ٢٠ ثانية على الأقل.</p>
+          </div>
+          <div class="fam-sec-t">اللي وصل لأبوك النهارده</div>
+          <div class="fam-chips" id="famChildChips"></div>
+          <div id="famChildRows"></div>
+          <div class="fam-pages" id="famChildPages" style="display:none;"></div>
+          <button type="button" class="fam-btn ghost" id="famUnlinkBtn">فك الربط من الجهاز</button>
+        </div>
+      </div>
+    </div>
 
     <!-- Floating 3D-Lit Bottom Navigation Dock -->
     <nav class="bottom-nav" aria-label="التنقل الرئيسي">
@@ -7949,7 +8159,7 @@ if (!DECKS.some((d) => d.id === "adhkar_wakeup")) {
       function cleanQuranText(t) { return String(t || "").replace(/^\uFEFF/, "").trim(); }
 
       window.MINHAJ_APP_VERSION = "v2";
-      window.MINHAJ_SEMVER = "2.0.0-beta";
+      window.MINHAJ_SEMVER = "2.3.0-beta";
       const STATE_SCHEMA_VERSION = 2;
       let stateLoaded = false;
       let stateReadOnly = false;
@@ -18300,6 +18510,836 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     if (btn) btn.addEventListener("click", () => setTimeout(restoreTfProgress, 50));
   });
   setTimeout(restoreTfProgress, 250);
+})();
+</script>
+
+<script id="minhajFamilyScript">
+/* ===== v55 «أهلي» — المتابعة اليومية ===== */
+(function () {
+  "use strict";
+  var CFG = window.MINHAJ_FAMILY_CONFIG || {};
+  var SB_URL = String(CFG.SUPABASE_URL || "").trim().replace(/\/+$/, "");
+  var SB_KEY = String(CFG.SUPABASE_ANON_KEY || "").trim();
+  var CLOUD = !!(SB_URL && SB_KEY);
+  var K_ME = "minhaj_family_v1";
+  var K_LOCAL = "minhaj_family_local_v1";
+  var K_CACHE = "minhaj_family_cache_v1";
+  var K_OUT = "minhaj_family_outbox_v1";
+  var K_HIDDEN = "minhaj_family_hidden_v1";
+  var K_MARKS = "minhaj_family_marks_v1";
+  var K_READING = "minhaj_family_reading_v1";
+  var K_LEFT = "minhaj_family_left_v1";
+  var PRAYERS = [["Fajr", "الفجر", "fajr"], ["Dhuhr", "الظهر", "dhuhr"], ["Asr", "العصر", "asr"], ["Maghrib", "المغرب", "maghrib"], ["Isha", "العشاء", "isha"]];
+  var ADIG = "٠١٢٣٤٥٦٧٨٩";
+  var MORNING_T = [1, 3, 3, 3, 1, 1, 1, 3, 1, 1, 3, 7, 1, 1, 1, 3, 100, 10, 10];
+  var EVENING_T = [1, 3, 3, 3, 1, 1, 1, 3, 1, 1, 3, 3, 7, 1, 1, 100, 10];
+  var MIN_DWELL = 20;
+  var SURAH_NAMES = ["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
+  var SURAH_START = [1, 2, 50, 77, 106, 128, 151, 177, 187, 208, 221, 235, 249, 255, 262, 267, 282, 293, 305, 312, 322, 332, 342, 350, 359, 367, 377, 385, 396, 404, 411, 415, 418, 428, 434, 440, 446, 453, 458, 467, 477, 483, 489, 496, 499, 502, 507, 511, 515, 518, 520, 523, 526, 528, 531, 534, 537, 542, 545, 549, 551, 553, 554, 556, 558, 560, 562, 564, 566, 568, 570, 572, 574, 575, 577, 578, 580, 582, 583, 585, 586, 587, 587, 589, 590, 591, 591, 592, 593, 594, 595, 595, 596, 596, 597, 597, 598, 598, 599, 599, 600, 600, 601, 601, 601, 602, 602, 602, 603, 603, 603, 604, 604, 604];
+
+  function toAr(n) { return String(n).replace(/[0-9]/g, function (d) { return ADIG[+d]; }); }
+  function $(id) { return document.getElementById(id); }
+  function readJSON(k, def) {
+    try { var v = JSON.parse(localStorage.getItem(k) || "null"); return (v && typeof v === "object") ? v : def; } catch (e) { return def; }
+  }
+  function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function pad2(n) { return String(n).length < 2 ? "0" + n : String(n); }
+  function dayKey(d) { d = d || new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function clock(ts) {
+    if (!ts) return "";
+    try { return new Date(Number(ts)).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; }
+  }
+  function toast(msg) {
+    try { if (window.__minhajBridge && typeof window.__minhajBridge.showToast === "function") { window.__minhajBridge.showToast(msg); return; } } catch (e) {}
+    var t = $("toast");
+    if (t) { t.textContent = msg; t.classList.add("show"); setTimeout(function () { t.classList.remove("show"); }, 2400); }
+  }
+  function newCode() {
+    var A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = "";
+    for (var i = 0; i < 7; i++) s += A.charAt(Math.floor(Math.random() * A.length));
+    return s;
+  }
+  function newId() { return "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function getMe() { var m = readJSON(K_ME, null); return (m && m.code && m.memberId && m.role) ? m : null; }
+
+  /* ---------- data layer: RPC only (table is closed) ---------- */
+  function sbFetch(path, opts) {
+    opts = opts || {};
+    var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, 12000);
+    var headers = { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" };
+    if (opts.headers) { for (var h in opts.headers) { if (Object.prototype.hasOwnProperty.call(opts.headers, h)) headers[h] = opts.headers[h]; } }
+    return fetch(SB_URL + path, {
+      method: opts.method || "GET", headers: headers, body: opts.body, cache: "no-store",
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) return r.text().then(function (txt) { throw new Error("HTTP " + r.status + (txt ? " — " + txt.slice(0, 160) : "")); });
+      return r.text().then(function (txt) { try { return txt ? JSON.parse(txt) : null; } catch (e) { return null; } });
+    }, function (e) { clearTimeout(timer); throw e; });
+  }
+  function cloudPut(row) {
+    return sbFetch("/rest/v1/rpc/family_put", {
+      method: "POST",
+      body: JSON.stringify({ p_code: row.code, p_member: row.member_id, p_name: row.name, p_role: row.role, p_payload: row.payload })
+    });
+  }
+  function cloudGet(code) {
+    return sbFetch("/rest/v1/rpc/family_get", { method: "POST", body: JSON.stringify({ p_code: code }) })
+      .then(function (rows) { return Array.isArray(rows) ? rows : []; });
+  }
+  function localAll() { var s = readJSON(K_LOCAL, null); if (!s || !Array.isArray(s.rows)) s = { rows: [] }; return s; }
+  function localPut(row) {
+    var s = localAll(), i, found = false;
+    for (i = 0; i < s.rows.length; i++) {
+      if (s.rows[i] && s.rows[i].code === row.code && s.rows[i].member_id === row.member_id) { s.rows[i] = row; found = true; break; }
+    }
+    if (!found) s.rows.push(row);
+    writeJSON(K_LOCAL, s);
+    return Promise.resolve(row);
+  }
+  function localGet(code) { return Promise.resolve(localAll().rows.filter(function (r) { return r && r.code === code; })); }
+  function dbPut(row) { return CLOUD ? cloudPut(row) : localPut(row); }
+  function dbGet(code) { return CLOUD ? cloudGet(code) : localGet(code); }
+
+  /* ---------- app state ---------- */
+  function appState() {
+    try { if (window.__minhajBridge && typeof window.__minhajBridge.getState === "function") return window.__minhajBridge.getState() || {}; } catch (e) {}
+    return {};
+  }
+  function adhkarTargets(prayer) {
+    var fm = (prayer === "fajr" || prayer === "maghrib");
+    var t = { istighfar: 3, salam: 1, tahlil: 1, s1: 33, s2: 33, s3: 33, s4: 1, kursi: 1, ikhlas: fm ? 3 : 1, falaq: fm ? 3 : 1, nas: fm ? 3 : 1 };
+    if (prayer === "fajr") t.fd = 1;
+    return t;
+  }
+  function adhkarCounts(today) {
+    try {
+      var nw = JSON.parse(localStorage.getItem("minhaj_v54_nawafil_traveler_v1") || "{}");
+      if (nw && nw.adhkarDate === today && nw.adhkarCounts) return nw.adhkarCounts;
+    } catch (e) {}
+    return {};
+  }
+  function postPrayerState(counts) {
+    var done = 0, per = {};
+    PRAYERS.forEach(function (p) {
+      var targets = adhkarTargets(p[2]), all = true, any = false;
+      Object.keys(targets).forEach(function (id) {
+        var c = Number(counts[p[2] + "_33_1_" + id]) || 0;
+        if (c > 0) any = true;
+        if (c < targets[id]) all = false;
+      });
+      per[p[2]] = (all && any);
+      if (all && any) done++;
+    });
+    return { done: done, per: per };
+  }
+  function deckStats(st, id, targets) {
+    var map = (st.deckProgress && st.deckProgress[id]) || {};
+    var total = 0, done = 0;
+    for (var i = 0; i < targets.length; i++) {
+      var t = targets[i] || 1;
+      total += t;
+      done += Math.min(t, Number(map[i]) || 0);
+    }
+    return { pct: total ? Math.round((done / total) * 100) : 0, done: total > 0 && done >= total };
+  }
+
+  /* ---------- prayer windows (same engine the app uses) ---------- */
+  var windowsCache = { day: "", w: null };
+  function prayerWindows() {
+    var today = dayKey();
+    if (windowsCache.day === today && windowsCache.w) return windowsCache.w;
+    var st = appState();
+    var lat = Number(st.lat) || 30.0444, lng = Number(st.lng) || 31.2357;
+    var out = null;
+    try {
+      if (window.adhan && window.adhan.Coordinates && window.adhan.PrayerTimes && window.adhan.CalculationMethod) {
+        var c = new window.adhan.Coordinates(lat, lng);
+        var params = window.adhan.CalculationMethod.Egyptian();
+        var now = new Date();
+        var t1 = new window.adhan.PrayerTimes(c, now, params);
+        var tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        var t2 = new window.adhan.PrayerTimes(c, tomorrow, params);
+        out = {
+          Fajr: [t1.fajr, t1.dhuhr], Dhuhr: [t1.dhuhr, t1.asr], Asr: [t1.asr, t1.maghrib],
+          Maghrib: [t1.maghrib, t1.isha], Isha: [t1.isha, t2.fajr]
+        };
+      }
+    } catch (e) { out = null; }
+    windowsCache = { day: today, w: out };
+    return out;
+  }
+  function classifyPrayers(marks) {
+    var st = appState(), today = dayKey();
+    var log = (st.prayerLogs && st.prayerLogs[today]) || {};
+    var w = prayerWindows();
+    var res = {}, done = 0, ontime = 0;
+    PRAYERS.forEach(function (p) {
+      var v = log[p[0]];
+      if (v !== "ontime" && v !== "late") return;
+      var at = (marks.prayers && marks.prayers[p[0]]) ? Number(marks.prayers[p[0]]) : 0;
+      var s = (v === "late") ? "late" : "ontime";
+      if (at && w && w[p[0]]) {
+        var start = w[p[0]][0].getTime(), end = w[p[0]][1].getTime();
+        if (at < start) return;                       /* قبل الأذان: مرفوضة */
+        s = (at < end) ? "ontime" : "late";
+      }
+      res[p[0]] = { s: s, at: at || 0 };
+      done++;
+      if (s === "ontime") ontime++;
+    });
+    return { prayers: res, done: done, ontime: ontime };
+  }
+
+  /* ---------- marks timestamps ---------- */
+  function marksGet() {
+    var today = dayKey();
+    var m = readJSON(K_MARKS, null);
+    if (!m || m.day !== today) m = { day: today, prayers: {}, post: {}, morning: 0, evening: 0, tasbih: 0, tasbihCount: 0 };
+    if (!m.prayers) m.prayers = {};
+    if (!m.post) m.post = {};
+    return m;
+  }
+  function marksUpdate() {
+    var st = appState(), today = dayKey(), m = marksGet();
+    var log = (st.prayerLogs && st.prayerLogs[today]) || {};
+    PRAYERS.forEach(function (p) {
+      var v = log[p[0]];
+      if (v === "ontime" || v === "late") { if (!m.prayers[p[0]]) m.prayers[p[0]] = Date.now(); }
+      else if (m.prayers[p[0]]) { delete m.prayers[p[0]]; }
+    });
+    var post = postPrayerState(adhkarCounts(today));
+    PRAYERS.forEach(function (p) {
+      if (post.per[p[2]]) { if (!m.post[p[2]]) m.post[p[2]] = Date.now(); }
+      else if (m.post[p[2]]) { delete m.post[p[2]]; }
+    });
+    var mo = deckStats(st, "adhkar_morning", MORNING_T), ev = deckStats(st, "adhkar_evening", EVENING_T);
+    if (mo.done) { if (!m.morning) m.morning = Date.now(); } else { m.morning = 0; }
+    if (ev.done) { if (!m.evening) m.evening = Date.now(); } else { m.evening = 0; }
+    var tb = (st.tasbih && st.tasbih.countDate === today) ? (Number(st.tasbih.count) || 0) : 0;
+    if (tb > (Number(m.tasbihCount) || 0)) m.tasbih = Date.now();
+    m.tasbihCount = tb;
+    writeJSON(K_MARKS, m);
+    return m;
+  }
+
+  /* ---------- real reading activity (pages with real dwell time) ---------- */
+  function readingGet() {
+    var today = dayKey();
+    var o = readJSON(K_READING, null);
+    if (!o || o.day !== today || !Array.isArray(o.pages)) o = { day: today, pages: [] };
+    return o;
+  }
+  function readingAdd(page, at, dwell) {
+    var p = Math.max(1, Math.min(604, Number(page) || 0));
+    var d = Math.round(Number(dwell) || 0);
+    if (!p || d < MIN_DWELL) return;
+    var o = readingGet(), i, hit = null;
+    for (i = 0; i < o.pages.length; i++) { if (o.pages[i] && Number(o.pages[i].p) === p) { hit = o.pages[i]; break; } }
+    if (hit) {
+      hit.dwell = Math.max(Number(hit.dwell) || 0, d);
+      if (!hit.at || Number(at) > Number(hit.at)) hit.at = Number(at);
+    } else {
+      o.pages.push({ p: p, at: Number(at) || Date.now(), dwell: d });
+    }
+    if (o.pages.length > 240) o.pages = o.pages.slice(-240);
+    o.pages.sort(function (a, b) { return Number(a.at) - Number(b.at); });
+    writeJSON(K_READING, o);
+  }
+  function readingPages() {
+    var o = readingGet();
+    return o.pages.filter(function (x) { return x && Number(x.dwell) >= MIN_DWELL; });
+  }
+
+  /* in-app reader dwell tracking */
+  var dwellPage = 0, dwellAt = 0;
+  function dwellCommit() {
+    if (dwellPage && dwellAt) {
+      var d = Math.round((Date.now() - dwellAt) / 1000);
+      if (d >= MIN_DWELL) readingAdd(dwellPage, dwellAt, d);
+    }
+    dwellPage = 0; dwellAt = 0;
+  }
+  function dwellEnter(p) {
+    var pg = Math.max(1, Math.min(604, Number(p) || 0));
+    if (!pg || pg === dwellPage) return;
+    dwellCommit();
+    dwellPage = pg;
+    dwellAt = Date.now();
+  }
+
+  /* ---------- surah labels ---------- */
+  function surahOfPage(p) {
+    var s = 1;
+    for (var i = 0; i < SURAH_START.length; i++) { if (SURAH_START[i] <= p) s = i + 1; else break; }
+    return s;
+  }
+  function surahNamesOfPages(pages) {
+    var seen = [], i, n;
+    for (i = 0; i < pages.length; i++) {
+      n = surahOfPage(Number(pages[i]));
+      if (seen.indexOf(n) === -1) seen.push(n);
+    }
+    return seen.map(function (x) { return SURAH_NAMES[x - 1] || ("سورة " + x); });
+  }
+  function surahLabel(names) {
+    if (!names || !names.length) return "";
+    if (names.length === 1) return "سورة " + names[0];
+    if (names.length === 2) return "سورتَي " + names[0] + " و" + names[1];
+    return "سورة " + names[0] + " و" + names[1] + " وغيرها";
+  }
+
+  /* ---------- today's snapshot ---------- */
+  function collectProgress() {
+    var st = appState(), today = dayKey();
+    var marks = marksUpdate();
+    var cls = classifyPrayers(marks);
+    var counts = adhkarCounts(today);
+    var post = postPrayerState(counts);
+    var mo = deckStats(st, "adhkar_morning", MORNING_T), ev = deckStats(st, "adhkar_evening", EVENING_T);
+    var rd = readingPages();
+    var pages = rd.map(function (x) { return Number(x.p); });
+    var lastRead = rd.length ? rd[rd.length - 1] : null;
+    var lastPage = Math.max(1, Math.min(604, Math.max(Number(st.lastMushafPage) || 1, pages.length ? pages[pages.length - 1] : 0)));
+    var tb = (st.tasbih && st.tasbih.countDate === today) ? (Number(st.tasbih.count) || 0) : 0;
+    var arch = (st.tasbihDailyArchive && Number(st.tasbihDailyArchive[today])) || 0;
+    return {
+      v: 3,
+      day: today,
+      prayers: cls.prayers,
+      prayersDone: cls.done,
+      prayersOntime: cls.ontime,
+      post: { done: post.done, total: 5, at: marks.post },
+      morning: { pct: mo.pct, done: mo.done, at: marks.morning || 0 },
+      evening: { pct: ev.pct, done: ev.done, at: marks.evening || 0 },
+      quran: {
+        read: pages.length > 0,
+        count: pages.length,
+        pages: pages.slice(-14),
+        lastPage: lastPage,
+        surahs: surahNamesOfPages(pages),
+        at: lastRead ? Number(lastRead.at) : 0
+      },
+      tasbih: { count: Math.max(tb, arch), at: marks.tasbih || 0 },
+      ts: Date.now()
+    };
+  }
+  function summaryCount(p) {
+    if (!p || !p.day) return 0;
+    var n = 0;
+    if (p.prayersDone >= 5) n++;
+    if (p.post && p.post.done >= 5) n++;
+    if (p.morning && p.morning.done) n++;
+    if (p.evening && p.evening.done) n++;
+    if (p.quran && p.quran.read) n++;
+    if (p.tasbih && p.tasbih.count > 0) n++;
+    return n;
+  }
+  function signature(p) {
+    return JSON.stringify([p.prayers, p.post, p.morning.pct, p.evening.pct, p.quran.count, p.quran.lastPage, p.tasbih.count]);
+  }
+
+  /* ---------- status ---------- */
+  function setStatus(text, kind) {
+    var el = $("famStatusBar");
+    if (!el) return;
+    el.textContent = text;
+    el.className = "fam-status" + (kind ? " " + kind : "");
+  }
+  function cloudLabel() { return CLOUD ? "مزامنة سحابية" : "وضع محلي — المفاتيح فاضية"; }
+
+  /* ---------- child: push ---------- */
+  var lastSig = "", pushing = false;
+  function pushNow(force) {
+    var me = getMe();
+    if (!me || me.role !== "child") return Promise.resolve();
+    if (pushing) return Promise.resolve();
+    var payload = collectProgress();
+    var sig = signature(payload);
+    if (!force && sig === lastSig && me.lastPushAt && (Date.now() - me.lastPushAt < 45000)) return Promise.resolve();
+    lastSig = sig;
+    pushing = true;
+    var row = { code: me.code, member_id: me.memberId, name: me.name, role: "child", payload: payload, updated_at: new Date().toISOString() };
+    return dbPut(row).then(function () {
+      pushing = false;
+      me.lastPushAt = Date.now();
+      writeJSON(K_ME, me);
+      var ob = readJSON(K_OUT, null);
+      if (ob && ob.rows && ob.rows.length) { ob.rows = []; writeJSON(K_OUT, ob); }
+      setStatus(CLOUD ? "متصل بكود العيلة — متابعتك اليومية بتوصل لأبوك لوحدها." : "محفوظ على الجهاز (وضع محلي).", "ok");
+      renderChildHome();
+    }).catch(function (e) {
+      pushing = false;
+      var msg = String((e && e.message) || e || "");
+      writeJSON(K_OUT, { rows: [row], at: Date.now() });
+      if (msg.indexOf("family_not_found") !== -1) setStatus("اسمك اتشال من قايمة أبوك، أو الكود اتغير. اطلب منه يضيفك تاني.", "warn");
+      else setStatus("تعذّر الإرسال دلوقتي — هيتبعت لوحده أول ما النت يرجع.", "warn");
+      renderChildHome();
+    });
+  }
+  function schedulePush() {
+    if (schedulePush.t) clearTimeout(schedulePush.t);
+    schedulePush.t = setTimeout(function () { pushNow(); }, 900);
+  }
+
+  /* ---------- father: pull ---------- */
+  var pulling = false;
+  function hiddenList() { var h = readJSON(K_HIDDEN, null); return (h && Array.isArray(h.ids)) ? h.ids : []; }
+  function hideMember(id) {
+    var h = hiddenList();
+    if (h.indexOf(id) === -1) h.push(id);
+    writeJSON(K_HIDDEN, { ids: h });
+  }
+  function pullNow() {
+    var me = getMe();
+    if (!me || me.role !== "father") return Promise.resolve();
+    if (pulling) return Promise.resolve();
+    pulling = true;
+    return dbGet(me.code).then(function (rows) {
+      pulling = false;
+      writeJSON(K_CACHE, { code: me.code, at: Date.now(), rows: rows });
+      renderKids(rows);
+      var stamp = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+      setStatus(cloudLabel() + " • آخر تحديث " + stamp, "ok");
+    }).catch(function () {
+      pulling = false;
+      var c = readJSON(K_CACHE, null);
+      if (c && c.code === me.code && Array.isArray(c.rows)) {
+        renderKids(c.rows);
+        setStatus("مفيش اتصال بالسيرفر — دي آخر بيانات وصلت (" + relTime(new Date(c.at).toISOString()) + ").", "warn");
+      } else setStatus("مفيش اتصال بالسيرفر — جرّب «تحديث» بعد شوية.", "warn");
+    });
+  }
+
+  /* ---------- time ---------- */
+  function relTime(iso) {
+    var t = Date.parse(iso);
+    if (!t || isNaN(t)) return "مش معروف";
+    var diff = Date.now() - t;
+    if (diff < 0) diff = 0;
+    var m = Math.floor(diff / 60000);
+    if (m < 1) return "الآن";
+    if (m < 60) return "قبل " + toAr(m) + (m === 1 ? " دقيقة" : m === 2 ? " دقيقتين" : " دقايق");
+    var h = Math.floor(m / 60);
+    if (h < 24) return "قبل " + toAr(h) + (h === 1 ? " ساعة" : " ساعات");
+    var d = Math.floor(h / 24);
+    if (d === 1) return "امبارح";
+    if (d < 30) return "قبل " + toAr(d) + " يوم";
+    return "من فترة طويلة";
+  }
+
+  /* ---------- render helpers ---------- */
+  function rowHtml(label, value, state, at) {
+    var time = at ? '<span class="fam-time">' + clock(at) + '</span>' : "";
+    return '<div class="fam-item"><span class="fam-item-k">' + label + '</span>' +
+      '<span class="fam-item-v' + (state ? " " + state : "") + '">' + value + time + '</span></div>';
+  }
+  function prayerChips(prayers, fresh) {
+    return PRAYERS.map(function (pr) {
+      var o = fresh ? ((prayers || {})[pr[0]]) : null;
+      var s = o ? o.s : null;
+      var cls = s === "ontime" ? " on" : (s === "late" ? " late" : "");
+      var mark = s === "ontime" ? "✓" : (s === "late" ? "◐" : "·");
+      var t = (o && o.at) ? '<span class="fam-chip-t">' + clock(o.at) + '</span>' : "";
+      return '<div class="fam-chip' + cls + '"><span class="fam-chip-m">' + mark + '</span><span>' + pr[1] + '</span>' + t + '</div>';
+    }).join("");
+  }
+  function kidCard(row, today) {
+    var p = (row.payload && typeof row.payload === "object") ? row.payload : {};
+    var connected = !!(p && p.day);
+    var fresh = connected && p.day === today;
+    var head = '<div class="fam-kid-top"><span class="fam-kid-name">' + esc(row.name) + '</span>' +
+      '<span class="fam-kid-seen">' + (connected ? ("آخر ظهور: " + relTime(row.updated_at)) : "لسه ما اتصلش") + '</span></div>';
+    var foot = '<div class="fam-kid-foot"><button type="button" class="fam-del" data-del="' + esc(row.member_id) + '">حذف الابن من القايمة</button></div>';
+    if (!connected) {
+      return '<div class="lux-card fam-kid" data-kid="' + esc(row.member_id) + '">' + head +
+        '<div class="fam-waiting">لسه ما دخلش بالكود. ابعتله الكود: <bdi>' + esc(getMe() ? getMe().code : "") + '</bdi></div>' + foot + '</div>';
+    }
+    var doneN = summaryCount(p);
+    var postDone = (p.post && p.post.done) || 0;
+    var postAt = 0;
+    if (p.post && p.post.at) { Object.keys(p.post.at).forEach(function (k) { postAt = Math.max(postAt, Number(p.post.at[k]) || 0); }); }
+    var mPct = (p.morning && p.morning.pct) || 0;
+    var ePct = (p.evening && p.evening.pct) || 0;
+    var q = p.quran || {};
+    var tb = (p.tasbih && p.tasbih.count) || 0;
+    var stale = fresh ? "" : '<div class="fam-stale">بيانات يوم ' + esc(p.day || "") + ' — لسه ما فتحش النهارده</div>';
+    var qNames = (q.surahs && q.surahs.length) ? q.surahs : (q.pages && q.pages.length ? surahNamesOfPages(q.pages) : []);
+    var qText = (fresh && q.read) ? (surahLabel(qNames) + " — " + toAr(q.count) + (q.count === 1 ? " صفحة" : " صفحات")) : "لسه";
+    var pagesHtml = (fresh && q.read && q.pages && q.pages.length)
+      ? '<div class="fam-pages"><span>الصفحات:</span> <bdi dir="ltr">' + q.pages.map(function (x) { return toAr(x); }).join(" · ") + '</bdi>' +
+        '<span class="fam-last">آخر صفحة <bdi>' + toAr(q.lastPage) + '</bdi></span></div>'
+      : "";
+    return '<div class="lux-card fam-kid" data-kid="' + esc(row.member_id) + '">' + head +
+      '<div class="fam-summary' + (doneN >= 6 ? " full" : "") + '">' + toAr(doneN) + ' من ٦ بنود النهارده</div>' +
+      '<div class="fam-chips">' + prayerChips(p.prayers, fresh) + '</div>' +
+      rowHtml('١. الصلوات الخمس', toAr(p.prayersDone || 0) + ' / ٥', (p.prayersDone || 0) >= 5 ? "ok" : "") +
+      rowHtml('٢. أذكار بعد الصلاة', toAr(postDone) + ' / ٥', postDone >= 5 ? "ok" : "", postAt) +
+      rowHtml('٣. أذكار الصباح', mPct >= 100 ? 'تمّت ✓' : (mPct > 0 ? toAr(mPct) + '٪' : 'لسه'), mPct >= 100 ? "ok" : (mPct > 0 ? "part" : ""), mPct >= 100 ? p.morning.at : 0) +
+      rowHtml('٤. أذكار المساء', ePct >= 100 ? 'تمّت ✓' : (ePct > 0 ? toAr(ePct) + '٪' : 'لسه'), ePct >= 100 ? "ok" : (ePct > 0 ? "part" : ""), ePct >= 100 ? p.evening.at : 0) +
+      rowHtml('٥. ورد القرآن', qText, fresh && q.read ? "ok" : "", fresh && q.read ? q.at : 0) +
+      pagesHtml +
+      rowHtml('٦. التسبيح', tb > 0 ? (toAr(tb) + ' تسبيحة') : 'لسه', tb > 0 ? "ok" : "", tb > 0 ? p.tasbih.at : 0) +
+      stale + foot + '</div>';
+  }
+  function renderKids(rows) {
+    var box = $("famKidsList");
+    if (!box) return;
+    var hidden = hiddenList();
+    var kids = (rows || []).filter(function (r) {
+      return r && r.role === "child" && hidden.indexOf(r.member_id) === -1 && !(r.payload && r.payload.deleted);
+    });
+    kids.sort(function (a, b) { return String(a.name || "").localeCompare(String(b.name || ""), "ar"); });
+    var empty = $("famKidsEmpty");
+    if (!kids.length) { box.innerHTML = ""; if (empty) empty.style.display = ""; return; }
+    if (empty) empty.style.display = "none";
+    var today = dayKey();
+    box.innerHTML = kids.map(function (k) { return kidCard(k, today); }).join("");
+    box.querySelectorAll("[data-del]").forEach(function (btn) {
+      btn.addEventListener("click", function () { askDelete(btn); });
+    });
+  }
+  function askDelete(btn) {
+    if (btn.dataset.armed !== "1") {
+      btn.dataset.armed = "1";
+      btn.textContent = "متأكد؟ اضغط تاني";
+      setTimeout(function () { if (btn) { btn.dataset.armed = ""; btn.textContent = "حذف الابن من القايمة"; } }, 4000);
+      return;
+    }
+    var id = btn.getAttribute("data-del");
+    btn.textContent = "بيحذف…";
+    hideMember(id);
+    var me = getMe();
+    dbPut({ code: me.code, member_id: id, name: "—", role: "removed", payload: { deleted: true }, updated_at: new Date().toISOString() })
+      .catch(function () {}).then(function () { pullNow(); toast("اتشال من القايمة"); });
+  }
+
+  /* ---------- child home ---------- */
+  function renderChildHome() {
+    var me = getMe();
+    if (!me || me.role !== "child") return;
+    var codeEl = $("famChildCode"); if (codeEl) codeEl.textContent = me.code;
+    var titleEl = $("famChildTitle"); if (titleEl) titleEl.textContent = me.name;
+    var p = collectProgress();
+    var chipsBox = $("famChildChips");
+    if (chipsBox) chipsBox.innerHTML = prayerChips(p.prayers, true);
+    var rows = $("famChildRows");
+    if (rows) {
+      var postAt = 0;
+      if (p.post && p.post.at) Object.keys(p.post.at).forEach(function (k) { postAt = Math.max(postAt, Number(p.post.at[k]) || 0); });
+      rows.innerHTML =
+        rowHtml('١. الصلوات الخمس', toAr(p.prayersDone) + ' / ٥', p.prayersDone >= 5 ? "ok" : "") +
+        rowHtml('٢. أذكار بعد الصلاة', toAr(p.post.done) + ' / ٥', p.post.done >= 5 ? "ok" : "", postAt) +
+        rowHtml('٣. أذكار الصباح', p.morning.pct >= 100 ? 'تمّت ✓' : (p.morning.pct > 0 ? toAr(p.morning.pct) + '٪' : 'لسه'), p.morning.pct >= 100 ? "ok" : (p.morning.pct > 0 ? "part" : ""), p.morning.done ? p.morning.at : 0) +
+        rowHtml('٤. أذكار المساء', p.evening.pct >= 100 ? 'تمّت ✓' : (p.evening.pct > 0 ? toAr(p.evening.pct) + '٪' : 'لسه'), p.evening.pct >= 100 ? "ok" : (p.evening.pct > 0 ? "part" : ""), p.evening.done ? p.evening.at : 0) +
+        rowHtml('٥. ورد القرآن', p.quran.read ? (surahLabel(p.quran.surahs) + ' — ' + toAr(p.quran.count) + (p.quran.count === 1 ? ' صفحة' : ' صفحات')) : 'لسه', p.quran.read ? "ok" : "", p.quran.read ? p.quran.at : 0) +
+        rowHtml('٦. التسبيح', p.tasbih.count > 0 ? (toAr(p.tasbih.count) + ' تسبيحة') : 'لسه', p.tasbih.count > 0 ? "ok" : "", p.tasbih.count > 0 ? p.tasbih.at : 0);
+    }
+    var pgEl = $("famChildPages");
+    if (pgEl) {
+      if (p.quran.read && p.quran.pages.length) {
+        pgEl.style.display = "";
+        pgEl.innerHTML = 'الصفحات: <bdi dir="ltr">' + p.quran.pages.map(function (x) { return toAr(x); }).join(" · ") + '</bdi>' +
+          ' <span class="fam-last">آخر صفحة <bdi>' + toAr(p.quran.lastPage) + '</bdi></span>';
+      } else pgEl.style.display = "none";
+    }
+  }
+
+  /* ---------- panels ---------- */
+  function showPanel(id) {
+    ["famChoose", "famFather", "famJoinForm", "famChildHome"].forEach(function (pid) {
+      var el = $(pid);
+      if (el) el.classList.toggle("on", pid === id);
+    });
+  }
+  function renderAll() {
+    var me = getMe();
+    if (!me) {
+      showPanel("famChoose");
+      setStatus(CLOUD ? "مزامنة سحابية جاهزة" : "وضع محلي — الشاشة شغالة على نفس الجهاز لحد ما مفاتيح المزامنة تيجي", "");
+      return;
+    }
+    if (me.role === "father") {
+      showPanel("famFather");
+      var c = $("famCodeText"); if (c) c.textContent = me.code;
+      var cached = readJSON(K_CACHE, null);
+      if (cached && cached.code === me.code && Array.isArray(cached.rows)) renderKids(cached.rows);
+      pullNow();
+    } else {
+      showPanel("famChildHome");
+      renderChildHome();
+      setStatus(CLOUD ? "متصل بكود العيلة — متابعتك اليومية بتوصل لأبوك لوحدها." : "محفوظ على الجهاز (وضع محلي).", "ok");
+    }
+  }
+
+  /* ---------- father actions ---------- */
+  function createFamily() {
+    var me = { role: "father", code: newCode(), memberId: newId(), name: "الأب", createdAt: Date.now() };
+    writeJSON(K_ME, me);
+    setStatus("جاري تجهيز كود العيلة…", "");
+    dbPut({ code: me.code, member_id: me.memberId, name: me.name, role: "father", payload: { v: 3, created: Date.now() }, updated_at: new Date().toISOString() })
+      .then(function () { renderAll(); toast("كود العيلة جاهز"); })
+      .catch(function () { renderAll(); toast("اتعمل كود محلي — المزامنة هتشتغل لما النت يرجع"); });
+  }
+  function copyCode() {
+    var me = getMe();
+    if (!me) return;
+    var done = function () { toast("تم نسخ الكود"); };
+    var fail = function () {
+      try {
+        var r = document.createRange(); r.selectNodeContents($("famCodeText"));
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        toast("الكود متحدد — اضغط نسخ من القائمة");
+      } catch (e) { toast("الكود: " + me.code); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(me.code).then(done).catch(fail);
+    else fail();
+  }
+  function rotateCode() {
+    var me = getMe();
+    if (!me || me.role !== "father") return;
+    var btn = $("famNewCodeBtn");
+    if (btn && btn.dataset.armed !== "1") {
+      btn.dataset.armed = "1"; btn.textContent = "متأكد؟ اضغط تاني";
+      setTimeout(function () { if (btn) { btn.dataset.armed = ""; btn.textContent = "كود جديد"; } }, 4000);
+      return;
+    }
+    me.code = newCode();
+    writeJSON(K_ME, me);
+    writeJSON(K_CACHE, { code: me.code, at: 0, rows: [] });
+    writeJSON(K_HIDDEN, { ids: [] });
+    dbPut({ code: me.code, member_id: me.memberId, name: me.name, role: "father", payload: { v: 3, created: Date.now() }, updated_at: new Date().toISOString() }).catch(function () {});
+    if (btn) { btn.dataset.armed = ""; btn.textContent = "كود جديد"; }
+    renderAll();
+    toast("كود جديد: " + me.code);
+  }
+  function openAddBox() {
+    var box = $("famAddBox");
+    if (!box) return;
+    box.classList.add("on");
+    var inp = $("famNewNameInput");
+    if (inp) { inp.value = ""; inp.focus(); }
+  }
+  function closeAddBox() { var box = $("famAddBox"); if (box) box.classList.remove("on"); }
+  function saveChild() {
+    var me = getMe();
+    if (!me || me.role !== "father") return;
+    var inp = $("famNewNameInput");
+    var name = String((inp && inp.value) || "").trim().slice(0, 24);
+    if (name.length < 2) { toast("اكتب اسم الابن"); if (inp) inp.focus(); return; }
+    var btn = $("famAddSave");
+    if (btn) { btn.disabled = true; btn.textContent = "بيحفظ…"; }
+    dbPut({ code: me.code, member_id: newId(), name: name, role: "child", payload: {}, updated_at: new Date().toISOString() }).then(function () {
+      if (btn) { btn.disabled = false; btn.textContent = "حفظ الاسم"; }
+      closeAddBox();
+      toast("اتضاف " + name + " — ابعتله الكود");
+      pullNow();
+    }).catch(function () {
+      if (btn) { btn.disabled = false; btn.textContent = "حفظ الاسم"; }
+      toast("مقدرتش أحفظ دلوقتي — جرّب تاني");
+    });
+  }
+
+  /* ---------- child actions ---------- */
+  var pendingCode = "";
+  function loadNames() {
+    var inp = $("famCodeInput");
+    var code = String((inp && inp.value) || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+    if (code.length < 4) { toast("الكود لازم ٦–٨ حروف أو أرقام"); if (inp) inp.focus(); return; }
+    pendingCode = code;
+    var btn = $("famLoadNames");
+    if (btn) { btn.disabled = true; btn.textContent = "بيجيب الأسماء…"; }
+    dbGet(code).then(function (rows) {
+      if (btn) { btn.disabled = false; btn.textContent = "اعرض الأسماء"; }
+      var list = (rows || []).filter(function (r) { return r && r.role === "child" && !(r.payload && r.payload.deleted); });
+      list.sort(function (a, b) { return String(a.name || "").localeCompare(String(b.name || ""), "ar"); });
+      var box = $("famNamesList"), empty = $("famNamesEmpty");
+      if (!list.length) { if (box) box.innerHTML = ""; if (empty) empty.style.display = ""; }
+      else {
+        if (empty) empty.style.display = "none";
+        if (box) {
+          box.innerHTML = list.map(function (r) {
+            var connected = !!(r.payload && r.payload.day);
+            return '<button type="button" class="fam-name-btn" data-pick="' + esc(r.member_id) + '" data-name="' + esc(r.name) + '">' +
+              '<span>' + esc(r.name) + '</span>' +
+              '<span class="fam-name-tag' + (connected ? " on" : "") + '">' + (connected ? "متصل" : "جديد") + '</span></button>';
+          }).join("");
+          box.querySelectorAll("[data-pick]").forEach(function (b) {
+            b.addEventListener("click", function () { pickName(b.getAttribute("data-pick"), b.getAttribute("data-name")); });
+          });
+        }
+      }
+      var wrap = $("famNamesWrap"); if (wrap) wrap.classList.add("on");
+    }).catch(function () {
+      if (btn) { btn.disabled = false; btn.textContent = "اعرض الأسماء"; }
+      setStatus("تعذّر جلب الأسماء — اتأكد من النت والكود.", "warn");
+    });
+  }
+  function pickName(memberId, name) {
+    if (!pendingCode || !memberId) return;
+    writeJSON(K_ME, { role: "child", code: pendingCode, memberId: memberId, name: name, joinedAt: Date.now() });
+    var pg0 = Math.max(1, Math.min(604, Number(appState().lastMushafPage) || 1));
+    lastSeenPage = pg0;
+    renderAll();
+    pushNow(true);
+    toast("اتربطت باسم " + name);
+  }
+  function unlink() {
+    var me = getMe();
+    if (!me) return;
+    var btn = $("famUnlinkBtn");
+    if (btn && btn.dataset.armed !== "1") {
+      btn.dataset.armed = "1"; btn.textContent = "متأكد؟ اضغط تاني";
+      setTimeout(function () { if (btn) { btn.dataset.armed = ""; btn.textContent = "فك الربط من الجهاز"; } }, 4000);
+      return;
+    }
+    try { localStorage.removeItem(K_ME); } catch (e) {}
+    if (btn) { btn.dataset.armed = ""; btn.textContent = "فك الربط من الجهاز"; }
+    var w = $("famNamesWrap"); if (w) w.classList.remove("on");
+    renderAll();
+    toast("تم فك الربط");
+  }
+
+  /* ---------- open / close / loops ---------- */
+  function openFamily() {
+    var ov = $("familyOverlay");
+    if (!ov) return;
+    ov.classList.add("open");
+    renderAll();
+    startLoops(true);
+  }
+  function closeFamily() {
+    var ov = $("familyOverlay");
+    if (ov) ov.classList.remove("open");
+    stopLoops();
+  }
+  var loopTimer = null, fatherTimer = null, lastSeenPage = 0;
+  function stopLoops() {
+    if (loopTimer) { clearInterval(loopTimer); loopTimer = null; }
+    if (fatherTimer) { clearInterval(fatherTimer); fatherTimer = null; }
+  }
+  function startLoops(opened) {
+    stopLoops();
+    loopTimer = setInterval(function () {
+      var me = getMe();
+      if (!me) return;
+      if (me.role === "child") {
+        var st = appState();
+        var pg = Math.max(1, Math.min(604, Number(st.lastMushafPage) || 0));
+        if (pg) dwellEnter(pg);
+        pushNow();
+      }
+    }, 3000);
+    var me0 = getMe();
+    if (opened && me0 && me0.role === "father") {
+      fatherTimer = setInterval(function () {
+        var ov = $("familyOverlay");
+        if (ov && ov.classList.contains("open")) pullNow();
+      }, 20000);
+    }
+  }
+
+  /* ---------- boot ---------- */
+  function hookBridge() {
+    var b = window.__minhajBridge;
+    if (!b || b.__famHooked) return;
+    b.__famHooked = true;
+    var orig = b.openMushafPage;
+    if (typeof orig === "function") {
+      b.openMushafPage = function (pg) {
+        try {
+          var me = getMe();
+          if (me && me.role === "child") { dwellEnter(pg); schedulePush(); }
+        } catch (e) {}
+        return orig.apply(this, arguments);
+      };
+    }
+  }
+  function boot() {
+    function on(id, ev, fn) { var el = $(id); if (el) el.addEventListener(ev, fn); }
+    on("openFamilyBtn", "click", openFamily);
+    on("closeFamilyBtn", "click", closeFamily);
+    on("famRefreshBtn", "click", function () {
+      var me = getMe();
+      if (!me) { toast("لسه مفيش ربط"); return; }
+      if (me.role === "father") { pullNow(); toast("بيتحدّث…"); } else { pushNow(true); toast("تم الإرسال"); }
+    });
+    on("famCreateBtn", "click", createFamily);
+    on("famJoinBtn", "click", function () {
+      showPanel("famJoinForm");
+      var w = $("famNamesWrap"); if (w) w.classList.remove("on");
+      var i = $("famCodeInput"); if (i) i.focus();
+    });
+    on("famJoinBack", "click", function () { showPanel("famChoose"); });
+    on("famLoadNames", "click", loadNames);
+    on("famCopyBtn", "click", copyCode);
+    on("famNewCodeBtn", "click", rotateCode);
+    on("famUnlinkBtn", "click", unlink);
+    on("famAddChildBtn", "click", openAddBox);
+    on("famAddSave", "click", saveChild);
+    on("famAddCancel", "click", closeAddBox);
+    var nameEl = $("famNewNameInput");
+    if (nameEl) nameEl.addEventListener("keydown", function (e) { if (e.key === "Enter") saveChild(); });
+    var codeEl = $("famCodeInput");
+    if (codeEl) codeEl.addEventListener("keydown", function (e) { if (e.key === "Enter") loadNames(); });
+
+    hookBridge();
+    setTimeout(hookBridge, 1500);
+
+    /* reading activity that happened in mushaf.html while this page was away */
+    var me = getMe();
+    if (me) {
+      var left = readJSON(K_LEFT, null);
+      var st = appState();
+      var pg = Math.max(1, Math.min(604, Number(st.lastMushafPage) || 0));
+      if (left && left.at && (Date.now() - Number(left.at)) >= MIN_DWELL * 1000 && pg && Number(left.p) !== pg) {
+        readingAdd(pg, Number(left.at), (Date.now() - Number(left.at)) / 1000);
+      }
+      try { localStorage.removeItem(K_LEFT); } catch (e) {}
+      lastSeenPage = pg;
+      if (me.role === "child") setTimeout(function () { pushNow(true); }, 1500);
+    }
+    startLoops(false);
+
+    document.addEventListener("visibilitychange", function () {
+      var m = getMe();
+      if (document.visibilityState === "hidden") {
+        dwellCommit();
+        if (m && m.role === "child") {
+          var st2 = appState();
+          writeJSON(K_LEFT, { at: Date.now(), p: Math.max(1, Math.min(604, Number(st2.lastMushafPage) || 1)) });
+        }
+        return;
+      }
+      if (m && m.role === "child") pushNow(true);
+      if (m && m.role === "father") {
+        var ov = $("familyOverlay");
+        if (ov && ov.classList.contains("open")) pullNow();
+      }
+    });
+    window.addEventListener("pagehide", function () {
+      dwellCommit();
+      var m = getMe();
+      if (m && m.role === "child") {
+        var st3 = appState();
+        writeJSON(K_LEFT, { at: Date.now(), p: Math.max(1, Math.min(604, Number(st3.lastMushafPage) || 1)) });
+      }
+    });
+    window.addEventListener("storage", function (ev) {
+      var m = getMe();
+      if (!m || m.role !== "child" || !ev || !ev.key) return;
+      if (ev.key === "minhaj_super_v2" || ev.key === "minhaj_qcf4_last_page_v1" || ev.key === K_READING) schedulePush();
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  window.__minhajFamily = { open: openFamily, push: pushNow, pull: pullNow, collect: collectProgress, config: function () { return { cloud: CLOUD }; } };
 })();
 </script>
 
