@@ -2766,7 +2766,8 @@
       const mb = document.getElementById("moreBtn");
       if (mb) mb.addEventListener("click", openMoreMenu);
       const hm = document.getElementById("navHome");
-      if (hm) hm.addEventListener("click", () => { location.href = "./"; });
+      const __mhqBack = () => { try { sessionStorage.setItem("mhq_back_v1", "1"); } catch (e) {} try { if (history.length > 1) { history.back(); return; } } catch (e) {} location.href = "./"; };
+      if (hm) hm.addEventListener("click", __mhqBack);
       const tn = document.getElementById("navTahfeez");
       if (tn) tn.addEventListener("click", () => {
         const tb = document.getElementById("tahfeezBtn");
@@ -2779,7 +2780,7 @@
         if (!b) return;
         const id = b.dataset.more;
         if (id === "jump") { closeGen(); openJumpSheet(); return; }
-        if (id === "home") { location.href = "./"; return; }
+        if (id === "home") { __mhqBack(); return; }
         if (id === "playSurah") { closeGen(); playSurahFromPage(); return; }
         if (id === "playAll") { closeGen(); playContinuous(); return; }
         if (id === "repeatSurah") { closeGen(); toggleRepeatSurah(); return; }

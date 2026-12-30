@@ -136,6 +136,18 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (req.mode === "navigate") {
+    const u = new URL(req.url);
+    const isAppShell = /\/(index\.html)?$/.test(u.pathname);
+    if (!isAppShell) {
+      // mushaf.html / install.html / any other page: its own cached copy or the network.
+      // never the app shell — that is what made opening the mushaf restart the app.
+      event.respondWith(
+        caches.match(req, { ignoreSearch: true }).then((hit) =>
+          hit || fetch(req).catch(() => caches.match("./index.html", { ignoreSearch: true }))
+        )
+      );
+      return;
+    }
     // app shell first (instant open, even on a bad connection), refresh in the background
     event.respondWith(
       caches.match("./index.html", { ignoreSearch: true }).then((shell) => {
