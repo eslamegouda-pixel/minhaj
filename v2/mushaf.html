@@ -2780,7 +2780,9 @@
         if (!b) return;
         const id = b.dataset.more;
         if (id === "jump") { closeGen(); openJumpSheet(); return; }
-        if (id === "home") { __mhqBack(); return; }
+        /* 2.9.19: «رجوع للتطبيق» inside المزيد used to navigate away (splash + home, recitation stopped).
+           It now just closes the menu and keeps the reader exactly where it was, with the recitation running. */
+        if (id === "home") { closeGen(); return; }
         if (id === "playSurah") { closeGen(); playSurahFromPage(); return; }
         if (id === "playAll") { closeGen(); playContinuous(); return; }
         if (id === "repeatSurah") { closeGen(); toggleRepeatSurah(); return; }
