@@ -1,4 +1,4 @@
-const CACHE_NAME = "minhaj-v2-cache-2.9.11";
+const CACHE_NAME = "minhaj-v2-cache-2.9.15";
 const MUSHAF_QCF4_V2_CACHE = "minhaj-v2-qcf4-cache";
 const TAFSIR_CACHE = "minhaj-v2-tafsir-cache";
 const AUDIO_CACHE = "minhaj-audio-v1";
@@ -18,6 +18,7 @@ const CORE_SHELL = [
 ];
 const OPTIONAL_SHELL = [
   "./mushaf.html",
+  "./install.html",
   "./icon.svg",
   "./icon-maskable.svg",
   "./icon-180.png",
@@ -135,18 +136,26 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (req.mode === "navigate") {
+    // app shell first (instant open, even on a bad connection), refresh in the background
     event.respondWith(
-      fetch(new Request(req, { cache: "no-cache" }))
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put("./index.html", copy)).catch(() => {});
-          }
-          return res;
-        })
-        .catch(() =>
-          caches.match(req, { ignoreSearch: true }).then((cached) => cached || caches.match("./index.html"))
-        )
+      caches.match("./index.html", { ignoreSearch: true }).then((shell) => {
+        const net = fetch(new Request(req, { cache: "no-cache" }))
+          .then((res) => {
+            if (res && res.ok) {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((c) => c.put("./index.html", copy)).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() => null);
+        if (shell) {
+          event.waitUntil(net);
+          return shell;
+        }
+        return net.then((res) => res || caches.match(req, { ignoreSearch: true }) ||
+          new Response("<!doctype html><html lang=\"ar\" dir=\"rtl\"><meta charset=\"utf-8\"><title>مِنْهاج</title><body style=\"background:#07130f;color:#f6e2a1;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;padding:24px\"><div>تعذر الاتصال — اتأكد إن فيه إنترنت وجرّب تاني.</div></body></html>",
+            { headers: { "Content-Type": "text/html; charset=utf-8" } }));
+      })
     );
     return;
   }

@@ -878,7 +878,7 @@
         const nat = all.map((r) => r.scrollWidth);
         let best = 36;
         for (let f = 44; f >= 20; f -= 0.5) {
-          const h = f * 1.86, bh = n * h;
+          const h = f * 2.45, bh = n * h;
           let ok = true;
           for (let i = 0; i < n; i++) {
             const y = (CY - bh / 2) + (i + 0.5) * h, dy = Math.abs(y - CY);
@@ -888,7 +888,7 @@
           }
           if (ok) { best = f; break; }
         }
-        const h = best * 1.86;
+        const h = best * 2.45;
         all.forEach((r) => {
           r.style.fontSize = best + "px"; r.style.lineHeight = "1"; r.style.height = h + "px";
           r.style.margin = "0 auto"; r.style.display = "flex"; r.style.alignItems = "center";
@@ -2933,6 +2933,91 @@
   });
   window.addEventListener("pagehide", commit);
   window.addEventListener("beforeunload", commit);
+})();
+</script>
+<script id="minhajSheetScroll">
+(function () {
+  "use strict";
+  var STG_ID = "quranAyahsContainer";
+  var SHEETS = [{ bg: "genBg", sheet: "genSheet" }, { bg: "sheetBg", sheet: "sheet" }];
+  var lastTap = null, lastTapAt = 0, saved = null;
+
+  function stage() { return document.getElementById(STG_ID); }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var sp = (t && t.closest) ? t.closest("#qcf4UnderPage span[data-s][data-a], #qcf4ReflowFlow span[data-s][data-a]") : null;
+    if (sp) { lastTap = sp; lastTapAt = Date.now(); }
+  }, true);
+
+  function targetSpan() {
+    var sel = document.querySelector("#qcf4UnderPage span.selected-word, #qcf4ReflowFlow span.selected-word");
+    if (sel) return sel;
+    if (lastTap && document.contains(lastTap) && (Date.now() - lastTapAt) < 20000) return lastTap;
+    return null;
+  }
+
+  function position(sp) {
+    var st = stage();
+    if (!st || !saved || !sp) return;
+    var sh = Math.round(saved.sheet.getBoundingClientRect().height || 0);
+    var sr = st.getBoundingClientRect();
+    var tr = sp.getBoundingClientRect();
+    var visible = Math.max(120, sr.height - sh - 16);
+    var delta = (tr.top - sr.top) - (visible / 2 - tr.height / 2);
+    var want = Math.max(0, st.scrollTop + delta);
+    var max = Math.max(0, st.scrollHeight - st.clientHeight);
+    if (want > max) {
+      var extra = Math.ceil(want - max) + 40;
+      var cur = parseFloat(st.style.paddingBottom) || 0;
+      st.style.paddingBottom = Math.ceil(cur + extra) + "px";
+      max = Math.max(0, st.scrollHeight - st.clientHeight);
+    }
+    st.scrollTop = Math.min(max, want);
+  }
+
+  function activate(sheetEl) {
+    var st = stage();
+    if (!st || !sheetEl) return;
+    if (saved) restore(true);
+    saved = { ovY: st.style.overflowY, padB: st.style.paddingBottom, top: st.scrollTop, touch: st.style.webkitOverflowScrolling, sheet: sheetEl, span: null };
+    st.style.overflowY = "auto";
+    st.style.webkitOverflowScrolling = "touch";
+    st.style.paddingBottom = (Math.round(sheetEl.getBoundingClientRect().height || 0) + 28) + "px";
+    var sp = targetSpan();
+    if (!sp) return;
+    saved.span = sp;
+    position(sp);
+    // the sheet grows while its content renders: re-fit a few times so the ayah stays above it
+    [300, 800, 1500].forEach(function (d) {
+      setTimeout(function () {
+        if (saved && saved.span && document.contains(saved.span)) position(saved.span);
+      }, d);
+    });
+  }
+
+  function restore(keepPos) {
+    var st = stage();
+    if (!st || !saved) return;
+    var s = saved;
+    saved = null;
+    st.style.overflowY = s.ovY || "";
+    st.style.paddingBottom = s.padB || "";
+    st.style.webkitOverflowScrolling = s.touch || "";
+    if (!keepPos) st.scrollTop = s.top;
+  }
+
+  SHEETS.forEach(function (cfg) {
+    var bg = document.getElementById(cfg.bg);
+    var sheetEl = document.getElementById(cfg.sheet);
+    if (!bg || !sheetEl || !window.MutationObserver) return;
+    var wasOpen = bg.classList.contains("open");
+    new MutationObserver(function () {
+      var open = bg.classList.contains("open");
+      if (open && !wasOpen) { wasOpen = true; setTimeout(function () { activate(sheetEl); }, 40); }
+      else if (!open && wasOpen) { wasOpen = false; restore(false); }
+    }).observe(bg, { attributes: true, attributeFilter: ["class"] });
+  });
 })();
 </script>
 </body>

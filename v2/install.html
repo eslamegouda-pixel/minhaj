@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07130f" />
+<title>طريقة تثبيت مِنْهاج على أندرويد</title>
+<link rel="icon" href="./icon-192.png" />
+<style>
+  :root{
+    --bg:#07130f; --bg2:#0b1d17; --card:#0f241c; --gold:#d4af37; --gold-light:#f6e2a1;
+    --text:#eaf3ee; --muted:#a9c2b6; --line:rgba(212,175,55,0.34);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:"Cairo","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;line-height:1.9;}
+  @font-face{font-family:"Cairo";src:url("./cairo-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Cairo";src:url("./cairo-arabic-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+  body{background:radial-gradient(120% 60% at 50% 0%, #123027 0%, var(--bg) 60%) no-repeat, var(--bg);min-height:100vh;padding:18px 14px 34px}
+  .wrap{max-width:560px;margin:0 auto}
+  .head{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
+  .emblem{width:46px;height:46px;flex:0 0 auto;border-radius:14px;border:1.5px solid var(--line);
+    background:linear-gradient(135deg,#123027,#0a1c16);display:flex;align-items:center;justify-content:center}
+  .emblem span{font-size:22px;font-weight:900;color:var(--gold-light);line-height:1}
+  html[data-theme="parchment"] .emblem span{color:#8c6012}
+  h1{font-size:1.08rem;margin:0;font-weight:800;color:var(--gold-light)}
+  .sub{font-size:0.74rem;color:var(--muted);margin-top:2px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 6px;margin:0 0 14px;
+    box-shadow:0 10px 26px rgba(0,0,0,0.28)}
+  ol{list-style:none;margin:0;padding:0;counter-reset:st}
+  li{position:relative;padding:0 40px 14px 0;counter-increment:st;font-size:0.9rem}
+  li::before{content:counter(st);position:absolute;right:0;top:2px;width:26px;height:26px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),#b88b1e);color:#0a1711;font-weight:800;font-size:0.82rem;
+    display:flex;align-items:center;justify-content:center}
+  li b{color:var(--gold-light)}
+  .quote{display:block;margin:6px 0 0;padding:8px 10px;border-right:3px solid var(--gold);border-radius:8px;
+    background:rgba(212,175,55,0.09);color:#f2e6c4;font-size:0.8rem}
+  .trust{display:flex;gap:8px;align-items:flex-start;font-size:0.78rem;color:var(--muted);
+    background:rgba(212,175,55,0.06);border:1px dashed var(--line);border-radius:14px;padding:10px 12px;margin:0 0 16px}
+  .trust svg{width:18px;height:18px;flex:0 0 auto;margin-top:4px}
+  .dl{display:block;width:100%;border:none;border-radius:16px;padding:15px 16px;cursor:pointer;
+    background:linear-gradient(135deg,var(--gold),#b88b1e);color:#07130f;font-family:inherit;font-size:1rem;font-weight:800;
+    box-shadow:0 8px 22px rgba(212,175,55,0.3)}
+  .dl:disabled{opacity:0.75}
+  .hint{margin-top:10px;font-size:0.78rem;color:var(--muted);text-align:center;min-height:1.4em}
+  .back{display:block;text-align:center;margin-top:16px;font-size:0.8rem;color:var(--gold-light);text-decoration:none}
+  .ver{text-align:center;margin-top:18px;font-size:0.68rem;color:#6f8b7f}
+  /* light (parchment) theme, matched to the app's light theme */
+  html[data-theme="parchment"]{--bg:#fbf4e4;--bg2:#f3e7cd;--card:#fffdf8;--gold:#8c6012;--gold-light:#5f3f06;
+    --text:#2b1c02;--muted:#5d4a24;--line:rgba(140,96,18,0.42)}
+  html[data-theme="parchment"] body{background:radial-gradient(120% 60% at 50% 0%, #fffdf8 0%, #f3e7cd 60%) no-repeat, #fbf4e4}
+  html[data-theme="parchment"] .emblem{background:linear-gradient(135deg,#fffdf8,#f3e7cd)}
+  html[data-theme="parchment"] .emblem svg{stroke:#8c6012}
+  html[data-theme="parchment"] .emblem svg path[fill],html[data-theme="parchment"] .emblem svg circle[fill]{fill:#8c6012}
+  html[data-theme="parchment"] .card{box-shadow:0 8px 20px rgba(96,66,14,0.16)}
+  html[data-theme="parchment"] .quote{background:rgba(140,96,18,0.10);color:#4a3510}
+  html[data-theme="parchment"] .trust{background:rgba(140,96,18,0.07)}
+  html[data-theme="parchment"] .dl{background:linear-gradient(135deg,#d4af37,#b88b1e);color:#2b1c02}
+  html[data-theme="parchment"] .back{color:#5f3f06}
+  html[data-theme="parchment"] .ver{color:#8a7440}
+
+</style>
+</head>
+<body>
+<script>
+(function(){try{var t=new URLSearchParams(location.search).get("theme")||"";if(t==="parchment"||t==="light"){document.documentElement.setAttribute("data-theme","parchment");}}catch(e){}})();
+</script>
+<div class="wrap">
+  <div class="head">
+    <div class="emblem" aria-hidden="true"><span>م</span></div>
+    <div>
+      <h1>طريقة تثبيت «مِنْهاج» على أندرويد</h1>
+      <div class="sub">خطوات قصيرة لو الجهاز منع التثبيت من مصدر غير معروف</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <ol>
+      <li><b>نزّل الملف واضغط عليه</b> من الإشعار اللي بيظهر، أو من مجلد «التنزيلات» في هاتفك.</li>
+      <li>لو ظهر: <span class="quote">«لأسباب أمنية جهازك مش مسموح له بتثبيت تطبيقات من مصدر غير معروف»</span>
+        اضغط <b>الإعدادات</b> ← اسمح للتطبيق اللي بتفتح منه الملف (كروم أو مدير الملفات) ← ارجع للتثبيت.</li>
+      <li>لو ظهر تحذير Play Protect («تطبيق غير معروف») اضغط <b>مزيد من التفاصيل</b> ← <b>تثبيت على أي حال</b>.</li>
+      <li>بعد ما يخلص التثبيت، <b>افتح التطبيق</b> واسمح بالإشعارات عشان يوصلك وقت الصلاة.</li>
+      <li>افتح المصحف مرة واحدة بالإنترنت واضغط «تحميل» عشان يشتغل بعدها بدون نت.</li>
+    </ol>
+  </div>
+
+  <div class="trust">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.6"><path d="M12 3 4.5 6v6c0 4.2 3.1 7.6 7.5 9 4.4-1.4 7.5-4.8 7.5-9V6L12 3Z"/><path d="m8.6 12.2 2.3 2.3 4.5-4.6"/></svg>
+    <div>التطبيق بدون إعلانات وبدون تتبّع، وكوده ظاهر على GitHub.</div>
+  </div>
+
+  <button type="button" class="dl" id="dlBtn">⬇ نزّل ملف التثبيت</button>
+  <div class="hint" id="dlHint"></div>
+
+  <a class="back" href="./index.html">رجوع للتطبيق</a>
+  <div class="ver">مِنْهاج · ٢٠٢٦</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var APK_URLS = ["https://eslamegouda-pixel.github.io/minhaj/minhaj-2.9.5.apk",
+                  "https://eslamegouda-pixel.github.io/minhaj/minhaj.apk"];
+  var btn = document.getElementById("dlBtn");
+  var hint = document.getElementById("dlHint");
+  function headOk(url) {
+    return new Promise(function (res) {
+      var done = false;
+      var t = setTimeout(function () { if (!done) { done = true; res(false); } }, 5000);
+      try {
+        fetch(url, { method: "HEAD", cache: "no-store" }).then(function (r) {
+          if (!done) { done = true; clearTimeout(t); res(!!(r && r.ok)); }
+        }).catch(function () { if (!done) { done = true; clearTimeout(t); res(false); } });
+      } catch (e) { if (!done) { done = true; clearTimeout(t); res(false); } }
+    });
+  }
+  async function pick() {
+    for (var i = 0; i < APK_URLS.length; i++) { if (await headOk(APK_URLS[i])) return APK_URLS[i]; }
+    return APK_URLS[0];
+  }
+  btn.addEventListener("click", async function () {
+    btn.disabled = true;
+    var old = btn.textContent;
+    btn.textContent = "جاري التحميل…";
+    var url = await pick();
+    var a = document.createElement("a");
+    a.href = url; a.download = "minhaj.apk"; a.rel = "noopener"; a.style.display = "none";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { try { a.parentNode.removeChild(a); } catch (e) {} }, 1500);
+    btn.disabled = false; btn.textContent = old;
+    hint.textContent = "بعد ما يخلص التنزيل: افتح الملف واسمح بالتثبيت";
+  });
+})();
+</script>
+</body>
+</html>
