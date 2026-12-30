@@ -1,4 +1,4 @@
-const CACHE_NAME = "minhaj-v2-cache-2.9.3";
+const CACHE_NAME = "minhaj-v2-cache-2.9.4";
 const MUSHAF_QCF4_V2_CACHE = "minhaj-v2-qcf4-cache";
 const TAFSIR_CACHE = "minhaj-v2-tafsir-cache";
 const AUDIO_CACHE = "minhaj-v2-audio-cache";
