@@ -108,7 +108,6 @@
       3px 0 0 #2e2214;
     background: #e9e3d3; overflow: hidden; touch-action: none; user-select: none;
   }
-  .qcf4-book-shell[data-view-mode="night"] { filter: invert(0.91) hue-rotate(180deg) contrast(0.96); }
   .qcf4-book-shell[data-view-mode="sepia"] { filter: sepia(0.24) contrast(0.98) brightness(0.97); }
   .qcf4-spine-crease {
     position: absolute; top: 0; right: 0; bottom: 0; width: 22px;
@@ -204,7 +203,7 @@
   }
   .qcf4-reflow-wrap.active { display: block; }
   .qcf4-reflow-wrap[data-view-mode="sepia"] { background: #f4ead2; border-color: #6b5324; }
-  .qcf4-reflow-wrap[data-view-mode="night"] { background: #131c18; border-color: rgba(201,162,39,0.45); outline-color: rgba(201,162,39,0.22); }
+  .qcf4-reflow-wrap[data-view-mode="night"] { background: #000000; border-color: rgba(201,162,39,0.45); outline-color: rgba(201,162,39,0.22); }
   .qcf4-reflow-head {
     display: flex; justify-content: space-between; align-items: center;
     margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1.5px solid #e2d5ae;
@@ -228,7 +227,7 @@
     display: block; direction: rtl; text-align: justify; text-align-last: center;
     font-family: var(--qcf4-font, "QCF4_P1"), serif; color: #111827; line-height: 1.85; word-spacing: 2px;
   }
-  .qcf4-reflow-wrap[data-view-mode="night"] .qcf4-reflow-flow { color: #f1e9d6; }
+  .qcf4-reflow-wrap[data-view-mode="night"] .qcf4-reflow-flow { color: #ffffff; }
   .qcf4-reflow-flow span.w, .qcf4-reflow-flow span.end { display: inline-block; unicode-bidi: isolate; }
 
   /* HIFZ / MEMORIZATION MASK MODE (ONLY POSSIBLE WITH VECTOR QCF4!) */
@@ -256,12 +255,21 @@
   .qcf4-page span.end, .qcf4-reflow-flow span.end {
     color: #8b6914; background: transparent !important; padding: 0 !important;
   }
-  html[data-paper="night"] .qcf4-page { background: #12150f; }
-  html[data-paper="night"] .qcf4-page .frame { filter: brightness(0.42) saturate(0.7); }
-  html[data-paper="night"] .qcf4-page span.w { color: #e7e2cf; }
-  html[data-paper="night"] .qcf4-page span.end { color: #d8b552; }
-  html[data-paper="night"] .qcf4-page .hdrtxt { color: #d8b552; }
-  .qcf4-reflow-wrap[data-view-mode="night"] span.end { color: #d8b552; }
+  /* 2.9.19 night: black page, printed frame untouched, white ink */
+  html[data-paper="night"] .qcf4-page { background: #000000; }
+  html[data-paper="night"] .qcf4-page .frame { filter: none; }
+  /* night v3: the frame keeps its own cream paper and colours; only the writing area is black */
+  html[data-paper="night"] .qcf4-page.std::after { content:""; position:absolute; left:96px; top:112px; right:96px; bottom:118px; background:#000000; z-index:2; pointer-events:none; }
+  html[data-paper="night"] .qcf4-page span.w,
+  html[data-paper="night"] .qcf4-page .row,
+  html[data-paper="night"] .qcf4-page .bism,
+  html[data-paper="night"] .qcf4-page .bism span { color: #ffffff; }
+  html[data-paper="night"] .qcf4-page span.end { color: #f3ead2; }
+  html[data-paper="night"] .qcf4-page .hdrtxt { color: #f3ead2; }
+  html[data-paper="night"] .qcf4-page .pnum { color: #f3ead2; }
+  html[data-paper="night"] .qcf4-page.opening .fx { z-index: 3; }
+  html[data-paper="night"] .qcf4-page .fx circle:first-child { fill: #000000; }
+  .qcf4-reflow-wrap[data-view-mode="night"] span.end { color: #f3ead2; }
   .qcf4-page span.end.stop-mark, .qcf4-reflow-flow span.end.stop-mark {
     color: #0284c7 !important;
     background: radial-gradient(circle at 50% 54%, rgba(2,132,199,0.22) 0%, rgba(2,132,199,0.08) 48%, transparent 64%) !important;
@@ -484,7 +492,7 @@
     /* ===== full-app theme follows paper mode ===== */
     html[data-paper="day"] { --ui-bg:#f7f2e6; --ui-bg2:#efe7d5; --ui-fg:#20342a; --ui-gold:#8b6914; --ui-border:rgba(139,105,20,0.35); --ui-stage1:#efe7d5; --ui-stage2:#e6dcc6; }
     html[data-paper="sepia"] { --ui-bg:#f2e5c9; --ui-bg2:#e9dabb; --ui-fg:#2b2114; --ui-gold:#7a5a12; --ui-border:rgba(122,90,18,0.35); --ui-stage1:#eee0c0; --ui-stage2:#e4d4b0; }
-    html[data-paper="night"] { --ui-bg:#0d1d16; --ui-bg2:#12241c; --ui-fg:#f3f6f4; --ui-gold:#e6c667; --ui-border:rgba(201,162,39,0.34); --ui-stage1:#272119; --ui-stage2:#1d1812; }
+    html[data-paper="night"] { --ui-bg:#0d1d16; --ui-bg2:#12241c; --ui-fg:#f3f6f4; --ui-gold:#e6c667; --ui-border:rgba(201,162,39,0.34); --ui-stage1:#000000; --ui-stage2:#000000; }
     html[data-paper] body { background: var(--ui-bg); color: var(--ui-fg); }
     html[data-paper] .app-shell { background: var(--ui-bg); border-left-color: var(--ui-border); border-right-color: var(--ui-border); }
     html[data-paper] .topbar { background: var(--ui-bg); border-bottom-color: var(--ui-border); }
@@ -502,6 +510,8 @@
     html[data-paper] .z-val { color: var(--ui-gold); }
     html[data-paper] .reciter-sel { background: var(--ui-bg2); color: var(--ui-fg); border-color: var(--ui-border); }
     html[data-paper] .loading-msg { color: var(--ui-gold); }
+    /* 2.9.19 night: zoom +/- stay dark on their white buttons, exactly like day (the % sits on the dark control) */
+    html[data-paper="night"] .zoom-ctrl .z-btn { color:#20342a; }
 </style>
 </head>
 <body>
@@ -701,6 +711,7 @@
       try { document.documentElement.setAttribute("data-paper", PAPER_MODES[paperModeIdx].id); } catch (e) {}
       try { localStorage.setItem("minhaj_qcf4_paper_v1", String(paperModeIdx)); } catch (e) {}
     }
+
     let paperSoundOn = true;
     let tahfeezMode = false;
     let stopMark = null;
