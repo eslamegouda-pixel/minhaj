@@ -878,7 +878,7 @@
         const nat = all.map((r) => r.scrollWidth);
         let best = 36;
         for (let f = 44; f >= 20; f -= 0.5) {
-          const h = f * 1.30, bh = n * h;
+          const h = f * 1.86, bh = n * h;
           let ok = true;
           for (let i = 0; i < n; i++) {
             const y = (CY - bh / 2) + (i + 0.5) * h, dy = Math.abs(y - CY);
@@ -888,7 +888,7 @@
           }
           if (ok) { best = f; break; }
         }
-        const h = best * 1.30;
+        const h = best * 1.86;
         all.forEach((r) => {
           r.style.fontSize = best + "px"; r.style.lineHeight = "1"; r.style.height = h + "px";
           r.style.margin = "0 auto"; r.style.display = "flex"; r.style.alignItems = "center";
