@@ -13,9 +13,12 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
-    font-family:"Cairo","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;line-height:1.9;}
+    font-family:"Cairo","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;line-height:1.95;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;}
   @font-face{font-family:"Cairo";src:url("./cairo-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
   @font-face{font-family:"Cairo";src:url("./cairo-arabic-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:"Amiri";src:url("./amiri-arabic-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Amiri";src:url("./amiri-arabic-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
   body{background:radial-gradient(120% 60% at 50% 0%, #123027 0%, var(--bg) 60%) no-repeat, var(--bg);min-height:100vh;padding:18px 14px 34px}
   .wrap{max-width:560px;margin:0 auto}
   .head{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
@@ -23,7 +26,9 @@
     background:linear-gradient(135deg,#123027,#0a1c16);display:flex;align-items:center;justify-content:center}
   .emblem span{font-size:22px;font-weight:900;color:var(--gold-light);line-height:1}
   html[data-theme="parchment"] .emblem span{color:#8c6012}
-  h1{font-size:1.08rem;margin:0;font-weight:800;color:var(--gold-light)}
+  h1{font-family:"Amiri","Cairo",serif;font-size:1.42rem;margin:0;font-weight:700;color:var(--gold-light);line-height:1.55;letter-spacing:0.2px}
+  .emblem span{font-family:"Amiri","Cairo",serif;font-size:24px;font-weight:700;line-height:1}
+  li b{font-family:"Amiri","Cairo",serif;font-size:1.12em;font-weight:700;line-height:1.5}
   .sub{font-size:0.74rem;color:var(--muted);margin-top:2px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 6px;margin:0 0 14px;
     box-shadow:0 10px 26px rgba(0,0,0,0.28)}
@@ -33,7 +38,35 @@
     background:linear-gradient(135deg,var(--gold),#b88b1e);color:#0a1711;font-weight:800;font-size:0.82rem;
     display:flex;align-items:center;justify-content:center}
   li b{color:var(--gold-light)}
-  .mock{display:block;width:320px;max-width:100%;height:auto;margin:8px auto 2px}
+
+  /* ---- Android mock screens (Material 3 look, English system strings) ---- */
+  .mock { display:block; width:320px; max-width:100%; margin:10px auto 6px; border-radius:20px; overflow:hidden;
+    background:#0b1512; border:1px solid rgba(212,175,55,.30); direction:ltr; position:relative;
+    font-family:Roboto,"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+  .mock-screen { background:#eef1f0; padding:10px 10px 12px; position:relative; }
+  .mock-screen.dark { background:#1c1f1e; }
+  .m-bar { display:flex; align-items:center; gap:8px; padding:2px 2px 10px; color:#3c4043; font-size:11px; font-weight:600; }
+  .m-bar .back { width:16px; height:16px; border-left:2px solid #3c4043; border-bottom:2px solid #3c4043; transform:rotate(45deg); border-radius:1px; }
+  .m-dialog { background:#fff; border-radius:24px; padding:16px 16px 10px; box-shadow:0 8px 22px rgba(0,0,0,.16); }
+  .m-title { font-size:14px; font-weight:600; color:#1b1b1b; line-height:1.35; }
+  .m-body { font-size:11.5px; color:#4a4a4a; line-height:1.55; margin-top:7px; }
+  .m-actions { display:flex; justify-content:flex-end; gap:4px; margin-top:12px; flex-wrap:wrap; }
+  .m-btn { font-size:11.5px; font-weight:600; padding:7px 11px; border-radius:999px; border:none; background:transparent; color:#0b6b57; }
+  .m-btn.filled { background:#0b6b57; color:#fff; }
+  .m-btn.plain { color:#4a4a4a; }
+  .m-ring { outline:2.5px solid #d4af37; outline-offset:3px; }
+  .m-row { display:flex; align-items:center; justify-content:space-between; gap:10px; background:#fff; border-radius:16px; padding:11px 13px; margin-top:8px; }
+  .m-row + .m-row { margin-top:6px; }
+  .m-row .lbl { font-size:12px; color:#1b1b1b; font-weight:500; }
+  .m-toggle { width:38px; height:22px; border-radius:999px; background:#0b6b57; position:relative; flex:0 0 auto; }
+  .m-toggle::after { content:""; position:absolute; top:2px; right:2px; width:18px; height:18px; border-radius:50%; background:#fff; }
+  .m-appicon { width:22px; height:22px; border-radius:6px; background:linear-gradient(135deg,#0b6b57,#123027); flex:0 0 auto; }
+  .m-note { font-size:10px; color:#5f6b66; margin-top:6px; }
+  .m-pill { display:inline-flex; align-items:center; gap:6px; font-size:11px; color:#3c4043; background:#fff; border-radius:999px; padding:6px 10px; }
+  .m-file { display:flex; align-items:center; gap:8px; font-size:11.5px; color:#1b1b1b; background:#fff; border-radius:12px; padding:9px 11px; margin-top:8px; }
+  .m-file .ico { width:16px; height:16px; border-radius:4px; background:#d4af37; }
+  .mock[dir="rtl"] { direction:rtl; font-family:"Cairo",system-ui,sans-serif; }
+
   li svg.mock{margin-inline-start:0}
   .quote{display:block;margin:6px 0 0;padding:8px 10px;border-right:3px solid var(--gold);border-radius:8px;
     background:rgba(212,175,55,0.09);color:#f2e6c4;font-size:0.8rem}
@@ -79,73 +112,93 @@
   <div class="card">
     <ol>
       <li><b>نزّل الملف واضغط عليه</b> من الإشعار اللي بيظهر، أو من مجلد «التنزيلات» في هاتفك.</li>
-      <svg class="mock" viewBox="0 0 320 150" role="img" aria-label="إشعار تنزيل ملف التطبيق">
-  <rect x="1" y="1" width="318" height="148" rx="16" fill="#0b1d17" stroke="rgba(212,175,55,.38)"/>
-  <rect x="16" y="14" width="288" height="50" rx="12" fill="#123027" stroke="rgba(212,175,55,.30)"/>
-  <circle cx="40" cy="39" r="13" fill="#d4af37"/>
-  <path d="M40 32v10M35 39l5 5 5-5" stroke="#07130f" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="288" y="34" text-anchor="start" font-size="11" fill="#f6e2a1" direction="rtl">تنزيل مكتمل</text>
-  <text x="288" y="52" text-anchor="end" direction="ltr" unicode-bidi="isolate" font-size="9.5" fill="#9db3ab">minhaj-2.9.5.apk</text>
-  <rect x="16" y="74" width="288" height="40" rx="10" fill="#0f241c" stroke="rgba(212,175,55,.22)"/>
-  <rect x="30" y="85" width="18" height="18" rx="5" fill="#d4af37" opacity=".85"/>
-  <text x="56" y="98" text-anchor="start" direction="ltr" unicode-bidi="isolate" font-size="10" fill="#eaf3ee">minhaj-2.9.5.apk</text>
-  <text x="292" y="130" text-anchor="start" font-size="10.5" fill="#f6e2a1" direction="rtl">اضغط عليه من مجلد التنزيلات</text>
-  <path d="M292 116v-8" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
-  <path d="M292 106l-4 6h8z" fill="#d4af37"/>
-</svg>
+      
+<div class="mock">
+  <div class="mock-screen">
+    <div class="m-bar"><span class="back"></span><span>Downloads</span></div>
+    <div class="m-dialog">
+      <div class="m-title">This type of file can harm your device. Do you want to keep minhaj-2.9.18.apk anyway?</div>
+      <div class="m-actions">
+        <button class="m-btn plain" type="button">Discard</button>
+        <button class="m-btn filled m-ring" type="button">Keep</button>
+      </div>
+    </div>
+    <div class="m-file"><span class="ico"></span><span>minhaj-2.9.18.apk</span><span style="margin-inline-start:auto;color:#5f6b66;font-size:10.5px">1.9 MB</span></div>
+  </div>
+</div>
       <li>لو ظهر: <span class="quote">«لأسباب أمنية جهازك مش مسموح له بتثبيت تطبيقات من مصدر غير معروف»</span>
         اضغط <b>الإعدادات</b> ← اسمح للتطبيق اللي بتفتح منه الملف (كروم أو مدير الملفات) ← ارجع للتثبيت.</li>
-      <svg class="mock" viewBox="0 0 320 150" role="img" aria-label="نافذة منع التثبيت من مصدر غير معروف">
-  <rect x="1" y="1" width="318" height="148" rx="16" fill="#0b1d17" stroke="rgba(212,175,55,.38)"/>
-  <rect x="22" y="12" width="276" height="126" rx="14" fill="#0f241c" stroke="rgba(212,175,55,.30)"/>
-  <text x="280" y="36" text-anchor="start" font-size="11" fill="#f6e2a1" direction="rtl">لأسباب أمنية</text>
-  <text x="280" y="54" text-anchor="start" font-size="9.5" fill="#cfe0d4" direction="rtl">جهازك مش مسموح له بتثبيت</text>
-  <text x="280" y="68" text-anchor="start" font-size="9.5" fill="#cfe0d4" direction="rtl">تطبيقات من مصدر غير معروف</text>
-  <rect x="200" y="94" width="74" height="26" rx="9" fill="#d4af37"/>
-  <text x="237" y="112" text-anchor="middle" font-size="10.5" fill="#07130f" font-weight="bold" direction="rtl">الإعدادات</text>
-  <rect x="112" y="94" width="74" height="26" rx="9" fill="none" stroke="rgba(212,175,55,.45)"/>
-  <text x="149" y="112" text-anchor="middle" font-size="10.5" fill="#cfe0d4" direction="rtl">إلغاء</text>
-  <path d="M237 86v-6" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
-  <path d="M237 78l-4 6h8z" fill="#d4af37"/>
-</svg>
+      
+<div class="mock">
+  <div class="mock-screen">
+    <div class="m-bar"><span class="back"></span><span>Chrome</span></div>
+    <div class="m-dialog">
+      <div class="m-title">For your security, your phone is not allowed to install unknown apps from this source.</div>
+      <div class="m-actions">
+        <button class="m-btn plain" type="button">Cancel</button>
+        <button class="m-btn filled m-ring" type="button">Settings</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mock">
+  <div class="mock-screen">
+    <div class="m-bar"><span class="back"></span><span>Install unknown apps</span></div>
+    <div class="m-row"><span class="m-appicon"></span><span class="lbl" style="flex:1">Chrome</span></div>
+    <div class="m-row"><span class="lbl" style="flex:1">Allow from this source</span><span class="m-toggle m-ring"></span></div>
+    <div class="m-note">Then go back and tap the file again to install.</div>
+  </div>
+</div>
       <li>لو ظهر تحذير Play Protect («تطبيق غير معروف») اضغط <b>مزيد من التفاصيل</b> ← <b>تثبيت على أي حال</b>.</li>
-      <svg class="mock" viewBox="0 0 320 150" role="img" aria-label="تحذير Play Protect">
-  <rect x="1" y="1" width="318" height="148" rx="16" fill="#0b1d17" stroke="rgba(212,175,55,.38)"/>
-  <rect x="22" y="12" width="276" height="126" rx="14" fill="#0f241c" stroke="rgba(212,175,55,.30)"/>
-  <circle cx="272" cy="34" r="10" fill="none" stroke="#d4af37" stroke-width="2"/>
-  <text x="272" y="38" text-anchor="middle" font-size="11" fill="#d4af37">!</text>
-  <text x="252" y="38" text-anchor="start" font-size="10.5" fill="#f6e2a1" direction="rtl">تطبيق غير معروف</text>
-  <text x="280" y="58" text-anchor="start" font-size="9.5" fill="#cfe0d4" direction="rtl">Play Protect مش بيعرف التطبيق</text>
-  <text x="280" y="80" text-anchor="start" font-size="10" fill="#9db3ab" direction="rtl">مزيد من التفاصيل</text>
-  <rect x="176" y="94" width="100" height="28" rx="10" fill="#d4af37"/>
-  <text x="226" y="113" text-anchor="middle" font-size="10" fill="#07130f" font-weight="bold" direction="rtl">تثبيت على أي حال</text>
-  <path d="M226 88v-6" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
-  <path d="M226 80l-4 6h8z" fill="#d4af37"/>
-</svg>
+      
+<div class="mock">
+  <div class="mock-screen">
+    <div class="m-bar"><span class="back"></span><span>Package installer</span></div>
+    <div class="m-dialog">
+      <div class="m-title">Blocked by Play Protect</div>
+      <div class="m-body">Play Protect doesn't recognize this app's developer. Apps from unknown developers can sometimes be unsafe.</div>
+      <div class="m-actions">
+        <button class="m-btn plain" type="button">OK</button>
+        <button class="m-btn plain" type="button">More details</button>
+        <button class="m-btn filled m-ring" type="button">Install anyway</button>
+      </div>
+    </div>
+  </div>
+</div>
       <li>بعد ما يخلص التثبيت، <b>افتح التطبيق</b> واسمح بالإشعارات عشان يوصلك وقت الصلاة.</li>
-      <svg class="mock" viewBox="0 0 320 150" role="img" aria-label="طلب السماح بالإشعارات">
-  <rect x="1" y="1" width="318" height="148" rx="16" fill="#0b1d17" stroke="rgba(212,175,55,.38)"/>
-  <rect x="22" y="12" width="276" height="126" rx="14" fill="#0f241c" stroke="rgba(212,175,55,.30)"/>
-  <circle cx="40" cy="36" r="12" fill="#123027" stroke="rgba(212,175,55,.45)"/>
-  <path d="M40 31a4 4 0 0 1 4 4v3l2 3h-12l2-3v-3a4 4 0 0 1 4-4Z" fill="#d4af37"/>
-  <text x="288" y="38" text-anchor="start" font-size="10.5" fill="#f6e2a1" direction="rtl">السماح بالإشعارات؟</text>
-  <text x="288" y="58" text-anchor="start" font-size="9.5" fill="#cfe0d4" direction="rtl">عشان يوصلك وقت الصلاة والأذان</text>
-  <rect x="200" y="94" width="76" height="26" rx="9" fill="#d4af37"/>
-  <text x="238" y="112" text-anchor="middle" font-size="10.5" fill="#07130f" font-weight="bold" direction="rtl">السماح</text>
-  <rect x="112" y="94" width="76" height="26" rx="9" fill="none" stroke="rgba(212,175,55,.45)"/>
-  <text x="150" y="112" text-anchor="middle" font-size="10" fill="#cfe0d4" direction="rtl">مش دلوقتي</text>
-</svg>
+      
+<div class="mock">
+  <div class="mock-screen">
+    <div class="m-bar"><span>مِنْهاج</span></div>
+    <div class="m-dialog">
+      <div class="m-title">Allow مِنْهاج to send you notifications?</div>
+      <div class="m-actions">
+        <button class="m-btn plain" type="button">Don't allow</button>
+        <button class="m-btn filled m-ring" type="button">Allow</button>
+      </div>
+    </div>
+  </div>
+</div>
       <li>افتح المصحف مرة واحدة بالإنترنت واضغط «تحميل» عشان يشتغل بعدها بدون نت.</li>
-      <svg class="mock" viewBox="0 0 320 150" role="img" aria-label="زرار تحميل المصحف">
-  <rect x="1" y="1" width="318" height="148" rx="16" fill="#0b1d17" stroke="rgba(212,175,55,.38)"/>
-  <rect x="16" y="14" width="288" height="64" rx="12" fill="#123027" stroke="rgba(212,175,55,.28)"/>
-  <text x="288" y="40" text-anchor="start" font-size="10.5" fill="#f6e2a1" direction="rtl">تجهيز المصحف بدون إنترنت</text>
-  <text x="288" y="60" text-anchor="start" font-size="9.5" fill="#9db3ab" direction="rtl">مرة واحدة ويعمل دايماً</text>
-  <rect x="16" y="88" width="288" height="10" rx="5" fill="#0f241c" stroke="rgba(212,175,55,.22)"/>
-  <rect x="16" y="88" width="120" height="10" rx="5" fill="#d4af37"/>
-  <rect x="196" y="108" width="108" height="30" rx="10" fill="#d4af37"/>
-  <text x="250" y="128" text-anchor="middle" font-size="11" fill="#07130f" font-weight="bold" direction="rtl">تحميل الآن</text>
-</svg>
+      
+<div class="mock" dir="rtl">
+  <div class="mock-screen" style="background:#0b1d17">
+    <div style="border:1px solid rgba(212,175,55,.55);border-radius:16px;background:linear-gradient(160deg,#123027,#0a1c16);padding:12px 13px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <span style="font-size:12.5px;font-weight:800;color:#f6e2a1">تجهيز المصحف بدون إنترنت</span>
+        <span style="font-size:10px;color:#9db3ab;font-weight:700">٣٩ ميجا</span>
+      </div>
+      <div style="font-family:Cairo,sans-serif;font-size:10.5px;color:#9db3ab;margin-top:3px">مرة واحدة ويعمل دائمًا بدون باقة</div>
+      <div style="height:8px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(212,175,55,.22);margin-top:10px;overflow:hidden">
+        <div style="height:100%;width:42%;border-radius:999px;background:linear-gradient(90deg,#d4af37,#10b981)"></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px">
+        <span style="font-family:Cairo,sans-serif;font-size:10px;color:#9db3ab">محفوظ ٢٣ من ٥٤ ملف</span>
+        <button class="m-btn m-ring" type="button" style="font-family:Cairo,sans-serif;background:linear-gradient(135deg,#d4af37,#b88b1e);color:#07130f;font-weight:800">تحميل الآن</button>
+      </div>
+    </div>
+  </div>
+</div>
     </ol>
   </div>
 
@@ -164,7 +217,8 @@
 <script>
 (function () {
   "use strict";
-  var APK_URLS = ["https://eslamegouda-pixel.github.io/minhaj/minhaj-2.9.5.apk"];
+  var APK_URLS = ["https://eslamegouda-pixel.github.io/minhaj/minhaj-2.9.18.apk",
+                  "https://eslamegouda-pixel.github.io/minhaj/minhaj-2.9.5.apk"];
   var btn = document.getElementById("dlBtn");
   var hint = document.getElementById("dlHint");
   function headOk(url) {
