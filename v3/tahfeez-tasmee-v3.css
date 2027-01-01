@@ -1,0 +1,413 @@
+/* ==========================================================================
+   مِنْهاج v3 — المرحلة ٧: الإخفاء المتدرج في التحفيظ (التسميع)
+   الهوية: زيتوني وذهبي • عرض بصري فقط دون أي تعديل لنص القرآن • WCAG >= 4.5:1
+   ========================================================================== */
+
+/* 2-Tab Mode Switcher inside #tahfeezOverlay */
+.tf-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--tf-surface);
+  border: 1px solid var(--tf-border);
+  margin-bottom: 10px;
+}
+.tf-mode-tab {
+  min-height: 38px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--tf-ink-2);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.tf-mode-tab.active {
+  background: var(--tf-pri-bg);
+  color: var(--tf-pri-ink);
+}
+
+.tf-pane { display: none; flex-direction: column; gap: 10px; }
+.tf-pane.active { display: flex; }
+
+/* Range Quick Bar */
+.tf-range-quick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tf-range-info {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--tf-muted);
+}
+.tf-range-btns {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.tf-qbtn {
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 9px;
+  border: 1px solid var(--tf-border);
+  background: var(--tf-surface-2);
+  color: var(--tf-ink);
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tf-qbtn.active {
+  background: var(--tf-gold-soft);
+  border-color: var(--tf-border-strong);
+  color: var(--tf-gold-hi);
+}
+
+/* Tasmee Control Panel */
+.tf-ctrl-card {
+  background: var(--tf-surface);
+  border: 1px solid var(--tf-border-strong);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tf-ctrl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tf-level-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--tf-gold-soft);
+  border: 1px solid var(--tf-border-strong);
+  color: var(--tf-gold-hi);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.tf-help-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--tf-surface-2);
+  border: 1px solid var(--tf-border);
+  color: var(--tf-ink-2);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+.tf-help-pill.has-help {
+  background: var(--tf-rev-bg);
+  border-color: var(--tf-rev-bd);
+  color: var(--tf-rev-ink);
+}
+
+/* 5-Step Level Strip (0% -> 25% -> 50% -> 75% -> 100%) */
+.tf-levels-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+.tf-lvl-btn {
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--tf-border);
+  background: var(--tf-surface-2);
+  color: var(--tf-ink-2);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.tf-lvl-btn.active {
+  background: var(--tf-pri-bg);
+  border-color: var(--tf-pri-bg);
+  color: var(--tf-pri-ink);
+}
+
+/* Action Buttons Row: أخفِ أكتر / أظهر / الصوت */
+.tf-step-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+}
+.tf-step-btn {
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 11px;
+  border: 1px solid var(--tf-border-strong);
+  background: var(--tf-surface-2);
+  color: var(--tf-ink);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tf-step-btn.on {
+  background: var(--tf-ok-bg);
+  border-color: var(--tf-ok-bd);
+  color: var(--tf-ok-ink);
+}
+.tf-step-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.tf-main-actions {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 7px;
+}
+.tf-start-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 13px;
+  border: none;
+  background: var(--tf-pri-bg);
+  color: var(--tf-pri-ink);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.tf-finish-btn {
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 13px;
+  border: 1px solid var(--tf-ok-bd);
+  background: var(--tf-ok-bg);
+  color: var(--tf-ok-ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Next-Level Suggestion Banner (Optional, Non-Forced) */
+.tf-suggest-banner {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 13px;
+  background: var(--tf-ok-bg);
+  border: 1px solid var(--tf-ok-bd);
+  color: var(--tf-ok-ink);
+}
+.tf-suggest-banner.show { display: flex; }
+.tf-suggest-txt {
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.6;
+}
+.tf-suggest-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.tf-suggest-accept {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: none;
+  background: var(--tf-pri-bg);
+  color: var(--tf-pri-ink);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.tf-suggest-dismiss {
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--tf-border);
+  background: var(--tf-surface);
+  color: var(--tf-ink-2);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ==================== TASMEE QURAN TEXT STAGE (ZERO LAYOUT SHIFT!) ==================== */
+.tf-text-card {
+  background: var(--tf-surface);
+  border: 1px solid var(--tf-border);
+  border-radius: 16px;
+  padding: 14px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tf-text-hint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--tf-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.tf-ayahs-flow {
+  font-family: var(--font-quran, "Amiri", serif);
+  font-size: 1.42rem;
+  line-height: 2.25;
+  color: var(--tf-ink);
+  text-align: justify;
+  direction: rtl;
+}
+.tf-ayah-seg {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  transition: background-color 140ms ease;
+}
+.tf-ayah-seg.playing {
+  background-color: var(--tf-playing-bg);
+}
+.tf-ayah-num {
+  display: inline;
+  color: var(--tf-gold-hi);
+  font-size: 0.88em;
+  line-height: 1;
+  vertical-align: baseline;
+  margin-inline: 2px 5px;
+  user-select: none;
+}
+
+/* Word Masking: ZERO padding, ZERO border, ZERO filled block — exact original word width & uniform line height */
+.tf-w {
+  display: inline;
+  padding: 0;
+  margin: 0;
+}
+.tf-w-core {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background-color: transparent;
+  transition: color 120ms ease;
+}
+.tf-w-waqf {
+  display: inline;
+  color: var(--tf-waqf-ink);
+}
+
+/* Hidden word state: empty space matching card background + thin gold baseline hairline (zero box shift) */
+.tf-w.masked {
+  cursor: pointer;
+}
+.tf-w.masked .tf-w-core {
+  color: transparent !important;
+  background-color: transparent !important;
+  background-image: linear-gradient(var(--tf-mask-dash), var(--tf-mask-dash));
+  background-repeat: no-repeat;
+  background-size: 82% 1.5px;
+  background-position: 50% 82%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Revealed-with-help state: subtle ink accent + thin baseline indicator, zero filled box */
+.tf-w.revealed .tf-w-core {
+  color: var(--tf-rev-ink);
+  background-color: transparent;
+  background-image: linear-gradient(var(--tf-rev-bd), var(--tf-rev-bd));
+  background-repeat: no-repeat;
+  background-size: 100% 1.5px;
+  background-position: 50% 82%;
+}
+
+/* Compact Surah Progress Card */
+.tf-progress-card {
+  background: var(--tf-surface);
+  border: 1px solid var(--tf-border);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tf-prog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tf-prog-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--tf-gold-hi);
+}
+.tf-prog-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.tf-kpi {
+  padding: 7px 6px;
+  border-radius: 10px;
+  background: var(--tf-surface-2);
+  border: 1px solid var(--tf-border);
+  text-align: center;
+}
+.tf-kpi-v {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--tf-ink);
+}
+.tf-kpi-k {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--tf-muted);
+  margin-top: 2px;
+}
+.tf-saved-ranges {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.tf-saved-range-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--tf-border);
+  background: var(--tf-surface-2);
+  color: var(--tf-ink);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: right;
+}
+.tf-saved-range-btn.active {
+  border-color: var(--tf-border-strong);
+  background: var(--tf-gold-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-mode-tab, .tf-lvl-btn, .tf-ayah-seg, .tf-w-core {
+    transition: none !important;
+  }
+}

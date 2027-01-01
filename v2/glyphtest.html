@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:QB;src:url("./mushaf-qcf4/fonts/QCF4_QBSML.woff2") format("woff2");font-display:block}
+body{margin:0;background:#fff;font-family:monospace}
+.g{display:inline-block;width:120px;height:70px;border:1px solid #ddd;text-align:center;vertical-align:top}
+.g b{display:block;font-family:QB;font-size:30px;line-height:44px;color:#111}
+.g i{font-size:9px;color:#888;font-style:normal}
+</style></head><body>
+<div id="w"></div>
+<script>
+let h="";
+for(let c=0xF100;c<0xF200;c++){h+=`<div class="g"><b>&#x${c.toString(16)};</b><i>U+${c.toString(16).toUpperCase()}</i></div>`;}
+document.getElementById("w").innerHTML=h;
+</script></body></html>

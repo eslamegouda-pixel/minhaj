@@ -1,4 +1,4 @@
-const CACHE_NAME = "minhaj-v2-cache-2.9.19b";
+const CACHE_NAME = "minhaj-v2-cache-2.9.19-s85";
 const MUSHAF_QCF4_V2_CACHE = "minhaj-v2-qcf4-cache";
 const TAFSIR_CACHE = "minhaj-v2-tafsir-cache";
 const AUDIO_CACHE = "minhaj-audio-v1";
@@ -14,7 +14,8 @@ const CORE_SHELL = [
   "./cairo-arabic-400-normal.woff2",
   "./cairo-arabic-700-normal.woff2",
   "./amiri-arabic-400-normal.woff2",
-  "./amiri-arabic-700-normal.woff2"
+  "./amiri-arabic-700-normal.woff2",
+  "./tafsir/quran-uthmani.json.gz"
 ];
 const OPTIONAL_SHELL = [
   "./mushaf.html",
@@ -71,7 +72,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     Promise.all([
       caches.keys().then((keys) =>
-        Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k)))
+        Promise.all(keys.filter((k) => !keep.has(k) && !/^s\d+$/.test(k) && !k.startsWith("minhaj-v3-")).map((k) => caches.delete(k)))
       ),
       caches.open(AUDIO_CACHE).then((c) =>
         c.keys().then((reqs) =>

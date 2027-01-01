@@ -1,0 +1,923 @@
+/* ==========================================================================
+   مِنْهاج v3 — المرحلة ٢٤: إعداد التحميل على الشبكة
+   - بدون كروت، بدون ظلال، بدون تدرجات، بدون حدود مزدوجة، بدون إيموجي
+   - تباين >= 4.5:1 في الأوضاع الثلاثة (ليلي night / نهاري day / سيبيا sepia)
+   ========================================================================== */
+
+:root,
+html[data-paper="night"] {
+  --rc-bg: #071410;
+  --rc-ink: #F4EFE4;
+  --rc-ink-2: #B8C9C1;
+  --rc-sub: rgba(244, 239, 228, 0.60);
+  --rc-sep: rgba(255, 255, 255, 0.08);
+  --rc-green: #174535;
+  --rc-gold: #D9B44A;
+  --rc-active-name: #52C79B;
+  --rc-player-bg: #0C1F19;
+  --rc-danger: #F87171;
+  --rc-backdrop: rgba(0, 0, 0, 0.56);
+}
+
+html[data-paper="day"] {
+  --rc-bg: #F7F2E6;
+  --rc-ink: #1B160E;
+  --rc-ink-2: #4A5A52;
+  --rc-sub: rgba(27, 22, 14, 0.64);
+  --rc-sep: rgba(27, 22, 14, 0.12);
+  --rc-green: #174535;
+  --rc-gold: #856010;
+  --rc-active-name: #174535;
+  --rc-player-bg: #EFE7D5;
+  --rc-danger: #B91C1C;
+  --rc-backdrop: rgba(27, 22, 14, 0.42);
+}
+
+html[data-paper="sepia"] {
+  --rc-bg: #F2E5C9;
+  --rc-ink: #241B0E;
+  --rc-ink-2: #4A5A52;
+  --rc-sub: rgba(36, 27, 14, 0.66);
+  --rc-sep: rgba(36, 27, 14, 0.14);
+  --rc-green: #194736;
+  --rc-gold: #7A560C;
+  --rc-active-name: #194736;
+  --rc-player-bg: #E9DABB;
+  --rc-danger: #991B1B;
+  --rc-backdrop: rgba(36, 27, 14, 0.45);
+}
+
+/* ==================== FULL-SCREEN RECITERS OVERLAY ==================== */
+.rc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 165;
+  background: var(--rc-bg);
+  color: var(--rc-ink);
+  font-family: "Cairo", system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  direction: rtl;
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+}
+.rc-overlay.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 1. Top Bar: 56px height, same bg as screen, 1px bottom separator, centered title, close (x) on right */
+.rc-top-bar {
+  height: 56px;
+  min-height: 56px;
+  background: var(--rc-bg);
+  border-bottom: 1px solid var(--rc-sep);
+  display: grid;
+  grid-template-columns: 56px 1fr 56px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.rc-close-btn {
+  width: 56px;
+  height: 56px;
+  border: none;
+  background: transparent;
+  color: var(--rc-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.rc-close-btn svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+.rc-top-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.rc-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--rc-ink);
+  text-align: center;
+  line-height: 1.15;
+}
+.rc-top-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--rc-sub);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+/* Scrollable body containing sticky search+chips + flat list */
+.rc-list-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--rc-bg);
+  padding-bottom: 28px;
+}
+
+/* 2 & 3. Sticky Search (40px, r=12px, 18px icon) + Type Chips (34px, r=17px, gap=8px) */
+.rc-sticky-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--rc-bg);
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid var(--rc-sep);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rc-search-wrap {
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--rc-sep);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+.rc-search-ic {
+  width: 18px;
+  height: 18px;
+  color: var(--rc-ink-2);
+  flex-shrink: 0;
+  display: block;
+}
+.rc-search {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--rc-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+}
+.rc-search::placeholder {
+  color: var(--rc-sub);
+}
+
+.rc-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rc-chips::-webkit-scrollbar { display: none; }
+.rc-chip {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 17px;
+  border: 1px solid var(--rc-sep);
+  background: transparent;
+  color: var(--rc-ink-2);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.rc-chip.active {
+  background: var(--rc-green);
+  border-color: var(--rc-green);
+  color: #FFFFFF;
+}
+
+/* 6. Group Headers: 12px weight 700 gold, 20px top / 8px bottom */
+.rc-group-head {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--rc-gold);
+  padding: 20px 16px 8px;
+  line-height: 1.2;
+}
+
+/* 4, 5, 7. Flat Rows: 56px height, 0 16px padding, no cards/shadows/radius, inset 1px separator */
+.rc-row {
+  position: relative;
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--rc-ink);
+  font-family: inherit;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.rc-row::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 76px;
+  right: 16px;
+  height: 1px;
+  background: var(--rc-sep);
+  pointer-events: none;
+}
+.rc-row.is-last::after {
+  display: none;
+}
+.rc-row.active {
+  background: transparent;
+}
+
+/* 7. Selected checkmark: thin 16px gold on right (inline-start in RTL) */
+.rc-check-ic {
+  width: 16px;
+  height: 16px;
+  color: var(--rc-gold);
+  flex-shrink: 0;
+  display: block;
+}
+
+.rc-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+.rc-row-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--rc-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rc-row.active .rc-row-name {
+  color: var(--rc-active-name);
+}
+.rc-row-sub {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--rc-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Left action icon: 20px monochrome, 12px gap from name */
+.rc-action-ic {
+  width: 20px;
+  height: 20px;
+  color: var(--rc-ink-2);
+  flex-shrink: 0;
+  display: block;
+}
+
+.rc-empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--rc-sub);
+  font-size: 14px;
+  font-weight: 600;
+}
+.rc-empty-btn {
+  display: block;
+  width: 100%;
+  padding: 28px 16px;
+  border: none;
+  background: transparent;
+  color: var(--rc-active-name);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* ==================== CLEAN FLAT FULL-SURAH MINI-PLAYER ==================== */
+.sp-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 66px;
+  z-index: 155;
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--rc-player-bg);
+  color: var(--rc-ink);
+  border: 1px solid var(--rc-sep);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-family: "Cairo", system-ui, -apple-system, sans-serif;
+  direction: rtl;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+.sp-bar.open {
+  display: flex;
+}
+.sp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sp-info {
+  min-width: 0;
+  flex: 1;
+}
+.sp-surah {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rc-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sp-reciter {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--rc-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sp-head-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.sp-mini-btn {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--rc-sep);
+  background: transparent;
+  color: var(--rc-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sp-prog-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  direction: ltr;
+}
+.sp-time {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--rc-sub);
+  font-variant-numeric: tabular-nums;
+  min-width: 36px;
+  text-align: center;
+}
+.sp-seek {
+  flex: 1;
+  accent-color: var(--rc-green);
+  height: 4px;
+  cursor: pointer;
+}
+.sp-transport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.sp-ctrl-btn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--rc-sep);
+  background: transparent;
+  color: var(--rc-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sp-play-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  border: none;
+  background: var(--rc-green);
+  color: #FFFFFF;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.sp-play-btn svg,
+.sp-mini-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-overlay { transition: none !important; }
+}
+
+/* ==================== STAGE 20: DOWNLOADS BUTTON, ROW ACTIONS, SHEET & MANAGER ==================== */
+.rc-top-dl-btn {
+  width: 56px;
+  height: 56px;
+  border: none;
+  background: transparent;
+  color: var(--rc-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+}
+.rc-top-dl-btn svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+.rc-top-dl-dot {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rc-active-name);
+  display: none;
+}
+.rc-top-dl-btn.has-dl .rc-top-dl-dot {
+  display: block;
+}
+
+/* Row split layout: clickable main area + left action buttons (download + play, 8px gap) */
+.rc-row {
+  cursor: default;
+}
+.rc-row-hit {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 0;
+}
+.rc-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.rc-icon-act {
+  width: 28px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--rc-ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+}
+.rc-icon-act svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+.rc-icon-act.is-downloaded {
+  color: var(--rc-active-name);
+}
+.rc-dl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--rc-active-name);
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 6px;
+}
+.rc-dl-badge svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+/* Bottom Sheet: «تحميل التلاوة» */
+.rc-sheet-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 175;
+  background: var(--rc-backdrop);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+.rc-sheet-bg.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.rc-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 176;
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--rc-bg);
+  color: var(--rc-ink);
+  border-top: 1px solid var(--rc-sep);
+  border-radius: 18px 18px 0 0;
+  padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  font-family: "Cairo", system-ui, -apple-system, sans-serif;
+  direction: rtl;
+  transform: translateY(100%);
+  pointer-events: none;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rc-sheet.open {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.rc-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rc-sep);
+}
+.rc-sheet-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--rc-ink);
+}
+.rc-sheet-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--rc-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.rc-sheet-close svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+.rc-sheet-target {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rc-sheet-reciter {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rc-ink);
+}
+.rc-sheet-surah {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rc-sub);
+}
+.rc-scope-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rc-scope-btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 17px;
+  border: 1px solid var(--rc-sep);
+  background: transparent;
+  color: var(--rc-ink-2);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rc-scope-btn.active {
+  background: var(--rc-green);
+  border-color: var(--rc-green);
+  color: #FFFFFF;
+}
+.rc-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rc-sep);
+  border-bottom: 1px solid var(--rc-sep);
+}
+.rc-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+.rc-meta-k {
+  color: var(--rc-sub);
+  font-weight: 600;
+}
+.rc-meta-v {
+  color: var(--rc-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.rc-sheet-warn {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--rc-gold);
+  line-height: 1.5;
+  display: none;
+}
+.rc-sheet-warn.is-error {
+  color: var(--rc-danger);
+}
+.rc-sheet-warn.show {
+  display: block;
+}
+.rc-dl-prog-wrap {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+}
+.rc-dl-prog-wrap.show {
+  display: flex;
+}
+.rc-dl-prog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--rc-ink);
+  font-variant-numeric: tabular-nums;
+}
+.rc-dl-prog-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--rc-sep);
+  overflow: hidden;
+}
+.rc-dl-prog-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--rc-green);
+  transition: width 120ms linear;
+}
+.rc-sheet-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rc-btn-primary {
+  flex: 1;
+  height: 44px;
+  border-radius: 12px;
+  border: none;
+  background: var(--rc-green);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rc-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.rc-btn-secondary {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--rc-sep);
+  background: transparent;
+  color: var(--rc-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rc-btn-danger {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--rc-danger);
+  background: transparent;
+  color: var(--rc-danger);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Downloads Manager View inside #recitersOverlay */
+.rc-dl-view {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--rc-bg);
+  display: none;
+  flex-direction: column;
+}
+.rc-dl-view.open {
+  display: flex;
+}
+.rc-dl-summary {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rc-sep);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.rc-dl-sum-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rc-dl-sum-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rc-ink);
+}
+.rc-dl-sum-sub {
+  font-size: 12px;
+  color: var(--rc-sub);
+  font-variant-numeric: tabular-nums;
+}
+.rc-dl-row {
+  position: relative;
+  min-height: 58px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rc-dl-row::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: var(--rc-sep);
+}
+.rc-dl-row:last-child::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-sheet, .rc-sheet-bg { transition: none !important; }
+}
+
+/* ==================== STAGE 24: NETWORK DOWNLOAD SETTING & SWITCH ==================== */
+.rc-dl-net-setting {
+  margin-top: auto;
+  border-top: 1px solid var(--rc-sep);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rc-dl-set-head {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--rc-gold);
+  line-height: 1.2;
+}
+.rc-dl-set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+}
+.rc-dl-set-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.rc-dl-set-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rc-ink);
+  line-height: 1.3;
+}
+.rc-dl-set-desc {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--rc-sub);
+  line-height: 1.4;
+}
+.rc-switch {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  border: 1px solid var(--rc-sep);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.rc-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--rc-ink-2);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+.rc-switch.on {
+  background: var(--rc-green);
+  border-color: var(--rc-green);
+}
+.rc-switch.on::after {
+  transform: translateX(-18px);
+  background: #FFFFFF;
+}
+.rc-meta-sub-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--rc-sub);
+}
+.rc-inline-link {
+  border: none;
+  background: transparent;
+  color: var(--rc-active-name);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-switch, .rc-switch::after { transition: none !important; }
+}

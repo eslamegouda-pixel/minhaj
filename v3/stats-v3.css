@@ -1,0 +1,378 @@
+/* ==========================================================================
+   مِنْهاج v3 — المرحلة ١٠: شاشة الإحصاءات (تصور ١ — رسم ٧ أيام + ٥ بطاقات)
+   - صفر تخزين جديد • صفر مكتبات • RTL كامل • تباين >= 4.5:1 (dark / oled / parchment)
+   ========================================================================== */
+
+:root,
+html[data-theme="dark"] {
+  --st-bg: #071410;
+  --st-surface: #0D221B;
+  --st-surface-2: #122C23;
+  --st-ink: #F4EFE4;
+  --st-ink-2: #C2D4CC;
+  --st-muted: #A4BAB0;
+  --st-border: rgba(217, 180, 74, 0.28);
+  --st-border-strong: rgba(217, 180, 74, 0.48);
+  --st-pri-bg: #D4AF37;
+  --st-pri-ink: #071410;
+  --st-full: #10B981;
+  --st-full-ink: #A7F3D0;
+  --st-part: #D4AF37;
+  --st-part-ink: #F4EFE4;
+  --st-zero-trk: rgba(164, 186, 176, 0.16);
+  --st-zero-dot: #93ACA1;
+  --st-rail-fill: linear-gradient(270deg, #10B981, #D4AF37);
+  --st-ic: #6EE7B7;
+  --st-gold: #F6E2A1;
+}
+
+html[data-theme="oled"] {
+  --st-bg: #000000;
+  --st-surface: #0A0A0A;
+  --st-surface-2: #141414;
+  --st-ink: #F2ECE0;
+  --st-ink-2: #B8C5BE;
+  --st-muted: #9BA8A1;
+  --st-border: rgba(217, 180, 74, 0.26);
+  --st-border-strong: rgba(217, 180, 74, 0.44);
+  --st-zero-trk: rgba(184, 197, 190, 0.16);
+  --st-zero-dot: #9FB0A7;
+  --st-gold: #F6E2A1;
+}
+
+html[data-theme="parchment"] {
+  --st-bg: #F5EFE2;
+  --st-surface: #FFFCF4;
+  --st-surface-2: #F2E8D5;
+  --st-ink: #1B160E;
+  --st-ink-2: #4A3D28;
+  --st-muted: #4A3D28;
+  --st-border: #D9C7A3;
+  --st-border-strong: #174535;
+  --st-pri-bg: #174535;
+  --st-pri-ink: #FFFCF4;
+  --st-full: #174535;
+  --st-full-ink: #0E4A32;
+  --st-part: #B8912E;
+  --st-part-ink: #5F3F06;
+  --st-zero-trk: #E6DAC4;
+  --st-zero-dot: #6B5D47;
+  --st-rail-fill: linear-gradient(270deg, #174535, #B8912E);
+  --st-ic: #174535;
+  --st-gold: #6B4808;
+}
+
+/* Full-screen Overlay */
+.st-overlay {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  max-width: 520px;
+  height: 100%;
+  max-height: 100dvh;
+  z-index: 146;
+  background: var(--st-bg);
+  color: var(--st-ink);
+  font-family: "Cairo", system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  direction: rtl;
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+}
+.st-overlay.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Header */
+.st-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--st-surface);
+  border-bottom: 1px solid var(--st-border);
+  flex-shrink: 0;
+}
+.st-back-btn {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid var(--st-border-strong);
+  background: var(--st-surface-2);
+  color: var(--st-ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.st-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--st-ink);
+  text-align: center;
+  flex: 1;
+}
+.st-top-spacer {
+  width: 68px;
+  flex-shrink: 0;
+}
+
+/* Dedicated Period Switcher Row (>= 44px height) */
+.st-period-row {
+  padding: 10px 14px 4px;
+  flex-shrink: 0;
+}
+.st-period-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--st-surface);
+  border: 1px solid var(--st-border);
+  direction: rtl;
+}
+.st-period-btn {
+  min-height: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--st-ink-2);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.st-period-btn.active {
+  background: var(--st-pri-bg);
+  color: var(--st-pri-ink);
+}
+
+/* Scrollable Body */
+.st-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 14px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 7-Day Bar Chart Card */
+.st-chart-card {
+  background: var(--st-surface);
+  border: 1.5px solid var(--st-border-strong);
+  border-radius: 18px;
+  padding: 13px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.st-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.st-chart-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--st-ink);
+}
+.st-chart-pill {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--st-full-ink);
+}
+.st-chart-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--st-muted);
+  line-height: 1.45;
+}
+.st-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.st-leg-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.st-leg-dot.full { background: var(--st-full); }
+.st-leg-dot.part { background: var(--st-part); }
+.st-leg-dot.zero { background: var(--st-zero-dot); }
+
+/* RTL Bars Row (7-day & 30-day, Index 0 = Today rightmost -> last leftmost) */
+.st-bars {
+  display: flex;
+  flex-direction: row;
+  direction: rtl;
+  align-items: flex-end;
+  gap: 6px;
+  padding-top: 6px;
+}
+.st-bar-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.st-bar-val {
+  font-size: 0.74rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--st-ink);
+  font-variant-numeric: tabular-nums;
+}
+.st-bar-col[data-state="full"] .st-bar-val { color: var(--st-full-ink); }
+.st-bar-col[data-state="before"] .st-bar-val,
+.st-bar-col[data-state="zero"] .st-bar-val { color: var(--st-muted); }
+
+.st-bar-track {
+  width: 18px;
+  height: 76px;
+  border-radius: 6px;
+  background: var(--st-zero-trk);
+  position: relative;
+  overflow: hidden;
+}
+.st-bar-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0%;
+  border-radius: 6px;
+  transition: height 200ms ease;
+}
+
+/* Compact 30-Day Mode */
+.st-bars.is-30d {
+  gap: 2px;
+}
+.st-bars.is-30d .st-bar-col {
+  gap: 3px;
+}
+.st-bars.is-30d .st-bar-val {
+  font-size: 0.56rem;
+}
+.st-bars.is-30d .st-bar-track {
+  width: 6px;
+  height: 68px;
+  border-radius: 3px;
+}
+.st-bars.is-30d .st-bar-fill {
+  border-radius: 3px;
+}
+.st-bars.is-30d .st-bar-lbl {
+  font-size: 0.52rem;
+  letter-spacing: -0.02em;
+}
+.st-bar-col[data-state="full"] .st-bar-fill { background: var(--st-full); }
+.st-bar-col[data-state="partial"] .st-bar-fill { background: var(--st-part); }
+.st-bar-col[data-state="zero"] .st-bar-fill,
+.st-bar-col[data-state="before"] .st-bar-fill { background: transparent; height: 0% !important; }
+
+.st-bar-lbl {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--st-muted);
+  white-space: nowrap;
+}
+
+/* 5 Track Cards */
+.st-track-card {
+  background: var(--st-surface);
+  border: 1px solid var(--st-border);
+  border-radius: 15px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.st-track-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.st-track-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--st-ink);
+}
+.st-track-ic {
+  color: var(--st-ic);
+  display: inline-flex;
+  align-items: center;
+}
+.st-track-val {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--st-full-ink);
+  text-align: left;
+  white-space: nowrap;
+}
+.st-track-val.empty {
+  color: var(--st-muted);
+}
+.st-track-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--st-muted);
+  line-height: 1.45;
+}
+
+/* RTL Horizontal Progress Rail (fills from RIGHT to LEFT!) */
+.st-rail {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--st-zero-trk);
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  direction: rtl;
+  justify-content: flex-start;
+}
+.st-rail-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--st-rail-fill);
+  transition: width 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-overlay, .st-period-btn, .st-bar-fill, .st-rail-fill {
+    transition: none !important;
+  }
+}
+.st-unified-period-banner{font-size:.78rem;font-weight:700;color:var(--st-gold);margin:0 0 8px;}

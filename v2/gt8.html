@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:QB;src:url("./mushaf-qcf4/fonts/QCF4_QBSML.woff2") format("woff2");font-display:block}
+body{margin:0;background:#fff;font-family:monospace;display:flex;flex-wrap:wrap;width:1200px}
+.g{width:295px;height:110px;border:1px solid #ddd;text-align:center}
+.g b{display:block;font-family:QB;font-size:44px;line-height:74px;color:#111}
+.g i{font-size:14px;color:#c00;font-style:normal;font-weight:bold}
+</style></head><body>
+<script>
+let h="";
+const list=[];
+for(let c=0xF100;c<=0xF10B;c++)list.push(c);
+for(let c=0xF16C;c<=0xF175;c++)list.push(c);
+for(const c of list){h+=`<div class="g"><b>&#x${c.toString(16)};</b><i>U+${c.toString(16).toUpperCase()}</i></div>`;}
+document.body.innerHTML=h;
+</script></body></html>

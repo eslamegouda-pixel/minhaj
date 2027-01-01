@@ -1,4 +1,4 @@
-const CACHE_NAME = "islamic-pwa-v54.1.5";
+const CACHE_NAME = "islamic-pwa-v54.1.5-s85";
 const MUSHAF_IMG_CACHE = "minhaj-mushaf-pages-v2";
 const TAFSIR_CACHE = "minhaj-tafsir-v1";
 const AUDIO_CACHE = "minhaj-quran-audio-v1";
@@ -88,7 +88,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     Promise.all([
       caches.keys().then((keys) =>
-        Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k)))
+        Promise.all(keys.filter((k) => !keep.has(k) && !/^s\d+$/.test(k) && !k.startsWith("minhaj-v3-")).map((k) => caches.delete(k)))
       ),
       // v48: Purge any legacy opaque (0-byte readable) audio responses from AUDIO_CACHE
       caches.open(AUDIO_CACHE).then((c) =>
