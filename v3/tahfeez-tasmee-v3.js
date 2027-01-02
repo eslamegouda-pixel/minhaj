@@ -93,7 +93,217 @@
   let audioIdx = 0;
   let helpCount = 0;
   let revealedKeys = new Set(); // "ayahNum:wordIdx"
-  let activeMode = "tasmee"; // "tasmee" | "listen"
+  let activeMode = "tasmee"; // "tasmee" | "review" | "listen"
+
+  // ===== stage95: Local-Only Spaced Repetition Engine (1 day -> 3 days -> 7 days) =====
+  const SRS_STORAGE_KEY = "minhaj_tahfeez_srs_v1";
+  const SRS_INTERVALS_DAYS = [1, 3, 7];
+  const DAY_MS = 86400000;
+  let sessionFlaggedAyahs = new Set(); // "surah:ayah" explicitly marked as mistake
+  let sessionHintedAyahs = new Set();  // "surah:ayah" where user revealed a masked word (hint)
+
+  function readSrsStore() {
+    try {
+      const raw = localStorage.getItem(SRS_STORAGE_KEY);
+      if (!raw) return { items: {}, mastered: {} };
+      const parsed = JSON.parse(raw);
+      return {
+        items: (parsed && parsed.items && typeof parsed.items === "object") ? parsed.items : {},
+        mastered: (parsed && parsed.mastered && typeof parsed.mastered === "object") ? parsed.mastered : {}
+      };
+    } catch (_) {
+      return { items: {}, mastered: {} };
+    }
+  }
+
+  function writeSrsStore(store) {
+    try { localStorage.setItem(SRS_STORAGE_KEY, JSON.stringify(store)); } catch (_) {}
+  }
+
+  function ayahSrsKey(surahNum, ayahNum) {
+    return String(Number(surahNum) || 1) + ":" + String(Number(ayahNum) || 1);
+  }
+
+  function getSurahTitleByNum(surahNum) {
+    const meta = surahMetaMap.get(Number(surahNum));
+    if (meta && meta.name) return meta.name;
+    const sel = document.getElementById("tfSurah");
+    if (sel) {
+      const opt = sel.querySelector('option[value="' + surahNum + '"]');
+      if (opt) return opt.textContent.replace(/^\d+\.\s*/, "").trim();
+    }
+    return "سورة " + toAr(surahNum);
+  }
+
+  function recordSrsMiss(surahNum, ayahNum, reason) {
+    const s = Number(surahNum) || 1, a = Number(ayahNum) || 1;
+    const k = ayahSrsKey(s, a);
+    const store = readSrsStore();
+    const now = Date.now();
+    const prev = store.items[k];
+    delete store.mastered[k];
+    store.items[k] = {
+      surahNum: s,
+      ayahNum: a,
+      surahName: getSurahTitleByNum(s),
+      stage: 0, // reset to 1-day interval
+      intervalDays: SRS_INTERVALS_DAYS[0],
+      dueAt: now + SRS_INTERVALS_DAYS[0] * DAY_MS,
+      lastMissedAt: now,
+      missCount: ((prev && Number(prev.missCount)) || 0) + (reason === "error" ? 1 : 0),
+      hintCount: ((prev && Number(prev.hintCount)) || 0) + (reason === "hint" ? 1 : 0),
+      lastReason: reason === "error" ? "error" : "hint"
+    };
+    writeSrsStore(store);
+    renderReviewTodayPane();
+    return store.items[k];
+  }
+
+  function completeSrsReview(surahNum, ayahNum, passed) {
+    const s = Number(surahNum) || 1, a = Number(ayahNum) || 1;
+    const k = ayahSrsKey(s, a);
+    const store = readSrsStore();
+    const item = store.items[k];
+    if (!item) return null;
+    const now = Date.now();
+    if (!passed) {
+      return recordSrsMiss(s, a, "error");
+    }
+    const nextStage = (Number(item.stage) || 0) + 1;
+    if (nextStage >= SRS_INTERVALS_DAYS.length) {
+      delete store.items[k];
+      store.mastered[k] = { surahNum: s, ayahNum: a, surahName: item.surahName || getSurahTitleByNum(s), masteredAt: now };
+      writeSrsStore(store);
+      renderReviewTodayPane();
+      notify("ما شاء الله! أتقنت الآية وأُتمّت مراحل المراجعة (١ ← ٣ ← ٧ أيام) ✓");
+      return { mastered: true };
+    }
+    const nextDays = SRS_INTERVALS_DAYS[nextStage];
+    item.stage = nextStage;
+    item.intervalDays = nextDays;
+    item.dueAt = now + nextDays * DAY_MS;
+    item.lastReviewedAt = now;
+    writeSrsStore(store);
+    renderReviewTodayPane();
+    notify("تم جدولة المراجعة القادمة بعد " + toAr(nextDays) + " " + (nextDays === 1 ? "يوم" : "أيام") + " ✓");
+    return item;
+  }
+
+  function removeSrsItem(surahNum, ayahNum) {
+    const k = ayahSrsKey(surahNum, ayahNum);
+    const store = readSrsStore();
+    delete store.items[k];
+    writeSrsStore(store);
+    renderReviewTodayPane();
+  }
+
+  function getSrsBuckets() {
+    const store = readSrsStore();
+    const now = Date.now();
+    const all = Object.values(store.items || {}).filter((x) => x && x.surahNum && x.ayahNum);
+    all.sort((a, b) => (a.dueAt || 0) - (b.dueAt || 0));
+    const due = all.filter((x) => (x.dueAt || 0) <= now);
+    const upcoming = all.filter((x) => (x.dueAt || 0) > now);
+    const masteredCount = Object.keys(store.mastered || {}).length;
+    return { due, upcoming, masteredCount, all };
+  }
+
+  function formatDueDelta(dueAt) {
+    const diff = (Number(dueAt) || 0) - Date.now();
+    if (diff <= 0) return "مستحق اليوم";
+    const days = Math.max(1, Math.ceil(diff / DAY_MS));
+    if (days === 1) return "غدًا (بعد ١ يوم)";
+    if (days === 2) return "بعد يومين";
+    return "بعد " + toAr(days) + " أيام";
+  }
+
+  function openAyahForTasmeeReview(surahNum, ayahNum) {
+    const sEl = document.getElementById("tfSurah");
+    const fEl = document.getElementById("tfFromAyah");
+    const tEl = document.getElementById("tfToAyah");
+    if (sEl) sEl.value = String(surahNum);
+    if (fEl) fEl.value = String(ayahNum);
+    if (tEl) tEl.value = String(ayahNum);
+    currentLevel = Math.max(50, currentLevel || 50);
+    switchTahfeezMode("tasmee");
+    loadRangeAndRender(false).then(() => {
+      syncControlsUI();
+      notify("جاهز لمراجعة " + getSurahTitleByNum(surahNum) + " — آية " + toAr(ayahNum));
+    }).catch(() => {});
+  }
+
+  function renderReviewTodayPane() {
+    const { due, upcoming, masteredCount } = getSrsBuckets();
+    const badge = document.getElementById("tfReviewDueBadge");
+    if (badge) {
+      badge.textContent = toAr(due.length);
+      badge.style.display = due.length > 0 ? "inline-flex" : "none";
+    }
+    const dueCntEl = document.getElementById("tfSrsDueCount");
+    const upCntEl = document.getElementById("tfSrsUpcomingCount");
+    const mastCntEl = document.getElementById("tfSrsMasteredCount");
+    if (dueCntEl) dueCntEl.textContent = toAr(due.length);
+    if (upCntEl) upCntEl.textContent = toAr(upcoming.length);
+    if (mastCntEl) mastCntEl.textContent = toAr(masteredCount);
+
+    const startDueBtn = document.getElementById("tfStartDueReviewBtn");
+    if (startDueBtn) {
+      startDueBtn.style.display = due.length > 0 ? "inline-flex" : "none";
+    }
+
+    const dueHost = document.getElementById("tfSrsDueList");
+    const upHost = document.getElementById("tfSrsUpcomingList");
+    if (!dueHost || !upHost) return;
+
+    function buildCard(it, isDue) {
+      const stIdx = Math.max(0, Math.min(SRS_INTERVALS_DAYS.length - 1, Number(it.stage) || 0));
+      const daysLbl = SRS_INTERVALS_DAYS[stIdx];
+      const stageTxt = "المرحلة " + toAr(stIdx + 1) + "/٣ · " + (daysLbl === 1 ? "١ يوم" : toAr(daysLbl) + " أيام");
+      const reasonTxt = it.lastReason === "error" ? "خطأ في التسميع" : "استخدام تلميح";
+      const card = document.createElement("article");
+      card.className = "tf-srs-item" + (isDue ? " is-due" : "");
+      card.innerHTML =
+        '<div class="tf-srs-item-top">' +
+          '<span class="tf-srs-item-ref">' + (it.surahName || getSurahTitleByNum(it.surahNum)) + ' — آية ' + toAr(it.ayahNum) + '</span>' +
+          '<span class="tf-srs-stage-pill">' + stageTxt + '</span>' +
+        '</div>' +
+        '<div class="tf-srs-item-meta">' + formatDueDelta(it.dueAt) + ' • السبب: ' + reasonTxt + '</div>' +
+        '<div class="tf-srs-item-actions">' +
+          '<button type="button" class="tf-srs-btn" data-srs-act="practice">تسميع الآية</button>' +
+          '<button type="button" class="tf-srs-btn ok" data-srs-act="pass">أتقنتها ✓</button>' +
+          '<button type="button" class="tf-srs-btn warn" data-srs-act="miss">أخطأت ↺</button>' +
+        '</div>';
+      card.querySelector('[data-srs-act="practice"]')?.addEventListener("click", () => openAyahForTasmeeReview(it.surahNum, it.ayahNum));
+      card.querySelector('[data-srs-act="pass"]')?.addEventListener("click", () => completeSrsReview(it.surahNum, it.ayahNum, true));
+      card.querySelector('[data-srs-act="miss"]')?.addEventListener("click", () => completeSrsReview(it.surahNum, it.ayahNum, false));
+      return card;
+    }
+
+    dueHost.textContent = "";
+    const dueTitle = document.createElement("div");
+    dueTitle.className = "tf-srs-sec-title";
+    dueTitle.textContent = "المستحق مراجعته اليوم (" + toAr(due.length) + ")";
+    dueHost.appendChild(dueTitle);
+    if (!due.length) {
+      const emp = document.createElement("div");
+      emp.className = "tf-srs-empty";
+      emp.textContent = upcoming.length
+        ? "لا توجد آيات مستحقة هذه اللحظة — جدولك القادم ظاهر بالأسفل."
+        : "لا توجد آيات للمراجعة اليوم. أثناء التسميع، أي آية تضغط على كلمة مخفية فيها (تلميح) أو تحدّدها كخطأ (✗) تُجدوَل هنا تلقائيًا (١ ← ٣ ← ٧ أيام).";
+      dueHost.appendChild(emp);
+    } else {
+      due.forEach((it) => dueHost.appendChild(buildCard(it, true)));
+    }
+
+    upHost.textContent = "";
+    if (upcoming.length) {
+      const upTitle = document.createElement("div");
+      upTitle.className = "tf-srs-sec-title";
+      upTitle.textContent = "مجدول للأيام القادمة (" + toAr(upcoming.length) + ")";
+      upHost.appendChild(upTitle);
+      upcoming.forEach((it) => upHost.appendChild(buildCard(it, false)));
+    }
+  }
   const tasmeeAudio = new Audio();
   tasmeeAudio.preload = "auto";
 
@@ -280,6 +490,16 @@
       numSpan.textContent = " ﴿" + toAr(ayah.num) + "﴾ ";
       seg.appendChild(numSpan);
 
+      const errKey = ayahSrsKey(ayah.surahNum, ayah.num);
+      const errBtn = document.createElement("button");
+      errBtn.type = "button";
+      errBtn.className = "tf-ayah-err-btn" + (sessionFlaggedAyahs.has(errKey) ? " flagged" : "");
+      errBtn.setAttribute("data-err-surah", String(ayah.surahNum));
+      errBtn.setAttribute("data-err-ayah", String(ayah.num));
+      errBtn.setAttribute("title", "تسجيل خطأ لجدولة الآية في مراجعة اليوم");
+      errBtn.textContent = sessionFlaggedAyahs.has(errKey) ? "✗ للمراجعة" : "✗";
+      seg.appendChild(errBtn);
+
       frag.appendChild(seg);
     });
 
@@ -383,7 +603,23 @@
     renderSurahProgressCard();
 
     if (isCompletion) {
-      if (helpCount === 0 && currentLevel < 100) {
+      // stage95: Sync Spaced Repetition schedule on session completion
+      const store = readSrsStore();
+      const nowTs = Date.now();
+      let srsScheduledCount = 0;
+      currentAyahs.forEach((ay) => {
+        const ak = ayahSrsKey(ay.surahNum, ay.num);
+        if (sessionFlaggedAyahs.has(ak)) {
+          recordSrsMiss(ay.surahNum, ay.num, "error");
+          srsScheduledCount++;
+        } else if (sessionHintedAyahs.has(ak)) {
+          srsScheduledCount++;
+        } else if (store.items[ak] && (store.items[ak].dueAt || 0) <= nowTs) {
+          completeSrsReview(ay.surahNum, ay.num, true);
+        }
+      });
+      renderReviewTodayPane();
+      if (helpCount === 0 && sessionFlaggedAyahs.size === 0 && currentLevel < 100) {
         const idx = LEVELS.indexOf(currentLevel);
         const nextLvl = (idx >= 0 && idx + 1 < LEVELS.length) ? LEVELS[idx + 1] : 100;
         showNextLevelSuggestion(nextLvl);
@@ -437,6 +673,8 @@
     const { surahNum, fromA, toA } = getSelectedRange();
     currentAyahs = extractRangeAyahs(db, surahNum, fromA, toA);
     revealedKeys.clear();
+    sessionFlaggedAyahs.clear();
+    sessionHintedAyahs.clear();
     helpCount = 0;
     sessionActive = false;
 
@@ -469,10 +707,12 @@
       return;
     }
     if (!currentAyahs.length) {
-      loadRangeAndRender(false).then(() => { if (currentAyahs.length) startTasmeeSession(); });
+      loadRangeAndRender(false).then(() => { if (currentAyahs.length) startTasmeeSession(); }).catch(() => {});
       return;
     }
     revealedKeys.clear();
+    sessionFlaggedAyahs.clear();
+    sessionHintedAyahs.clear();
     helpCount = 0;
     sessionActive = true;
     hideNextLevelSuggestion();
@@ -496,6 +736,12 @@
     if (!key || revealedKeys.has(key)) return;
     revealedKeys.add(key);
     helpCount += 1;
+    const ayahNumFromKey = Number(String(key).split(":")[0]) || 0;
+    const curS = getSelectedRange().surahNum;
+    if (ayahNumFromKey) {
+      sessionHintedAyahs.add(ayahSrsKey(curS, ayahNumFromKey));
+      recordSrsMiss(curS, ayahNumFromKey, "hint");
+    }
     wEl.classList.remove("masked");
     wEl.classList.add("revealed");
     wEl.removeAttribute("role");
@@ -505,18 +751,27 @@
   }
 
   function switchTahfeezMode(mode) {
-    activeMode = mode === "listen" ? "listen" : "tasmee";
+    activeMode = (mode === "listen" || mode === "review") ? mode : "tasmee";
     const isTasmee = activeMode === "tasmee";
+    const isReview = activeMode === "review";
+    const isListen = activeMode === "listen";
     const bT = document.getElementById("tfModeTasmeeBtn");
+    const bR = document.getElementById("tfModeReviewBtn");
     const bL = document.getElementById("tfModeListenBtn");
     const pT = document.getElementById("tfTasmeePane");
+    const pR = document.getElementById("tfReviewPane");
     const pL = document.getElementById("tfListenPane");
+    const rangeCard = document.getElementById("tfRangeCard");
     if (bT) { bT.classList.toggle("active", isTasmee); bT.setAttribute("aria-selected", String(isTasmee)); }
-    if (bL) { bL.classList.toggle("active", !isTasmee); bL.setAttribute("aria-selected", String(!isTasmee)); }
+    if (bR) { bR.classList.toggle("active", isReview); bR.setAttribute("aria-selected", String(isReview)); }
+    if (bL) { bL.classList.toggle("active", isListen); bL.setAttribute("aria-selected", String(isListen)); }
     if (pT) pT.classList.toggle("active", isTasmee);
-    if (pL) pL.classList.toggle("active", !isTasmee);
+    if (pR) pR.classList.toggle("active", isReview);
+    if (pL) pL.classList.toggle("active", isListen);
+    if (rangeCard) rangeCard.style.display = isReview ? "none" : "flex";
     if (!isTasmee) stopTasmeeAudio();
-    else loadRangeAndRender(true);
+    if (isReview) renderReviewTodayPane();
+    else if (isTasmee) loadRangeAndRender(true);
   }
 
   function boot() {
@@ -525,9 +780,40 @@
 
     // Mode switcher
     const bT = document.getElementById("tfModeTasmeeBtn");
+    const bR = document.getElementById("tfModeReviewBtn");
     const bL = document.getElementById("tfModeListenBtn");
     if (bT) bT.addEventListener("click", () => switchTahfeezMode("tasmee"));
+    if (bR) bR.addEventListener("click", () => switchTahfeezMode("review"));
     if (bL) bL.addEventListener("click", () => switchTahfeezMode("listen"));
+
+    const startDueBtn = document.getElementById("tfStartDueReviewBtn");
+    if (startDueBtn) {
+      startDueBtn.addEventListener("click", () => {
+        const { due } = getSrsBuckets();
+        if (due.length) openAyahForTasmeeReview(due[0].surahNum, due[0].ayahNum);
+      });
+    }
+
+    // Per-ayah mistake flag toggle inside #tfTasmeeAyahsFlow
+    flow.addEventListener("click", (e) => {
+      const eb = e.target && e.target.closest ? e.target.closest(".tf-ayah-err-btn") : null;
+      if (!eb) return;
+      e.stopPropagation();
+      const s = Number(eb.getAttribute("data-err-surah")) || 1;
+      const a = Number(eb.getAttribute("data-err-ayah")) || 1;
+      const ak = ayahSrsKey(s, a);
+      if (sessionFlaggedAyahs.has(ak)) {
+        sessionFlaggedAyahs.delete(ak);
+        eb.classList.remove("flagged");
+        eb.textContent = "✗";
+      } else {
+        sessionFlaggedAyahs.add(ak);
+        eb.classList.add("flagged");
+        eb.textContent = "✗ للمراجعة";
+        recordSrsMiss(s, a, "error");
+        notify("تمت جدولة " + getSurahTitleByNum(s) + " آية " + toAr(a) + " في «مراجعة اليوم» (بعد ١ يوم)");
+      }
+    });
 
     // Tap/keyboard reveal on masked words
     flow.addEventListener("click", (e) => {
@@ -651,9 +937,15 @@
     // Clean testing/inspection handle
     window.__minhajTahfeezTasmee = {
       LEVELS,
+      SRS_INTERVALS_DAYS,
       setLevel: setMaskLevel,
       start: startTasmeeSession,
       finish: () => { stopTasmeeAudio(); sessionActive = false; recordCurrentProgress(true); syncStartButtonUI(); },
+      openReviewTab: () => switchTahfeezMode("review"),
+      getSrsSchedule: getSrsBuckets,
+      recordSrsMiss,
+      completeSrsReview,
+      removeSrsItem,
       getState: () => ({
         mode: activeMode,
         level: currentLevel,
@@ -679,6 +971,7 @@
     };
 
     // Initial load if surah options are ready
+    renderReviewTodayPane();
     setTimeout(() => loadRangeAndRender(true), 200);
   }
 

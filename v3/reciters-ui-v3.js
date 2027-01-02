@@ -18,8 +18,12 @@
   const LARGE_CONFIRM_BYTES = 100 * 1024 * 1024; // 100 MB
   const GROUP_TYPES = ["مرتل", "مجود", "معلم", "ورش", "روايات أخرى"];
   const TAB_FAMOUS = "الأشهر";
+  const TAB_QIRAAT = "القراءات";
   const TAB_ALL = "الكل";
-  const FILTER_TYPES = [TAB_FAMOUS, TAB_ALL].concat(GROUP_TYPES);
+  const FILTER_TYPES = [TAB_FAMOUS, TAB_QIRAAT, TAB_ALL];
+  function cleanRiwayahLabel(raw) {
+    return String(raw || "روايات أخرى").replace(/\s+/g, " ").trim() || "روايات أخرى";
+  }
   const INITIAL_PER_TYPE = 3;
   const SCROLL_BATCH = 20;
   const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
@@ -496,7 +500,7 @@
 
     document.body.appendChild(ov);
 
-    document.getElementById("rcCloseBtn").addEventListener("click", () => {
+    document.getElementById("rcCloseBtn")?.addEventListener("click", () => {
       if (inDownloadsView) {
         toggleDownloadsView(false);
       } else {
@@ -504,7 +508,7 @@
       }
     });
 
-    document.getElementById("rcDownloadsBtn").addEventListener("click", () => {
+    document.getElementById("rcDownloadsBtn")?.addEventListener("click", () => {
       toggleDownloadsView(!inDownloadsView);
     });
 
@@ -522,7 +526,7 @@
       });
     }
 
-    document.getElementById("reciterTypeChips").addEventListener("click", (e) => {
+    document.getElementById("reciterTypeChips")?.addEventListener("click", (e) => {
       const chip = e.target.closest("[data-rc-type]");
       if (!chip) return;
       activeType = chip.getAttribute("data-rc-type") || TAB_FAMOUS;
@@ -537,7 +541,7 @@
       appendNextChunk(scrollWrap);
     }, { passive: true });
 
-    document.getElementById("reciterRowsList").addEventListener("click", (e) => {
+    document.getElementById("reciterRowsList")?.addEventListener("click", (e) => {
       const searchAllBtn = e.target.closest("[data-rc-search-all]");
       if (searchAllBtn) {
         activeType = TAB_ALL;
@@ -797,27 +801,88 @@
       return;
     }
 
-    const byType = {};
-    GROUP_TYPES.forEach((t) => { byType[t] = []; });
-    let totalMatched = 0;
+    if (activeType === TAB_QIRAAT) {
+      const byRiwayah = new Map();
+      let totalMatched = 0;
+      for (let i = 0; i < all.length; i++) {
+        const r = all[i];
+        if (!r || !r.n || !r.s) continue;
+        if (qNorm && normAr(r.n).indexOf(qNorm) === -1 && normAr(r.r).indexOf(qNorm) === -1) continue;
+        const rKey = cleanRiwayahLabel(r.r);
+        if (!byRiwayah.has(rKey)) byRiwayah.set(rKey, []);
+        byRiwayah.get(rKey).push({ idx: i, r });
+        totalMatched += 1;
+      }
 
+      if (countEl) countEl.textContent = toAr(totalMatched) + " قارئ";
+
+      const sortedRiwayat = Array.from(byRiwayah.entries()).sort((a, b) => {
+        const aHafs = a[0].indexOf("حفص") === 0 ? 1 : 0;
+        const bHafs = b[0].indexOf("حفص") === 0 ? 1 : 0;
+        if (aHafs !== bHafs) return bHafs - aHafs;
+        if (b[1].length !== a[1].length) return b[1].length - a[1].length;
+        return a[0].localeCompare(b[0], "ar");
+      });
+
+      if (!sortedRiwayat.length) {
+        renderGroups = [];
+        listEl.innerHTML = '<div class="rc-empty">لا يوجد قارئ مطابق للبحث</div>';
+        return;
+      }
+
+      listEl.innerHTML = "";
+      renderGroups = [];
+      const frag = document.createDocumentFragment();
+
+      sortedRiwayat.forEach(([riwayahTitle, items]) => {
+        const sec = document.createElement("section");
+        sec.className = "rc-group";
+
+        const hd = document.createElement("div");
+        hd.className = "rc-group-head";
+        hd.textContent = riwayahTitle + " (" + toAr(items.length) + ")";
+        sec.appendChild(hd);
+
+        const rowsBox = document.createElement("div");
+        rowsBox.className = "rc-group-rows";
+        const initCount = Math.min(items.length, qNorm ? items.length : INITIAL_PER_TYPE);
+        let html = "";
+        for (let k = 0; k < initCount; k++) {
+          const item = items[k];
+          const isSelected = !!(saved && saved.s === item.r.s);
+          const isLast = (k === items.length - 1);
+          html += buildRowHtml(item.idx, item.r, isSelected, isLast);
+        }
+        rowsBox.innerHTML = html;
+        sec.appendChild(rowsBox);
+        frag.appendChild(sec);
+
+        renderGroups.push({ type: riwayahTitle, items, rendered: initCount, containerEl: rowsBox });
+      });
+
+      listEl.appendChild(frag);
+      if (scrollWrap) {
+        requestAnimationFrame(() => {
+          if (scrollWrap.scrollHeight <= scrollWrap.clientHeight + 40) {
+            appendNextChunk(scrollWrap);
+          }
+        });
+      }
+      return;
+    }
+
+    // TAB_ALL: 315 reciters with staged chunked loading
+    const allItems = [];
     for (let i = 0; i < all.length; i++) {
       const r = all[i];
       if (!r || !r.n || !r.s) continue;
-      if (activeType !== TAB_ALL && r.t !== activeType) continue;
       if (qNorm && normAr(r.n).indexOf(qNorm) === -1 && normAr(r.r).indexOf(qNorm) === -1) continue;
-      const bucket = byType[r.t] ? r.t : "روايات أخرى";
-      byType[bucket].push({ idx: i, r });
-      totalMatched += 1;
+      allItems.push({ idx: i, r });
     }
 
-    if (countEl) countEl.textContent = toAr(totalMatched) + " قارئ";
+    if (countEl) countEl.textContent = toAr(allItems.length) + " قارئ";
 
-    const activeGroups = activeType === TAB_ALL
-      ? GROUP_TYPES.filter((t) => byType[t].length > 0)
-      : (byType[activeType] && byType[activeType].length ? [activeType] : []);
-
-    if (!activeGroups.length) {
+    if (!allItems.length) {
       renderGroups = [];
       listEl.innerHTML = '<div class="rc-empty">لا يوجد قارئ مطابق للبحث</div>';
       return;
@@ -825,40 +890,24 @@
 
     listEl.innerHTML = "";
     renderGroups = [];
-    const frag = document.createDocumentFragment();
+    const sec = document.createElement("section");
+    sec.className = "rc-group";
+    const rowsBox = document.createElement("div");
+    rowsBox.className = "rc-group-rows";
+    const initCount = Math.min(allItems.length, SCROLL_BATCH);
+    let html = "";
+    for (let k = 0; k < initCount; k++) {
+      const item = allItems[k];
+      const isSelected = !!(saved && saved.s === item.r.s);
+      const isLast = (k === allItems.length - 1);
+      html += buildRowHtml(item.idx, item.r, isSelected, isLast);
+    }
+    rowsBox.innerHTML = html;
+    sec.appendChild(rowsBox);
+    listEl.appendChild(sec);
+    renderGroups.push({ type: TAB_ALL, items: allItems, rendered: initCount, containerEl: rowsBox });
 
-    activeGroups.forEach((t) => {
-      const items = byType[t];
-      const sec = document.createElement("section");
-      sec.className = "rc-group";
-
-      if (activeType === TAB_ALL) {
-        const hd = document.createElement("div");
-        hd.className = "rc-group-head";
-        hd.textContent = t;
-        sec.appendChild(hd);
-      }
-
-      const rowsBox = document.createElement("div");
-      rowsBox.className = "rc-group-rows";
-      const initCount = Math.min(items.length, INITIAL_PER_TYPE);
-      let html = "";
-      for (let k = 0; k < initCount; k++) {
-        const item = items[k];
-        const isSelected = !!(saved && saved.s === item.r.s);
-        const isLast = (k === items.length - 1);
-        html += buildRowHtml(item.idx, item.r, isSelected, isLast);
-      }
-      rowsBox.innerHTML = html;
-      sec.appendChild(rowsBox);
-      frag.appendChild(sec);
-
-      renderGroups.push({ type: t, items, rendered: initCount, containerEl: rowsBox });
-    });
-
-    listEl.appendChild(frag);
-
-    if (activeType !== TAB_ALL && scrollWrap) {
+    if (scrollWrap) {
       requestAnimationFrame(() => {
         if (scrollWrap.scrollHeight <= scrollWrap.clientHeight + 40) {
           appendNextChunk(scrollWrap);
@@ -946,12 +995,12 @@
     document.body.appendChild(sh);
 
     bg.addEventListener("click", () => { if (!dlInProgress) closeDownloadSheet(); });
-    document.getElementById("rcDlCloseBtn").addEventListener("click", () => {
+    document.getElementById("rcDlCloseBtn")?.addEventListener("click", () => {
       if (dlInProgress) cancelActiveDownload();
       closeDownloadSheet();
     });
 
-    document.getElementById("rcDlScopeRow").addEventListener("click", (e) => {
+    document.getElementById("rcDlScopeRow")?.addEventListener("click", (e) => {
       if (dlInProgress) return;
       const btn = e.target.closest("[data-dl-scope]");
       if (!btn) return;
@@ -966,12 +1015,12 @@
       probeDownloadMeta();
     });
 
-    document.getElementById("rcDlStartBtn").addEventListener("click", handleDownloadAction);
-    document.getElementById("rcDlCancelBtn").addEventListener("click", () => {
+    document.getElementById("rcDlStartBtn")?.addEventListener("click", handleDownloadAction);
+    document.getElementById("rcDlCancelBtn")?.addEventListener("click", () => {
       if (dlInProgress) { cancelActiveDownload(); }
       else { closeDownloadSheet(); }
     });
-    document.getElementById("rcDlChangeNetBtn").addEventListener("click", () => {
+    document.getElementById("rcDlChangeNetBtn")?.addEventListener("click", () => {
       if (dlInProgress) return;
       closeDownloadSheet();
       ensureOverlay();
@@ -1534,20 +1583,20 @@
       }
     });
 
-    document.getElementById("spPrevSurahBtn").addEventListener("click", () => {
+    document.getElementById("spPrevSurahBtn")?.addEventListener("click", () => {
       if (currentSurah > 1) playSurah(currentSurah - 1);
       else toast("أنت في سورة الفاتحة");
     });
-    document.getElementById("spNextSurahBtn").addEventListener("click", () => {
+    document.getElementById("spNextSurahBtn")?.addEventListener("click", () => {
       if (currentSurah < 114) playSurah(currentSurah + 1);
       else toast("أنت في سورة الناس");
     });
-    document.getElementById("spDownloadBtn").addEventListener("click", () => {
+    document.getElementById("spDownloadBtn")?.addEventListener("click", () => {
       const rec = currentReciter || loadSavedReciter();
       if (rec) openDownloadSheet(rec, currentSurah);
     });
-    document.getElementById("spRecitersBtn").addEventListener("click", openOverlay);
-    document.getElementById("spCloseBtn").addEventListener("click", () => stopSurahAudio(true));
+    document.getElementById("spRecitersBtn")?.addEventListener("click", openOverlay);
+    document.getElementById("spCloseBtn")?.addEventListener("click", () => stopSurahAudio(true));
   }
 
   function revokeActiveObjectUrl() {
@@ -1672,7 +1721,7 @@
   window.__minhajRecitersUI = {
     open: openOverlay,
     close: closeOverlay,
-    openDownloads: () => { openOverlay().then(() => toggleDownloadsView(true)); },
+    openDownloads: () => { openOverlay().then(() => toggleDownloadsView(true)).catch(() => {}); },
     openDownloadSheet,
     playSurah,
     stopSurahAudio,

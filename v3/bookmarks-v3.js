@@ -502,15 +502,15 @@
     document.body.appendChild(modal);
 
     // Wire fullscreen events
-    document.getElementById("closeBookmarksBtn").addEventListener("click", closeBookmarksScreen);
-    document.getElementById("bmManageCatsBtn").addEventListener("click", () => openCategoryManagerModal());
-    document.getElementById("bmSearchInput").addEventListener("input", (e) => {
+    document.getElementById("closeBookmarksBtn")?.addEventListener("click", closeBookmarksScreen);
+    document.getElementById("bmManageCatsBtn")?.addEventListener("click", () => openCategoryManagerModal());
+    document.getElementById("bmSearchInput")?.addEventListener("input", (e) => {
       activeSearchQuery = e.target.value || "";
       renderBookmarksListOnly();
     });
 
     // Wire modal close
-    document.getElementById("bmModalCloseBtn").addEventListener("click", closeModal);
+    document.getElementById("bmModalCloseBtn")?.addEventListener("click", closeModal);
     modal.addEventListener("click", (e) => {
       if (e.target === modal) closeModal();
     });
@@ -930,13 +930,13 @@
     );
     const ta = document.getElementById("bmEditNoteTextarea");
     if (ta) ta.focus();
-    document.getElementById("bmEditNoteSaveBtn").addEventListener("click", () => {
+    document.getElementById("bmEditNoteSaveBtn")?.addEventListener("click", () => {
       updateBookmark(bm.id, { note: ta ? ta.value : "" });
       notifyToast("تم تحديث الملاحظة ✓");
       closeModal();
       if (document.getElementById("bookmarksOverlay")?.classList.contains("open")) renderBookmarksScreen();
     });
-    document.getElementById("bmEditNoteCancelBtn").addEventListener("click", closeModal);
+    document.getElementById("bmEditNoteCancelBtn")?.addEventListener("click", closeModal);
   }
 
   function openMoveCategoryModal(bm) {

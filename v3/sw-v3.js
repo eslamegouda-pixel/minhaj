@@ -1,7 +1,7 @@
 /* مِنْهاج v3 — Service Worker معزول تماماً عن /v2/
  * لا يلمس ولا يحذف أي كاش يخص /v2/ أو الجذر — يدير فقط الكاش الذي يبدأ بـ minhaj-v3-
  */
-const CACHE_NAME = "s91";
+const CACHE_NAME = "minhaj-v3-s97";
 const MUSHAF_QCF4_V3_CACHE = "minhaj-v3-qcf4-cache";
 const TAFSIR_V3_CACHE = "minhaj-v3-tafsir-cache";
 const AUDIO_V3_CACHE = "minhaj-v3-audio-cache";
@@ -29,6 +29,8 @@ const CORE_SHELL = [
   "./quiz/index.json",
   "./fiqh/index.json",
   "./hadith/index.json",
+  "./nawawi/arbaeen.json",
+  "./asbab/index.json",
   "./manifest.json",
   "./fonts/amiri-quran-arabic.woff2",
   "./ruqya-lessons-content.json",
@@ -90,6 +92,19 @@ const KIDS_IMAGES = [
 const OPTIONAL_SHELL = [
   "./tahfeez-tasmee-v3.js",
   "./announcement.json",
+  "./prophets/index.json",
+  "./occasions/index.json",
+  "./nawawi/index.json",
+  "./nawawi/arbaeen.json",
+  "./frames-s92/green-open.jpg",
+  "./frames-s92/green-page.jpg",
+  "./frames-s92/green-div.jpg",
+  "./frames-s92/navy-open.jpg",
+  "./frames-s92/navy-page.jpg",
+  "./frames-s92/navy-div.jpg",
+  "./frames-s92/cream-open.jpg",
+  "./frames-s92/cream-page.jpg",
+  "./frames-s92/cream-div.jpg",
   "../v2/icon.svg",
   "../v2/icon-maskable.svg",
   "../v2/icon-180.png",
@@ -175,8 +190,8 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = req.url;
 
-  if (url.includes("/mushaf-qcf4/") || url.includes("/tafsir/") || url.includes("/asbab/") || url.includes("/hadith/") || url.includes("/nawawi/") || url.includes("/fiqh/") || url.includes("/quiz/") || url.includes("/mushaf/")) {
-    const targetCache = (url.includes("/tafsir/") || url.includes("/asbab/") || url.includes("/hadith/") || url.includes("/nawawi/") || url.includes("/fiqh/") || url.includes("/quiz/") || url.includes("/mushaf/")) ? TAFSIR_V3_CACHE : MUSHAF_QCF4_V3_CACHE;
+  if (url.includes("/mushaf-qcf4/") || url.includes("/frames-s92/") || url.includes("/tafsir/") || url.includes("/prophets/") || url.includes("/occasions/") || url.includes("/gharib/") || url.includes("/asbab/") || url.includes("/hadith/") || url.includes("/nawawi/") || url.includes("/fiqh/") || url.includes("/quiz/") || url.includes("/mushaf/")) {
+    const targetCache = (url.includes("/tafsir/") || url.includes("/prophets/") || url.includes("/occasions/") || url.includes("/gharib/") || url.includes("/asbab/") || url.includes("/hadith/") || url.includes("/nawawi/") || url.includes("/fiqh/") || url.includes("/quiz/") || url.includes("/mushaf/")) ? TAFSIR_V3_CACHE : MUSHAF_QCF4_V3_CACHE;
     event.respondWith(
       caches.open(targetCache).then((cache) =>
         cache.match(req).then((hit) => hit || fetch(req).then((res) => {

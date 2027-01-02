@@ -945,69 +945,79 @@
 }
 
 html[data-theme="oled"] {
-  /* Core App OLED Overrides */
+  /* stage94: True AMOLED (#000000) + Deep Emerald (#05130e) + Calm Antique Gold (#caa543) */
   --bg-outer: #000000;
   --bg-app: #000000;
-  --bg-surface: rgba(12, 12, 12, 0.95);
-  --bg-card: rgba(16, 16, 16, 0.92);
-  --bg-card-solid: #0a0a0a;
-  --bg-sheet: #0a0a0a;
-  --bg-header: #0a0a0a;
-  --bg-glass: rgba(255, 255, 255, 0.04);
-  --bg-manuscript: #060606;
-  --text-primary: #ede7db;
-  --text-secondary: #9a9488;
-  --text-muted: #8b8579;
-  --border-dim: rgba(217, 180, 74, 0.14);
-  --border-gold: rgba(217, 180, 74, 0.34);
-  --btn-surface-bg: #131313;
-  --btn-surface-ink: #f2ece0;
-  --status-success-bg: #0a241a;
-  --status-warning-bg: #1f1b0d;
-  /* My Day OLED */
-  --md-card-bg: #0A0A0A;
-  --md-card-solid: #0A0A0A;
-  --md-card-bd: rgba(217, 180, 74, 0.38);
-  --md-row-bg: #131313;
-  --md-row-bg-done: #0D1D17;
-  --md-row-bd: rgba(217, 180, 74, 0.22);
-  --md-row-bd-done: rgba(52, 211, 153, 0.44);
-  --md-ink: #F2ECE0;
-  --md-ink-2: #B8C5BE;
-  --md-muted: #9BA8A1;
-  --md-rail: rgba(217, 180, 74, 0.40);
-  --md-badge-done-bg: #0A241A;
-  --md-badge-done-ink: #A7F3D0;
-  --md-badge-part-bg: #1F1B0D;
-  --md-badge-part-ink: #F2ECE0;
-  --md-badge-empty-bg: #141414;
-  --md-badge-empty-ink: #C2D0C9;
-  /* Stats OLED */
+  --bg-surface: #030b08;
+  --bg-card: #05120d;
+  --bg-card-solid: #05120d;
+  --bg-sheet: #030b08;
+  --bg-header: #000000;
+  --bg-ui: #000000;
+  --bg-glass: rgba(10, 34, 24, 0.55);
+  --bg-manuscript: #000000;
+  --text-primary: #f3ede1;
+  --text-secondary: #b0c2b9;
+  --text-muted: #8ea39a;
+  --gold: #caa543;
+  --gold-light: #ebd491;
+  --gold-deep: #8c6d1f;
+  --gold-soft: rgba(202, 165, 67, 0.12);
+  --border-dim: rgba(202, 165, 67, 0.16);
+  --border-gold: rgba(202, 165, 67, 0.36);
+  --border-bright: rgba(235, 212, 145, 0.62);
+  --btn-primary-bg: #caa543;
+  --btn-primary-ink: #000000;
+  --btn-surface-bg: #071912;
+  --btn-surface-ink: #f3ede1;
+  --status-success-bg: #062116;
+  --status-warning-bg: #181408;
+  /* My Day AMOLED */
+  --md-card-bg: #04100b;
+  --md-card-solid: #04100b;
+  --md-card-bd: rgba(202, 165, 67, 0.32);
+  --md-row-bg: #071912;
+  --md-row-bg-done: #082218;
+  --md-row-bd: rgba(202, 165, 67, 0.18);
+  --md-row-bd-done: rgba(52, 211, 153, 0.36);
+  --md-ink: #f3ede1;
+  --md-ink-2: #b8c8c0;
+  --md-muted: #93a89f;
+  --md-seg-off: rgba(202, 165, 67, 0.12);
+  --md-rail: rgba(202, 165, 67, 0.34);
+  --md-badge-done-bg: #062116;
+  --md-badge-done-ink: #a7f3d0;
+  --md-badge-part-bg: #181408;
+  --md-badge-part-ink: #ebd491;
+  --md-badge-empty-bg: #081c14;
+  --md-badge-empty-bd: rgba(202, 165, 67, 0.18);
+  --md-badge-empty-ink: #b8c8c0;
+  /* Stats AMOLED */
   --st-bg: #000000;
-  --st-surface: #0A0A0A;
-  --st-surface-2: #141414;
-  --st-ink: #F2ECE0;
-  --st-ink-2: #B8C5BE;
-  --st-muted: #9BA8A1;
-  --st-border: rgba(217, 180, 74, 0.26);
-  --st-border-strong: rgba(217, 180, 74, 0.44);
-  --st-zero-trk: rgba(184, 197, 190, 0.16);
-  --st-zero-dot: #8D9992;
-  /* Two-Minute Path OLED */
+  --st-surface: #04100b;
+  --st-surface-2: #081b14;
+  --st-ink: #f3ede1;
+  --st-ink-2: #b8c8c0;
+  --st-muted: #93a89f;
+  --st-border: rgba(202, 165, 67, 0.20);
+  --st-border-strong: rgba(202, 165, 67, 0.40);
+  --st-zero-trk: rgba(202, 165, 67, 0.12);
+  --st-zero-dot: #8ea39a;
+  /* Two-Minute Path AMOLED */
   --tm-bg: #000000;
-  --tm-surface: #0A0A0A;
-  --tm-surface-2: #141414;
-  --tm-ink: #EFE9DC;
-  --tm-ink-2: #B2ADA2;
-  --tm-muted: #948F84;
-  --tm-border: rgba(217, 180, 74, 0.28);
-  /* Tahfeez Tasmee OLED */
-  --tf-surface: #0A0A0A;
-  --tf-surface-2: #141414;
-  --tf-ink: #EFE9DC;
-  --tf-ink-2: #B2ADA2;
-  --tf-muted: #948F84;
-  --tf-border: rgba(217, 180, 74, 0.26);
+  --tm-surface: #04100b;
+  --tm-surface-2: #081b14;
+  --tm-ink: #f3ede1;
+  --tm-ink-2: #b8c8c0;
+  --tm-muted: #93a89f;
+  --tm-border: rgba(202, 165, 67, 0.22);
+  /* Tahfeez Tasmee AMOLED */
+  --tf-surface: #04100b;
+  --tf-surface-2: #081b14;
+  --tf-ink: #f3ede1;
+  --tf-ink-2: #b8c8c0;
+  --tf-muted: #93a89f;
+  --tf-border: rgba(202, 165, 67, 0.22);
 }
 
 html[data-theme="parchment"] {

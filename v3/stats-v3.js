@@ -232,7 +232,8 @@
       tasbihByDay,
       tasbihTarget,
       sunanByDay,
-      sunanTotal
+      sunanTotal,
+      fastingLog: readJsonLS("minhaj_fasting_log_v1") || {}
     };
   }
 
@@ -339,11 +340,19 @@
           '<div class="st-track-sub" id="stSubSunan"></div>' +
           '<div class="st-rail" dir="rtl"><span class="st-rail-fill" id="stBarSunan"></span></div>' +
         '</div>' +
+
+        '<div class="st-track-card" id="stCardFasting">' +
+          '<div class="st-track-top">' +
+            '<span class="st-track-name"><span class="st-track-ic">' + iconSvg("ic-moon") + '</span><span>صيام التطوع</span></span>' +
+            '<span class="st-track-val" id="stValFasting">—</span>' +
+          '</div>' +
+          '<div class="st-track-sub" id="stSubFasting"></div>' +
+        '</div>' +
       '</div>';
 
     document.body.appendChild(ov);
 
-    document.getElementById("closeStatsBtn").addEventListener("click", closeStats);
+    document.getElementById("closeStatsBtn")?.addEventListener("click", closeStats);
     document.querySelectorAll("#statsPeriodBar [data-st-days]").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeDays = Number(btn.getAttribute("data-st-days")) === 30 ? 30 : 7;
@@ -625,7 +634,20 @@
       setBar("stBarSunan", 0);
     }
 
-    return { activeDays, firstUseDate: snap.firstUseDate, bars: periodSummary, last7: periodSummary.slice(0, 7), prayersDone, pagesRead, twoMinDays, tasbihTotal, sunanSum };
+    // 7. Voluntary Fasting card (stage96: synced with minhaj_fasting_log_v1)
+    const fLog = (snap.fastingLog && typeof snap.fastingLog === "object") ? snap.fastingLog : {};
+    let fastingPeriod = 0;
+    periodKeys.forEach((dk) => { if (fLog[dk]) fastingPeriod += 1; });
+    const fastingTotal = Object.keys(fLog).filter((k) => !!fLog[k]).length;
+    if (fastingTotal > 0) {
+      setVal("stValFasting", toAr(fastingPeriod) + " يوم (" + periodLbl + ")", false);
+      setSub("stSubFasting", "إجمالي أيام صيام التطوع المسجّلة: " + toAr(fastingTotal) + " يوم");
+    } else {
+      setVal("stValFasting", "—", true);
+      setSub("stSubFasting", "سجّل أيام صيامك من «مُخطِّط صيام التطوع»");
+    }
+
+    return { activeDays, firstUseDate: snap.firstUseDate, bars: periodSummary, last7: periodSummary.slice(0, 7), prayersDone, pagesRead, twoMinDays, tasbihTotal, sunanSum, fastingPeriod, fastingTotal };
   }
 
   function openStats() {

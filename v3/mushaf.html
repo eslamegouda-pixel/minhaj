@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>المصحف الشريف — QCF4 (نسخة مستقلة)</title>
+  <link rel="icon" type="image/png" href="../v2/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <style>
     @font-face { font-family: "Cairo"; src: url("../v2/cairo-arabic-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
     @font-face { font-family: "Cairo"; src: url("../v2/cairo-arabic-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
@@ -316,31 +318,54 @@
     text-shadow: 0 0 0.45px rgba(244, 227, 176, 0.5);
   }
 
-  /* Words-only zoom: frame & margins stay fixed at 900x1300 while text enlarges & reflows inside */
+  /* stage92: Text-only zoom inside fixed 100% page & frame (proportional row height, zero overlap, 2D scroll) */
   .qcf4-page.is-text-zoomed .qcf4-rows {
-    display: block !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    gap: 0.30em !important;
     height: 100% !important;
     max-height: 100% !important;
     overflow-y: auto !important;
-    overflow-x: hidden !important;
+    overflow-x: auto !important;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
+    touch-action: pan-x pan-y !important;
     direction: rtl;
-    text-align: justify;
-    text-align-last: center;
-    line-height: 1.65;
+    padding: 6px 4px !important;
+    box-sizing: border-box;
   }
   .qcf4-page.is-text-zoomed .qcf4-rows .row {
-    display: inline !important;
-    white-space: normal !important;
+    display: flex !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    width: max-content !important;
+    min-width: 100% !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
     transform: none !important;
     font-size: var(--zoom-font-px, 50px) !important;
-    line-height: 1.65 !important;
+    line-height: 1.48 !important;
+    min-height: calc(var(--zoom-font-px, 50px) * 1.48) !important;
+    gap: 0.20em !important;
+  }
+  .qcf4-page.is-text-zoomed .qcf4-rows .bism {
+    flex-shrink: 0 !important;
+    height: auto !important;
+    min-height: calc(var(--zoom-font-px, 50px) * 1.35) !important;
+  }
+  .qcf4-page.is-text-zoomed .qcf4-rows .bism span {
+    font-size: calc(var(--zoom-font-px, 50px) * 1.05) !important;
+    line-height: 1.35 !important;
+  }
+  .qcf4-page.is-text-zoomed .qcf4-rows .surahband {
+    flex-shrink: 0 !important;
+    width: 100% !important;
   }
   .qcf4-page.is-text-zoomed .qcf4-rows .row span.w,
   .qcf4-page.is-text-zoomed .qcf4-rows .row span.end {
     display: inline-block;
-    margin-inline-end: 0.12em;
   }
 
   /* MODE 2: HYBRID REFLOW MODE (> 100% ZOOM, JUSTIFIED RTL WITH NIGHT/SEPIA COMFORT!) */
@@ -1138,6 +1163,237 @@
       cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
     }
     .s88-home-btn svg { width: 13px; height: 13px; }
+
+    /* ===== stage93.1: Pixel-Measured Geometry for the 3 Mushaf Frame Sets (Green/Gold, Blue/Navy, Blue/Cream) ===== */
+    /* Base 900x1300 paddings from programmatic PIL flood-fill measurements (+14px safe inset inside cream border) */
+    html[data-frame="ornate-s92-green"] .qcf4-page.std { padding: 256px 176px 147px 170px !important; }
+    html[data-frame="ornate-s92-navy"] .qcf4-page.std  { padding: 260px 179px 147px 170px !important; }
+    html[data-frame="ornate-s92-cream"] .qcf4-page.std { padding: 267px 171px 131px 172px !important; }
+
+    /* Opening pages (1 & 2): Circle frames — exact safe vertical/horizontal box around inner circle */
+    html[data-frame="ornate-s92-green"] .qcf4-page.std.opening-unified { padding: 400px 193px 398px 192px !important; }
+    html[data-frame="ornate-s92-navy"] .qcf4-page.std.opening-unified  { padding: 399px 190px 396px 192px !important; }
+    html[data-frame="ornate-s92-cream"] .qcf4-page.std.opening-unified { padding: 407px 189px 388px 193px !important; }
+
+    /* Explicitly bound .qcf4-rows with absolute inset coordinates (never relying on padding alone) */
+    html[data-frame^="ornate-s92-"] .qcf4-page.std .qcf4-rows {
+      position: absolute !important;
+      top: var(--s931-rows-top, 256px) !important;
+      bottom: var(--s931-rows-bot, 147px) !important;
+      left: var(--s931-rows-left, 170px) !important;
+      right: var(--s931-rows-right, 176px) !important;
+      width: auto !important;
+      height: auto !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      z-index: 3;
+      box-sizing: border-box;
+    }
+    html[data-frame^="ornate-s92-"] .qcf4-page.std.is-text-zoomed .qcf4-rows {
+      height: auto !important;
+      max-height: none !important;
+      overflow-x: auto !important;
+      overflow-y: auto !important;
+      justify-content: flex-start !important;
+    }
+    html[data-frame^="ornate-s92-"] .qcf4-page.std.opening-unified .qcf4-rows {
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 10px !important;
+    }
+    html[data-frame^="ornate-s92-"] .qcf4-page.std.opening-unified .row {
+      justify-content: center !important;
+      gap: 0.20em !important;
+      width: auto;
+      max-width: 100%;
+    }
+    html[data-frame^="ornate-s92-"] .qcf4-page.std.opening-unified .bism {
+      height: auto !important;
+      min-height: 36px;
+      margin: 0 auto;
+    }
+    html[data-frame^="ornate-s92-"] .qcf4-page.std.opening-unified .surahband {
+      height: 46px !important;
+      margin: 0 auto 4px !important;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    html[data-frame^="ornate-s92-"] .qcf4-page.std.opening-unified .surahband .sb-glyph {
+      font-size: 32px !important;
+    }
+
+    /* Cartouches for s92 frames — dead-center vertically & horizontally inside measured header/footer boxes */
+    html[data-frame^="ornate-s92-"] .qcf4-page .hdrtxt {
+      top: 175px;
+      height: 46px;
+      line-height: 46px;
+      font-size: 40px;
+      color: #143326;
+      text-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      z-index: 4;
+    }
+    html[data-frame="ornate-s92-navy"] .qcf4-page .hdrtxt,
+    html[data-frame="ornate-s92-cream"] .qcf4-page .hdrtxt { color: #16305a; }
+    html[data-frame^="ornate-s92-"] .qcf4-page .hdrtxt.hl {
+      left: 302px;
+      right: auto !important;
+      transform: translate(-50%, -50%) !important;
+    }
+    html[data-frame^="ornate-s92-"] .qcf4-page .hdrtxt.hr {
+      left: 594px;
+      right: auto !important;
+      transform: translate(-50%, -50%) !important;
+    }
+    html[data-frame^="ornate-s92-"] .qcf4-page .pnum {
+      top: 1225px;
+      left: 448px;
+      right: auto;
+      width: 90px;
+      margin-left: 0 !important;
+      height: 34px;
+      line-height: 34px;
+      font-size: 30px;
+      color: #143326;
+      text-shadow: none;
+      transform: translate(-50%, -50%) !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+    html[data-frame="ornate-s92-navy"] .qcf4-page .pnum,
+    html[data-frame="ornate-s92-cream"] .qcf4-page .pnum { color: #16305a; }
+
+    /* Surah Divider Banners (6:1) for s92 frames */
+    html[data-frame^="ornate-s92-"] .qcf4-page .surahband {
+      position: relative;
+      width: 100%;
+      height: 68px;
+      margin: 2px 0;
+      padding: 0;
+      border: none;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    html[data-frame="ornate-s92-green"] .qcf4-page .surahband { background-image: url("./frames-s92/green-div.jpg"); }
+    html[data-frame="ornate-s92-navy"] .qcf4-page .surahband  { background-image: url("./frames-s92/navy-div.jpg"); }
+    html[data-frame="ornate-s92-cream"] .qcf4-page .surahband { background-image: url("./frames-s92/cream-div.jpg"); }
+    html[data-frame^="ornate-s92-"] .qcf4-page .surahband .orn { display: none !important; }
+    html[data-frame^="ornate-s92-"] .qcf4-page .surahband .sb-glyph {
+      color: #103528 !important;
+      font-size: 38px;
+      line-height: 1;
+      text-shadow: none;
+      max-width: 28%;
+      text-align: center;
+    }
+    html[data-frame="ornate-s92-navy"] .qcf4-page .surahband .sb-glyph,
+    html[data-frame="ornate-s92-cream"] .qcf4-page .surahband .sb-glyph { color: #16305a !important; }
+
+    /* Night Mode Support for the 3 new s92 frames (rect + exact ellipse backing for circle pages) */
+    .s931-night-circle { display: none; position: absolute; border-radius: 50%; background: #0a1410; z-index: 2; pointer-events: none; }
+    html[data-paper="night"][data-frame^="ornate-s92-"] .qcf4-page { background: #0a1410; }
+    html[data-paper="night"][data-frame^="ornate-s92-"] .qcf4-page .frame {
+      filter: brightness(0.46) contrast(1.12) saturate(0.88) !important;
+    }
+    html[data-paper="night"][data-frame^="ornate-s92-"] .qcf4-page.std:not(.opening-unified) .qcf4-rows {
+      background: #0a1410 !important;
+      box-shadow: 0 0 0 10px #0a1410 !important;
+      border-radius: 6px;
+    }
+    html[data-paper="night"][data-frame^="ornate-s92-"] .qcf4-page.std.opening-unified .s931-night-circle {
+      display: block !important;
+    }
+    html[data-paper="night"][data-frame^="ornate-s92-"] .qcf4-page.std.opening-unified .qcf4-rows {
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+    html[data-paper="night"][data-frame^="ornate-s92-"] .qcf4-page .hdrtxt,
+    html[data-paper="night"][data-frame^="ornate-s92-"] .qcf4-page .pnum {
+      color: #f3ead2 !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+    }
+    html[data-paper="night"][data-frame^="ornate-s92-"] .qcf4-page .surahband {
+      filter: brightness(0.76) contrast(1.06);
+    }
+    html[data-paper="night"][data-frame^="ornate-s92-"] .qcf4-page .surahband .sb-glyph {
+      color: #0e241b !important;
+    }
+
+    /* ===== stage94: Bottom Sheet Grab Handle + True AMOLED (#000000) Night Mode ===== */
+    .s94-grab-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0 3px;
+      cursor: grab;
+      touch-action: none;
+      flex-shrink: 0;
+    }
+    .s94-grab-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(217, 180, 74, 0.52);
+      display: block;
+    }
+    .sheet.s94-dragging {
+      transition: none !important;
+      will-change: transform;
+    }
+    .sheet.s94-snapback {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sheet.s94-snapback { transition: none !important; }
+    }
+
+    /* True AMOLED (#000000) alignment when app theme is AMOLED (oled) or Mushaf night paper */
+    html[data-paper="night"][data-app-theme="oled"],
+    html[data-paper="night"][data-app-theme="oled"] body,
+    html[data-paper="night"][data-app-theme="oled"] .app-shell,
+    html[data-paper="night"][data-app-theme="oled"] .topbar,
+    html[data-paper="night"][data-app-theme="oled"] .mushaf-nav,
+    html[data-paper="night"][data-app-theme="oled"] .qcf4-book-shell,
+    html[data-paper="night"][data-app-theme="oled"] .qcf4-layer,
+    html[data-paper="night"][data-app-theme="oled"] .qcf4-page,
+    html[data-paper="night"][data-app-theme="oled"] .qcf4-page.std:not(.opening-unified) .qcf4-rows,
+    html[data-paper="night"][data-app-theme="oled"] .s931-night-circle {
+      background: #000000 !important;
+    }
+    html[data-paper="night"][data-app-theme="oled"] .qcf4-page.std:not(.opening-unified) .qcf4-rows {
+      box-shadow: 0 0 0 10px #000000 !important;
+    }
+    html[data-paper="night"][data-app-theme="oled"] .topbar,
+    html[data-paper="night"][data-app-theme="oled"] .mushaf-nav {
+      border-color: rgba(202, 165, 67, 0.18) !important;
+    }
+    html[data-paper="night"][data-app-theme="oled"] .tb-icon-btn,
+    html[data-paper="night"][data-app-theme="oled"] .mushaf-nav button,
+    html[data-paper="night"][data-app-theme="oled"] .s88-tool-tile,
+    html[data-paper="night"][data-app-theme="oled"] .s88-disp-box {
+      background: #05120d !important;
+      border-color: rgba(202, 165, 67, 0.22) !important;
+    }
+    html[data-paper="night"][data-app-theme="oled"] .sheet,
+    html[data-paper="night"][data-app-theme="oled"] #genSheet.more-sheet-mode {
+      background: #030a07 !important;
+      border-top-color: rgba(202, 165, 67, 0.42) !important;
+    }
   </style>
   <script src="./surah-glance-v3.js" defer></script>
 </head>
@@ -1169,6 +1425,9 @@
         <button id="zInBtn" class="z-btn" type="button" aria-label="تكبير">＋</button>
       </div>
       <select id="frameSelect" class="reciter-sel" aria-label="اختيار الإطار">
+        <option value="ornate-s92-green">إطار منهاج — أخضر وذهبي (افتراضي)</option>
+        <option value="ornate-s92-navy">إطار منهاج — أزرق وكحلي</option>
+        <option value="ornate-s92-cream">إطار منهاج — أزرق وكريمي</option>
         <option value="frame">إطار مصحف المدينة</option>
         <option value="ornate-n1">إطار 1</option>
         <option value="ornate-n2">إطار 2</option>
@@ -1272,6 +1531,7 @@
         <button id="audioRepeatBtn" class="ab-btn ab-chip" type="button" title="تكرار السورة">🔁 تكرار</button>
         <button id="audioSpeedBtn" class="ab-btn ab-chip" type="button" title="سرعة التلاوة">1.0×</button>
         <button id="audioReciterBtn" class="ab-btn ab-chip" type="button" title="اختيار القارئ">🎙 القارئ</button>
+        <button id="audioAllRecitersBtn" class="ab-btn ab-chip" type="button" title="شاشة القراء (٣١٥)">🎧 كل القراء</button>
         <button id="audioTimerBtn" class="ab-btn ab-chip" type="button" title="مؤقت الإيقاف">⏱</button>
       </div>
     </div>
@@ -1296,6 +1556,7 @@
     <!-- GENERIC SHEET: surah index / search / bookmarks -->
     <div id="genBg" class="sheet-bg"></div>
     <section id="genSheet" class="sheet" role="dialog" aria-label="قائمة">
+      <div class="s94-grab-bar" aria-hidden="true"><span class="s94-grab-handle"></span></div>
       <div class="sheet-head">
         <div id="genTitle" class="sheet-title">قائمة</div>
         <button id="genCloseBtn" class="pill" type="button">✕</button>
@@ -1317,6 +1578,7 @@
     <!-- TAFSIR BOTTOM SHEET -->
     <div id="sheetBg" class="sheet-bg"></div>
     <section id="sheet" class="sheet" role="dialog" aria-label="التفسير">
+      <div class="s94-grab-bar" aria-hidden="true"><span class="s94-grab-handle"></span></div>
       <div class="sheet-head">
         <div id="sheetTitle" class="sheet-title">التفسير الميسر</div>
         <button id="sheetCloseBtn" class="pill" type="button">✕</button>
@@ -1359,13 +1621,21 @@
       ,"ornate-night": "../v2/mushaf-qcf4/frames/f5-night.jpg"
       ,"ornate-burgundy": "../v2/mushaf-qcf4/frames/n9.jpg"
       ,"ornate-sapphire": "../v2/mushaf-qcf4/frames/f4-royal.jpg"
+      ,"ornate-s92-green": "./frames-s92/green-page.jpg"
+      ,"ornate-s92-navy": "./frames-s92/navy-page.jpg"
+      ,"ornate-s92-cream": "./frames-s92/cream-page.jpg"
+    };
+    const ORNATE_OPENING_FRAMES = {
+      "ornate-s92-green": "./frames-s92/green-open.jpg",
+      "ornate-s92-navy": "./frames-s92/navy-open.jpg",
+      "ornate-s92-cream": "./frames-s92/cream-open.jpg"
     };
     try {
       const _uf = localStorage.getItem("minhaj_app_font_v1") || "cairo";
       if (_uf === "amiri") document.documentElement.style.setProperty("--ui-font", "\"Amiri\", \"Cairo\", serif");
       else if (_uf === "system") document.documentElement.style.setProperty("--ui-font", "system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif");
     } catch (_) {}
-    const FRAME_KEY = (() => { try { return localStorage.getItem("minhaj_mushaf_frame_v1") || "ornate-n9"; } catch(e) { return "ornate-n9"; } })();
+    const FRAME_KEY = (() => { try { return localStorage.getItem("minhaj_mushaf_frame_v1") || "ornate-s92-green"; } catch(e) { return "ornate-s92-green"; } })();
     if (FRAME_KEY !== "frame") { try { document.documentElement.setAttribute("data-frame", FRAME_KEY); } catch(e) {} }
     const FONTS_BASE = "../v2/mushaf-qcf4/fonts/";
     const OPENING_CIRCLE_SVG = '<svg class="fx" width="900" height="1300" viewBox="0 0 900 1300" xmlns="http://www.w3.org/2000/svg"><circle cx="450" cy="790" r="298" fill="#ffffff" stroke="#c9a227" stroke-width="5"/><circle cx="450" cy="790" r="287" fill="none" stroke="#16305a" stroke-width="2.2" stroke-dasharray="6 4"/></svg>';
@@ -1387,6 +1657,7 @@
     const TAFSIR_EDITIONS = [
       { id: "ar.muyassar", name: "التفسير الميسر", bytes: 537211, bundled: true },
       { id: "ar.mokhtasar", name: "المختصر في التفسير", bytes: 0, bundled: true },
+      { id: "asbab", name: "أسباب النزول", bytes: 0, bundled: true, isAsbab: true },
       { id: "ar.jalalayn", name: "تفسير الجلالين", bytes: 539204 },
       { id: "ar.baghawi", name: "تفسير البغوي", bytes: 1926441 },
       { id: "ar.qurtubi", name: "تفسير القرطبي", bytes: 4995670 },
@@ -1399,9 +1670,13 @@
     let pagesData = null;
     const loadedFonts = new Map();
     let curPage = Math.max(1, Math.min(604, Number(localStorage.getItem(LAST_PAGE_KEY) || "1")));
+    const MUSHAF_SURAH_START_PAGES = [1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,602,603,603,603,604,604,604];
     try {
-      const _qp = parseInt(new URLSearchParams(location.search).get("p") || "", 10);
+      const _sp = new URLSearchParams(location.search);
+      const _qp = parseInt(_sp.get("p") || "", 10);
+      const _qs = parseInt(_sp.get("s") || "", 10);
       if (_qp >= 1 && _qp <= 604) curPage = _qp;
+      else if (_qs >= 1 && _qs <= 114) curPage = MUSHAF_SURAH_START_PAGES[_qs - 1] || 1;
     } catch (e) {}
     let zoomPct = 100;
     let currentFontFam = null;
@@ -1529,12 +1804,12 @@
         <div class="qcf4-stage-root" id="qcf4StageRoot">
           <div class="qcf4-book-scene" id="qcf4BookScene">
             <div class="qcf4-book-shell" id="qcf4BookShell">
-              <div class="qcf4-layer qcf4-under-layer" id="qcf4UnderLayer"><div class="qcf4-page" id="qcf4UnderPage"></div></div>
+              <div class="qcf4-layer qcf4-under-layer" id="qcf4UnderLayer"><div class="qcf4-page std" id="qcf4UnderPage"></div></div>
               <div class="qcf4-under-shadow" id="qcf4UnderShadow"></div>
-              <div class="qcf4-layer qcf4-top-layer" id="qcf4TopLayer"><div class="qcf4-page" id="qcf4TopPage"></div></div>
+              <div class="qcf4-layer qcf4-top-layer" id="qcf4TopLayer"><div class="qcf4-page std" id="qcf4TopPage"></div></div>
               <div class="qcf4-fold-shadow" id="qcf4FoldShadow"></div>
               <div class="qcf4-curl-sheet" id="qcf4CurlSheet">
-                <div class="qcf4-curl-ghost-wrap"><div class="qcf4-page" id="qcf4GhostPage"></div></div>
+                <div class="qcf4-curl-ghost-wrap"><div class="qcf4-page std" id="qcf4GhostPage"></div></div>
                 <div class="qcf4-curl-lighting"></div>
               </div>
               <div class="qcf4-spine-crease"></div>
@@ -1581,8 +1856,32 @@
       "ornate-royal": { x: 48, w: 734 },
       "ornate-night": { x: 48, w: 734 },
       "ornate-burgundy": { x: 11, w: 792 },
-      "ornate-sapphire": { x: 48, w: 734 }
+      "ornate-sapphire": { x: 48, w: 734 },
+      "ornate-s92-green": { x: 156, w: 583 },
+      "ornate-s92-navy": { x: 156, w: 580 },
+      "ornate-s92-cream": { x: 158, w: 586 }
     };
+    // stage93.1: Exact Python+PIL flood-fill measurements (900x1300 native coords) for all 6 new frames
+    const S931_FRAME_METRICS = {
+      "ornate-s92-green": {
+        std:  { left: 170, right: 176, padTop: 256, padBot: 147, hdrMidY: 175, hlX: 302, hrX: 594, pnumMidY: 1225, pnumX: 448 },
+        open: { left: 192, right: 193, padTop: 400, padBot: 398, cx: 450, cy: 651, rx: 277, ry: 280, hdrMidY: 174, hlX: 303, hrX: 596, pnumMidY: 1226, pnumX: 449 }
+      },
+      "ornate-s92-navy": {
+        std:  { left: 170, right: 179, padTop: 260, padBot: 147, hdrMidY: 180, hlX: 300, hrX: 591, pnumMidY: 1224, pnumX: 446 },
+        open: { left: 192, right: 190, padTop: 399, padBot: 396, cx: 451, cy: 652, rx: 279, ry: 281, hdrMidY: 172, hlX: 304, hrX: 598, pnumMidY: 1230, pnumX: 451 }
+      },
+      "ornate-s92-cream": {
+        std:  { left: 172, right: 171, padTop: 267, padBot: 131, hdrMidY: 186, hlX: 303, hrX: 597, pnumMidY: 1242, pnumX: 451 },
+        open: { left: 193, right: 189, padTop: 407, padBot: 388, cx: 452, cy: 660, rx: 279, ry: 281, hdrMidY: 179, hlX: 305, hrX: 600, pnumMidY: 1238, pnumX: 452 }
+      }
+    };
+    function getS931Metrics(pageEl) {
+      const df = document.documentElement.getAttribute("data-frame") || "";
+      const pack = S931_FRAME_METRICS[df];
+      if (!pack) return null;
+      return (pageEl && pageEl.classList.contains("opening-unified")) ? pack.open : pack.std;
+    }
     function getFrameViewport() {
       const fk = document.documentElement.getAttribute("data-frame") || "frame";
       return FRAME_VIEWPORTS[fk] || { x: 0, w: 900 };
@@ -1591,18 +1890,17 @@
     function getBookMetrics() {
       const stage = document.getElementById("quranAyahsContainer");
       const vp = getFrameViewport();
-      const availW = Math.max(280, stage.clientWidth - 4);
-      const availH = Math.max(360, stage.clientHeight - 2);
-      const scaleW = availW / vp.w;
+      const sw = stage ? stage.clientWidth : window.innerWidth;
+      const sh = stage ? stage.clientHeight : (window.innerHeight - 90);
+      const availW = Math.max(280, sw - 6);
+      const availH = Math.max(360, sh - 2);
+      // stage92/93.1: Always scale against the real 900px page width so .qcf4-page fits 100% inside shell with zero clipping
+      const scaleW = availW / 900;
       const scaleH = availH / 1300;
-      const baseScale = Math.min(scaleW, scaleH);
-      // stage91: On tall mobile screens (width-limited), expand logical page height to fill 100% of availH
-      // while keeping uniform 1:1 text scale (zero font distortion, zero horizontal clipping)
-      const pageH = (scaleW < scaleH) ? Math.max(1300, Math.min(1820, Math.round(availH / scaleW))) : 1300;
+      const scale = Math.min(scaleW, scaleH);
+      const pageH = Math.max(1300, Math.min(1820, Math.round(availH / scale)));
       const hRatio = pageH / 1300;
-      const zFactor = Math.max(1, Math.min(2, (Number(zoomPct) || 100) / 100));
-      const scale = baseScale * zFactor;
-      return { scale, baseScale, vp, pageH, hRatio, w: Math.round(vp.w * scale), h: Math.round(pageH * scale) };
+      return { scale, baseScale: scale, vp, pageH, hRatio, w: Math.round(900 * scale), h: Math.round(pageH * scale) };
     }
 
     function pageFitsOnScreen() {
@@ -1617,14 +1915,72 @@
     function applyPageHeightScale(pageEl, pageH, hRatio) {
       if (!pageEl) return;
       pageEl.style.setProperty("--qcf4-page-h", pageH + "px");
-      const fk = document.documentElement.getAttribute("data-frame") || "frame";
+      const isOpen = pageEl.classList.contains("opening-unified");
+      const df = document.documentElement.getAttribute("data-frame") || "frame";
+      const fk = df + (isOpen ? ":open" : ":std");
+      const s931 = getS931Metrics(pageEl);
+
+      if (s931) {
+        // stage93.1: Drive exact bounds directly from PIL-measured S931_FRAME_METRICS (zero stale fallback caching)
+        const topPx = Math.round(s931.padTop * hRatio);
+        const botPx = Math.round(s931.padBot * hRatio);
+        const leftPx = s931.left;
+        const rightPx = s931.right;
+        pageEl.dataset.basePadTop = String(s931.padTop);
+        pageEl.dataset.basePadBot = String(s931.padBot);
+        pageEl.dataset.basePadFrame = fk;
+        pageEl.style.setProperty("padding-top", topPx + "px", "important");
+        pageEl.style.setProperty("padding-bottom", botPx + "px", "important");
+        pageEl.style.setProperty("padding-left", leftPx + "px", "important");
+        pageEl.style.setProperty("padding-right", rightPx + "px", "important");
+        pageEl.style.setProperty("--s931-rows-top", topPx + "px");
+        pageEl.style.setProperty("--s931-rows-bot", botPx + "px");
+        pageEl.style.setProperty("--s931-rows-left", leftPx + "px");
+        pageEl.style.setProperty("--s931-rows-right", rightPx + "px");
+
+        // Header & footer cartouches positioned dead-center inside their measured cream boxes
+        const hdrTopPx = Math.round(s931.hdrMidY * hRatio);
+        const pnumTopPx = Math.round(s931.pnumMidY * hRatio);
+        pageEl.querySelectorAll(".hdrtxt").forEach((el) => {
+          el.dataset.baseTop = String(s931.hdrMidY);
+          el.dataset.baseTopFrame = fk;
+          el.style.setProperty("top", hdrTopPx + "px", "important");
+          if (el.classList.contains("hl")) el.style.setProperty("left", s931.hlX + "px", "important");
+          else if (el.classList.contains("hr")) el.style.setProperty("left", s931.hrX + "px", "important");
+        });
+        const pnumEl = pageEl.querySelector(".pnum");
+        if (pnumEl) {
+          pnumEl.dataset.baseTop = String(s931.pnumMidY);
+          pnumEl.dataset.baseTopFrame = fk;
+          pnumEl.style.setProperty("top", pnumTopPx + "px", "important");
+          pnumEl.style.setProperty("left", s931.pnumX + "px", "important");
+        }
+        // Night-mode exact circular/elliptical backing for opening pages (1 & 2)
+        const nc = pageEl.querySelector(".s931-night-circle");
+        if (nc && isOpen && s931.cx && s931.rx) {
+          const rxN = s931.rx - 2;
+          const ryN = (s931.ry - 2) * hRatio;
+          nc.style.left = Math.round(s931.cx - rxN) + "px";
+          nc.style.top = Math.round(s931.cy * hRatio - ryN) + "px";
+          nc.style.width = Math.round(rxN * 2) + "px";
+          nc.style.height = Math.round(ryN * 2) + "px";
+        }
+        return;
+      }
+
+      // Legacy frames: never cache base padding if .std is missing
+      if (!pageEl.classList.contains("std")) return;
       if (pageEl.dataset.basePadFrame !== fk) {
         pageEl.style.removeProperty("padding-top");
         pageEl.style.removeProperty("padding-bottom");
         const cs = getComputedStyle(pageEl);
-        pageEl.dataset.basePadTop = String(parseFloat(cs.paddingTop) || 112);
-        pageEl.dataset.basePadBot = String(parseFloat(cs.paddingBottom) || 118);
-        pageEl.dataset.basePadFrame = fk;
+        const pt = parseFloat(cs.paddingTop);
+        const pb = parseFloat(cs.paddingBottom);
+        if (pt > 0 && pb > 0) {
+          pageEl.dataset.basePadTop = String(pt);
+          pageEl.dataset.basePadBot = String(pb);
+          pageEl.dataset.basePadFrame = fk;
+        }
       }
       const bTop = parseFloat(pageEl.dataset.basePadTop) || 112;
       const bBot = parseFloat(pageEl.dataset.basePadBot) || 118;
@@ -1655,48 +2011,144 @@
     function layoutBookShell() {
       const shell = document.getElementById("qcf4BookShell");
       if (!shell) return;
-      const { scale, vp, pageH, hRatio, w, h } = getBookMetrics();
+      const { scale, pageH, hRatio, w, h } = getBookMetrics();
       shell.style.width = w + "px";
       shell.style.height = h + "px";
       shell.setAttribute("data-view-mode", PAPER_MODES[paperModeIdx].id);
-      const tx = (-vp.x * scale).toFixed(2);
-      const gtx = ((vp.w + vp.x) * scale).toFixed(2);
+      const gtx = (900 * scale).toFixed(2);
       const sc = scale.toFixed(5);
       const underEl = document.getElementById("qcf4UnderPage");
       const topEl = document.getElementById("qcf4TopPage");
       const ghostEl = document.getElementById("qcf4GhostPage");
-      [underEl, topEl, ghostEl].forEach((p) => applyPageHeightScale(p, pageH, hRatio));
-      underEl.style.transform = `translate(${tx}px, 0px) scale(${sc})`;
-      topEl.style.transform = `translate(${tx}px, 0px) scale(${sc})`;
-      ghostEl.style.transform = `translate(${gtx}px, 0px) scale(${sc}) scaleX(-1)`;
+      [underEl, topEl, ghostEl].forEach((p) => { if (p) applyPageHeightScale(p, pageH, hRatio); });
+      if (underEl) underEl.style.transform = `translate(0px, 0px) scale(${sc})`;
+      if (topEl) topEl.style.transform = `translate(0px, 0px) scale(${sc})`;
+      if (ghostEl) ghostEl.style.transform = `translate(${gtx}px, 0px) scale(${sc}) scaleX(-1)`;
+      if (underEl && !underEl.classList.contains("is-text-zoomed") && pagesData) {
+        fitRowsForPage(underEl, curPage);
+      }
       const rootEl = document.querySelector(".qcf4-stage-root");
       const stEl = document.getElementById("quranAyahsContainer");
       if (rootEl && stEl) rootEl.style.justifyContent = (h + 4 > stEl.clientHeight) ? "flex-start" : "center";
     }
 
     function fitRowsForPage(pageEl, pgNum) {
+      if (!pageEl) return;
       const rowsEl = pageEl.querySelector(".qcf4-rows");
       const cfg = pagesData && pagesData[String(pgNum)];
       if (!rowsEl || !cfg) return;
       const isOpeningUnified = pageEl.classList.contains("opening-unified");
       const rows = [...rowsEl.querySelectorAll(".row")];
-      let stdFs = 42;
+      const bands = [...rowsEl.querySelectorAll(".surahband")];
+      const bisms = [...rowsEl.querySelectorAll(".bism")];
+      const s931 = getS931Metrics(pageEl);
+      let hRatio = 1;
       try {
         const _m = getBookMetrics();
-        if (_m && _m.hRatio > 1.05) stdFs = Math.min(45, Math.round(42 * Math.min(1.08, _m.hRatio)));
+        if (_m && _m.hRatio) hRatio = _m.hRatio;
       } catch (_) {}
-      rows.forEach((r) => {
-        r.style.fontSize = (isOpeningUnified ? 48 : stdFs) + "px";
-        r.style.transform = "";
-        r.style.transformOrigin = isOpeningUnified ? "center center" : "right center";
-      });
-      const cw = rowsEl.clientWidth;
-      rows.forEach((r) => {
-        if (r.scrollWidth > cw + 2) {
-          const k = cw / r.scrollWidth;
-          r.style.transform = `scaleX(${k.toFixed(4)})`;
+
+      // stage93.1: Circle/Ellipse chord fitting for opening pages (1 & 2) on new s92 frames
+      if (isOpeningUnified && s931 && s931.cx && s931.rx) {
+        const rowsTop = Math.round(s931.padTop * hRatio);
+        const cyEff = s931.cy * hRatio;
+        const ryEff = (s931.ry - 14) * hRatio;
+        const rxEff = s931.rx - 18;
+        const chordAt = (y) => {
+          const u = (y - cyEff) / ryEff;
+          if (Math.abs(u) >= 0.97) return 0;
+          return 2 * rxEff * Math.sqrt(1 - u * u);
+        };
+
+        let fs = Math.min(44, Math.round(37 * Math.min(1.18, hRatio)));
+        let gapPx = Math.max(6, Math.round(10 * Math.min(1.35, hRatio)));
+        let bandH = Math.max(38, Math.round(44 * Math.min(1.15, hRatio)));
+
+        const applyOpenSizes = () => {
+          rowsEl.style.setProperty("gap", gapPx + "px", "important");
+          bands.forEach((bd) => {
+            bd.style.setProperty("height", bandH + "px", "important");
+            bd.style.width = "300px";
+          });
+          bisms.forEach((bs) => {
+            const sp = bs.querySelector("span");
+            if (sp) sp.style.fontSize = Math.round(fs * 1.02) + "px";
+            bs.style.transform = "";
+            bs.style.transformOrigin = "center center";
+          });
+          rows.forEach((r) => {
+            r.style.fontSize = fs + "px";
+            r.style.transform = "";
+            r.style.transformOrigin = "center center";
+          });
+        };
+
+        applyOpenSizes();
+        // Guarantee total vertical block stays strictly inside the circle vertical span
+        for (let guard = 0; guard < 10 && rowsEl.scrollHeight > rowsEl.clientHeight - 4 && fs > 22; guard++) {
+          fs = Math.max(22, fs - 2);
+          gapPx = Math.max(4, gapPx - 1);
+          bandH = Math.max(34, bandH - 2);
+          applyOpenSizes();
         }
-      });
+
+        // Now enforce ellipse chord width at BOTH top & bottom y of every single child inside the circle
+        const allItems = [...rowsEl.children];
+        allItems.forEach((item) => {
+          const yTop = rowsTop + item.offsetTop;
+          const yBot = yTop + item.offsetHeight;
+          const cMin = Math.min(chordAt(yTop), chordAt(yBot));
+          const maxW = Math.max(120, Math.floor(cMin - 10));
+          if (item.classList.contains("surahband")) {
+            item.style.width = Math.min(maxW, 330) + "px";
+            item.style.margin = "0 auto 4px";
+            return;
+          }
+          item.style.transform = "";
+          item.style.transformOrigin = "center center";
+          const sw = item.scrollWidth;
+          if (sw > maxW && sw > 0) {
+            item.style.transform = `scaleX(${(maxW / sw).toFixed(4)})`;
+          }
+        });
+        return;
+      }
+
+      // Standard pages (3-604) & legacy frames
+      let stdFs = 42;
+      if (hRatio > 1.05) stdFs = Math.min(44, Math.round(42 * Math.min(1.05, hRatio)));
+      let bandH = s931 ? Math.round(64 * Math.min(1.08, hRatio)) : 46;
+
+      const applyStdSizes = () => {
+        if (s931) {
+          bands.forEach((bd) => bd.style.setProperty("height", bandH + "px", "important"));
+        }
+        rows.forEach((r) => {
+          r.style.fontSize = (isOpeningUnified ? 48 : stdFs) + "px";
+          r.style.transform = "";
+          r.style.transformOrigin = isOpeningUnified ? "center center" : "right center";
+        });
+      };
+
+      applyStdSizes();
+      // Vertical safety guard for dense pages (e.g., p604 with 3 surah dividers + 3 basmalas + 9 rows)
+      if (s931 && rowsEl.clientHeight > 0) {
+        for (let guard = 0; guard < 10 && rowsEl.scrollHeight > rowsEl.clientHeight + 1 && stdFs > 28; guard++) {
+          stdFs = Math.max(28, stdFs - 2);
+          bandH = Math.max(44, bandH - 5);
+          applyStdSizes();
+        }
+      }
+
+      const cw = rowsEl.clientWidth;
+      if (cw > 0) {
+        rows.forEach((r) => {
+          if (r.scrollWidth > cw + 1) {
+            const k = (cw - 2) / r.scrollWidth;
+            r.style.transform = `scaleX(${k.toFixed(4)})`;
+          }
+        });
+      }
     }
 
     function decorateRoot(root) {
@@ -1722,15 +2174,18 @@
 
 
     function fitHeader(pageEl) {
+      if (!pageEl) return;
       const r = pageEl.getBoundingClientRect();
       if (!r.width) return;
       const sc = r.width / 900;
-      const target = 158 * sc;              // cartouche inner width (internal 166px) minus margin
+      const df = document.documentElement.getAttribute('data-frame') || '';
+      const isS92 = df.indexOf('ornate-s92-') === 0;
+      const target = (isS92 ? 150 : 158) * sc;
       pageEl.querySelectorAll('.hdrtxt').forEach(function (el) {
-        const base = el.classList.contains('hl') ? 58 : 46;
+        const base = isS92 ? 40 : (el.classList.contains('hl') ? 58 : 46);
         el.style.fontSize = base + 'px';
         const w = el.getBoundingClientRect().width;
-        if (w > target && w > 0) el.style.fontSize = Math.max(24, Math.floor(base * target / w)) + 'px';
+        if (w > target && w > 0) el.style.fontSize = Math.max(22, Math.floor(base * target / w)) + 'px';
       });
     }
     function juzNumberForPage(pgNum) {
@@ -1742,7 +2197,7 @@
       }
       return j;
     }
-    document.fonts && document.fonts.ready && document.fonts.ready.then(function () {
+    document.fonts && document.fonts.ready && document.fonts.ready.catch(function(){}).then(function () {
       if ((document.documentElement.getAttribute('data-frame') || '').indexOf('ornate') !== 0) return;
       ['qcf4UnderPage', 'qcf4TopPage'].forEach(function (id) {
         const pg = document.getElementById(id);
@@ -1799,7 +2254,7 @@
     }
 
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () {
+      document.fonts.ready.catch(function(){}).then(function () {
         if ((document.documentElement.getAttribute("data-frame") || "").indexOf("ornate") !== 0) return;
         ["qcf4UnderPage", "qcf4TopPage"].forEach(function (id) {
           const pg = document.getElementById(id);
@@ -1816,7 +2271,8 @@
       const isOpening = cfg.t === "opening";
       pageEl.className = "qcf4-page std" + (isOpening ? " opening-unified" : "");
       if (fontFam) pageEl.style.setProperty("--qcf4-font", `"${fontFam}"`);
-      const _of = ORNATE_FRAMES[(document.documentElement.getAttribute("data-frame")||"")];
+      const _dfk = document.documentElement.getAttribute("data-frame") || "";
+      const _of = (isOpening && ORNATE_OPENING_FRAMES[_dfk]) ? ORNATE_OPENING_FRAMES[_dfk] : ORNATE_FRAMES[_dfk];
       const _hz = hizbNumberForPage(pgNum);
       const _hzHtml = _of ? `<div class="hizb-side">الحزب ${toAr(_hz)}</div>` : "";
       const _sn = pgNum === 1 ? 1 : pgNum === 2 ? 2 : surahOfPage(pgNum);
@@ -1827,7 +2283,8 @@
       const _openingBand = isOpening
         ? `<div class="surahband">${SURAHBAND_ORN_SVG}<span class="sb-glyph" style="font-family:QBSML">${_surahGlyph}</span>${SURAHBAND_ORN_SVG}</div>`
         : "";
-      pageEl.innerHTML = `<img class="frame" src="${_of || FRAME_SVG}" alt="" /><div class="hdrtxt hr">${_hrTxt}</div><div class="hdrtxt hl">${_hlTxt}</div>${_hzHtml}<div class="pnum" title="اضغط لتبديل وضع الحفظ (إخفاء الكتابة)">${toAr(pgNum)}</div><div class="qcf4-rows">${_openingBand}${cfg.r}</div>`;
+      const _nightCircle = (isOpening && _dfk.indexOf("ornate-s92-") === 0) ? `<div class="s931-night-circle" aria-hidden="true"></div>` : "";
+      pageEl.innerHTML = `<img class="frame" src="${_of || FRAME_SVG}" alt="" />${_nightCircle}<div class="hdrtxt hr">${_hrTxt}</div><div class="hdrtxt hl">${_hlTxt}</div>${_hzHtml}<div class="pnum" title="اضغط لتبديل وضع الحفظ (إخفاء الكتابة)">${toAr(pgNum)}</div><div class="qcf4-rows">${_openingBand}${cfg.r}</div>`;
       try { const _m = getBookMetrics(); applyPageHeightScale(pageEl, _m.pageH, _m.hRatio); } catch (_) {}
       fitRowsForPage(pageEl, pgNum);
       decorateRoot(pageEl);
@@ -1839,7 +2296,7 @@
       const cfg = pagesData && pagesData[String(pgNum)];
       const flow = document.getElementById("qcf4ReflowFlow");
       if (!cfg || !flow) return;
-      document.getElementById("qcf4RfTitle").textContent = `${cfg.t === "opening" ? cfg.s : cfg.j} — ص ${toAr(pgNum)}`;
+      const __rfT = document.getElementById("qcf4RfTitle"); if (__rfT) __rfT.textContent = `${cfg.t === "opening" ? cfg.s : cfg.j} — ص ${toAr(pgNum)}`;
       if (fontFam) flow.style.setProperty("--qcf4-font", `"${fontFam}"`);
       const tmp = document.createElement("div");
       tmp.innerHTML = cfg.r;
@@ -1895,40 +2352,43 @@
       scene.style.opacity = "1";
       reflowPage = null;
 
-      // Never distort text separately from frame — always clear legacy text-zoom class
       const _up = document.getElementById("qcf4UnderPage");
-      if (_up && _up.classList.contains("is-text-zoomed")) {
-        _up.classList.remove("is-text-zoomed");
-        _up.style.removeProperty("--zoom-font-px");
-        fitRowsForPage(_up, curPage);
-      }
-
       const _sh = document.getElementById("qcf4BookShell");
       const _stg = document.getElementById("quranAyahsContainer");
+      scene.style.justifyContent = "center";
+      scene.style.width = "100%";
+      scene.style.minWidth = "";
+      scene.style.padding = "1px 2px";
+      if (_stg) { _stg.style.overflowX = "hidden"; _stg.style.overflowY = "hidden"; _stg.scrollTop = 0; _stg.scrollLeft = 0; }
+      layoutBookShell();
+
       if (rounded <= 102) {
         zoomPct = 100;
         if (_sh) { _sh.style.touchAction = "pan-y"; _sh.style.marginLeft = ""; _sh.style.marginRight = ""; }
-        scene.style.justifyContent = "center";
-        scene.style.width = "100%";
-        scene.style.minWidth = "";
-        scene.style.padding = "2px";
-        if (_stg) { _stg.style.overflowX = "hidden"; _stg.style.overflowY = "auto"; _stg.scrollTop = 0; _stg.scrollLeft = 0; }
+        if (_up) {
+          _up.classList.remove("is-text-zoomed");
+          _up.style.removeProperty("--zoom-font-px");
+          const _rows = _up.querySelector(".qcf4-rows");
+          if (_rows) { _rows.scrollTop = 0; _rows.scrollLeft = 0; }
+          fitRowsForPage(_up, curPage);
+        }
       } else {
-        // stage88: True proportional zoom (frame + text scale together via layoutBookShell, zero text breakage)
+        // stage92: Text-only zoom inside fixed 100% frame & page, with 2D scrolling inside .qcf4-rows
         zoomPct = Math.min(200, rounded);
         if (_sh) { _sh.style.touchAction = "pan-x pan-y"; }
-        scene.style.justifyContent = "flex-start";
-        scene.style.width = "max-content";
-        scene.style.minWidth = "100%";
-        scene.style.padding = "4px";
-        if (_stg) { _stg.style.overflowX = "auto"; _stg.style.overflowY = "auto"; }
+        if (_up) {
+          const isOpen = _up.classList.contains("opening-unified");
+          const baseFs = isOpen ? 48 : 42;
+          const zPx = Math.round(baseFs * (zoomPct / 100));
+          _up.style.setProperty("--zoom-font-px", zPx + "px");
+          _up.classList.add("is-text-zoomed");
+        }
       }
-      layoutBookShell();
       const lbl = toAr(Math.round(zoomPct)) + "٪";
       const zv = document.getElementById("zValBtn");
       if (zv) zv.textContent = lbl;
       const mzv = document.getElementById("moreZoomVal");
-      if (mzv) mzv.textContent = lbl + " · تكبير متناسب";
+      if (mzv) mzv.textContent = lbl + " · تكبير النص";
     }
 
     function hideCurlOverlays() {
@@ -2030,11 +2490,11 @@
         const prevFam = await ensurePageFonts(prev);
         if (seq !== navSeq) return;
         playPaperSound();
-        document.getElementById("qcf4BookShell").classList.add("is-flipping");
-        document.getElementById("qcf4TopLayer").classList.add("active");
-        document.getElementById("qcf4CurlSheet").classList.add("active");
-        document.getElementById("qcf4UnderShadow").classList.add("active");
-        document.getElementById("qcf4FoldShadow").classList.add("active");
+        document.getElementById("qcf4BookShell")?.classList.add("is-flipping");
+        document.getElementById("qcf4TopLayer")?.classList.add("active");
+        document.getElementById("qcf4CurlSheet")?.classList.add("active");
+        document.getElementById("qcf4UnderShadow")?.classList.add("active");
+        document.getElementById("qcf4FoldShadow")?.classList.add("active");
         if (animDir === "next") {
           buildPageInto(document.getElementById("qcf4TopPage"), prev, prevFam);
           buildPageInto(document.getElementById("qcf4GhostPage"), prev, prevFam);
@@ -2914,35 +3374,91 @@
     }
 
     const asbabSurahCache = new Map();
+    let asbabMetaBooks = null;
+    const ASBAB_BOOK_LINKS = {
+      "أسباب نزول القرآن": { by: "أبو الحسن الواحدي", url: "https://www.islamweb.net/ar/library/content/63/", label: "أسباب النزول للواحدي — إسلام ويب" },
+      "لباب النقول": { by: "جلال الدين السيوطي", url: "https://www.islamweb.net/ar/library/content/207/", label: "لباب النقول للسيوطي — إسلام ويب" },
+      "الصحيح المسند": { by: "مقبل بن هادي الوادعي", url: "https://quran.com/ar/", label: "الآية في المصحف المعتمد — quran.com" },
+      "العجاب في بيان الأسباب": { by: "ابن حجر العسقلاني", url: "https://quran.com/ar/", label: "الآية في المصحف المعتمد — quran.com" }
+    };
+
+    async function loadAsbabBooksMeta() {
+      if (asbabMetaBooks) return asbabMetaBooks;
+      try {
+        const res = await fetch("./asbab/index.json");
+        if (res && res.ok) {
+          const j = await res.json();
+          if (j && j.books) { asbabMetaBooks = j.books; return asbabMetaBooks; }
+        }
+      } catch (_) {}
+      return {};
+    }
+
+    function resolveAsbabSourceLink(bookName, surahNum, ayahNum) {
+      const bn = String(bookName || "").trim();
+      const s = Number(surahNum) || 1, a = Number(ayahNum) || 1;
+      for (const k of Object.keys(ASBAB_BOOK_LINKS)) {
+        if (bn.includes(k)) {
+          const info = ASBAB_BOOK_LINKS[k];
+          const url = info.url.endsWith("quran.com/ar/") ? (info.url + s + "/" + a) : info.url;
+          return { url, label: info.label, author: info.by };
+        }
+      }
+      return { url: `https://quran.com/ar/${s}/${a}`, label: `فتح الآية (${toAr(s)}:${toAr(a)}) في quran.com`, author: "" };
+    }
+
     async function loadAsbabForAyah(s, a) {
       const sn = Number(s) || 1, an = Number(a) || 1;
       let data = asbabSurahCache.get(sn);
       if (data === undefined) {
         try {
           const res = await fetch(`./asbab/${pad3(sn)}.json`);
-          data = res.ok ? await res.json() : null;
+          if (res && res.ok) {
+            data = await res.json();
+            asbabSurahCache.set(sn, data);
+          } else {
+            data = null;
+          }
         } catch (_) { data = null; }
-        asbabSurahCache.set(sn, data);
       }
       if (!data) return [];
+      const booksMeta = await loadAsbabBooksMeta();
       if (Array.isArray(data.v)) {
         const out = [];
         const hit = data.v.find((x) => x && Number(x.a) === an);
         if (hit && Array.isArray(hit.n)) {
-          hit.n.forEach((r) => out.push({
-            heading: r.h || "",
-            text: r.t || "",
-            source: [r.n, r.b].filter(Boolean).join(" — ") || "كتب أسباب النزول الموثّقة"
-          }));
+          hit.n.forEach((r) => {
+            const bk = r.b || "";
+            const bkAuthor = (booksMeta[bk] && booksMeta[bk].by) ? booksMeta[bk].by : "";
+            const srcParts = [r.n, bk, bkAuthor && !String(r.n || "").includes(bkAuthor) ? bkAuthor : ""].filter(Boolean);
+            const lnk = resolveAsbabSourceLink(bk, sn, an);
+            out.push({
+              heading: r.h || "",
+              text: r.t || "",
+              book: bk,
+              source: srcParts.join(" — ") || "كتب أسباب النزول الموثّقة",
+              url: lnk.url,
+              urlLabel: lnk.label
+            });
+          });
         }
         if (an === 1) {
           const gen = data.v.find((x) => x && Number(x.a) === 0);
           if (gen && Array.isArray(gen.n)) {
-            gen.n.forEach((r) => out.push({
-              heading: r.h || "سبب نزول السورة",
-              text: r.t || "",
-              source: [r.n, r.b].filter(Boolean).join(" — ") || "كتب أسباب النزول الموثّقة"
-            }));
+            gen.n.forEach((r) => {
+              const bk = r.b || "";
+              const bkAuthor = (booksMeta[bk] && booksMeta[bk].by) ? booksMeta[bk].by : "";
+              const srcParts = [r.n, bk, bkAuthor && !String(r.n || "").includes(bkAuthor) ? bkAuthor : ""].filter(Boolean);
+              const lnk = resolveAsbabSourceLink(bk, sn, an);
+              out.push({
+                heading: r.h || "سبب نزول السورة",
+                text: r.t || "",
+                book: bk,
+                source: srcParts.join(" — ") || "كتب أسباب النزول الموثّقة",
+                url: lnk.url,
+                urlLabel: lnk.label
+              });
+            });
           }
         }
         if (out.length === 0 && data.v.length === 0) {
@@ -2962,38 +3478,77 @@
       const tabsEl = document.getElementById("sheetTabs");
       const bodyEl = document.getElementById("sheetBody");
       const titleEl = document.getElementById("sheetTitle");
-      titleEl.textContent = `تفسير آية ${toAr(selectedAyah)} — سورة ${toAr(selectedSurah)}`;
+      if (!tabsEl || !bodyEl || !titleEl) return;
+      const escA = (x) => String(x || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const surahLabel = "سورة " + (SURAH_NAMES[selectedSurah - 1] || toAr(selectedSurah));
+      titleEl.textContent = `${surahLabel} — آية ${toAr(selectedAyah)}`;
       tabsEl.innerHTML = TAFSIR_EDITIONS.map((t) =>
         `<button class="tab ${t.id === activeTafsirId ? "active" : ""}" data-tf="${t.id}" type="button">${t.name}</button>`
       ).join("") + `<button class="tab tab-dl" data-tfmgr="1" type="button">⬇ تحميل</button>`;
-      bodyEl.innerHTML = '<div style="opacity:0.8; padding:12px 0;">جاري تحميل التفسير...</div>';
+      bodyEl.innerHTML = '<div style="opacity:0.8; padding:12px 0;">جاري التحميل...</div>';
+
+      // Dedicated «أسباب النزول» tab (stage95 — reads strictly from local v3/asbab/001..114.json)
+      if (activeTafsirId === "asbab") {
+        try {
+          const [verse, asb] = await Promise.all([
+            loadLocalUthmaniVerse(selectedSurah, selectedAyah),
+            loadAsbabForAyah(selectedSurah, selectedAyah)
+          ]);
+          titleEl.textContent = `${surahLabel} — آية ${toAr(selectedAyah)} · أسباب النزول · بدون نت`;
+          const isWeakRe = /ضعيف|لا يصح|منكر|إسناده ضعيف|فيه ضعف|ضعّفه|ضعفه|مرسل|موضوع/;
+          const asbIcon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-left:5px;"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5A2.5 2.5 0 0 0 20 18.5z"/></svg>`;
+          let contentHtml = "";
+          if (!asb || !asb.length || (asb.length === 1 && asb[0].isEmptyNote)) {
+            const extraNote = (asb && asb[0] && asb[0].isEmptyNote && asb[0].text)
+              ? `<div style="margin-top:8px;font-size:0.78rem;line-height:1.75;color:#b8ccc2;">${escA(asb[0].text)}</div>`
+              : "";
+            const refUrl = `https://quran.com/ar/${selectedSurah}/${selectedAyah}`;
+            contentHtml = `<div style="padding:14px 13px;border-radius:12px;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.32);">
+              <div style="font-weight:800;color:#e6c667;font-size:0.88rem;margin-bottom:4px;">${asbIcon}لا يوجد سبب نزول موثّق لهذه الآية</div>
+              ${extraNote}
+              <div style="margin-top:10px;font-size:0.74rem;color:#9fbcae;">المصدر: ملفات أسباب النزول المحلية المعتمدة (الواحدي · السيوطي · الوادعي · ابن حجر)</div>
+              <div style="margin-top:5px;"><a href="${escA(refUrl)}" target="_blank" rel="noopener noreferrer" style="color:#f6e2a1;font-size:0.74rem;font-weight:700;text-decoration:underline;">فتح الآية في المصدر المعتمد ↗</a></div>
+            </div>`;
+          } else {
+            contentHtml = `<div style="display:flex;flex-direction:column;gap:10px;">
+              ${asb.map((r) => {
+                const rTxt = r.text || r.t || "";
+                const weakTag = isWeakRe.test(rTxt + " " + (r.heading || ""))
+                  ? `<span style="display:inline-block;margin:3px 0 6px;padding:2px 9px;border-radius:999px;font-size:0.7rem;font-weight:800;background:rgba(245,158,11,0.18);border:1px solid rgba(245,158,11,0.55);color:#fcd34d;">رواية مضعّفة — للتنبيه</span>`
+                  : "";
+                const lnkHtml = r.url
+                  ? `<div style="margin-top:5px;"><a href="${escA(r.url)}" target="_blank" rel="noopener noreferrer" style="color:#f6e2a1;font-size:0.74rem;font-weight:700;text-decoration:underline;">${escA(r.urlLabel || "فتح المصدر الموثّق")} ↗</a></div>`
+                  : "";
+                return `<article style="padding:11px 12px;border-radius:12px;background:rgba(212,175,55,0.09);border:1px solid rgba(212,175,55,0.32);line-height:1.9;font-size:0.86rem;">
+                  ${r.heading ? `<div style="font-weight:800;color:#f6e2a1;margin-bottom:3px;font-size:0.82rem;">${escA(r.heading)}</div>` : ""}
+                  ${weakTag}
+                  <div>${escA(rTxt)}</div>
+                  <div style="margin-top:8px;padding-top:6px;border-top:1px dashed rgba(212,175,55,0.22);font-size:0.74rem;color:#b8ccc2;"><strong>المصدر:</strong> ${escA(r.source || "كتب أسباب النزول الموثّقة")}</div>
+                  ${lnkHtml}
+                </article>`;
+              }).join("")}
+              <div style="font-size:0.7rem;color:#9fbcae;opacity:.88;padding:4px 2px;">تنبيه: الروايات منقولة بألفاظها من كتبها المعتمدة؛ منها ما صحّ سنده ومنها ما دونه، وكل رواية مذكورة باسم كتابها ومؤلفه.</div>
+            </div>`;
+          }
+          bodyEl.innerHTML = `${verse ? `<div class="ayah-quote">${verse}</div>` : ""}${contentHtml}`;
+        } catch (_) {
+          bodyEl.innerHTML = '<div style="padding:12px;border-radius:10px;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.30);color:#e6c667;">لا يوجد سبب نزول موثّق لهذه الآية</div>';
+        }
+        return;
+      }
+
       try {
         const d = await loadTafsirForAyah(selectedSurah, selectedAyah, activeTafsirId);
         titleEl.textContent = `${d.surahName} — آية ${toAr(selectedAyah)}` + (d.offline ? " · بدون نت" : "");
-        let asbabHtml = "";
+        let asbabShortcutHtml = "";
         try {
           const asb = await loadAsbabForAyah(selectedSurah, selectedAyah);
-          if (asb && asb.length) {
-            const escA = (x) => String(x || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-            const isWeakRe = /ضعيف|لا يصح|منكر|إسناده ضعيف|فيه ضعف|ضعّفه|ضعفه|مرسل|موضوع/;
-            const asbIcon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-left:5px;"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5A2.5 2.5 0 0 0 20 18.5z"/></svg>`;
-            if (asb.length === 1 && asb[0].isEmptyNote) {
-              asbabHtml = `<div style="margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.30);">
-                <div style="font-weight:800;color:#e6c667;margin-bottom:6px;font-size:0.86rem;">${asbIcon}أسباب النزول</div>
-                <div style="line-height:1.85;font-size:0.84rem;color:#d6e5dd;">${escA(asb[0].text)}</div>
-              </div>`;
-            } else {
-              asbabHtml = `<div style="margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(212,175,55,0.10);border:1px solid rgba(212,175,55,0.34);">
-                <div style="font-weight:800;color:#e6c667;margin-bottom:6px;font-size:0.86rem;">${asbIcon}أسباب النزول</div>
-                ${asb.map((r) => {
-                  const rTxt = r.text || r.t || "";
-                  const weakTag = isWeakRe.test(rTxt + " " + (r.heading || ""))
-                    ? `<span style="display:inline-block;margin:3px 0 5px;padding:2px 8px;border-radius:999px;font-size:0.7rem;font-weight:800;background:rgba(245,158,11,0.18);border:1px solid rgba(245,158,11,0.55);color:#fcd34d;">رواية مضعّفة — للتنبيه</span>`
-                    : "";
-                  return `<div style="margin-bottom:8px;line-height:1.9;font-size:0.86rem;">${r.heading ? `<div style="font-weight:700;color:#f6e2a1;margin-bottom:2px;">${escA(r.heading)}</div>` : ""}${weakTag}<div>${escA(rTxt)}</div><div style="font-size:0.72rem;color:#9fbcae;margin-top:3px;">المصدر: ${escA(r.source || r.src || "كتب أسباب النزول الموثّقة")}</div></div>`;
-                }).join("")}<div style="font-size:0.68rem;color:#9fbcae;opacity:.85;border-top:1px dashed rgba(212,175,55,0.22);padding-top:5px;">تنبيه: الروايات منقولة بألفاظها من كتبها؛ منها ما صحّ ومنها ما دونه، وكل رواية مذكورة باسم كتابها.</div>
-              </div>`;
-            }
+          const hasReal = !!(asb && asb.length && !(asb.length === 1 && asb[0].isEmptyNote));
+          if (hasReal) {
+            asbabShortcutHtml = `<div style="margin-top:12px;padding:9px 12px;border-radius:11px;background:rgba(212,175,55,0.09);border:1px solid rgba(212,175,55,0.32);display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span style="font-size:0.78rem;font-weight:800;color:#e6c667;">يتوفر ${toAr(asb.length)} سبب نزول موثّق لهذه الآية</span>
+              <button type="button" class="pill" id="tfJumpAsbabBtn" style="font-size:0.74rem;white-space:nowrap;">عرض أسباب النزول ←</button>
+            </div>`;
           }
         } catch (_) {}
         const tafsirHtml = d.needsDownload
@@ -3002,9 +3557,11 @@
               <div style="margin-top:8px;"><button class="pill" id="tfNeedDlBtn" type="button">⬇ فتح مدير تحميل التفاسير</button></div>
             </div>`
           : `<div>${d.tafsir}</div>`;
-        bodyEl.innerHTML = `${d.verse ? `<div class="ayah-quote">${d.verse}</div>` : ""}${tafsirHtml}${asbabHtml}`;
+        bodyEl.innerHTML = `${d.verse ? `<div class="ayah-quote">${d.verse}</div>` : ""}${tafsirHtml}${asbabShortcutHtml}`;
         const ndBtn = document.getElementById("tfNeedDlBtn");
         if (ndBtn) ndBtn.addEventListener("click", renderTafsirManager);
+        const jbBtn = document.getElementById("tfJumpAsbabBtn");
+        if (jbBtn) jbBtn.addEventListener("click", () => { activeTafsirId = "asbab"; renderTafsirSheet(); });
       } catch (err) {
         bodyEl.innerHTML = '<div style="color:#fca5a5;">تعذر تحميل التفسير الآن (تأكد من الاتصال بالإنترنت، وبعد فتحه مرة واحدة يُحفظ تلقائياً في الجهاز).</div>';
       }
@@ -3092,8 +3649,8 @@
           showWordMeaning(s, a, Number(sp.dataset.w) || 1);
         }
       }
-      document.getElementById("qcf4UnderPage").addEventListener("click", onTap);
-      document.getElementById("qcf4ReflowFlow").addEventListener("click", onTap);
+      document.getElementById("qcf4UnderPage")?.addEventListener("click", onTap);
+      document.getElementById("qcf4ReflowFlow")?.addEventListener("click", onTap);
       bindAyahLongPress(document.getElementById("qcf4UnderPage"));
       bindAyahLongPress(document.getElementById("qcf4ReflowFlow"));
 
@@ -3162,10 +3719,10 @@
           if (!dragState) return;
           dragState.loading = false;
           shell.classList.add("is-flipping");
-          document.getElementById("qcf4TopLayer").classList.add("active");
-          document.getElementById("qcf4CurlSheet").classList.add("active");
-          document.getElementById("qcf4UnderShadow").classList.add("active");
-          document.getElementById("qcf4FoldShadow").classList.add("active");
+          document.getElementById("qcf4TopLayer")?.classList.add("active");
+          document.getElementById("qcf4CurlSheet")?.classList.add("active");
+          document.getElementById("qcf4UnderShadow")?.classList.add("active");
+          document.getElementById("qcf4FoldShadow")?.classList.add("active");
           if (dir === "next") {
             buildPageInto(document.getElementById("qcf4TopPage"), curPage, curFam);
             buildPageInto(document.getElementById("qcf4GhostPage"), curPage, curFam);
@@ -3207,19 +3764,19 @@
     }
 
     // Wire UI controls
-    document.getElementById("prevPageBtn").addEventListener("click", () => goToPage(curPage - 1, "prev"));
-    document.getElementById("nextPageBtn").addEventListener("click", () => goToPage(curPage + 1, "next"));
-    document.getElementById("jumpGoBtn").addEventListener("click", () => goToPage(document.getElementById("jumpInput").value, "none"));
-    document.getElementById("zInBtn").addEventListener("click", () => { zoomPct = Math.min(200, Math.round(zoomPct / 20) * 20 + 20); applyZoomMode(); });
-    document.getElementById("zOutBtn").addEventListener("click", () => { zoomPct = Math.max(100, Math.round(zoomPct / 20) * 20 - 20); applyZoomMode(); });
-    document.getElementById("zValBtn").addEventListener("click", () => { zoomPct = 100; applyZoomMode(); });
-    document.getElementById("paperModeBtn").addEventListener("click", (e) => {
+    document.getElementById("prevPageBtn")?.addEventListener("click", () => goToPage(curPage - 1, "prev"));
+    document.getElementById("nextPageBtn")?.addEventListener("click", () => goToPage(curPage + 1, "next"));
+    document.getElementById("jumpGoBtn")?.addEventListener("click", () => goToPage(document.getElementById("jumpInput").value, "none"));
+    document.getElementById("zInBtn")?.addEventListener("click", () => { zoomPct = Math.min(200, Math.round(zoomPct / 20) * 20 + 20); applyZoomMode(); });
+    document.getElementById("zOutBtn")?.addEventListener("click", () => { zoomPct = Math.max(100, Math.round(zoomPct / 20) * 20 - 20); applyZoomMode(); });
+    document.getElementById("zValBtn")?.addEventListener("click", () => { zoomPct = 100; applyZoomMode(); });
+    document.getElementById("paperModeBtn")?.addEventListener("click", (e) => {
       paperModeIdx = (paperModeIdx + 1) % PAPER_MODES.length;
       e.currentTarget.textContent = PAPER_MODES[paperModeIdx].label;
       applyPaperTheme();
       layoutBookShell();
     });
-    document.getElementById("tahfeezBtn").addEventListener("click", (e) => {
+    document.getElementById("tahfeezBtn")?.addEventListener("click", (e) => {
       tahfeezMode = !tahfeezMode;
       e.currentTarget.classList.toggle("active", tahfeezMode);
       document.getElementById("appShell").classList.toggle("tahfeez-on", tahfeezMode);
@@ -3234,21 +3791,21 @@
       navPageBtn.title = "اضغط لتبديل وضع الحفظ (إخفاء الكتابة)";
       navPageBtn.addEventListener("click", () => { const tb = document.getElementById("tahfeezBtn"); if (tb) tb.click(); });
     }
-    document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
+    document.getElementById("soundToggleBtn")?.addEventListener("click", (e) => {
       paperSoundOn = !paperSoundOn;
       e.currentTarget.classList.toggle("active", paperSoundOn);
       e.currentTarget.textContent = paperSoundOn ? "🔊 ورق" : "🔇 صامت";
       if (paperSoundOn) playPaperSound();
     });
-    document.getElementById("goStopBtn").addEventListener("click", () => {
+    document.getElementById("goStopBtn")?.addEventListener("click", () => {
       if (stopMark && stopMark.page) { goToPage(stopMark.page, "none"); return; }
       toastMsg("مفيش علامة وقف لسه — اضغط على رقم الآية وبعدين اختار «🔖 وقف»");
     });
-    document.getElementById("openPageTafsirBtn").addEventListener("click", openTafsirSheet);
-    document.getElementById("qcf4WbPlayBtn").addEventListener("click", () => { hideWordBar(); startAudioFrom(selectedSurah, selectedAyah); });
-    document.getElementById("qcf4WbTafsirBtn").addEventListener("click", () => { hideWordBar(); openTafsirSheet(); });
-    document.getElementById("qcf4WbCloseBtn").addEventListener("click", hideWordBar);
-    document.getElementById("audioStopBtn").addEventListener("click", stopAudio);
+    document.getElementById("openPageTafsirBtn")?.addEventListener("click", openTafsirSheet);
+    document.getElementById("qcf4WbPlayBtn")?.addEventListener("click", () => { hideWordBar(); startAudioFrom(selectedSurah, selectedAyah); });
+    document.getElementById("qcf4WbTafsirBtn")?.addEventListener("click", () => { hideWordBar(); openTafsirSheet(); });
+    document.getElementById("qcf4WbCloseBtn")?.addEventListener("click", hideWordBar);
+    document.getElementById("audioStopBtn")?.addEventListener("click", stopAudio);
       const aPrev = document.getElementById("audioPrevBtn");
       if (aPrev) aPrev.addEventListener("click", () => { if (surahState) { jumpSurahAyah(-1); return; } if (queueIdx > 0) playQueueAt(queueIdx - 1); });
       const aNext = document.getElementById("audioNextBtn");
@@ -3268,6 +3825,8 @@
       if (aSpd) aSpd.addEventListener("click", cycleSpeed);
       const aRec = document.getElementById("audioReciterBtn");
       if (aRec) aRec.addEventListener("click", openReciterPicker);
+      const aAllRec = document.getElementById("audioAllRecitersBtn");
+      if (aAllRec) aAllRec.addEventListener("click", () => { location.href = "./index.html?open=reciters"; });
       const aRecSel = document.getElementById("reciterSelect");
       if (aRecSel) aRecSel.addEventListener("change", () => switchReciter(aRecSel.value));
       const aTim = document.getElementById("audioTimerBtn");
@@ -3283,12 +3842,12 @@
         if (abTimer) { clearTimeout(abTimer); abTimer = null; }
         if (open) abTimer = setTimeout(() => bar.classList.remove("expanded"), 6000);
       });
-    document.getElementById("audioPauseBtn").addEventListener("click", (e) => {
+    document.getElementById("audioPauseBtn")?.addEventListener("click", (e) => {
       if (!audioEl) return;
       if (audioEl.paused) { audioEl.play().catch(() => {}); e.currentTarget.textContent = "❚❚"; }
       else { audioEl.pause(); e.currentTarget.textContent = "▶"; }
     });
-    document.getElementById("qcf4UndoStopBtn").addEventListener("click", () => {
+    document.getElementById("qcf4UndoStopBtn")?.addEventListener("click", () => {
       stopMark = prevStopMark ? { ...prevStopMark } : null;
       prevStopMark = null;
       try {
@@ -3300,16 +3859,16 @@
       decorateRoot(document.getElementById("qcf4ReflowFlow"));
       document.getElementById("qcf4StopToast").classList.remove("show");
     });
-    document.getElementById("sheetCloseBtn").addEventListener("click", closeTafsirSheet);
-    document.getElementById("sheetBg").addEventListener("click", closeTafsirSheet);
-    document.getElementById("sheetTabs").addEventListener("click", (e) => {
+    document.getElementById("sheetCloseBtn")?.addEventListener("click", closeTafsirSheet);
+    document.getElementById("sheetBg")?.addEventListener("click", closeTafsirSheet);
+    document.getElementById("sheetTabs")?.addEventListener("click", (e) => {
       if (e.target.closest("[data-tfmgr]")) { renderTafsirManager(); return; }
       const t = e.target.closest("[data-tf]");
       if (!t) return;
       activeTafsirId = t.dataset.tf;
       renderTafsirSheet();
     });
-    document.getElementById("sheetBody").addEventListener("click", async (e) => {
+    document.getElementById("sheetBody")?.addEventListener("click", async (e) => {
       const dlBtn = e.target.closest("[data-dl]");
       const delBtn = e.target.closest("[data-del]");
       if (dlBtn) {
@@ -3488,7 +4047,7 @@
           }
           if (act === "listen") {
             closeGen();
-            buildSurahQueue(s, a, false).then((q) => {
+            buildSurahQueue(s, a, false).catch(() => null).then((q) => {
               if (!q.length) { startAudioFrom(s, a); return; }
               playMode = "surah"; pageAyahQueue = q; queueIdx = -1; playQueueAt(0);
             });
@@ -3663,12 +4222,12 @@
     }
 
     (function bindNewUI() {
-      document.querySelector(".title-box").addEventListener("click", openSurahIndex);
-      document.getElementById("searchBtn").addEventListener("click", openSearch);
-      document.getElementById("bmBtn").addEventListener("click", openBookmarks);
-      document.getElementById("genCloseBtn").addEventListener("click", closeGen);
-      document.getElementById("genBg").addEventListener("click", closeGen);
-      document.getElementById("genBody").addEventListener("click", async (e) => {
+      document.querySelector(".title-box")?.addEventListener("click", openSurahIndex);
+      document.getElementById("searchBtn")?.addEventListener("click", openSearch);
+      document.getElementById("bmBtn")?.addEventListener("click", openBookmarks);
+      document.getElementById("genCloseBtn")?.addEventListener("click", closeGen);
+      document.getElementById("genBg")?.addEventListener("click", closeGen);
+      document.getElementById("genBody")?.addEventListener("click", async (e) => {
         const act = e.target.closest("[data-act]");
         if (act) {
           if (act.dataset.act === "tafsir") { closeGen(); openTafsirSheet(); }
@@ -3688,12 +4247,12 @@
         }
       });
 
-      document.getElementById("abClose").addEventListener("click", clearAyahSel);
-      document.getElementById("abTafsir").addEventListener("click", () => { if (!selAyah) return; selectedSurah = selAyah.s; selectedAyah = selAyah.a; clearAyahSel(); openTafsirSheet(); });
-      document.getElementById("abPlay").addEventListener("click", () => { if (!selAyah) return; const v = { ...selAyah }; clearAyahSel(); startAudioFrom(v.s, v.a); });
-      document.getElementById("abBm").addEventListener("click", () => { if (!selAyah) return; toggleBm(selAyah.s, selAyah.a); });
-      document.getElementById("abStop").addEventListener("click", () => { if (!selAyah) return; const v = { ...selAyah }; clearAyahSel(); setStopMark(v.s, v.a); });
-      document.getElementById("abCopy").addEventListener("click", async () => {
+      document.getElementById("abClose")?.addEventListener("click", clearAyahSel);
+      document.getElementById("abTafsir")?.addEventListener("click", () => { if (!selAyah) return; selectedSurah = selAyah.s; selectedAyah = selAyah.a; clearAyahSel(); openTafsirSheet(); });
+      document.getElementById("abPlay")?.addEventListener("click", () => { if (!selAyah) return; const v = { ...selAyah }; clearAyahSel(); startAudioFrom(v.s, v.a); });
+      document.getElementById("abBm")?.addEventListener("click", () => { if (!selAyah) return; toggleBm(selAyah.s, selAyah.a); });
+      document.getElementById("abStop")?.addEventListener("click", () => { if (!selAyah) return; const v = { ...selAyah }; clearAyahSel(); setStopMark(v.s, v.a); });
+      document.getElementById("abCopy")?.addEventListener("click", async () => {
         if (!selAyah) return;
         const rec = qIndex ? qIndex.ayahs.find((r) => r[0] === selAyah.s && r[1] === selAyah.a) : null;
         const txt = rec ? rec[5] : "";
@@ -3785,29 +4344,106 @@
       return obj;
     }
 
+    // stage96: On-demand compressed Gharib al-Quran DB (./gharib/index.json.gz — 65.6 KB, cached offline on first use)
+    const GHARIB_DB_URL = "./gharib/index.json.gz";
+    let gharibDbPromise = null;
+    function loadGharibDb() {
+      if (gharibDbPromise) return gharibDbPromise;
+      gharibDbPromise = (async () => {
+        try {
+          let res = null;
+          if ("caches" in window) {
+            try {
+              const c = await caches.open(TAFSIR_STORE);
+              res = await c.match(GHARIB_DB_URL);
+              if (!res) {
+                const net = await fetch(GHARIB_DB_URL);
+                if (net && net.ok) {
+                  await c.put(GHARIB_DB_URL, net.clone()).catch(() => {});
+                  res = net;
+                }
+              }
+            } catch (_) {
+              res = await fetch(GHARIB_DB_URL).catch(() => null);
+            }
+          } else {
+            res = await fetch(GHARIB_DB_URL).catch(() => null);
+          }
+          if (!res || !res.ok) return null;
+          let txt;
+          if (res.body && typeof DecompressionStream === "function") {
+            txt = await new Response(res.body.pipeThrough(new DecompressionStream("gzip"))).text();
+          } else {
+            txt = await res.text();
+          }
+          const parsed = JSON.parse(txt);
+          return (parsed && parsed.words) ? parsed : null;
+        } catch (_) {
+          gharibDbPromise = null;
+          return null;
+        }
+      })();
+      return gharibDbPromise;
+    }
+
     async function showWordMeaning(s, a, w) {
       selectedSurah = s; selectedAyah = a;
       const key = s + ":" + a;
-      openGen("معنى الكلمة", '<div style="padding:18px;text-align:center;color:#9fbcae;">جاري التحميل…</div>');
-      let obj = null;
-      try { obj = await loadWmPage(curPage); } catch (e) {}
-      if (!obj || !obj[key]) {
-        document.getElementById("genBody").innerHTML =
-          '<div style="padding:16px;text-align:center;color:#9fbcae;">مفيش معنى مسجّل لهذه الآية في المعجم.<br><br><button class="wm-btn" data-act="tafsir" type="button">📖 افتح تفسير الآية</button></div>';
-        return;
+      const key3 = s + ":" + a + ":" + w;
+      openGen("غريب القرآن ومعنى الكلمة", '<div style="padding:18px;text-align:center;color:#9fbcae;">جاري تحميل معنى الكلمة…</div>');
+
+      const [ghDb, mokhtasarTxt] = await Promise.all([
+        loadGharibDb().catch(() => null),
+        (typeof loadLocalBundledTafsirAyah === "function" ? loadLocalBundledTafsirAyah("mokhtasar", s, a).catch(() => "") : Promise.resolve(""))
+      ]);
+
+      let entry = null;
+      let isFromGharib = false;
+      if (ghDb && ghDb.words && Array.isArray(ghDb.words[key3])) {
+        entry = [w, ghDb.words[key3][0], ghDb.words[key3][1]];
+        isFromGharib = true;
       }
-      const list = obj[key];
-      let entry = list.find((x) => x[0] === w);
-      if (!entry && w > list.length) entry = list[list.length - 1];
+
       if (!entry) {
-        document.getElementById("genBody").innerHTML =
-          '<div style="padding:16px;text-align:center;color:#9fbcae;">مفيش معنى مسجّل للكلمة دي.<br><br><button class="wm-btn" data-act="tafsir" type="button">📖 افتح تفسير الآية</button></div>';
+        let obj = null;
+        try { obj = await loadWmPage(curPage); } catch (_) {}
+        if (obj && Array.isArray(obj[key])) {
+          const list = obj[key];
+          entry = list.find((x) => x[0] === w) || (w > list.length ? list[list.length - 1] : null);
+          if (entry && gharibSet().has(key3)) isFromGharib = true;
+        }
+      }
+
+      const escW = (x) => String(x || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const genBodyEl = document.getElementById("genBody");
+      if (!genBodyEl) return;
+
+      if (!entry && !mokhtasarTxt) {
+        genBodyEl.innerHTML =
+          '<div style="padding:16px;text-align:center;color:#9fbcae;">لا يتوفر معنى مسجّل لهذه الكلمة حالياً.<br><br><button class="wm-btn" data-act="tafsir" type="button">📖 افتح تفسير الآية</button></div>';
         return;
       }
-      document.getElementById("genBody").innerHTML =
-        '<div class="wm-head">' + entry[1] + '</div>' +
-        '<div class="wm-body">' + entry[2] + '</div>' +
-        '<div class="wm-src">المصدر: معجم كلمات القرآن — سورة ' + surahName(s) + '، الآية ' + toAr(a) + '</div>' +
+
+      const badgeHtml = isFromGharib
+        ? '<div style="text-align:center;margin-bottom:6px;"><span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:0.7rem;font-weight:800;background:rgba(217,180,74,0.16);border:1px solid rgba(217,180,74,0.5);color:#f6e2a1;">✦ من غريب القرآن</span></div>'
+        : '';
+      const wordHeadHtml = entry ? ('<div class="wm-head">' + escW(entry[1]) + '</div><div class="wm-body">' + escW(entry[2]) + '</div>') : '';
+      const wordSrcLine = isFromGharib
+        ? ('المصدر: ' + GHARIB_SOURCE + ' — سورة ' + surahName(s) + '، الآية ' + toAr(a))
+        : ('المصدر: معجم كلمات القرآن المحلي (مرتبط بسورة ' + surahName(s) + '، الآية ' + toAr(a) + ')');
+      const mokhBoxHtml = mokhtasarTxt
+        ? ('<div style="margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(217,180,74,0.08);border:1px solid rgba(217,180,74,0.28);line-height:1.85;font-size:0.84rem;color:#eaf3ee;">' +
+           '<div style="font-size:0.74rem;font-weight:800;color:#f6e2a1;margin-bottom:4px;">المعنى الإجمالي للآية — المختصر في التفسير</div>' +
+           '<div>' + escW(mokhtasarTxt) + '</div>' +
+           '<div style="margin-top:5px;font-size:0.7rem;color:#9fbcae;">المصدر: المختصر في التفسير (مركز تفسير للدراسات القرآنية) • <a href="https://quran.com/' + s + '/' + a + '" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;text-decoration:underline;">رابط الآية ↗</a></div>' +
+           '</div>')
+        : '';
+
+      genBodyEl.innerHTML =
+        badgeHtml +
+        wordHeadHtml +
+        (entry ? ('<div class="wm-src">' + escW(wordSrcLine) + '</div>') : '') +
+        mokhBoxHtml +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;">' +
         '<button class="wm-btn" data-wm="play" type="button">▶ اقرأ من هنا</button>' +
         '<button class="wm-btn" data-wm="mark" type="button">⭐ علّم الكلمة</button>' +
@@ -3815,7 +4451,7 @@
         '<button class="wm-btn" data-wm="copy" type="button">📋 نسخ الآية</button>' +
         '<button class="wm-btn" data-wm="bm" type="button">⭐ علامة على الآية</button>' +
         '</div>';
-      document.getElementById("genBody").querySelectorAll("[data-wm]").forEach((btn) => {
+      genBodyEl.querySelectorAll("[data-wm]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const act = btn.dataset.wm;
           closeGen();
@@ -3849,13 +4485,13 @@
     }
 
     (function bindWordUI() {
-      document.getElementById("qcf4WbMeanBtn").addEventListener("click", () => {
+      document.getElementById("qcf4WbMeanBtn")?.addEventListener("click", () => {
         if (!curWord) return;
         const v = { ...curWord };
         hideWordBar();
         showWordMeaning(v.s, v.a, v.w);
       });
-      document.getElementById("qcf4WbMarkBtn").addEventListener("click", () => {
+      document.getElementById("qcf4WbMarkBtn")?.addEventListener("click", () => {
         if (!curWord) return;
         toggleWordMark(curWord.s, curWord.a, curWord.w);
       });
@@ -3997,6 +4633,7 @@
         if (id === "playSurah") { closeGen(); playSurahFromPage(); return; }
         if (id === "playAll") { closeGen(); playContinuous(); return; }
         if (id === "repeatSurah") { closeGen(); toggleRepeatSurah(); return; }
+        if (id === "openAllReciters") { closeGen(); location.href = "./index.html?open=reciters"; return; }
         if (id === "gharibBtn" || id === "soundToggleBtn") {
           const el = document.getElementById(id);
           if (el) el.click();
@@ -4116,6 +4753,7 @@
         <div class="s88-reciter-row">
           <span class="s88-sec-lbl" style="margin:0;white-space:nowrap;">القارئ:</span>
           <select id="moreReciterSel" class="s88-sel" aria-label="اختيار القارئ">${recOpts}</select>
+          <button type="button" class="s88-apill" data-more="openAllReciters" style="flex-shrink:0;padding:0 9px;">${svg.head}<span>كل القراء (٣١٥)</span></button>
         </div>
 
         <div class="s88-more-foot">
@@ -4153,7 +4791,7 @@
       try { localStorage.setItem("minhaj_last_mushaf_page_v1", String(safePg)); } catch (e) {}
       try { localStorage.setItem("minhaj_last_mushaf_page_v3", String(safePg)); } catch (e) {}
       try { localStorage.setItem("minhaj_khatmah_pages_v1", String(safePg)); } catch (e) {}
-      try { history.replaceState(null, "", "?p=" + safePg); } catch (e) {}
+      try { history.replaceState(history.state || null, "", "?p=" + safePg); } catch (e) {}
       ["minhaj_super_v2", "minhaj_state_v1"].forEach((key) => {
         try {
           const raw = localStorage.getItem(key);
@@ -4351,11 +4989,261 @@
 <script id="minhajFramePicker">
 (function(){
   var sel=document.getElementById("frameSelect"); if(!sel) return;
-  try { sel.value = localStorage.getItem("minhaj_mushaf_frame_v1") || "ornate-n9"; } catch(e){}
+  try { sel.value = localStorage.getItem("minhaj_mushaf_frame_v1") || "ornate-s92-green"; } catch(e){}
   sel.addEventListener("change", function(){
     try { localStorage.setItem("minhaj_mushaf_frame_v1", sel.value); } catch(e){}
     location.reload();
   });
+})();
+</script>
+
+
+<!-- stage93: Unified Popstate / Back & Backdrop Manager for Mushaf Sheets & Bars -->
+<script id="stage93MushafOverlayNav">
+(function () {
+  const TRACKED = [
+    { id: "genSheet", closeBtn: "genCloseBtn" },
+    { id: "sheet", closeBtn: "sheetCloseBtn" },
+    { id: "qcf4WordBar", closeBtn: "qcf4WbCloseBtn" },
+    { id: "ayahBar", closeBtn: "abClose" },
+    { id: "audioBar", closeBtn: "audioStopBtn" }
+  ];
+  const openStack = [];
+  const prevState = new Map();
+  let handlingBack = false;
+
+  function isVis(el) {
+    if (!el) return false;
+    return el.classList.contains("open") || el.classList.contains("show") || el.classList.contains("is-open");
+  }
+
+  function pushLayer(id) {
+    if (handlingBack) return;
+    try { history.pushState({ minhajMushafLayer: id }, "", window.location.href); } catch (_) {}
+  }
+
+  function closeLayer(id) {
+    const item = TRACKED.find((x) => x.id === id);
+    const el = document.getElementById(id);
+    if (!el || !isVis(el)) return false;
+    const btn = item ? document.getElementById(item.closeBtn) : null;
+    if (btn) {
+      btn.click();
+    } else {
+      el.classList.remove("open", "show", "is-open");
+    }
+    return true;
+  }
+
+  const mo = new MutationObserver((muts) => {
+    for (const m of muts) {
+      const el = m.target;
+      if (!el || !el.id) continue;
+      const now = isVis(el);
+      const was = !!prevState.get(el.id);
+      if (now && !was) {
+        prevState.set(el.id, true);
+        const i = openStack.indexOf(el.id);
+        if (i !== -1) openStack.splice(i, 1);
+        openStack.push(el.id);
+        pushLayer(el.id);
+      } else if (!now && was) {
+        prevState.set(el.id, false);
+        const i = openStack.indexOf(el.id);
+        if (i !== -1) openStack.splice(i, 1);
+      }
+    }
+  });
+
+  TRACKED.forEach((item) => {
+    const el = document.getElementById(item.id);
+    if (!el) return;
+    prevState.set(item.id, isVis(el));
+    mo.observe(el, { attributes: true, attributeFilter: ["class", "style"] });
+  });
+
+  window.addEventListener("popstate", () => {
+    handlingBack = true;
+    try {
+      while (openStack.length > 0) {
+        const top = openStack.pop();
+        if (closeLayer(top)) return;
+      }
+      for (const item of TRACKED) {
+        if (closeLayer(item.id)) return;
+      }
+    } finally {
+      setTimeout(() => { handlingBack = false; }, 40);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    while (openStack.length > 0) {
+      const top = openStack.pop();
+      if (closeLayer(top)) return;
+    }
+    for (const item of TRACKED) {
+      if (closeLayer(item.id)) return;
+    }
+  });
+})();
+</script>
+
+<!-- stage94: Swipe-to-Dismiss for Mushaf Bottom Sheets (#genSheet, #sheet) + AMOLED Theme Sync -->
+<script id="minhajStage94MushafRuntime">
+(function () {
+  "use strict";
+  // 1) Sync app AMOLED theme attribute cleanly (respecting localStorage minhaj_super_v2)
+  function syncAppThemeAttr() {
+    try {
+      const raw = localStorage.getItem("minhaj_super_v2");
+      if (!raw) return;
+      const st = JSON.parse(raw);
+      if (st && st.theme) {
+        document.documentElement.setAttribute("data-app-theme", String(st.theme));
+        if (st.theme === "oled" && !localStorage.getItem("minhaj_qcf4_paper_v1")) {
+          document.documentElement.setAttribute("data-paper", "night");
+        }
+      }
+    } catch (_) {}
+  }
+  syncAppThemeAttr();
+  window.addEventListener("storage", (ev) => {
+    if (!ev || !ev.key || ev.key === "minhaj_super_v2") syncAppThemeAttr();
+  });
+
+  // 2) Swipe-to-Dismiss strictly isolated to #genSheet and #sheet (never interferes with page-curl or 2-finger pinch)
+  const reducedMotion = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  function bindSwipeSheet(sheetId, bgId, closeBtnId) {
+    const sheet = document.getElementById(sheetId);
+    const bg = document.getElementById(bgId);
+    if (!sheet || sheet.dataset.s94SwipeBound === "1") return;
+    sheet.dataset.s94SwipeBound = "1";
+
+    let startY = 0, startX = 0, startT = 0, dy = 0;
+    let tracking = false, dragging = false, fromHandle = false;
+
+    function getBodyScrollTop() {
+      const b = sheet.querySelector(".sheet-body");
+      return b ? b.scrollTop : 0;
+    }
+
+    sheet.addEventListener("touchstart", (e) => {
+      if (!sheet.classList.contains("open")) return;
+      if (!e.touches || e.touches.length !== 1) {
+        if (dragging) snapBack();
+        tracking = false; dragging = false;
+        return;
+      }
+      const t = e.touches[0];
+      const tgt = e.target;
+      fromHandle = !!(tgt && tgt.closest && tgt.closest(".s94-grab-bar, .sheet-head"));
+      if (!fromHandle && getBodyScrollTop() > 1) {
+        tracking = false;
+        return;
+      }
+      startY = t.clientY;
+      startX = t.clientX;
+      startT = performance.now();
+      dy = 0;
+      tracking = true;
+      dragging = false;
+    }, { passive: true });
+
+    sheet.addEventListener("touchmove", (e) => {
+      if (!tracking || !sheet.classList.contains("open")) return;
+      if (!e.touches || e.touches.length !== 1) {
+        if (dragging) snapBack();
+        tracking = false; dragging = false;
+        return;
+      }
+      const t = e.touches[0];
+      const curDy = t.clientY - startY;
+      const curDx = t.clientX - startX;
+
+      if (!dragging) {
+        if (curDy < 6) {
+          if (curDy < -6) tracking = false;
+          return;
+        }
+        if (!fromHandle && (getBodyScrollTop() > 1 || Math.abs(curDx) > curDy * 0.9)) {
+          tracking = false;
+          return;
+        }
+        if (Math.abs(curDx) > curDy * 1.15) {
+          tracking = false;
+          return;
+        }
+        dragging = true;
+        sheet.classList.remove("s94-snapback");
+        sheet.classList.add("s94-dragging");
+      }
+
+      dy = Math.max(0, curDy);
+      e.preventDefault();
+      e.stopPropagation();
+      sheet.style.transform = "translateY(" + dy.toFixed(1) + "px)";
+      if (bg) {
+        const h = Math.max(220, sheet.offsetHeight || 400);
+        bg.style.opacity = String(Math.max(0.15, 1 - (dy / h) * 0.85));
+      }
+    }, { passive: false });
+
+    function resetInline() {
+      sheet.classList.remove("s94-dragging", "s94-snapback");
+      sheet.style.transform = "";
+      if (bg) bg.style.opacity = "";
+    }
+
+    function snapBack() {
+      sheet.classList.remove("s94-dragging");
+      if (!reducedMotion()) sheet.classList.add("s94-snapback");
+      sheet.style.transform = "translateY(0)";
+      if (bg) bg.style.opacity = "";
+      setTimeout(resetInline, reducedMotion() ? 16 : 230);
+    }
+
+    function finishDrag() {
+      if (!tracking) return;
+      tracking = false;
+      if (!dragging) return;
+      dragging = false;
+      const dt = Math.max(16, performance.now() - startT);
+      const velocity = dy / dt; // px/ms
+      if (dy > 80 || (velocity > 0.55 && dy > 28)) {
+        sheet.classList.remove("s94-dragging");
+        if (!reducedMotion()) sheet.classList.add("s94-snapback");
+        sheet.style.transform = "translateY(100%)";
+        if (bg) bg.style.opacity = "0";
+        setTimeout(() => {
+          resetInline();
+          const closeBtn = document.getElementById(closeBtnId);
+          if (closeBtn) closeBtn.click();
+          else {
+            sheet.classList.remove("open");
+            if (bg) bg.classList.remove("open");
+          }
+        }, reducedMotion() ? 16 : 210);
+      } else {
+        snapBack();
+      }
+    }
+
+    sheet.addEventListener("touchend", finishDrag, { passive: true });
+    sheet.addEventListener("touchcancel", () => {
+      tracking = false;
+      if (dragging) { dragging = false; snapBack(); }
+    }, { passive: true });
+  }
+
+  function init() {
+    bindSwipeSheet("genSheet", "genBg", "genCloseBtn");
+    bindSwipeSheet("sheet", "sheetBg", "sheetCloseBtn");
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();
 </script>
 

@@ -423,6 +423,7 @@
     }
 
     renderJourneyCard(st, completed, rPrayers, rQuran, rTwoMin, rTasbih, rSunan);
+    try { if (typeof window.__minhajUpdateReadingRing === "function") window.__minhajUpdateReadingRing(rQuran.curPage, rQuran.khPct); } catch (_) {}
 
     return { todayKey, completed, total: 5, items: { prayers: rPrayers, quran: rQuran, twoMin: rTwoMin, tasbih: rTasbih, sunan: rSunan } };
   }
@@ -471,7 +472,7 @@
       if (document.visibilityState === "visible") refreshMyDay();
     });
     window.addEventListener("storage", (ev) => {
-      if (!ev || !ev.key || ev.key === "minhaj_super_v2" || ev.key === "minhaj_qcf4_last_page_v1" || ev.key === "minhaj_family_reading_v1" || ev.key === "minhaj_nt_logs_v1" || ev.key === "minhaj_qudsi_sunan_v54_3") {
+      if (!ev || !ev.key || ev.key === "minhaj_super_v2" || ev.key === "minhaj_qcf4_last_page_v1" || ev.key === "minhaj_khatmah_pages_v1" || ev.key === "minhaj_family_reading_v1" || ev.key === "minhaj_nt_logs_v1" || ev.key === "minhaj_qudsi_sunan_v54_3") {
         refreshMyDay();
       }
     });

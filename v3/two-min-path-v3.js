@@ -375,16 +375,16 @@
       '</div>';
     document.body.appendChild(ov);
 
-    document.getElementById("closeTwoMinBtn").addEventListener("click", closeTwoMinPath);
-    document.getElementById("tmTimerToggleBtn").addEventListener("click", () => {
+    document.getElementById("closeTwoMinBtn")?.addEventListener("click", closeTwoMinPath);
+    document.getElementById("tmTimerToggleBtn")?.addEventListener("click", () => {
       const tm = ensureTwoMinState();
       tm.timerEnabled = !tm.timerEnabled;
       persistTwoMinState();
       if (tm.timerEnabled && timerLeftSec <= 0) timerLeftSec = TIMER_DURATION_SEC;
       startCountdownIfEnabled();
     });
-    document.getElementById("tmNextBtn").addEventListener("click", () => advanceStep(false));
-    document.getElementById("tmSkipBtn").addEventListener("click", () => advanceStep(true));
+    document.getElementById("tmNextBtn")?.addEventListener("click", () => advanceStep(false));
+    document.getElementById("tmSkipBtn")?.addEventListener("click", () => advanceStep(true));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && ov.classList.contains("open")) closeTwoMinPath();
     });

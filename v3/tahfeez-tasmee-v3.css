@@ -411,3 +411,178 @@
     transition: none !important;
   }
 }
+
+/* ===== stage95: Spaced Repetition (التكرار المتباعد — مراجعة اليوم) ===== */
+.tf-mode-tabs.tf-mode-tabs-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tf-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.tf-srs-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  background: #d9b44a;
+  color: #071410;
+}
+.tf-mode-tab.active .tf-srs-badge {
+  background: #071410;
+  color: #f6e2a1;
+}
+.tf-ayah-err-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 3px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 180, 74, 0.32);
+  background: transparent;
+  color: var(--tf-muted);
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  font-weight: 800;
+  cursor: pointer;
+  vertical-align: middle;
+  line-height: 1.4;
+}
+.tf-ayah-err-btn.flagged {
+  border-color: rgba(248, 113, 113, 0.65);
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+}
+.tf-srs-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--tf-surface);
+  border: 1px solid var(--tf-border);
+}
+.tf-srs-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tf-srs-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--tf-gold-hi);
+}
+.tf-srs-sub {
+  font-size: 0.71rem;
+  color: var(--tf-muted);
+  line-height: 1.55;
+  margin-top: 2px;
+}
+.tf-srs-start-btn {
+  padding: 7px 12px;
+  min-height: 34px;
+  font-size: 0.74rem;
+  flex-shrink: 0;
+}
+.tf-srs-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tf-srs-sec-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--tf-gold-hi);
+  padding: 2px 4px;
+}
+.tf-srs-empty {
+  padding: 16px 12px;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--tf-muted);
+  background: var(--tf-surface);
+  border: 1px dashed var(--tf-border);
+}
+.tf-srs-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--tf-surface);
+  border: 1px solid var(--tf-border);
+}
+.tf-srs-item.is-due {
+  border-color: rgba(217, 180, 74, 0.56);
+}
+.tf-srs-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tf-srs-item-ref {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--tf-ink);
+}
+.tf-srs-stage-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  background: rgba(217, 180, 74, 0.14);
+  border: 1px solid rgba(217, 180, 74, 0.36);
+  color: var(--tf-gold-hi);
+  white-space: nowrap;
+}
+.tf-srs-item-meta {
+  font-size: 0.7rem;
+  color: var(--tf-muted);
+}
+.tf-srs-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tf-srs-btn {
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--tf-border);
+  background: var(--tf-surface-2);
+  color: var(--tf-ink);
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.tf-srs-btn.ok {
+  border-color: rgba(52, 211, 153, 0.48);
+  background: rgba(16, 185, 129, 0.16);
+  color: #a7f3d0;
+}
+.tf-srs-btn.warn {
+  border-color: rgba(248, 113, 113, 0.46);
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+}
+html[data-theme="parchment"] .tf-srs-btn.ok,
+html[data-theme="white"] .tf-srs-btn.ok { color: #065f46; background: #e7f6f0; }
+html[data-theme="parchment"] .tf-srs-btn.warn,
+html[data-theme="white"] .tf-srs-btn.warn { color: #991b1b; background: #fef2f2; }
+html[data-theme="parchment"] .tf-ayah-err-btn.flagged,
+html[data-theme="white"] .tf-ayah-err-btn.flagged { color: #991b1b; background: #fef2f2; }

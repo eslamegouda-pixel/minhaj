@@ -921,3 +921,30 @@ html[data-paper="sepia"] {
 @media (prefers-reduced-motion: reduce) {
   .rc-switch, .rc-switch::after { transition: none !important; }
 }
+
+/* stage94: True AMOLED (#000000) theme for Reciters screen */
+html[data-theme="oled"] {
+  --rc-bg: #000000;
+  --rc-ink: #F3EDE1;
+  --rc-ink-2: #B4C5BC;
+  --rc-sub: rgba(243, 237, 225, 0.68);
+  --rc-sep: rgba(202, 165, 67, 0.14);
+  --rc-green: #0B3124;
+  --rc-gold: #CAA543;
+  --rc-active-name: #6EE7B7;
+  --rc-player-bg: #04100B;
+  --rc-danger: #F87171;
+  --rc-backdrop: rgba(0, 0, 0, 0.78);
+}
+html[data-theme="oled"] .rc-overlay,
+html[data-theme="oled"] .rc-top-bar,
+html[data-theme="oled"] .rc-sticky-bar {
+  background: #000000 !important;
+  border-color: rgba(202, 165, 67, 0.16) !important;
+}
+html[data-theme="oled"] .rc-search,
+html[data-theme="oled"] .rc-chip:not(.active),
+html[data-theme="oled"] .rc-sheet {
+  background: #05120D !important;
+  border-color: rgba(202, 165, 67, 0.24) !important;
+}

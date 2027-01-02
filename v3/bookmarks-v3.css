@@ -32,7 +32,10 @@ html[data-paper="night"] {
 
 html[data-theme="oled"] {
   --bm-bg: #000000;
-  --bm-surface: #0D0D0D;
+  --bm-surface: #05120D;
+  --bm-surface-2: #081B14;
+  --bm-border: rgba(202, 165, 67, 0.20);
+  --bm-border-strong: rgba(202, 165, 67, 0.44);
   --bm-surface-2: #161616;
   --bm-ink: #EFE9DC;
   --bm-ink-2: #B2ADA2;
