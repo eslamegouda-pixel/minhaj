@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05110e" />
+  <title>دليل تثبيت تطبيق مِنْهاج</title>
+  <link rel="icon" type="image/png" href="../v2/icon-192.png" />
+  <link rel="apple-touch-icon" href="../v2/icon-180.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    @font-face {
+      font-family: "Cairo";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("../v2/cairo-arabic-400-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Cairo";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("../v2/cairo-arabic-700-normal.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Cairo";
+      font-style: normal;
+      font-weight: 800;
+      font-display: swap;
+      src: url("../v2/cairo-arabic-800-normal.woff2") format("woff2");
+    }
+    :root {
+      --bg: #05110e;
+      --surface: #0a201b;
+      --surface-2: #0f2922;
+      --ink: #f6f1e6;
+      --ink-2: #b4cbc2;
+      --gold: #d9b44a;
+      --gold-light: #f6e2a1;
+      --border: rgba(217, 180, 74, 0.34);
+      --border-dim: rgba(217, 180, 74, 0.18);
+      --em: #10b981;
+      --btn-bg: linear-gradient(135deg, #d9b44a, #b8912e);
+      --btn-ink: #071410;
+    }
+    html[data-theme="parchment"] {
+      --bg: #f5efe2;
+      --surface: #ffffff;
+      --surface-2: #f6efe0;
+      --ink: #1b160e;
+      --ink-2: #4a3d28;
+      --gold: #8c6012;
+      --gold-light: #5f3f06;
+      --border: rgba(140, 96, 18, 0.34);
+      --border-dim: rgba(140, 96, 18, 0.20);
+      --em: #174535;
+      --btn-bg: linear-gradient(135deg, #174535, #103226);
+      --btn-ink: #fffcf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      line-height: 1.75;
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .hero {
+      background: linear-gradient(155deg, #123629 0%, #091d16 100%);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      color: #f6f1e6;
+    }
+    .hero img {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(246, 226, 161, 0.55);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+    }
+    .hero h1 {
+      margin: 2px 0 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #f6e2a1;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #c7dcd3;
+    }
+    .install-btn {
+      display: none;
+      margin-top: 6px;
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid #f6e2a1;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #d9b44a, #b8912e);
+      color: #071410;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .install-btn.show { display: inline-flex; align-items: center; justify-content: center; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 15px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+    .badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: var(--surface-2);
+      border: 1px solid var(--border-dim);
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    ol.steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    ol.steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-dim);
+      font-size: 0.82rem;
+    }
+    .num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .note {
+      font-size: 0.76rem;
+      color: var(--ink-2);
+      border-top: 1px dashed var(--border-dim);
+      padding-top: 8px;
+    }
+    .cta-open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      border-radius: 13px;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="./index.html">→ العودة إلى مِنْهاج</a>
+      <span class="badge">تطبيق ويب أوفلاين (PWA)</span>
+    </div>
+
+    <section class="hero">
+      <img src="../v2/icon-192.png" alt="أيقونة تطبيق مِنْهاج" width="64" height="64" />
+      <h1>دليل تثبيت تطبيق مِنْهاج على هاتفك</h1>
+      <p>ثبّت مِنْهاج على الشاشة الرئيسية ليفتح بملء الشاشة ويعمل بدون إنترنت وبسرعة عالية.</p>
+      <button type="button" class="install-btn" id="directInstallBtn">تثبيت التطبيق الآن</button>
+    </section>
+
+    <section class="card" aria-labelledby="androidTitle">
+      <div class="card-head">
+        <h2 class="card-title" id="androidTitle">١. التثبيت على أندرويد (Android)</h2>
+        <span class="badge">Chrome / Edge / Brave</span>
+      </div>
+      <ol class="steps">
+        <li><span class="num">١</span><span>افتح تطبيق <strong>مِنْهاج</strong> من متصفح <strong>Chrome</strong> (أو Edge / Brave).</span></li>
+        <li><span class="num">٢</span><span>اضغط على قائمة النقاط الثلاث <strong>(⋮)</strong> في أعلى يسار المتصفح.</span></li>
+        <li><span class="num">٣</span><span>اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</span></li>
+        <li><span class="num">٤</span><span>اضغط <strong>«تثبيت»</strong> للتأكيد، وستظهر أيقونة <strong>مِنْهاج</strong> ضمن تطبيقات هاتفك.</span></li>
+      </ol>
+      <div class="note">ملاحظة: لو فتحت الرابط من داخل تليجرام أو واتساب، اضغط أولًا «فتح في المتصفح» (Chrome) ثم اتبع الخطوات.</div>
+    </section>
+
+    <section class="card" aria-labelledby="iosTitle">
+      <div class="card-head">
+        <h2 class="card-title" id="iosTitle">٢. التثبيت على آيفون وآيباد (iPhone / iPad)</h2>
+        <span class="badge">Safari فقط</span>
+      </div>
+      <ol class="steps">
+        <li><span class="num">١</span><span>افتح رابط تطبيق <strong>مِنْهاج</strong> داخل متصفح <strong>Safari</strong> الرسمي (لا يعمل التثبيت من متصفح آخر على iOS).</span></li>
+        <li><span class="num">٢</span><span>اضغط على زر <strong>المشاركة</strong> (المربع الذي يخرج منه سهم لأعلى) في شريط المتصفح بالأسفل.</span></li>
+        <li><span class="num">٣</span><span>اسحب القائمة لأعلى واختر <strong>«إضافة إلى الشاشة الرئيسية» (Add to Home Screen)</strong>.</span></li>
+        <li><span class="num">٤</span><span>اضغط <strong>«إضافة» (Add)</strong> بالأعلى لتثبيت أيقونة <strong>مِنْهاج</strong> على شاشتك الرئيسية.</span></li>
+      </ol>
+      <div class="note">بعد التثبيت افتح التطبيق من أيقونته الجديدة على الشاشة الرئيسية للاستفادة من وضع ملء الشاشة والعمل بدون إنترنت.</div>
+    </section>
+
+    <a class="cta-open" href="./index.html">فتح تطبيق مِنْهاج ←</a>
+  </main>
+  <script>
+    (function () {
+      try {
+        var st = JSON.parse(localStorage.getItem("minhaj_super_v2") || "{}");
+        if (st && st.theme === "parchment") document.documentElement.setAttribute("data-theme", "parchment");
+      } catch (_) {}
+      var deferredPrompt = null;
+      var btn = document.getElementById("directInstallBtn");
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (btn) btn.classList.add("show");
+      });
+      if (btn) {
+        btn.addEventListener("click", function () {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.finally(function () {
+            deferredPrompt = null;
+            btn.classList.remove("show");
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

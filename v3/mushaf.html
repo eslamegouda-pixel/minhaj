@@ -403,12 +403,46 @@
   .qcf4-page span.end, .qcf4-reflow-flow span.end {
     color: #8b6914; background: transparent !important; padding: 0 !important;
   }
-  /* 2.9.19 night: black page, printed frame untouched, white ink */
-  html[data-paper="night"] .qcf4-page { background: #000000; }
-  html[data-paper="night"] .qcf4-page .frame { filter: none; }
-  /* night v3: the frame keeps its own cream paper and colours; only the writing area is black */
-  html[data-paper="night"]:not([data-frame^="ornate"]) .qcf4-page.std::after { content:""; position:absolute; left:96px; top:112px; right:96px; bottom:118px; background:#000000; z-index:2; pointer-events:none; }
-  html[data-paper="night"][data-frame^="ornate"] .qcf4-page.std .qcf4-rows { background:#000000; border-radius:6px; padding:0; box-shadow: 0 0 0 10px #000000; }
+  /* stage87 night: dark frame + dark page shell + crisp ivory/gold ornaments & labels */
+  html[data-paper="night"] .qcf4-book-shell {
+    background: #0a1410 !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.78), -2px 0 0 #162620, -4px 0 0 #0f1b16, -6px 0 0 #162620, 3px 0 0 #09120e !important;
+  }
+  html[data-paper="night"] .qcf4-layer { background: #0a1410 !important; }
+  html[data-paper="night"] .qcf4-corner-hint { opacity: 0.28; }
+  html[data-paper="night"] .qcf4-page { background: #0a1410; }
+  /* Light-paper ornate & default frames -> invert cream paper to deep dark while preserving warm gold/emerald/navy hues */
+  html[data-paper="night"] .qcf4-page .frame {
+    -webkit-filter: invert(0.92) hue-rotate(180deg) saturate(1.12) brightness(0.84) contrast(1.06) !important;
+    filter: invert(0.92) hue-rotate(180deg) saturate(1.12) brightness(0.84) contrast(1.06) !important;
+  }
+  html[data-paper="night"][data-frame="ornate-burgundy"] .qcf4-page .frame {
+    -webkit-filter: invert(0.92) hue-rotate(330deg) saturate(1.16) brightness(0.84) contrast(1.06) !important;
+    filter: invert(0.92) hue-rotate(330deg) saturate(1.16) brightness(0.84) contrast(1.06) !important;
+  }
+  html[data-paper="night"][data-frame="ornate-sapphire"] .qcf4-page .frame {
+    -webkit-filter: invert(0.92) hue-rotate(205deg) saturate(1.18) brightness(0.82) contrast(1.06) !important;
+    filter: invert(0.92) hue-rotate(205deg) saturate(1.18) brightness(0.82) contrast(1.06) !important;
+  }
+  /* Already dark-bordered frames (f3/f4/f5/f8/f9/f10/iznik/green/night/n3/n4/n5/n6): darken cream inner margin cleanly */
+  html[data-paper="night"][data-frame="ornate-f3"] .qcf4-page .frame,
+  html[data-paper="night"][data-frame="ornate-f4"] .qcf4-page .frame,
+  html[data-paper="night"][data-frame="ornate-f5"] .qcf4-page .frame,
+  html[data-paper="night"][data-frame="ornate-f8"] .qcf4-page .frame,
+  html[data-paper="night"][data-frame="ornate-f9"] .qcf4-page .frame,
+  html[data-paper="night"][data-frame="ornate-f10"] .qcf4-page .frame,
+  html[data-paper="night"][data-frame="ornate-iznik"] .qcf4-page .frame,
+  html[data-paper="night"][data-frame="ornate-green"] .qcf4-page .frame,
+  html[data-paper="night"][data-frame="ornate-night"] .qcf4-page .frame,
+  html[data-paper="night"][data-frame="ornate-n3"] .qcf4-page .frame,
+  html[data-paper="night"][data-frame="ornate-n4"] .qcf4-page .frame,
+  html[data-paper="night"][data-frame="ornate-n5"] .qcf4-page .frame,
+  html[data-paper="night"][data-frame="ornate-n6"] .qcf4-page .frame {
+    -webkit-filter: brightness(0.54) contrast(1.18) saturate(0.95) !important;
+    filter: brightness(0.54) contrast(1.18) saturate(0.95) !important;
+  }
+  html[data-paper="night"]:not([data-frame^="ornate"]) .qcf4-page.std::after { content:""; position:absolute; left:96px; top:112px; right:96px; bottom:118px; background:#0a1410; z-index:2; pointer-events:none; }
+  html[data-paper="night"][data-frame^="ornate"] .qcf4-page.std .qcf4-rows { background:#0a1410; border-radius:6px; padding:0; box-shadow: 0 0 0 12px #0a1410; }
   html[data-paper="night"]:not([data-frame^="ornate"]) .qcf4-page .hizb-side { color:#f3ead2; }
   html[data-paper="night"] .qcf4-page span.w,
   html[data-paper="night"] .qcf4-page .row,
@@ -834,6 +868,25 @@
       color: #16305a !important;
       text-shadow: none !important;
     }
+    /* stage87: legible warm ivory/gold labels on darkened ornate frames in night mode */
+    html[data-paper="night"] .qcf4-page .hdrtxt,
+    html[data-paper="night"] .qcf4-page .hizb-side,
+    html[data-paper="night"] .qcf4-page .pnum {
+      color: #f3ead2 !important;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.92) !important;
+    }
+    /* stage87: unified opening pages (1 & 2) layout matching the new design */
+    .qcf4-page.std.opening-unified .qcf4-rows {
+      justify-content: center;
+      gap: 20px;
+    }
+    .qcf4-page.std.opening-unified .row {
+      justify-content: center;
+      gap: 0.24em;
+    }
+    .qcf4-page.std.opening-unified .surahband {
+      margin-bottom: 10px;
+    }
 
     /* Dec 28 #17: Memorize toggle on page indicator */
     .pg-ind { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; transition: background .15s ease; }
@@ -862,23 +915,250 @@
     .gen-glance-src { font-size: 0.64rem; color: #e6c667; margin-top: 2px; }
     html[data-paper="day"] .gen-glance, html[data-paper="sepia"] .gen-glance, html[data-paper="white"] .gen-glance { color: #2b2114; }
     html[data-paper="day"] .gen-glance-src, html[data-paper="sepia"] .gen-glance-src, html[data-paper="white"] .gen-glance-src { color: #6b4808; }
+
+    /* ===== stage88: Redesigned Compact Mushaf UI, No-Protrusion Viewport, Proportional Zoom, No-Scroll More Sheet ===== */
+    .topbar {
+      height: 46px !important;
+      padding: 0 10px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .tb-right {
+      display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;
+    }
+    .tb-icon-btn {
+      width: 34px; height: 34px; border-radius: 10px;
+      border: 1px solid rgba(201,162,39,0.34); background: #142b21; color: #f6e2a1;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; padding: 0;
+    }
+    .tb-icon-btn svg { width: 16px; height: 16px; display: block; }
+    .topbar .title-box { min-width: 0; flex: 1; display: flex; flex-direction: column; justify-content: center; line-height: 1.18; }
+    .topbar .title-main { font-size: 0.88rem !important; font-weight: 800; line-height: 1.22; }
+    .topbar .title-sub { font-size: 0.67rem !important; font-weight: 700; line-height: 1.22; opacity: 0.88; }
+    .topbar .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .topbar #moreBtn {
+      height: 34px; padding: 0 11px; border-radius: 10px;
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.74rem; font-weight: 800;
+      background: #d9b44a; color: #071410; border: 1px solid #f6e2a1;
+    }
+    .topbar #moreBtn svg { width: 15px; height: 15px; display: block; }
+    html[data-paper="day"] .tb-icon-btn,
+    html[data-paper="sepia"] .tb-icon-btn,
+    html[data-paper="white"] .tb-icon-btn {
+      background: var(--ui-bg2); color: #174535; border-color: var(--ui-border);
+    }
+    html[data-paper="day"] .topbar .title-main,
+    html[data-paper="sepia"] .topbar .title-main,
+    html[data-paper="white"] .topbar .title-main { color: #174535; }
+    html[data-paper="day"] .topbar #moreBtn,
+    html[data-paper="sepia"] .topbar #moreBtn,
+    html[data-paper="white"] .topbar #moreBtn {
+      background: #174535; color: #f6e2a1; border-color: #b8912e;
+    }
+    /* Hide bulky 2nd top toolbar (all controls live in Topbar + redesigned More sheet) */
+    .tools-strip { display: none !important; }
+
+    /* Hide protruding side Hizb medallion label (Hizb is in top bar) */
+    .qcf4-page .hizb-side { display: none !important; }
+
+    /* Exact top-left transform origin + dynamic full-height fill (stage91) without clipping any letter */
+    .qcf4-page {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: auto !important;
+      height: var(--qcf4-page-h, 1300px) !important;
+      transform-origin: top left !important;
+    }
+    .qcf4-page .frame {
+      height: 100% !important;
+    }
+    .qcf4-stage-root { padding: 0 !important; }
+    .qcf4-book-scene { padding: 1px 2px !important; }
+    .qcf4-book-shell { border-radius: 6px !important; }
+
+    /* Unified opening pages (1 & 2) balanced spacing */
+    .qcf4-page.std.opening-unified .qcf4-rows {
+      justify-content: center !important;
+      gap: 24px !important;
+    }
+    .qcf4-page.std.opening-unified .row {
+      justify-content: center !important;
+      gap: 0.26em !important;
+    }
+    .qcf4-page.std.opening-unified .surahband {
+      margin-bottom: 14px !important;
+      width: 100%;
+    }
+
+    /* Slim 44px Bottom Navigation Bar */
+    .mushaf-nav {
+      height: 44px !important;
+      padding: 0 8px !important;
+      gap: 5px !important;
+    }
+    .mushaf-nav button {
+      min-height: 32px !important;
+      height: 32px !important;
+      min-width: 32px !important;
+      padding: 0 9px !important;
+      border-radius: 9px !important;
+      font-size: 0.72rem !important;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .mushaf-nav button svg { width: 14px; height: 14px; display: block; }
+    .mushaf-nav .pg-ind {
+      min-height: 30px !important;
+      height: 30px !important;
+      padding: 0 11px !important;
+      font-size: 0.72rem !important;
+      border-radius: 999px;
+      background: rgba(217,180,74,0.14);
+      border: 1px solid var(--ui-border, rgba(217,180,74,0.34));
+    }
+    .mushaf-nav #navPlayBtn {
+      background: #d9b44a !important;
+      color: #071410 !important;
+      border-color: #f6e2a1 !important;
+    }
+    html[data-paper="day"] .mushaf-nav #navPlayBtn,
+    html[data-paper="sepia"] .mushaf-nav #navPlayBtn,
+    html[data-paper="white"] .mushaf-nav #navPlayBtn {
+      background: #174535 !important;
+      color: #f6e2a1 !important;
+      border-color: #b8912e !important;
+    }
+    .mushaf-nav #navPlayBtn.is-playing {
+      background: #10b981 !important;
+      color: #052e1e !important;
+      border-color: #6ee7b7 !important;
+    }
+
+    /* ===== Redesigned Sleek No-Scroll «المزيد» Bottom Sheet ===== */
+    #genSheet.more-sheet-mode {
+      max-height: 92dvh;
+      border-radius: 22px 22px 0 0;
+      background: linear-gradient(180deg, #0e261d 0%, #071510 100%);
+      border-top: 1.5px solid rgba(217,180,74,0.52);
+    }
+    #genSheet.more-sheet-mode .sheet-head {
+      padding: 10px 14px 8px;
+      border-bottom: 1px solid rgba(217,180,74,0.18);
+    }
+    #genSheet.more-sheet-mode .sheet-body {
+      padding: 9px 12px 12px;
+      overflow-y: auto;
+    }
+    .s88-more-wrap { display: flex; flex-direction: column; gap: 9px; }
+    .s88-sec-lbl {
+      font-size: 0.66rem; font-weight: 800; color: #9ebcb0; margin-bottom: -4px;
+    }
+    .s88-disp-box {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(217,180,74,0.24);
+      border-radius: 13px; padding: 8px 9px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .s88-paper-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+    .s88-paper-btn {
+      height: 30px; border-radius: 8px; border: 1px solid rgba(217,180,74,0.24);
+      background: rgba(255,255,255,0.05); color: #c8dcd4; font-family: inherit;
+      font-size: 0.68rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .s88-paper-btn.active {
+      background: #d9b44a; border-color: #f6e2a1; color: #071410; font-weight: 800;
+    }
+    .s88-sw { width: 8px; height: 8px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.3); display: inline-block; }
+    .s88-zf-row { display: flex; align-items: center; gap: 7px; }
+    .s88-zoom-pill {
+      flex: 1; height: 32px; border-radius: 9px;
+      background: #081812; border: 1px solid rgba(217,180,74,0.34);
+      display: flex; align-items: center; padding: 2px; gap: 4px;
+    }
+    .s88-zbtn {
+      width: 30px; height: 26px; border-radius: 7px; border: none;
+      background: #143227; color: #f6e2a1; font-size: 1rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .s88-zval {
+      flex: 1; text-align: center; font-size: 0.69rem; font-weight: 800; color: #f6f1e6;
+      background: transparent; border: none; font-family: inherit; cursor: pointer;
+    }
+    .s88-sel {
+      height: 32px; max-width: 132px; border-radius: 9px; padding: 0 8px;
+      background: #132c22; border: 1px solid rgba(217,180,74,0.36);
+      color: #f6e2a1; font-family: inherit; font-size: 0.68rem; font-weight: 800;
+    }
+    .s88-tools-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+    }
+    .s88-tool-tile {
+      height: 58px; border-radius: 12px; padding: 6px 3px;
+      background: #112a21; border: 1px solid rgba(217,180,74,0.24);
+      color: #f2ece0; font-family: inherit; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      text-align: center;
+    }
+    .s88-tool-tile svg { width: 17px; height: 17px; color: #d9b44a; display: block; }
+    .s88-tool-tile span { font-size: 0.64rem; font-weight: 800; line-height: 1.2; }
+    .s88-tool-tile.active {
+      background: rgba(16,185,129,0.18); border-color: rgba(52,211,153,0.55); color: #a7f3d0;
+    }
+    .s88-tool-tile.active svg { color: #6ee7b7; }
+    .s88-audio-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;
+    }
+    .s88-apill {
+      height: 31px; border-radius: 9px; padding: 0 6px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(217,180,74,0.24);
+      color: #e8f1ec; font-family: inherit; font-size: 0.65rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .s88-apill svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .s88-apill.active {
+      background: rgba(217,180,74,0.18); border-color: rgba(217,180,74,0.55); color: #f6e2a1;
+    }
+    .s88-reciter-row {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .s88-reciter-row select { flex: 1; max-width: none; }
+    .s88-more-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-top: 7px; border-top: 1px dashed rgba(217,180,74,0.22);
+    }
+    .s88-foot-src { font-size: 0.58rem; color: #8ba89d; line-height: 1.45; }
+    .s88-home-btn {
+      height: 30px; padding: 0 10px; border-radius: 9px; flex-shrink: 0;
+      background: rgba(217,180,74,0.14); border: 1px solid rgba(217,180,74,0.44);
+      color: #f6e2a1; font-family: inherit; font-size: 0.68rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .s88-home-btn svg { width: 13px; height: 13px; }
   </style>
   <script src="./surah-glance-v3.js" defer></script>
 </head>
 <body>
   <div class="app-shell" id="appShell">
     <header class="topbar">
-      <div class="title-box">
-        <div class="title-main" id="hdrSurah">سورة الفاتحة</div>
-        <div class="title-sub" id="hdrMeta">الجزء ١ • صفحة ١ من ٦٠٤</div>
+      <div class="tb-right">
+        <button id="topBackBtn" class="tb-icon-btn" type="button" title="رجوع للتطبيق" aria-label="رجوع للتطبيق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+        <div class="title-box">
+          <div class="title-main" id="hdrSurah">سورة الفاتحة</div>
+          <div class="title-sub" id="hdrMeta">الجزء ١ · الحزب ١ · ص ١ من ٦٠٤</div>
+        </div>
       </div>
       <div class="top-actions">
         <button id="paperModeBtn" class="pill moved" type="button">ورق المدينة</button>
-        <button id="tahfeezBtn" class="pill moved" type="button" title="وضع الحفظ (إخفاء الكلمات)">🧠 الحفظ</button>
-        <button id="gharibBtn" class="pill moved active" type="button" title="تظليل ما ذكره ابن قتيبة في غريب القرآن">✏️ غريب</button>
-        <button id="goStopBtn" class="pill moved" type="button" title="الانتقال لعلامة التوقف">🔖 الوقف</button>
-        <button id="bmBtn" class="pill moved" type="button" title="العلامات المحفوظة">⭐ العلامات</button>
-        <button id="moreBtn" class="pill" type="button">⋯ المزيد</button>
+        <button id="tahfeezBtn" class="pill moved" type="button" title="وضع الحفظ (إخفاء الكلمات)">الحفظ</button>
+        <button id="gharibBtn" class="pill moved active" type="button" title="تظليل ما ذكره ابن قتيبة في غريب القرآن">غريب</button>
+        <button id="goStopBtn" class="pill moved" type="button" title="الانتقال لعلامة التوقف">الوقف</button>
+        <button id="bmBtn" class="pill moved" type="button" title="العلامات المحفوظة">العلامات</button>
+        <button id="topSearchBtn" class="tb-icon-btn" type="button" title="بحث في القرآن" aria-label="بحث في القرآن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+        <button id="moreBtn" class="pill" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg><span>المزيد</span></button>
       </div>
     </header>
 
@@ -955,12 +1235,13 @@
         </main>
 
     <nav class="mushaf-nav" id="mushafNav" aria-label="تقليب الصفحات">
-      <button id="navPrev" type="button">السابقة</button>
-      <button id="navBack" type="button" title="آخر موضع قراءة">↩ رجوع</button>
+      <button id="navPrev" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg><span>السابقة</span></button>
+      <button id="navTahfeez" type="button" title="وضع الحفظ (إخفاء الكلمات)" aria-label="وضع الحفظ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
       <span class="pg-ind" id="navPage">١ / ٦٠٤</span>
-      <button id="navTahfeez" type="button" title="وضع الحفظ (إخفاء الكلمات)" style="font-size:0.9rem; padding:5px 7px;">🧠</button>
-      <button id="navHome" type="button" title="رجوع للتطبيق" style="font-size:0.9rem; padding:5px 7px;">🏠</button>
-      <button id="navNext" type="button">التالية</button>
+      <button id="navPlayBtn" type="button" title="تشغيل أو إيقاف التلاوة"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg><span>تلاوة</span></button>
+      <button id="navNext" type="button"><span>التالية</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+      <button id="navBack" class="moved" type="button" title="آخر موضع قراءة">رجوع</button>
+      <button id="navHome" class="moved" type="button" title="رجوع للتطبيق">الرئيسية</button>
     </nav>
 
     <div id="autoBar" role="status" aria-live="polite"><span id="autoBarTxt">التصفح التلقائي · ٣٠ ث</span></div>
@@ -1104,7 +1385,8 @@
     const TAFSIR_STORE = "minhaj-v3-tafsir-cache";
     const TAFSIR_DL_KEY = "minhaj_qcf4_tf_downloaded";
     const TAFSIR_EDITIONS = [
-      { id: "ar.muyassar", name: "التفسير الميسر", bytes: 537211 },
+      { id: "ar.muyassar", name: "التفسير الميسر", bytes: 537211, bundled: true },
+      { id: "ar.mokhtasar", name: "المختصر في التفسير", bytes: 0, bundled: true },
       { id: "ar.jalalayn", name: "تفسير الجلالين", bytes: 539204 },
       { id: "ar.baghawi", name: "تفسير البغوي", bytes: 1926441 },
       { id: "ar.qurtubi", name: "تفسير القرطبي", bytes: 4995670 },
@@ -1270,12 +1552,57 @@
       bindStageInteractions();
     }
 
+    // stage88: Exact pixel-measured symmetrical viewport (clips right Hizb protrusion + empty whitespace without touching v2/)
+    const FRAME_VIEWPORTS = {
+      "frame": { x: 0, w: 900 },
+      "ornate-n1": { x: 0, w: 819 },
+      "ornate-n2": { x: 47, w: 783 },
+      "ornate-n3": { x: 0, w: 783 },
+      "ornate-n4": { x: 0, w: 783 },
+      "ornate-n5": { x: 49, w: 733 },
+      "ornate-n6": { x: 49, w: 733 },
+      "ornate-n7": { x: 48, w: 734 },
+      "ornate-n8": { x: 48, w: 735 },
+      "ornate-n9": { x: 11, w: 792 },
+      "ornate-n10": { x: 11, w: 779 },
+      "ornate-f1": { x: 0, w: 879 },
+      "ornate-f2": { x: 0, w: 862 },
+      "ornate-f3": { x: 49, w: 732 },
+      "ornate-f4": { x: 48, w: 734 },
+      "ornate-f5": { x: 49, w: 732 },
+      "ornate-f6": { x: 48, w: 734 },
+      "ornate-f7": { x: 48, w: 734 },
+      "ornate-f8": { x: 49, w: 732 },
+      "ornate-f9": { x: 48, w: 734 },
+      "ornate-f10": { x: 48, w: 734 },
+      "ornate-navy": { x: 0, w: 879 },
+      "ornate-iznik": { x: 48, w: 734 },
+      "ornate-green": { x: 49, w: 732 },
+      "ornate-royal": { x: 48, w: 734 },
+      "ornate-night": { x: 48, w: 734 },
+      "ornate-burgundy": { x: 11, w: 792 },
+      "ornate-sapphire": { x: 48, w: 734 }
+    };
+    function getFrameViewport() {
+      const fk = document.documentElement.getAttribute("data-frame") || "frame";
+      return FRAME_VIEWPORTS[fk] || { x: 0, w: 900 };
+    }
+
     function getBookMetrics() {
       const stage = document.getElementById("quranAyahsContainer");
-      const availW = Math.max(280, stage.clientWidth - 2);
-      const availH = Math.max(360, stage.clientHeight - 4);
-      const scale = Math.min(availW / 900, availH / 1300);
-      return { scale, w: Math.round(900 * scale), h: Math.round(1300 * scale) };
+      const vp = getFrameViewport();
+      const availW = Math.max(280, stage.clientWidth - 4);
+      const availH = Math.max(360, stage.clientHeight - 2);
+      const scaleW = availW / vp.w;
+      const scaleH = availH / 1300;
+      const baseScale = Math.min(scaleW, scaleH);
+      // stage91: On tall mobile screens (width-limited), expand logical page height to fill 100% of availH
+      // while keeping uniform 1:1 text scale (zero font distortion, zero horizontal clipping)
+      const pageH = (scaleW < scaleH) ? Math.max(1300, Math.min(1820, Math.round(availH / scaleW))) : 1300;
+      const hRatio = pageH / 1300;
+      const zFactor = Math.max(1, Math.min(2, (Number(zoomPct) || 100) / 100));
+      const scale = baseScale * zFactor;
+      return { scale, baseScale, vp, pageH, hRatio, w: Math.round(vp.w * scale), h: Math.round(pageH * scale) };
     }
 
     function pageFitsOnScreen() {
@@ -1287,62 +1614,89 @@
       return r.height <= st.clientHeight + 2 && r.width <= st.clientWidth + 2;
     }
 
+    function applyPageHeightScale(pageEl, pageH, hRatio) {
+      if (!pageEl) return;
+      pageEl.style.setProperty("--qcf4-page-h", pageH + "px");
+      const fk = document.documentElement.getAttribute("data-frame") || "frame";
+      if (pageEl.dataset.basePadFrame !== fk) {
+        pageEl.style.removeProperty("padding-top");
+        pageEl.style.removeProperty("padding-bottom");
+        const cs = getComputedStyle(pageEl);
+        pageEl.dataset.basePadTop = String(parseFloat(cs.paddingTop) || 112);
+        pageEl.dataset.basePadBot = String(parseFloat(cs.paddingBottom) || 118);
+        pageEl.dataset.basePadFrame = fk;
+      }
+      const bTop = parseFloat(pageEl.dataset.basePadTop) || 112;
+      const bBot = parseFloat(pageEl.dataset.basePadBot) || 118;
+      if (hRatio > 1.005) {
+        pageEl.style.setProperty("padding-top", Math.round(bTop * hRatio) + "px", "important");
+        pageEl.style.setProperty("padding-bottom", Math.round(bBot * hRatio) + "px", "important");
+      } else {
+        pageEl.style.removeProperty("padding-top");
+        pageEl.style.removeProperty("padding-bottom");
+      }
+      pageEl.querySelectorAll(".hdrtxt, .pnum").forEach((el) => {
+        if (el.dataset.baseTopFrame !== fk) {
+          el.style.removeProperty("top");
+          const topPx = parseFloat(getComputedStyle(el).top);
+          if (isFinite(topPx)) {
+            el.dataset.baseTop = String(topPx);
+            el.dataset.baseTopFrame = fk;
+          }
+        }
+        const bt = parseFloat(el.dataset.baseTop);
+        if (isFinite(bt)) {
+          if (hRatio > 1.005) el.style.setProperty("top", Math.round(bt * hRatio) + "px", "important");
+          else el.style.removeProperty("top");
+        }
+      });
+    }
+
     function layoutBookShell() {
       const shell = document.getElementById("qcf4BookShell");
       if (!shell) return;
-      const { scale, w, h } = getBookMetrics();
+      const { scale, vp, pageH, hRatio, w, h } = getBookMetrics();
       shell.style.width = w + "px";
       shell.style.height = h + "px";
       shell.setAttribute("data-view-mode", PAPER_MODES[paperModeIdx].id);
-      document.getElementById("qcf4UnderPage").style.transform = `scale(${scale})`;
-      document.getElementById("qcf4TopPage").style.transform = `scale(${scale})`;
-      document.getElementById("qcf4GhostPage").style.transform = `scale(${scale}) scaleX(-1)`;
+      const tx = (-vp.x * scale).toFixed(2);
+      const gtx = ((vp.w + vp.x) * scale).toFixed(2);
+      const sc = scale.toFixed(5);
+      const underEl = document.getElementById("qcf4UnderPage");
+      const topEl = document.getElementById("qcf4TopPage");
+      const ghostEl = document.getElementById("qcf4GhostPage");
+      [underEl, topEl, ghostEl].forEach((p) => applyPageHeightScale(p, pageH, hRatio));
+      underEl.style.transform = `translate(${tx}px, 0px) scale(${sc})`;
+      topEl.style.transform = `translate(${tx}px, 0px) scale(${sc})`;
+      ghostEl.style.transform = `translate(${gtx}px, 0px) scale(${sc}) scaleX(-1)`;
       const rootEl = document.querySelector(".qcf4-stage-root");
       const stEl = document.getElementById("quranAyahsContainer");
-      if (rootEl && stEl) rootEl.style.justifyContent = (h + 26 > stEl.clientHeight) ? "flex-start" : "center";
+      if (rootEl && stEl) rootEl.style.justifyContent = (h + 4 > stEl.clientHeight) ? "flex-start" : "center";
     }
 
     function fitRowsForPage(pageEl, pgNum) {
       const rowsEl = pageEl.querySelector(".qcf4-rows");
       const cfg = pagesData && pagesData[String(pgNum)];
       if (!rowsEl || !cfg) return;
-      if (cfg.t === "opening") {
-        const all = [...rowsEl.children];
-        const n = all.length, CY = 790, R = 272;
-        all.forEach((r) => { r.style.fontSize = "42px"; r.style.width = "auto"; });
-        const nat = all.map((r) => r.scrollWidth);
-        let best = 36;
-        for (let f = 44; f >= 20; f -= 0.5) {
-          const h = f * 2.45, bh = n * h;
-          let ok = true;
-          for (let i = 0; i < n; i++) {
-            const y = (CY - bh / 2) + (i + 0.5) * h, dy = Math.abs(y - CY);
-            if (dy >= R - 10) { ok = false; break; }
-            const chord = 2 * Math.sqrt(Math.max(0, R * R - dy * dy)) - 10;
-            if (nat[i] * (f / 42) > chord) { ok = false; break; }
-          }
-          if (ok) { best = f; break; }
+      const isOpeningUnified = pageEl.classList.contains("opening-unified");
+      const rows = [...rowsEl.querySelectorAll(".row")];
+      let stdFs = 42;
+      try {
+        const _m = getBookMetrics();
+        if (_m && _m.hRatio > 1.05) stdFs = Math.min(45, Math.round(42 * Math.min(1.08, _m.hRatio)));
+      } catch (_) {}
+      rows.forEach((r) => {
+        r.style.fontSize = (isOpeningUnified ? 48 : stdFs) + "px";
+        r.style.transform = "";
+        r.style.transformOrigin = isOpeningUnified ? "center center" : "right center";
+      });
+      const cw = rowsEl.clientWidth;
+      rows.forEach((r) => {
+        if (r.scrollWidth > cw + 2) {
+          const k = cw / r.scrollWidth;
+          r.style.transform = `scaleX(${k.toFixed(4)})`;
         }
-        const h = best * 2.45;
-        all.forEach((r) => {
-          r.style.fontSize = best + "px"; r.style.lineHeight = "1"; r.style.height = h + "px";
-          r.style.margin = "0 auto"; r.style.display = "flex"; r.style.alignItems = "center";
-          r.style.justifyContent = "center"; r.style.width = "auto";
-        });
-        const bh = n * h;
-        rowsEl.style.height = bh + "px"; rowsEl.style.width = "900px";
-        rowsEl.style.left = "0px"; rowsEl.style.top = (CY - bh / 2) + "px";
-      } else {
-        const rows = [...rowsEl.querySelectorAll(".row")];
-        rows.forEach((r) => { r.style.fontSize = "42px"; r.style.transform = ""; r.style.transformOrigin = "right center"; });
-        const cw = rowsEl.clientWidth;
-        rows.forEach((r) => {
-          if (r.scrollWidth > cw + 2) {
-            const k = cw / r.scrollWidth;
-            r.style.transform = `scaleX(${k.toFixed(4)})`;
-          }
-        });
-      }
+      });
     }
 
     function decorateRoot(root) {
@@ -1454,27 +1808,31 @@
       });
     }
 
+    const SURAHBAND_ORN_SVG = `<svg class="orn" viewBox="0 0 200 44" preserveAspectRatio="none"><path d="M2 22 C40 22 60 22 78 22" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M2 15 C34 15 56 15 74 15 M2 29 C34 29 56 29 74 29" stroke="currentColor" stroke-width="0.9" fill="none"/><circle cx="90" cy="22" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="90" cy="22" r="4" fill="currentColor"/><path d="M104 22 q16 -12 32 0 q-16 12 -32 0z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M140 22 q14 -9 28 0 q-14 9 -28 0z" fill="none" stroke="currentColor" stroke-width="0.9"/><circle cx="176" cy="22" r="2" fill="currentColor"/></svg>`;
+
     function buildPageInto(pageEl, pgNum, fontFam) {
       const cfg = pagesData && pagesData[String(pgNum)];
       if (!pageEl || !cfg) return;
-      pageEl.className = "qcf4-page " + cfg.t;
+      const isOpening = cfg.t === "opening";
+      pageEl.className = "qcf4-page std" + (isOpening ? " opening-unified" : "");
       if (fontFam) pageEl.style.setProperty("--qcf4-font", `"${fontFam}"`);
-      if (cfg.t === "opening") {
-        pageEl.innerHTML = `<img class="frame" src="${FRAME_HI}" alt="" />${OPENING_CIRCLE_SVG}<div class="qcf4-rows">${cfg.r}</div>`;
-      } else {
-        const _of = ORNATE_FRAMES[(document.documentElement.getAttribute("data-frame")||"")];
-        const _hz = hizbNumberForPage(pgNum);
-        const _hzHtml = _of ? `<div class="hizb-side">الحزب ${toAr(_hz)}</div>` : "";
-        const _sn = surahOfPage(pgNum);
-        const _hrTxt = _of ? String.fromCharCode(0xF100 + Math.max(0, Math.min(113, _sn - 1))) : cfg.s;
-        const _jz = juzNumberForPage(pgNum);
-        const _hlTxt = _of ? String.fromCharCode(0xF1D8 + Math.max(0, Math.min(29, _jz - 1))) : cfg.j;
-        pageEl.innerHTML = `<img class="frame" src="${_of || FRAME_SVG}" alt="" /><div class="hdrtxt hr">${_hrTxt}</div><div class="hdrtxt hl">${_hlTxt}</div>${_hzHtml}<div class="pnum" title="اضغط لتبديل وضع الحفظ (إخفاء الكتابة)">${toAr(pgNum)}</div><div class="qcf4-rows">${cfg.r}</div>`;
-      }
+      const _of = ORNATE_FRAMES[(document.documentElement.getAttribute("data-frame")||"")];
+      const _hz = hizbNumberForPage(pgNum);
+      const _hzHtml = _of ? `<div class="hizb-side">الحزب ${toAr(_hz)}</div>` : "";
+      const _sn = pgNum === 1 ? 1 : pgNum === 2 ? 2 : surahOfPage(pgNum);
+      const _surahGlyph = String.fromCharCode(0xF100 + Math.max(0, Math.min(113, _sn - 1)));
+      const _hrTxt = _of ? _surahGlyph : cfg.s;
+      const _jz = juzNumberForPage(pgNum);
+      const _hlTxt = _of ? String.fromCharCode(0xF1D8 + Math.max(0, Math.min(29, _jz - 1))) : cfg.j;
+      const _openingBand = isOpening
+        ? `<div class="surahband">${SURAHBAND_ORN_SVG}<span class="sb-glyph" style="font-family:QBSML">${_surahGlyph}</span>${SURAHBAND_ORN_SVG}</div>`
+        : "";
+      pageEl.innerHTML = `<img class="frame" src="${_of || FRAME_SVG}" alt="" /><div class="hdrtxt hr">${_hrTxt}</div><div class="hdrtxt hl">${_hlTxt}</div>${_hzHtml}<div class="pnum" title="اضغط لتبديل وضع الحفظ (إخفاء الكتابة)">${toAr(pgNum)}</div><div class="qcf4-rows">${_openingBand}${cfg.r}</div>`;
+      try { const _m = getBookMetrics(); applyPageHeightScale(pageEl, _m.pageH, _m.hRatio); } catch (_) {}
       fitRowsForPage(pageEl, pgNum);
       decorateRoot(pageEl);
       applyGharib(pgNum, pageEl);
-      if (ORNATE_FRAMES[(document.documentElement.getAttribute("data-frame") || "")]) equalizeLabels(pageEl);
+      if (_of) equalizeLabels(pageEl);
     }
 
     function renderReflow(pgNum, fontFam) {
@@ -1530,46 +1888,47 @@
       const rounded = Math.round(zoomPct);
       const scene = document.getElementById("qcf4BookScene");
       const rfWrap = document.getElementById("qcf4ReflowWrap");
-      const rfFlow = document.getElementById("qcf4ReflowFlow");
       if (!scene || !rfWrap) return;
+      rfWrap.classList.remove("active");
+      rfWrap.style.opacity = "0";
+      scene.style.display = "flex";
+      scene.style.opacity = "1";
+      reflowPage = null;
+
+      // Never distort text separately from frame — always clear legacy text-zoom class
+      const _up = document.getElementById("qcf4UnderPage");
+      if (_up && _up.classList.contains("is-text-zoomed")) {
+        _up.classList.remove("is-text-zoomed");
+        _up.style.removeProperty("--zoom-font-px");
+        fitRowsForPage(_up, curPage);
+      }
+
+      const _sh = document.getElementById("qcf4BookShell");
+      const _stg = document.getElementById("quranAyahsContainer");
       if (rounded <= 102) {
         zoomPct = 100;
-        rfWrap.classList.remove("active");
-        rfWrap.style.opacity = "0";
-        scene.style.display = "flex";
-        requestAnimationFrame(() => { scene.style.opacity = "1"; });
-        const _up = document.getElementById("qcf4UnderPage");
-        if (_up) {
-          _up.classList.remove("is-text-zoomed");
-          _up.style.removeProperty("--zoom-font-px");
-          fitRowsForPage(_up, curPage);
-        }
-        const _sh = document.getElementById("qcf4BookShell");
-        if (_sh) { _sh.style.zoom = "1"; _sh.style.touchAction = "pan-y"; _sh.style.marginLeft = ""; _sh.style.marginRight = ""; }
-        const _scn = document.getElementById("qcf4BookScene");
-        if (_scn) { _scn.style.display = ""; _scn.style.justifyContent = ""; _scn.style.width = ""; _scn.style.minWidth = ""; _scn.style.padding = "4px 2px 8px 4px"; }
-        const _stg = document.getElementById("quranAyahsContainer");
-        if (_stg) { _stg.style.overflowX = ""; _stg.style.overflowY = ""; _stg.scrollTop = 0; }
-        reflowPage = null;
-        layoutBookShell();
+        if (_sh) { _sh.style.touchAction = "pan-y"; _sh.style.marginLeft = ""; _sh.style.marginRight = ""; }
+        scene.style.justifyContent = "center";
+        scene.style.width = "100%";
+        scene.style.minWidth = "";
+        scene.style.padding = "2px";
+        if (_stg) { _stg.style.overflowX = "hidden"; _stg.style.overflowY = "auto"; _stg.scrollTop = 0; _stg.scrollLeft = 0; }
       } else {
-        // Words-only zoom inside the fixed frame, margins, and 900x1300 page
-        rfWrap.classList.remove("active");
-        rfWrap.style.opacity = "0";
-        scene.style.display = "flex";
-        scene.style.opacity = "1";
-        reflowPage = null;
-        const _up = document.getElementById("qcf4UnderPage");
-        if (_up) {
-          const zPx = Math.round(42 * (rounded / 100));
-          _up.style.setProperty("--zoom-font-px", zPx + "px");
-          _up.classList.add("is-text-zoomed");
-          const _rows = _up.querySelector(".qcf4-rows");
-          if (_rows) _rows.scrollTop = 0;
-        }
-        layoutBookShell();
+        // stage88: True proportional zoom (frame + text scale together via layoutBookShell, zero text breakage)
+        zoomPct = Math.min(200, rounded);
+        if (_sh) { _sh.style.touchAction = "pan-x pan-y"; }
+        scene.style.justifyContent = "flex-start";
+        scene.style.width = "max-content";
+        scene.style.minWidth = "100%";
+        scene.style.padding = "4px";
+        if (_stg) { _stg.style.overflowX = "auto"; _stg.style.overflowY = "auto"; }
       }
-      document.getElementById("zValBtn").textContent = toAr(Math.round(zoomPct)) + "٪";
+      layoutBookShell();
+      const lbl = toAr(Math.round(zoomPct)) + "٪";
+      const zv = document.getElementById("zValBtn");
+      if (zv) zv.textContent = lbl;
+      const mzv = document.getElementById("moreZoomVal");
+      if (mzv) mzv.textContent = lbl + " · تكبير متناسب";
     }
 
     function hideCurlOverlays() {
@@ -1635,7 +1994,7 @@
       document.getElementById("hdrSurah").textContent = cfg.t === "opening" ? cfg.s : cfg.j;
       const hzN = hizbNumberForPage(pgNum);
       const hzTxt = hzN ? ` • الحزب ${toAr(hzN)}` : "";
-      document.getElementById("hdrMeta").textContent = `${cfg.t === "opening" ? cfg.j : cfg.s}${hzTxt} • صفحة ${toAr(pgNum)} من ٦٠٤`;
+      document.getElementById("hdrMeta").textContent = `${cfg.t === "opening" ? cfg.j : cfg.s}${hzTxt} · ص ${toAr(pgNum)} من ٦٠٤`;
       clearAyahSel();
       document.getElementById("jumpInput").value = String(pgNum);
       document.getElementById("prevPageBtn").disabled = pgNum <= 1;
@@ -2399,23 +2758,84 @@
       return (arr && arr[idx]) || "";
     }
 
+    const localBundledTafsirCache = new Map(); // "moyassar:27" -> parsed JSON
+    async function loadLocalBundledTafsirAyah(folder, s, a) {
+      const sn = Math.max(1, Math.min(114, Number(s) || 1)), an = Math.max(1, Number(a) || 1);
+      const key = folder + ":" + sn;
+      let data = localBundledTafsirCache.get(key);
+      if (!data) {
+        try {
+          const res = await fetch(`./tafsir/${folder}/${pad3(sn)}.json`);
+          if (res && res.ok) {
+            data = await res.json();
+            if (data && Array.isArray(data.v)) localBundledTafsirCache.set(key, data);
+          }
+        } catch (_) { data = null; }
+      }
+      if (!data || !Array.isArray(data.v)) return "";
+      const hit = data.v.find((x) => x && Number(x.a) === an);
+      return (hit && typeof hit.t === "string") ? hit.t : "";
+    }
+
+    const localGzPackMem = new Map();
+    async function loadLocalGzTafsirPack(editionId) {
+      if (localGzPackMem.has(editionId)) return localGzPackMem.get(editionId);
+      const urls = [TAFSIR_BASE + editionId + ".json.gz"];
+      if (editionId === "ar.muyassar") urls.push("../v2/quran/tafsir-muyassar.json.gz");
+      for (const url of urls) {
+        try {
+          const res = await fetch(url);
+          if (!res || !res.ok) continue;
+          let text;
+          if (res.body && typeof DecompressionStream === "function") {
+            text = await new Response(res.body.pipeThrough(new DecompressionStream("gzip"))).text();
+          } else {
+            text = await res.text();
+          }
+          const parsed = JSON.parse(text);
+          if (Array.isArray(parsed) && parsed.length >= 6236) {
+            localGzPackMem.set(editionId, parsed);
+            return parsed;
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
     async function loadTafsirForAyah(s, a, editionId) {
       const idx = tfGlobalIndex(s, a);
       const surahName = "سورة " + (SURAH_NAMES[s - 1] || toAr(s));
       // 0) Always load official verse text from local official KFGQPC file (never external API)
       const verse = await loadLocalUthmaniVerse(s, a);
 
-      // 1) offline downloaded tafsir pack
+      // 0.5) Local bundled JSON FIRST (./tafsir/moyassar/ & ./tafsir/mokhtasar/) — 100% offline
+      if (editionId === "ar.muyassar" || editionId === "ar.mokhtasar") {
+        const folder = editionId === "ar.mokhtasar" ? "mokhtasar" : "moyassar";
+        const localTxt = await loadLocalBundledTafsirAyah(folder, s, a);
+        if (localTxt) {
+          return { verse, surahName, tafsir: localTxt, offline: true };
+        }
+      }
+
+      // 1) Offline downloaded or locally bundled gzip pack (../v2/tafsir/<id>.json.gz) BEFORE any network API
       const dl = tfDownloadedMap();
       if (dl[editionId]) {
         const pack = await tfGetPack(editionId);
-        if (pack) {
-          return {
-            verse,
-            surahName,
-            tafsir: pack[idx] || "لا يتوفر نص لهذا التفسير حالياً.",
-            offline: true
-          };
+        if (pack && pack[idx]) {
+          return { verse, surahName, tafsir: pack[idx], offline: true };
+        }
+      }
+      if (editionId !== "ar.mokhtasar") {
+        const localGz = await loadLocalGzTafsirPack(editionId);
+        if (localGz && localGz[idx]) {
+          return { verse, surahName, tafsir: localGz[idx], offline: true };
+        }
+      }
+      // 1.5) If ar.muyassar somehow missed both, fallback to local bundled mokhtasar before network API
+      if (editionId === "ar.muyassar") {
+        const fallbackMk = await loadLocalBundledTafsirAyah("mokhtasar", s, a);
+        if (fallbackMk) {
+          return { verse, surahName, tafsir: fallbackMk, offline: true };
         }
       }
       // 2) per-ayah localStorage cache
@@ -2476,6 +2896,12 @@
         ${qOn ? '<button class="pill tf-del" data-del="quran-uthmani" type="button">حذف</button>' : ""}
       </div>`;
       html += TAFSIR_EDITIONS.map((t) => {
+        if (t.bundled) {
+          return `<div style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(201,162,39,.14);">
+            <span style="flex:1;">${t.name}<span style="opacity:.65;font-size:.72rem;"> · مدمج بدون نت</span></span>
+            <span class="pill" style="opacity:.9;cursor:default;">✓ مدمج</span>
+          </div>`;
+        }
         const on = !!dl[t.id];
         return `<div style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(201,162,39,.14);">
           <span style="flex:1;">${t.name}<span style="opacity:.6;font-size:.72rem;"> · ${tfSizeLabel(t.bytes)}</span></span>
@@ -2549,15 +2975,23 @@
           const asb = await loadAsbabForAyah(selectedSurah, selectedAyah);
           if (asb && asb.length) {
             const escA = (x) => String(x || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+            const isWeakRe = /ضعيف|لا يصح|منكر|إسناده ضعيف|فيه ضعف|ضعّفه|ضعفه|مرسل|موضوع/;
+            const asbIcon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-left:5px;"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5A2.5 2.5 0 0 0 20 18.5z"/></svg>`;
             if (asb.length === 1 && asb[0].isEmptyNote) {
               asbabHtml = `<div style="margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.30);">
-                <div style="font-weight:800;color:#e6c667;margin-bottom:6px;font-size:0.86rem;">📜 أسباب النزول</div>
+                <div style="font-weight:800;color:#e6c667;margin-bottom:6px;font-size:0.86rem;">${asbIcon}أسباب النزول</div>
                 <div style="line-height:1.85;font-size:0.84rem;color:#d6e5dd;">${escA(asb[0].text)}</div>
               </div>`;
             } else {
               asbabHtml = `<div style="margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(212,175,55,0.10);border:1px solid rgba(212,175,55,0.34);">
-                <div style="font-weight:800;color:#e6c667;margin-bottom:6px;font-size:0.86rem;">📜 أسباب النزول</div>
-                ${asb.map((r) => `<div style="margin-bottom:8px;line-height:1.9;font-size:0.86rem;">${r.heading ? `<div style="font-weight:700;color:#f6e2a1;margin-bottom:2px;">${escA(r.heading)}</div>` : ""}${escA(r.text || r.t || "")}<div style="font-size:0.72rem;color:#9fbcae;margin-top:3px;">المصدر: ${escA(r.source || r.src || "كتب أسباب النزول الموثّقة")}</div></div>`).join("")}<div style="font-size:0.68rem;color:#9fbcae;opacity:.85;border-top:1px dashed rgba(212,175,55,0.22);padding-top:5px;">تنبيه: الروايات منقولة بألفاظها من كتبها؛ منها ما صحّ ومنها ما دونه، وكل رواية مذكورة باسم كتابها.</div>
+                <div style="font-weight:800;color:#e6c667;margin-bottom:6px;font-size:0.86rem;">${asbIcon}أسباب النزول</div>
+                ${asb.map((r) => {
+                  const rTxt = r.text || r.t || "";
+                  const weakTag = isWeakRe.test(rTxt + " " + (r.heading || ""))
+                    ? `<span style="display:inline-block;margin:3px 0 5px;padding:2px 8px;border-radius:999px;font-size:0.7rem;font-weight:800;background:rgba(245,158,11,0.18);border:1px solid rgba(245,158,11,0.55);color:#fcd34d;">رواية مضعّفة — للتنبيه</span>`
+                    : "";
+                  return `<div style="margin-bottom:8px;line-height:1.9;font-size:0.86rem;">${r.heading ? `<div style="font-weight:700;color:#f6e2a1;margin-bottom:2px;">${escA(r.heading)}</div>` : ""}${weakTag}<div>${escA(rTxt)}</div><div style="font-size:0.72rem;color:#9fbcae;margin-top:3px;">المصدر: ${escA(r.source || r.src || "كتب أسباب النزول الموثّقة")}</div></div>`;
+                }).join("")}<div style="font-size:0.68rem;color:#9fbcae;opacity:.85;border-top:1px dashed rgba(212,175,55,0.22);padding-top:5px;">تنبيه: الروايات منقولة بألفاظها من كتبها؛ منها ما صحّ ومنها ما دونه، وكل رواية مذكورة باسم كتابها.</div>
               </div>`;
             }
           }
@@ -2946,7 +3380,9 @@
     }
     function closeGen() {
       document.getElementById("genBg").classList.remove("open");
-      document.getElementById("genSheet").classList.remove("open");
+      const gs = document.getElementById("genSheet");
+      gs.classList.remove("open");
+      gs.classList.remove("more-sheet-mode");
     }
 
     // ---- surah index ----
@@ -3433,7 +3869,7 @@
 
     function updateNavUI() {
       const p = document.getElementById("navPage");
-      if (p) p.textContent = (tahfeezMode ? "🧠 " : "") + "صفحة " + toAr(curPage) + " من " + toAr(604);
+      if (p) p.textContent = toAr(curPage) + " / " + toAr(604);
       const pv = document.getElementById("navPrev"), nx = document.getElementById("navNext");
       if (pv) pv.disabled = curPage <= 1;
       if (nx) nx.disabled = curPage >= 604;
@@ -3507,6 +3943,21 @@
       const hm = document.getElementById("navHome");
       const __mhqBack = () => { try { sessionStorage.setItem("mhq_back_v1", "1"); } catch (e) {} try { if (history.length > 1) { history.back(); return; } } catch (e) {} location.href = "./"; };
       if (hm) hm.addEventListener("click", __mhqBack);
+      const tBack = document.getElementById("topBackBtn");
+      if (tBack) tBack.addEventListener("click", __mhqBack);
+      const tSearch = document.getElementById("topSearchBtn");
+      if (tSearch) tSearch.addEventListener("click", () => { const sb = document.getElementById("searchBtn"); if (sb) sb.click(); });
+      const nPlay = document.getElementById("navPlayBtn");
+      if (nPlay) nPlay.addEventListener("click", () => {
+        if (audioEl && !audioEl.paused) {
+          audioEl.pause();
+          nPlay.classList.remove("is-playing");
+          toastMsg("تم إيقاف التلاوة مؤقتاً");
+        } else {
+          playSurahFromPage();
+          nPlay.classList.add("is-playing");
+        }
+      });
       const tn = document.getElementById("navTahfeez");
       if (tn) tn.addEventListener("click", () => {
         const tb = document.getElementById("tahfeezBtn");
@@ -3515,16 +3966,43 @@
       });
       const gb = document.getElementById("genBody");
       if (gb) gb.addEventListener("click", (e) => {
+        const pBtn = e.target.closest("[data-s88-paper]");
+        if (pBtn) {
+          const pId = pBtn.dataset.s88Paper;
+          const idx = PAPER_MODES.findIndex((m) => m.id === pId);
+          if (idx >= 0) {
+            paperModeIdx = idx;
+            const pmb = document.getElementById("paperModeBtn");
+            if (pmb) pmb.textContent = PAPER_MODES[paperModeIdx].label;
+            applyPaperTheme();
+            layoutBookShell();
+            gb.querySelectorAll("[data-s88-paper]").forEach((x) => x.classList.toggle("active", x === pBtn));
+          }
+          return;
+        }
+        const zAct = e.target.closest("[data-s88-zoom]");
+        if (zAct) {
+          const act = zAct.dataset.s88Zoom;
+          if (act === "in") zoomPct = Math.min(200, Math.round(zoomPct / 20) * 20 + 20);
+          else if (act === "out") zoomPct = Math.max(100, Math.round(zoomPct / 20) * 20 - 20);
+          else zoomPct = 100;
+          applyZoomMode();
+          return;
+        }
         const b = e.target.closest("[data-more]");
         if (!b) return;
         const id = b.dataset.more;
         if (id === "jump") { closeGen(); openJumpSheet(); return; }
-        /* 2.9.19: «رجوع للتطبيق» inside المزيد used to navigate away (splash + home, recitation stopped).
-           It now just closes the menu and keeps the reader exactly where it was, with the recitation running. */
-        if (id === "home") { closeGen(); return; }
+        if (id === "home") { closeGen(); __mhqBack(); return; }
         if (id === "playSurah") { closeGen(); playSurahFromPage(); return; }
         if (id === "playAll") { closeGen(); playContinuous(); return; }
         if (id === "repeatSurah") { closeGen(); toggleRepeatSurah(); return; }
+        if (id === "gharibBtn" || id === "soundToggleBtn") {
+          const el = document.getElementById(id);
+          if (el) el.click();
+          openMoreMenu();
+          return;
+        }
         closeGen();
         const el = document.getElementById(id);
         if (el) el.click();
@@ -3571,26 +4049,100 @@
     }
 
     function openMoreMenu() {
-      const items = [
-        ["paperModeBtn", "🎨", "ورق المدينة"],
-        ["tahfeezBtn", "🧠", "وضع الحفظ"],
-        ["gharibBtn", "✏️", "تظليل غريب القرآن (ابن قتيبة)"],
-        ["goStopBtn", "🔖", "علامة الوقف"],
-        ["bmBtn", "⭐", "العلامات"],
-        ["juzBtn", "📚", "فهرس الأجزاء"],
-        ["navAuto", autoTimer ? "⏸" : "▶", autoTimer ? "إيقاف التصفح التلقائي" : "تصفح تلقائي"],
-        ["allMeanBtn", "💡", "جميع المعاني"],
-        ["openPageTafsirBtn", "📖", "تفسير الآية"],
-        ["soundToggleBtn", "🔊", "صوت الورق"],
-        ["playSurah", "▶", "تشغيل السورة من أولها"],
-        ["playAll", "🎧", "تشغيل متواصل (القرآن كله)"],
-        ["repeatSurah", "🔁", repeatSurah ? "تكرار السورة: شغّال" : "تكرار السورة"],
-        ["jump", "🔢", "انتقال لصفحة"],
-        ["home", "⌂", "رجوع للتطبيق"]
-      ];
-      const grid = `<div class="more-grid">${items.map(([id, ic, t]) => `<button type="button" class="more-btn" data-more="${id}"><span class="more-ic">${ic}</span><span>${t}</span></button>`).join("")}</div>`;
-      const src = `<div style="margin-top:10px;padding:8px 10px;border-top:1px solid rgba(201,162,39,0.2);font-size:0.62rem;line-height:1.7;color:#9fbcae;text-align:center;">التظليل مبني على: ${GHARIB_SOURCE}</div>`;
-      openGen("المزيد", grid + src);
+      const curPaper = (PAPER_MODES[paperModeIdx] && PAPER_MODES[paperModeIdx].id) || "day";
+      const gharibOn = !document.documentElement.classList.contains("gh-off");
+      const frameEl = document.getElementById("frameSelect");
+      const frameOpts = frameEl ? Array.from(frameEl.options).map((o) => `<option value="${o.value}"${o.value === frameEl.value ? " selected" : ""}>${o.textContent}</option>`).join("") : "";
+      const recEl = document.getElementById("reciterSelect");
+      const recOpts = recEl ? Array.from(recEl.options).map((o) => `<option value="${o.value}"${o.value === recEl.value ? " selected" : ""}>${o.textContent}</option>`).join("") : "";
+      const svg = {
+        list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>',
+        hash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg>',
+        star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.2 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>',
+        bm:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg>',
+        book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v18h5.5A2.5 2.5 0 0 0 20 18.5z"/></svg>',
+        bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.2V16h6v-.3c0-.8.4-1.6 1-2.2A6 6 0 0 0 12 3z"/></svg>',
+        hl:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4L9 19H5v-4z"/><path d="M13 7l4 4"/></svg>',
+        eye:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>',
+        play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>',
+        head: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg>',
+        rep:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
+        auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5l10 7z"/><path d="M18 5v14"/></svg>',
+        vol:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>',
+        back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+        home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>'
+      };
+
+      const html = `<div class="s88-more-wrap">
+        <div class="s88-sec-lbl">المظهر والتكبير المتناسب</div>
+        <div class="s88-disp-box">
+          <div class="s88-paper-row">
+            <button type="button" class="s88-paper-btn${curPaper === "day" ? " active" : ""}" data-s88-paper="day"><span class="s88-sw" style="background:#f7f2e6;"></span>نهاري</button>
+            <button type="button" class="s88-paper-btn${curPaper === "sepia" ? " active" : ""}" data-s88-paper="sepia"><span class="s88-sw" style="background:#efe0c0;"></span>سيبيا</button>
+            <button type="button" class="s88-paper-btn${curPaper === "night" ? " active" : ""}" data-s88-paper="night"><span class="s88-sw" style="background:#0d1d16;"></span>ليلي</button>
+            <button type="button" class="s88-paper-btn${curPaper === "white" ? " active" : ""}" data-s88-paper="white"><span class="s88-sw" style="background:#ffffff;"></span>أبيض</button>
+          </div>
+          <div class="s88-zf-row">
+            <div class="s88-zoom-pill">
+              <button type="button" class="s88-zbtn" data-s88-zoom="in" aria-label="تكبير">+</button>
+              <button type="button" class="s88-zval" id="moreZoomVal" data-s88-zoom="reset" title="رجوع لـ ١٠٠٪">${toAr(Math.round(zoomPct))}٪ · تكبير متناسب</button>
+              <button type="button" class="s88-zbtn" data-s88-zoom="out" aria-label="تصغير">−</button>
+            </div>
+            <select id="moreFrameSel" class="s88-sel" aria-label="اختيار الإطار">${frameOpts}</select>
+          </div>
+        </div>
+
+        <div class="s88-sec-lbl">التنقل والفهم والحفظ</div>
+        <div class="s88-tools-grid">
+          <button type="button" class="s88-tool-tile" data-more="juzBtn">${svg.list}<span>فهرس الأجزاء</span></button>
+          <button type="button" class="s88-tool-tile" data-more="jump">${svg.hash}<span>انتقال لصفحة</span></button>
+          <button type="button" class="s88-tool-tile" data-more="bmBtn">${svg.star}<span>العلامات</span></button>
+          <button type="button" class="s88-tool-tile" data-more="goStopBtn">${svg.bm}<span>علامة الوقف</span></button>
+          <button type="button" class="s88-tool-tile" data-more="openPageTafsirBtn">${svg.book}<span>تفسير الآية</span></button>
+          <button type="button" class="s88-tool-tile" data-more="allMeanBtn">${svg.bulb}<span>جميع المعاني</span></button>
+          <button type="button" class="s88-tool-tile${gharibOn ? " active" : ""}" data-more="gharibBtn">${svg.hl}<span>غريب القرآن</span></button>
+          <button type="button" class="s88-tool-tile${tahfeezMode ? " active" : ""}" data-more="tahfeezBtn">${svg.eye}<span>وضع الحفظ</span></button>
+        </div>
+
+        <div class="s88-sec-lbl">التلاوة والتصفح</div>
+        <div class="s88-audio-grid">
+          <button type="button" class="s88-apill" data-more="playSurah">${svg.play}<span>تشغيل السورة</span></button>
+          <button type="button" class="s88-apill" data-more="playAll">${svg.head}<span>القرآن كله</span></button>
+          <button type="button" class="s88-apill${repeatSurah ? " active" : ""}" data-more="repeatSurah">${svg.rep}<span>${repeatSurah ? "تكرار ✓" : "تكرار السورة"}</span></button>
+          <button type="button" class="s88-apill${autoTimer ? " active" : ""}" data-more="navAuto">${svg.auto}<span>${autoTimer ? "إيقاف التلقائي" : "تصفح تلقائي"}</span></button>
+          <button type="button" class="s88-apill${paperSoundOn ? " active" : ""}" data-more="soundToggleBtn">${svg.vol}<span>${paperSoundOn ? "الورق: مفعّل" : "الورق: صامت"}</span></button>
+          <button type="button" class="s88-apill" data-more="navBack">${svg.back}<span>موضع سابق</span></button>
+        </div>
+        <div class="s88-reciter-row">
+          <span class="s88-sec-lbl" style="margin:0;white-space:nowrap;">القارئ:</span>
+          <select id="moreReciterSel" class="s88-sel" aria-label="اختيار القارئ">${recOpts}</select>
+        </div>
+
+        <div class="s88-more-foot">
+          <div class="s88-foot-src">التظليل مبني على: ${GHARIB_SOURCE}</div>
+          <button type="button" class="s88-home-btn" data-more="home">${svg.home}<span>رجوع للتطبيق</span></button>
+        </div>
+      </div>`;
+
+      openGen("إعدادات وأدوات المصحف", html);
+      const gs = document.getElementById("genSheet");
+      if (gs) gs.classList.add("more-sheet-mode");
+
+      const mfs = document.getElementById("moreFrameSel");
+      if (mfs && frameEl) {
+        mfs.addEventListener("change", () => {
+          frameEl.value = mfs.value;
+          try { localStorage.setItem("minhaj_mushaf_frame_v1", mfs.value); } catch (e) {}
+          location.reload();
+        });
+      }
+      const mrs = document.getElementById("moreReciterSel");
+      if (mrs && recEl) {
+        mrs.addEventListener("change", () => {
+          recEl.value = mrs.value;
+          if (typeof switchReciter === "function") switchReciter(mrs.value);
+        });
+      }
     }
 
     function syncReadingState(pg) {

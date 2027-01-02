@@ -4,7 +4,7 @@
     "file": "content.json",
     "version": "1.0.0",
     "generated": "2026-12-31",
-    "scope": "الرقية الشرعية الكاملة + محتوى تاب الدروس",
+    "scope": "الرقية الشرعية الكاملة + محتوى الدروس الشرعية",
     "quran_text_source": "مصحف المدينة النبوية (مجمع الملك فهد) رواية حفص، عبر واجهة quran.com (text_qpc_hafs)",
     "hadith_text_source": "نصوص الأحاديث منقولة حرفيًا من صفحات sunnah.com المفتوحة والمتحقَّق منها",
     "selection_source": {
@@ -1926,7 +1926,7 @@
   },
   "lessons": {
     "id": "lessons",
-    "title": "تاب الدروس",
+    "title": "الدروس الشرعية",
     "lessons": [
       {
         "id": "l1",

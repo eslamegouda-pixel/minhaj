@@ -209,7 +209,7 @@
         }
       } catch (_) {}
     }
-    const total = (activeIds && activeIds.length) ? activeIds.length : 14;
+    const total = (activeIds && activeIds.length) ? activeIds.length : 16;
 
     let doneMap = null;
     if (st.qudsiSunan && st.qudsiSunan.sunanDate === todayKey && st.qudsiSunan.sunanDone) {

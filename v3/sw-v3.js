@@ -1,7 +1,7 @@
 /* مِنْهاج v3 — Service Worker معزول تماماً عن /v2/
  * لا يلمس ولا يحذف أي كاش يخص /v2/ أو الجذر — يدير فقط الكاش الذي يبدأ بـ minhaj-v3-
  */
-const CACHE_NAME = "s85";
+const CACHE_NAME = "s91";
 const MUSHAF_QCF4_V3_CACHE = "minhaj-v3-qcf4-cache";
 const TAFSIR_V3_CACHE = "minhaj-v3-tafsir-cache";
 const AUDIO_V3_CACHE = "minhaj-v3-audio-cache";
@@ -11,6 +11,7 @@ const CORE_SHELL = [
   "./",
   "./index.html",
   "./mushaf.html",
+  "./install.html",
   "./theme-tokens.css",
   "./bookmarks-v3.css",
   "./bookmarks-v3.js",
@@ -24,11 +25,17 @@ const CORE_SHELL = [
   "./stats-v3.js",
   "./dhikr-share-v3.js",
   "./surah-glance-v3.js",
+  "./reciters-v3.js",
+  "./quiz/index.json",
+  "./fiqh/index.json",
+  "./hadith/index.json",
   "./manifest.json",
   "./fonts/amiri-quran-arabic.woff2",
   "./ruqya-lessons-content.json",
   "../v2/fonts/kfgqpc-hafs-v30.woff2",
+  "./tafsir/index.json",
   "../v2/tafsir/quran-uthmani.json.gz",
+  "../v2/tafsir/ar.muyassar.json.gz",
   "../v2/adhan.umd.min.js",
   "../v2/adhan-makkah.mp3",
   "../v2/icon-192.png",
