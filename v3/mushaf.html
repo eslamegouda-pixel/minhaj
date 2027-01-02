@@ -318,22 +318,25 @@
     text-shadow: 0 0 0.45px rgba(244, 227, 176, 0.5);
   }
 
-  /* stage92: Text-only zoom inside fixed 100% page & frame (proportional row height, zero overlap, 2D scroll) */
+  /* stage97.1: Strictly clipped 2D-scrollable text-only zoom inside the printed area (zero bleed onto frame) */
   .qcf4-page.is-text-zoomed .qcf4-rows {
     display: flex !important;
     flex-direction: column !important;
     justify-content: flex-start !important;
-    align-items: stretch !important;
-    gap: 0.30em !important;
+    align-items: flex-start !important;
+    gap: 0.28em !important;
     height: 100% !important;
     max-height: 100% !important;
     overflow-y: auto !important;
     overflow-x: auto !important;
+    overflow-clip-margin: 0 !important;
+    contain: layout paint !important;
+    clip-path: inset(0) !important;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
     touch-action: pan-x pan-y !important;
     direction: rtl;
-    padding: 6px 4px !important;
+    padding: 10px 8px !important;
     box-sizing: border-box;
   }
   .qcf4-page.is-text-zoomed .qcf4-rows .row {
@@ -342,13 +345,14 @@
     white-space: nowrap !important;
     width: max-content !important;
     min-width: 100% !important;
-    justify-content: space-between !important;
+    max-width: none !important;
+    justify-content: flex-start !important;
     align-items: baseline !important;
     transform: none !important;
     font-size: var(--zoom-font-px, 50px) !important;
     line-height: 1.48 !important;
     min-height: calc(var(--zoom-font-px, 50px) * 1.48) !important;
-    gap: 0.20em !important;
+    gap: 0.14em !important;
   }
   .qcf4-page.is-text-zoomed .qcf4-rows .bism {
     flex-shrink: 0 !important;
@@ -677,12 +681,12 @@
       padding: 0 1.5px;
       text-decoration: none;
     }
-    /* في الليل الصفحة بتتعرض بـfilter: invert — فمنسيبش color مخصص وإلا النص بيختفي */
+    /* stage97.1: subtle gold gharib highlight in night mode (zero blue box) */
     .qcf4-reflow-wrap[data-view-mode="night"] .qcf4-reflow-flow span.gh,
     html[data-paper="night"] .qcf4-page span.gh {
-      background: rgba(120,170,240,0.30);
-      box-shadow: 0 0 0 1.5px rgba(120,170,240,0.25);
-      color: inherit;
+      background: rgba(217, 180, 74, 0.14);
+      box-shadow: inset 0 -1.8px 0 rgba(217, 180, 74, 0.62);
+      color: #f6e2a1;
     }
     .qcf4-reflow-wrap[data-view-mode="night"] .qcf4-reflow-flow span.gh { background: rgba(216,181,82,0.26); }
     .qcf4-page span.gh.selected-word, .qcf4-reflow-flow span.gh.selected-word { background: rgba(201,162,39,0.48); }
@@ -779,19 +783,20 @@
       margin: 0 1px;
     }
 
-    /* Dec 28 #10: distinct blue-tinted gharib/meaning words */
+    /* stage97.1: calm gold brand-identity highlight for gharib words (day & night, zero blue box) */
     .qcf4-page span.gh, .qcf4-reflow-flow span.gh {
-      background: rgba(37, 99, 235, 0.13);
-      color: #1e3a8a;
-      border-radius: 6px;
-      box-shadow: inset 0 -2px 0 rgba(37, 99, 235, 0.45);
-      padding: 0 2px;
+      background: rgba(201, 162, 39, 0.10);
+      color: inherit;
+      border-radius: 5px;
+      box-shadow: inset 0 -1.8px 0 rgba(180, 138, 28, 0.58);
+      padding: 0 1.5px;
+      text-decoration: none;
     }
     html[data-paper="night"] .qcf4-page span.gh,
     .qcf4-reflow-wrap[data-view-mode="night"] .qcf4-reflow-flow span.gh {
-      background: rgba(96, 165, 250, 0.28);
-      color: #dbeafe !important;
-      box-shadow: inset 0 -2px 0 rgba(147, 197, 253, 0.65);
+      background: rgba(217, 180, 74, 0.14);
+      color: #f6e2a1 !important;
+      box-shadow: inset 0 -1.8px 0 rgba(217, 180, 74, 0.62);
     }
 
     /* Dec 28 #14: Pure White paper mode (#ffffff, #111) */
@@ -1164,48 +1169,66 @@
     }
     .s88-home-btn svg { width: 13px; height: 13px; }
 
-    /* ===== stage93.1: Pixel-Measured Geometry for the 3 Mushaf Frame Sets (Green/Gold, Blue/Navy, Blue/Cream) ===== */
-    /* Base 900x1300 paddings from programmatic PIL flood-fill measurements (+14px safe inset inside cream border) */
-    html[data-frame="ornate-s92-green"] .qcf4-page.std { padding: 256px 176px 147px 170px !important; }
-    html[data-frame="ornate-s92-navy"] .qcf4-page.std  { padding: 260px 179px 147px 170px !important; }
-    html[data-frame="ornate-s92-cream"] .qcf4-page.std { padding: 267px 171px 131px 172px !important; }
+    /* ===== stage97.1: Pixel-Measured Geometry with Mandatory >=3% (>=28px+4px) Horizontal Inner Margin ===== */
+    html[data-frame="ornate-s92-green"] .qcf4-page.std { padding: 256px 190px 147px 184px !important; }
+    html[data-frame="ornate-s92-navy"] .qcf4-page.std  { padding: 260px 193px 147px 184px !important; }
+    html[data-frame="ornate-s92-cream"] .qcf4-page.std { padding: 267px 185px 131px 186px !important; }
 
-    /* Opening pages (1 & 2): Circle frames — exact safe vertical/horizontal box around inner circle */
-    html[data-frame="ornate-s92-green"] .qcf4-page.std.opening-unified { padding: 400px 193px 398px 192px !important; }
-    html[data-frame="ornate-s92-navy"] .qcf4-page.std.opening-unified  { padding: 399px 190px 396px 192px !important; }
-    html[data-frame="ornate-s92-cream"] .qcf4-page.std.opening-unified { padding: 407px 189px 388px 193px !important; }
+    /* Opening pages (1 & 2): Circle frames — exact safe inset (>=30px H, >=28px V inside circle) */
+    html[data-frame="ornate-s92-green"] .qcf4-page.std.opening-unified { padding: 399px 203px 397px 202px !important; }
+    html[data-frame="ornate-s92-navy"] .qcf4-page.std.opening-unified  { padding: 398px 200px 395px 202px !important; }
+    html[data-frame="ornate-s92-cream"] .qcf4-page.std.opening-unified { padding: 406px 199px 387px 203px !important; }
 
-    /* Explicitly bound .qcf4-rows with absolute inset coordinates (never relying on padding alone) */
+    /* Explicitly bound .qcf4-rows with absolute inset coordinates + inner horizontal pad (never touching border) */
     html[data-frame^="ornate-s92-"] .qcf4-page.std .qcf4-rows {
       position: absolute !important;
       top: var(--s931-rows-top, 256px) !important;
       bottom: var(--s931-rows-bot, 147px) !important;
-      left: var(--s931-rows-left, 170px) !important;
-      right: var(--s931-rows-right, 176px) !important;
+      left: var(--s931-rows-left, 184px) !important;
+      right: var(--s931-rows-right, 190px) !important;
       width: auto !important;
       height: auto !important;
+      padding: 8px 4px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
+      contain: layout paint;
+      clip-path: inset(0);
       z-index: 3;
       box-sizing: border-box;
-    }
-    html[data-frame^="ornate-s92-"] .qcf4-page.std.is-text-zoomed .qcf4-rows {
-      height: auto !important;
-      max-height: none !important;
-      overflow-x: auto !important;
-      overflow-y: auto !important;
-      justify-content: flex-start !important;
     }
     html[data-frame^="ornate-s92-"] .qcf4-page.std.opening-unified .qcf4-rows {
       justify-content: center !important;
       align-items: center !important;
       gap: 10px !important;
+      padding: 0 !important;
+      clip-path: ellipse(50% 50% at 50% 50%);
+    }
+    /* Strict zoom clipping overrides (higher specificity than opening-unified so zoomed text NEVER escapes!) */
+    html[data-frame^="ornate-s92-"] .qcf4-page.std.is-text-zoomed .qcf4-rows {
+      height: auto !important;
+      max-height: none !important;
+      overflow-x: auto !important;
+      overflow-y: auto !important;
+      overflow-clip-margin: 0 !important;
+      contain: layout paint !important;
+      clip-path: inset(0) !important;
+      justify-content: flex-start !important;
+      align-items: flex-start !important;
+      padding: 10px 8px !important;
+    }
+    html[data-frame^="ornate-s92-"] .qcf4-page.std.opening-unified.is-text-zoomed .qcf4-rows {
+      border-radius: 50% !important;
+      clip-path: ellipse(50% 50% at 50% 50%) !important;
+      justify-content: flex-start !important;
+      align-items: flex-start !important;
+      padding: 54px 42px !important;
+      gap: 0.24em !important;
     }
     html[data-frame^="ornate-s92-"] .qcf4-page.std.opening-unified .row {
       justify-content: center !important;
-      gap: 0.20em !important;
+      gap: 0.04em !important;
       width: auto;
       max-width: 100%;
     }
@@ -1215,24 +1238,26 @@
       margin: 0 auto;
     }
     html[data-frame^="ornate-s92-"] .qcf4-page.std.opening-unified .surahband {
-      height: 46px !important;
+      height: 44px !important;
       margin: 0 auto 4px !important;
       border-radius: 999px;
       flex-shrink: 0;
     }
     html[data-frame^="ornate-s92-"] .qcf4-page.std.opening-unified .surahband .sb-glyph {
-      font-size: 32px !important;
+      font-size: 16px;
     }
 
-    /* Cartouches for s92 frames — dead-center vertically & horizontally inside measured header/footer boxes */
+    /* Cartouches for s92 frames — unified size, dead-center inside measured header boxes */
     html[data-frame^="ornate-s92-"] .qcf4-page .hdrtxt {
       top: 175px;
-      height: 46px;
-      line-height: 46px;
-      font-size: 40px;
+      height: 44px;
+      line-height: 44px;
+      font-size: 34px;
+      max-width: 158px;
+      overflow: hidden;
       color: #143326;
       text-shadow: none;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       white-space: nowrap;
@@ -1294,11 +1319,15 @@
     html[data-frame^="ornate-s92-"] .qcf4-page .surahband .orn { display: none !important; }
     html[data-frame^="ornate-s92-"] .qcf4-page .surahband .sb-glyph {
       color: #103528 !important;
-      font-size: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
       line-height: 1;
       text-shadow: none;
-      max-width: 28%;
+      white-space: nowrap;
       text-align: center;
+      transform-origin: center center;
     }
     html[data-frame="ornate-s92-navy"] .qcf4-page .surahband .sb-glyph,
     html[data-frame="ornate-s92-cream"] .qcf4-page .surahband .sb-glyph { color: #16305a !important; }
@@ -1311,7 +1340,7 @@
     }
     html[data-paper="night"][data-frame^="ornate-s92-"] .qcf4-page.std:not(.opening-unified) .qcf4-rows {
       background: #0a1410 !important;
-      box-shadow: 0 0 0 10px #0a1410 !important;
+      box-shadow: 0 0 0 24px #0a1410 !important;
       border-radius: 6px;
     }
     html[data-paper="night"][data-frame^="ornate-s92-"] .qcf4-page.std.opening-unified .s931-night-circle {
@@ -1376,7 +1405,7 @@
       background: #000000 !important;
     }
     html[data-paper="night"][data-app-theme="oled"] .qcf4-page.std:not(.opening-unified) .qcf4-rows {
-      box-shadow: 0 0 0 10px #000000 !important;
+      box-shadow: 0 0 0 24px #000000 !important;
     }
     html[data-paper="night"][data-app-theme="oled"] .topbar,
     html[data-paper="night"][data-app-theme="oled"] .mushaf-nav {
@@ -1861,19 +1890,19 @@
       "ornate-s92-navy": { x: 156, w: 580 },
       "ornate-s92-cream": { x: 158, w: 586 }
     };
-    // stage93.1: Exact Python+PIL flood-fill measurements (900x1300 native coords) for all 6 new frames
+    // stage97.1: Per-frame PIL-measured cream bounds + mandatory >=3% (>=28px box + 4px inner pad = 32px) horizontal margin on each side
     const S931_FRAME_METRICS = {
       "ornate-s92-green": {
-        std:  { left: 170, right: 176, padTop: 256, padBot: 147, hdrMidY: 175, hlX: 302, hrX: 594, pnumMidY: 1225, pnumX: 448 },
-        open: { left: 192, right: 193, padTop: 400, padBot: 398, cx: 450, cy: 651, rx: 277, ry: 280, hdrMidY: 174, hlX: 303, hrX: 596, pnumMidY: 1226, pnumX: 449 }
+        std:  { left: 184, right: 190, padTop: 256, padBot: 147, hdrMidY: 175, hlX: 302, hrX: 594, pnumMidY: 1225, pnumX: 448 },
+        open: { left: 202, right: 203, padTop: 399, padBot: 397, cx: 449.5, cy: 651.0, rx: 277.5, ry: 280.0, hdrMidY: 174, hlX: 303, hrX: 596, pnumMidY: 1226, pnumX: 449 }
       },
       "ornate-s92-navy": {
-        std:  { left: 170, right: 179, padTop: 260, padBot: 147, hdrMidY: 180, hlX: 300, hrX: 591, pnumMidY: 1224, pnumX: 446 },
-        open: { left: 192, right: 190, padTop: 399, padBot: 396, cx: 451, cy: 652, rx: 279, ry: 281, hdrMidY: 172, hlX: 304, hrX: 598, pnumMidY: 1230, pnumX: 451 }
+        std:  { left: 184, right: 193, padTop: 260, padBot: 147, hdrMidY: 180, hlX: 300, hrX: 591, pnumMidY: 1224, pnumX: 446 },
+        open: { left: 202, right: 200, padTop: 398, padBot: 395, cx: 451.0, cy: 651.5, rx: 279.0, ry: 281.5, hdrMidY: 172, hlX: 304, hrX: 598, pnumMidY: 1230, pnumX: 451 }
       },
       "ornate-s92-cream": {
-        std:  { left: 172, right: 171, padTop: 267, padBot: 131, hdrMidY: 186, hlX: 303, hrX: 597, pnumMidY: 1242, pnumX: 451 },
-        open: { left: 193, right: 189, padTop: 407, padBot: 388, cx: 452, cy: 660, rx: 279, ry: 281, hdrMidY: 179, hlX: 305, hrX: 600, pnumMidY: 1238, pnumX: 452 }
+        std:  { left: 186, right: 185, padTop: 267, padBot: 131, hdrMidY: 186, hlX: 303, hrX: 597, pnumMidY: 1242, pnumX: 451 },
+        open: { left: 203, right: 199, padTop: 406, padBot: 387, cx: 452.0, cy: 659.5, rx: 279.0, ry: 281.5, hdrMidY: 179, hlX: 305, hrX: 600, pnumMidY: 1238, pnumX: 452 }
       }
     };
     function getS931Metrics(pageEl) {
@@ -2048,27 +2077,37 @@
         if (_m && _m.hRatio) hRatio = _m.hRatio;
       } catch (_) {}
 
-      // stage93.1: Circle/Ellipse chord fitting for opening pages (1 & 2) on new s92 frames
+      // Helper: measure actual laid-out children stack height (immune to QCF4's 2.277em invisible hhea box overflow!)
+      const measureStackHeight = (el, gapFallback) => {
+        const ch = [...el.children];
+        if (!ch.length) return 0;
+        let sum = 0;
+        for (let i = 0; i < ch.length; i++) sum += ch[i].offsetHeight;
+        return sum + gapFallback * Math.max(0, ch.length - 1);
+      };
+
+      // stage97.1: Circle/Ellipse chord fitting for opening pages (1 & 2) matching std font size (38px) with >=30px inset!
       if (isOpeningUnified && s931 && s931.cx && s931.rx) {
         const rowsTop = Math.round(s931.padTop * hRatio);
         const cyEff = s931.cy * hRatio;
-        const ryEff = (s931.ry - 14) * hRatio;
-        const rxEff = s931.rx - 18;
+        const ryEff = (s931.ry - 28) * hRatio;
+        const rxEff = s931.rx - 30; // >= 3.3% (30px in 900-coord) mandatory margin from circle ornament!
         const chordAt = (y) => {
           const u = (y - cyEff) / ryEff;
-          if (Math.abs(u) >= 0.97) return 0;
+          if (Math.abs(u) >= 0.96) return 0;
           return 2 * rxEff * Math.sqrt(1 - u * u);
         };
 
-        let fs = Math.min(44, Math.round(37 * Math.min(1.18, hRatio)));
-        let gapPx = Math.max(6, Math.round(10 * Math.min(1.35, hRatio)));
-        let bandH = Math.max(38, Math.round(44 * Math.min(1.15, hRatio)));
+        // Match standard pages' 38px logical size on mobile (36px on compact hRatio=1.0)
+        let fs = (hRatio > 1.15) ? 38 : 36;
+        let gapPx = (hRatio > 1.15) ? 12 : 7;
+        let bandH = (hRatio > 1.15) ? 44 : 38;
 
         const applyOpenSizes = () => {
           rowsEl.style.setProperty("gap", gapPx + "px", "important");
           bands.forEach((bd) => {
             bd.style.setProperty("height", bandH + "px", "important");
-            bd.style.width = "300px";
+            bd.style.width = "280px";
           });
           bisms.forEach((bs) => {
             const sp = bs.querySelector("span");
@@ -2078,29 +2117,30 @@
           });
           rows.forEach((r) => {
             r.style.fontSize = fs + "px";
+            r.style.lineHeight = "1.14";
             r.style.transform = "";
             r.style.transformOrigin = "center center";
           });
         };
 
         applyOpenSizes();
-        // Guarantee total vertical block stays strictly inside the circle vertical span
-        for (let guard = 0; guard < 10 && rowsEl.scrollHeight > rowsEl.clientHeight - 4 && fs > 22; guard++) {
-          fs = Math.max(22, fs - 2);
-          gapPx = Math.max(4, gapPx - 1);
-          bandH = Math.max(34, bandH - 2);
+        const availStackH = Math.max(200, rowsEl.clientHeight - 12);
+        for (let guard = 0; guard < 8 && measureStackHeight(rowsEl, gapPx) > availStackH && fs > 30; guard++) {
+          fs = Math.max(30, fs - 1);
+          gapPx = Math.max(5, gapPx - 1);
+          bandH = Math.max(34, bandH - 1);
           applyOpenSizes();
         }
 
-        // Now enforce ellipse chord width at BOTH top & bottom y of every single child inside the circle
+        // Enforce ellipse chord width at BOTH top & bottom y of every child inside the circle
         const allItems = [...rowsEl.children];
         allItems.forEach((item) => {
           const yTop = rowsTop + item.offsetTop;
           const yBot = yTop + item.offsetHeight;
           const cMin = Math.min(chordAt(yTop), chordAt(yBot));
-          const maxW = Math.max(120, Math.floor(cMin - 10));
+          const maxW = Math.max(120, Math.floor(cMin - 6));
           if (item.classList.contains("surahband")) {
-            item.style.width = Math.min(maxW, 330) + "px";
+            item.style.width = Math.min(maxW, 310) + "px";
             item.style.margin = "0 auto 4px";
             return;
           }
@@ -2111,13 +2151,15 @@
             item.style.transform = `scaleX(${(maxW / sw).toFixed(4)})`;
           }
         });
+        pageEl.dataset.fittedFs = String(fs);
+        fitSurahBands(pageEl);
         return;
       }
 
       // Standard pages (3-604) & legacy frames
-      let stdFs = 42;
-      if (hRatio > 1.05) stdFs = Math.min(44, Math.round(42 * Math.min(1.05, hRatio)));
-      let bandH = s931 ? Math.round(64 * Math.min(1.08, hRatio)) : 46;
+      let stdFs = s931 ? 38 : 42;
+      if (!s931 && hRatio > 1.05) stdFs = Math.min(44, Math.round(42 * Math.min(1.05, hRatio)));
+      let bandH = s931 ? Math.round(58 * Math.min(1.08, hRatio)) : 46;
 
       const applyStdSizes = () => {
         if (s931) {
@@ -2125,30 +2167,66 @@
         }
         rows.forEach((r) => {
           r.style.fontSize = (isOpeningUnified ? 48 : stdFs) + "px";
+          r.style.lineHeight = "1.06";
           r.style.transform = "";
           r.style.transformOrigin = isOpeningUnified ? "center center" : "right center";
         });
       };
 
       applyStdSizes();
-      // Vertical safety guard for dense pages (e.g., p604 with 3 surah dividers + 3 basmalas + 9 rows)
+      // Vertical safety guard using real child stack height (prevents false shrinking from QCF4's 2.277em hhea descent!)
       if (s931 && rowsEl.clientHeight > 0) {
-        for (let guard = 0; guard < 10 && rowsEl.scrollHeight > rowsEl.clientHeight + 1 && stdFs > 28; guard++) {
-          stdFs = Math.max(28, stdFs - 2);
-          bandH = Math.max(44, bandH - 5);
+        const availH = Math.max(240, rowsEl.clientHeight - 16);
+        for (let guard = 0; guard < 8 && measureStackHeight(rowsEl, 2) > availH && stdFs > 30; guard++) {
+          stdFs = Math.max(30, stdFs - 1);
+          bandH = Math.max(42, bandH - 4);
           applyStdSizes();
         }
       }
 
-      const cw = rowsEl.clientWidth;
-      if (cw > 0) {
-        rows.forEach((r) => {
-          if (r.scrollWidth > cw + 1) {
-            const k = (cw - 2) / r.scrollWidth;
-            r.style.transform = `scaleX(${k.toFixed(4)})`;
-          }
-        });
-      }
+      const csR = getComputedStyle(rowsEl);
+      const padH = (parseFloat(csR.paddingLeft) || 0) + (parseFloat(csR.paddingRight) || 0);
+      const cw = Math.max(100, rowsEl.clientWidth - padH);
+      rows.forEach((r) => {
+        if (r.scrollWidth > cw + 1) {
+          const k = (cw - 2) / r.scrollWidth;
+          r.style.transform = `scaleX(${k.toFixed(4)})`;
+        }
+      });
+      pageEl.dataset.fittedFs = String(isOpeningUnified ? 48 : stdFs);
+      fitSurahBands(pageEl);
+    }
+
+    // stage97.1: Fit every .surahband .sb-glyph strictly inside the divider banner's middle cartouche (24.2% W x 33.5% H)
+    function fitSurahBands(pageEl) {
+      if (!pageEl) return;
+      const df = document.documentElement.getAttribute("data-frame") || "";
+      if (df.indexOf("ornate-s92-") !== 0) return;
+      const pr = pageEl.getBoundingClientRect();
+      const sc = pr.width > 0 ? (pr.width / 900) : 1;
+      pageEl.querySelectorAll(".surahband").forEach((bd) => {
+        const gl = bd.querySelector(".sb-glyph");
+        if (!gl) return;
+        const bw = bd.clientWidth || 518;
+        const bh = bd.clientHeight || 44;
+        // Measured cream window in green/navy/cream-div.jpg (1200x200): safe width 25.2%, safe height 36.0%
+        const slotW = Math.max(54, bw * 0.242);
+        const slotH = Math.max(12, bh * 0.335);
+        const baseFs = Math.max(11, Math.min(24, Math.round(slotH * 0.80)));
+        gl.style.setProperty("font-size", baseFs + "px", "important");
+        gl.style.transform = "";
+        gl.style.transformOrigin = "center center";
+        const gr = gl.getBoundingClientRect();
+        const actualW = gr.width / (sc || 1);
+        const fam = getComputedStyle(gl).fontFamily || '"QBSML", serif';
+        const actualH = inkHeight(gl.textContent, baseFs, fam) || (baseFs * 1.22);
+        const kw = actualW > slotW ? (slotW / actualW) : 1;
+        const kh = actualH > slotH ? (slotH / actualH) : 1;
+        const k = Math.min(1, kw, kh);
+        if (k < 0.995) {
+          gl.style.transform = `scale(${Math.max(0.45, k).toFixed(4)})`;
+        }
+      });
     }
 
     function decorateRoot(root) {
@@ -2180,12 +2258,36 @@
       const sc = r.width / 900;
       const df = document.documentElement.getAttribute('data-frame') || '';
       const isS92 = df.indexOf('ornate-s92-') === 0;
-      const target = (isS92 ? 150 : 158) * sc;
+      if (isS92) {
+        // stage97.1: Keep BOTH cartouches (.hdrtxt.hr & .hdrtxt.hl) at the SAME font-size & visual height inside their 176px cartouches
+        const hr = pageEl.querySelector('.hdrtxt.hr');
+        const hl = pageEl.querySelector('.hdrtxt.hl');
+        const els = [hr, hl].filter(Boolean);
+        if (!els.length) return;
+        const maxLogW = 148;
+        const maxLogH = 40;
+        let sharedFs = 34;
+        els.forEach(function (el) {
+          el.style.fontSize = sharedFs + 'px';
+          const wLog = el.getBoundingClientRect().width / (sc || 1);
+          const fam = getComputedStyle(el).fontFamily || '"QBSML", "Amiri", serif';
+          const hLog = inkHeight(el.textContent, sharedFs, fam) || 0;
+          let fs = sharedFs;
+          if (wLog > maxLogW && wLog > 0) fs = Math.min(fs, Math.floor(sharedFs * maxLogW / wLog));
+          if (hLog > maxLogH && hLog > 0) fs = Math.min(fs, Math.floor(sharedFs * maxLogH / hLog));
+          sharedFs = Math.max(20, fs);
+        });
+        els.forEach(function (el) {
+          el.style.fontSize = sharedFs + 'px';
+        });
+        return;
+      }
+      const target = 158 * sc;
       pageEl.querySelectorAll('.hdrtxt').forEach(function (el) {
-        const base = isS92 ? 40 : (el.classList.contains('hl') ? 58 : 46);
+        const base = el.classList.contains('hl') ? 58 : 46;
         el.style.fontSize = base + 'px';
         const w = el.getBoundingClientRect().width;
-        if (w > target && w > 0) el.style.fontSize = Math.max(22, Math.floor(base * target / w)) + 'px';
+        if (w > target && w > 0) el.style.fontSize = Math.max(24, Math.floor(base * target / w)) + 'px';
       });
     }
     function juzNumberForPage(pgNum) {
@@ -2218,6 +2320,14 @@
       return c.measureText(text).width;
     }
     function equalizeLabels(pageEl) {
+      if (!pageEl) return;
+      const _dfEq = document.documentElement.getAttribute("data-frame") || "";
+      if (_dfEq.indexOf("ornate-s92-") === 0) {
+        // stage97.1: Never blow up .hdrtxt.hl to 90px on s92 frames; use unified fitHeader() + fitSurahBands()
+        fitHeader(pageEl);
+        fitSurahBands(pageEl);
+        return;
+      }
       const hr = pageEl.querySelector(".hdrtxt.hr"), hl = pageEl.querySelector(".hdrtxt.hl"), hz = pageEl.querySelector(".hizb-side");
       if (!hr || !hl) return;
       const pr = pageEl.getBoundingClientRect();
@@ -2258,7 +2368,7 @@
         if ((document.documentElement.getAttribute("data-frame") || "").indexOf("ornate") !== 0) return;
         ["qcf4UnderPage", "qcf4TopPage"].forEach(function (id) {
           const pg = document.getElementById(id);
-          if (pg) { fitHeader(pg); equalizeLabels(pg); }
+          if (pg) { fitHeader(pg); equalizeLabels(pg); fitSurahBands(pg); }
         });
       });
     }
@@ -2373,15 +2483,17 @@
           fitRowsForPage(_up, curPage);
         }
       } else {
-        // stage92: Text-only zoom inside fixed 100% frame & page, with 2D scrolling inside .qcf4-rows
+        // stage97.1: Strictly clipped 2D-scrollable text-only zoom inside fixed 100% frame & printed area
         zoomPct = Math.min(200, rounded);
         if (_sh) { _sh.style.touchAction = "pan-x pan-y"; }
         if (_up) {
-          const isOpen = _up.classList.contains("opening-unified");
-          const baseFs = isOpen ? 48 : 42;
+          const fitted = parseFloat(_up.dataset.fittedFs);
+          const baseFs = (isFinite(fitted) && fitted >= 24) ? fitted : 38;
           const zPx = Math.round(baseFs * (zoomPct / 100));
           _up.style.setProperty("--zoom-font-px", zPx + "px");
           _up.classList.add("is-text-zoomed");
+          const _rows = _up.querySelector(".qcf4-rows");
+          if (_rows) _rows.scrollLeft = 0;
         }
       }
       const lbl = toAr(Math.round(zoomPct)) + "٪";

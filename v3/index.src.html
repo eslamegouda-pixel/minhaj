@@ -9536,7 +9536,7 @@ select.reciter-select, select.nw-select, select.support-select, select {
         <div class="lux-card home-about-strip">
           <div class="home-about-strip-top">
             <h3 class="section-title" style="margin:0; font-size:0.9rem;">عن تطبيق مِنْهاج</h3>
-            <span class="home-about-ver-badge" id="homeAboutVerBadge"><bdi>3.0.0-stage97</bdi></span>
+            <span class="home-about-ver-badge" id="homeAboutVerBadge"><bdi>3.0.0-stage97.1</bdi></span>
           </div>
           <p style="margin:0; font-size:0.76rem; line-height:1.65; color:var(--text-secondary);">
             تطبيق إسلامي مجاني خالص لوجه الله — مصحف المدينة وأذكار موثّقة بالكتاب والسنة بدون إنترنت.
@@ -11859,7 +11859,7 @@ if (!DECKS.some((d) => d.id === "adhkar_leave_home")) {
       function cleanQuranText(t) { return String(t || "").replace(/^\uFEFF/, "").trim(); }
 
       window.MINHAJ_APP_VERSION = "v3";
-      window.MINHAJ_SEMVER = "3.0.0-stage97";
+      window.MINHAJ_SEMVER = "3.0.0-stage97.1";
       const STATE_SCHEMA_VERSION = 2;
       let stateLoaded = false;
       let stateReadOnly = false;
@@ -20384,7 +20384,7 @@ if ('serviceWorker' in navigator && (location.protocol==='https:' || location.ho
     diagBtn.addEventListener("click", async () => {
       const report = [
         "تقرير تشخيصي — تطبيق مِنْهاج",
-        "الإصدار: " + (window.MINHAJ_SEMVER || "3.0.0-stage97"),
+        "الإصدار: " + (window.MINHAJ_SEMVER || "3.0.0-stage97.1"),
         "الشاشة: " + window.innerWidth + "x" + window.innerHeight,
         "الاتصال: " + (navigator.onLine ? "متصل" : "بدون إنترنت"),
         "دعم ServiceWorker: " + ("serviceWorker" in navigator ? "نعم" : "لا"),

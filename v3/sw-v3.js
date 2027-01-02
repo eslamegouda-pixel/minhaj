@@ -1,7 +1,7 @@
 /* مِنْهاج v3 — Service Worker معزول تماماً عن /v2/
  * لا يلمس ولا يحذف أي كاش يخص /v2/ أو الجذر — يدير فقط الكاش الذي يبدأ بـ minhaj-v3-
  */
-const CACHE_NAME = "minhaj-v3-s97";
+const CACHE_NAME = "minhaj-v3-s97.1";
 const MUSHAF_QCF4_V3_CACHE = "minhaj-v3-qcf4-cache";
 const TAFSIR_V3_CACHE = "minhaj-v3-tafsir-cache";
 const AUDIO_V3_CACHE = "minhaj-v3-audio-cache";
